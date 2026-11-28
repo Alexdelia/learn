@@ -1,0 +1,29 @@
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
+
+use crate::card::{CardInfo, Review};
+use crate::error::Error;
+use crate::model::Model;
+use crate::note::{NewNote, NoteInfo};
+
+pub trait Collection {
+	fn add_note(&self, note: &NewNote) -> Result<u64, Error>;
+	fn add_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error>;
+	fn cards_info(&self, card_list: &[u64]) -> Result<Vec<CardInfo>, Error>;
+	fn create_deck(&self, name: &str) -> Result<(), Error>;
+	fn create_model(&self, model: &Model) -> Result<(), Error>;
+	fn deck_names(&self) -> Result<Vec<String>, Error>;
+	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error>;
+	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error>;
+	fn model_names(&self) -> Result<Vec<String>, Error>;
+	fn notes_info(&self, note_list: &[u64]) -> Result<Vec<NoteInfo>, Error>;
+	fn remove_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error>;
+	fn retrieve_media_file(&self, name: &str) -> Result<Option<Vec<u8>>, Error>;
+	fn reviews_of_cards(&self, card_list: &[u64]) -> Result<BTreeMap<u64, Vec<Review>>, Error>;
+	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error>;
+	fn store_media_file(&self, name: &str, bytes: &[u8]) -> Result<(), Error>;
+	fn sync(&self) -> Result<(), Error>;
+	fn update_model(&self, model: &Model) -> Result<(), Error>;
+	fn update_note_fields(&self, note: u64, field: &BTreeMap<String, String>) -> Result<(), Error>;
+}

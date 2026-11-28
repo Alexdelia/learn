@@ -1,0 +1,492 @@
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
+
+use serde_json::Value;
+use test_support::FakeTransport;
+use transport::Error as TransportError;
+
+use crate::client::Client;
+use crate::collection::Collection as _;
+use crate::endpoint::URL;
+use crate::error::Error;
+use crate::model::{Model, Template};
+use crate::note::NewNote;
+
+fn parse(text: &str) -> Value {
+	serde_json::from_str(text).unwrap()
+}
+
+fn fake_reply(result: &Value) -> FakeTransport {
+	let fake = FakeTransport::new();
+	let body = format!(r#"{{"result":{result},"error":null}}"#);
+	fake.respond(URL, Ok(body.into_bytes()));
+	fake
+}
+
+fn sent(fake: &FakeTransport) -> Value {
+	let request_list = fake.request_list();
+	assert_eq!(request_list.len(), 1);
+	assert_eq!(request_list[0].0, URL);
+	serde_json::from_str(request_list[0].1.as_deref().unwrap()).unwrap()
+}
+
+fn field_map() -> BTreeMap<String, String> {
+	BTreeMap::from([("name".to_owned(), "Water".to_owned())])
+}
+
+fn model() -> Model {
+	Model {
+		name: "Chem".to_owned(),
+		field_list: vec!["name".to_owned(), "symbol".to_owned()],
+		css: ".card {}".to_owned(),
+		template_list: vec![Template {
+			name: "image".to_owned(),
+			front: "{{name}}".to_owned(),
+			back: "{{FrontSide}}".to_owned(),
+		}],
+	}
+}
+
+#[test]
+fn sync_sends_sync() {
+	let fake = fake_reply(&Value::Null);
+	Client::new(&fake).sync().unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "sync", "version": 6, "params": {}}"#)
+	);
+}
+
+#[test]
+fn deck_names_lists_decks() {
+	let fake = fake_reply(&parse(r#"["Default", "Chem"]"#));
+	let result = Client::new(&fake).deck_names().unwrap();
+	assert_eq!(result, ["Default", "Chem"]);
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "deckNames", "version": 6, "params": {}}"#)
+	);
+}
+
+#[test]
+fn create_deck_sends_name() {
+	let fake = fake_reply(&parse("12"));
+	Client::new(&fake).create_deck("Chem").unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "createDeck", "version": 6, "params": {"deck": "Chem"}}"#)
+	);
+}
+
+#[test]
+fn model_names_lists_models() {
+	let fake = fake_reply(&parse(r#"["Basic"]"#));
+	assert_eq!(Client::new(&fake).model_names().unwrap(), ["Basic"]);
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "modelNames", "version": 6, "params": {}}"#)
+	);
+}
+
+#[test]
+fn model_field_names_lists_fields() {
+	let fake = fake_reply(&parse(r#"["name", "symbol"]"#));
+	let result = Client::new(&fake).model_field_names("Chem").unwrap();
+	assert_eq!(result, ["name", "symbol"]);
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "modelFieldNames", "version": 6, "params": {"modelName": "Chem"}}"#)
+	);
+}
+
+#[test]
+fn create_model_sends_fields_css_and_templates() {
+	let fake = fake_reply(&parse("{}"));
+	Client::new(&fake).create_model(&model()).unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "createModel", "version": 6, "params": {
+			"modelName": "Chem",
+			"inOrderFields": ["name", "symbol"],
+			"css": ".card {}",
+			"isCloze": false,
+			"cardTemplates": [{"Name": "image", "Front": "{{name}}", "Back": "{{FrontSide}}"}]
+		}}"#
+		)
+	);
+}
+
+#[test]
+fn update_model_sends_templates_then_styling() {
+	let fake = FakeTransport::new();
+	fake.respond(URL, Ok(br#"{"result":null,"error":null}"#.to_vec()));
+	Client::new(&fake).update_model(&model()).unwrap();
+	let body_list: Vec<Value> = fake
+		.request_list()
+		.iter()
+		.map(|request| serde_json::from_str(request.1.as_deref().unwrap()).unwrap())
+		.collect();
+	assert_eq!(
+		body_list,
+		[
+			parse(
+				r#"{"action": "updateModelTemplates", "version": 6, "params": {"model": {
+				"name": "Chem",
+				"templates": {"image": {"Front": "{{name}}", "Back": "{{FrontSide}}"}}
+			}}}"#
+			),
+			parse(
+				r#"{"action": "updateModelStyling", "version": 6, "params": {"model": {
+				"name": "Chem",
+				"css": ".card {}"
+			}}}"#
+			),
+		]
+	);
+}
+
+#[test]
+fn find_notes_returns_ids() {
+	let fake = fake_reply(&parse("[1, 2]"));
+	assert_eq!(Client::new(&fake).find_notes("deck:Chem").unwrap(), [1, 2]);
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "findNotes", "version": 6, "params": {"query": "deck:Chem"}}"#)
+	);
+}
+
+#[test]
+fn notes_info_flattens_fields() {
+	let fake = fake_reply(&parse(
+		r#"[{
+		"noteId": 7,
+		"modelName": "Chem",
+		"tags": ["a"],
+		"fields": {"name": {"value": "Water", "order": 0}},
+		"mod": 99,
+		"cards": [3, 4]
+	}]"#,
+	));
+	let result = Client::new(&fake).notes_info(&[7]).unwrap();
+	assert_eq!(result.len(), 1);
+	assert_eq!(result[0].note_id, 7);
+	assert_eq!(result[0].model_name, "Chem");
+	assert_eq!(result[0].tag_list, ["a"]);
+	assert_eq!(result[0].field, field_map());
+	assert_eq!(result[0].modified, 99);
+	assert_eq!(result[0].card_list, [3, 4]);
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "notesInfo", "version": 6, "params": {"notes": [7]}}"#)
+	);
+}
+
+#[test]
+fn add_note_returns_id() {
+	let fake = fake_reply(&parse("55"));
+	let note = NewNote {
+		deck: "Chem".to_owned(),
+		model: "Chem".to_owned(),
+		field: field_map(),
+		tag_list: vec!["a".to_owned()],
+	};
+	assert_eq!(Client::new(&fake).add_note(&note).unwrap(), 55);
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "addNote", "version": 6, "params": {"note": {
+			"deckName": "Chem",
+			"modelName": "Chem",
+			"fields": {"name": "Water"},
+			"tags": ["a"]
+		}}}"#
+		)
+	);
+}
+
+#[test]
+fn update_note_fields_sends_id_and_fields() {
+	let fake = fake_reply(&Value::Null);
+	Client::new(&fake)
+		.update_note_fields(7, &field_map())
+		.unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "updateNoteFields", "version": 6, "params": {"note": {
+			"id": 7,
+			"fields": {"name": "Water"}
+		}}}"#
+		)
+	);
+}
+
+#[test]
+fn add_tags_sends_notes_and_tag() {
+	let fake = fake_reply(&Value::Null);
+	Client::new(&fake).add_tags(&[1, 2], "x").unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "addTags", "version": 6, "params": {"notes": [1, 2], "tags": "x"}}"#)
+	);
+}
+
+#[test]
+fn remove_tags_sends_notes_and_tag() {
+	let fake = fake_reply(&Value::Null);
+	Client::new(&fake).remove_tags(&[1], "x").unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "removeTags", "version": 6, "params": {"notes": [1], "tags": "x"}}"#)
+	);
+}
+
+#[test]
+fn store_media_file_sends_base64() {
+	let fake = fake_reply(&parse(r#""a.jpg""#));
+	Client::new(&fake).store_media_file("a.jpg", b"hi").unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "storeMediaFile", "version": 6, "params": {
+			"filename": "a.jpg",
+			"data": "aGk="
+		}}"#
+		)
+	);
+}
+
+#[test]
+fn retrieve_media_file_decodes_base64() {
+	let fake = fake_reply(&parse(r#""aGk=""#));
+	let result = Client::new(&fake).retrieve_media_file("a.jpg").unwrap();
+	assert_eq!(result, Some(b"hi".to_vec()));
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "retrieveMediaFile", "version": 6, "params": {"filename": "a.jpg"}}"#)
+	);
+}
+
+#[test]
+fn retrieve_media_file_false_is_none() {
+	let fake = fake_reply(&parse("false"));
+	assert_eq!(
+		Client::new(&fake).retrieve_media_file("a.jpg").unwrap(),
+		None
+	);
+}
+
+#[test]
+fn retrieve_media_file_bad_base64_is_decode_error() {
+	let fake = fake_reply(&parse(r#""!!""#));
+	let error = Client::new(&fake).retrieve_media_file("a.jpg").unwrap_err();
+	assert!(matches!(error, Error::Decode(_)));
+}
+
+#[test]
+fn cards_info_maps_card_fields() {
+	let fake = fake_reply(&parse(
+		r#"[
+		{"cardId": 3, "note": 7, "ord": 1, "type": 0, "interval": 0, "lapses": 0},
+		{"cardId": 4, "note": 7, "ord": 2, "type": 2, "interval": 30, "lapses": 1}
+	]"#,
+	));
+	let result = Client::new(&fake).cards_info(&[3, 4]).unwrap();
+	assert_eq!(result.len(), 2);
+	assert_eq!(
+		(result[0].card_id, result[0].note_id, result[0].ord),
+		(3, 7, 1)
+	);
+	assert!(result[0].new);
+	assert!(!result[1].new);
+	assert_eq!((result[1].interval, result[1].lapses), (30, 1));
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "cardsInfo", "version": 6, "params": {"cards": [3, 4]}}"#)
+	);
+}
+
+#[test]
+fn reviews_of_cards_parses_string_keys() {
+	let fake = fake_reply(&parse(r#"{"3": [{"id": 1000, "ivl": 5}], "4": []}"#));
+	let result = Client::new(&fake).reviews_of_cards(&[3, 4]).unwrap();
+	assert_eq!(result.len(), 2);
+	assert_eq!(result[&3][0].time_ms, 1000);
+	assert_eq!(result[&3][0].interval, 5);
+	assert_eq!(result[&4], Vec::new());
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "getReviewsOfCards", "version": 6, "params": {"cards": [3, 4]}}"#)
+	);
+}
+
+#[test]
+fn reviews_of_cards_bad_key_is_decode_error() {
+	let fake = fake_reply(&parse(r#"{"x": []}"#));
+	let error = Client::new(&fake).reviews_of_cards(&[3]).unwrap_err();
+	assert!(matches!(error, Error::Decode(_)));
+}
+
+#[test]
+fn set_new_position_sets_due() {
+	let fake = fake_reply(&parse("[true]"));
+	Client::new(&fake).set_new_position(3, 9).unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "setSpecificValueOfCard", "version": 6, "params": {
+			"card": 3,
+			"keys": ["due"],
+			"newValues": [9],
+			"warning_check": true
+		}}"#
+		)
+	);
+}
+
+#[test]
+fn anki_error_is_reported() {
+	let fake = FakeTransport::new();
+	fake.respond(
+		URL,
+		Ok(br#"{"result":null,"error":"model was not found"}"#.to_vec()),
+	);
+	let error = Client::new(&fake).model_field_names("x").unwrap_err();
+	assert_eq!(error, Error::Anki("model was not found".to_owned()));
+}
+
+#[test]
+fn unreachable_transport_maps_to_unreachable() {
+	let fake = FakeTransport::new();
+	assert_eq!(Client::new(&fake).sync().unwrap_err(), Error::Unreachable);
+}
+
+#[test]
+fn other_transport_error_is_wrapped() {
+	let fake = FakeTransport::new();
+	let source = TransportError::Status {
+		url: URL.to_owned(),
+		code: 500,
+	};
+	fake.respond(URL, Err(source.clone()));
+	assert_eq!(
+		Client::new(&fake).sync().unwrap_err(),
+		Error::Transport(source)
+	);
+}
+
+#[test]
+fn unreachable_message_names_url_and_dev_shell() {
+	assert_eq!(
+		Error::Unreachable.to_string(),
+		"Anki not reachable at http://127.0.0.1:8765: start Anki from the dev shell"
+	);
+}
+
+#[test]
+fn error_display_covers_every_variant() {
+	assert_eq!(Error::Anki("m".to_owned()).to_string(), "Anki: m");
+	assert_eq!(Error::Decode("m".to_owned()).to_string(), "Anki reply: m");
+	let source = TransportError::Status {
+		url: "u".to_owned(),
+		code: 500,
+	};
+	assert_eq!(Error::Transport(source).to_string(), "u: status 500");
+}
+
+#[test]
+fn malformed_reply_is_decode_error() {
+	let fake = FakeTransport::new();
+	fake.respond(URL, Ok(b"nope".to_vec()));
+	assert!(matches!(
+		Client::new(&fake).sync().unwrap_err(),
+		Error::Decode(_)
+	));
+}
+
+#[test]
+fn unexpected_result_shape_is_decode_error() {
+	let fake = fake_reply(&parse("5"));
+	assert!(matches!(
+		Client::new(&fake).deck_names().unwrap_err(),
+		Error::Decode(_)
+	));
+}
+
+#[test]
+fn client_debug_names_type() {
+	let fake = FakeTransport::new();
+	assert_eq!(format!("{:?}", Client::new(&fake)), "Client { .. }");
+}
+
+fn fake_failure() -> FakeTransport {
+	let fake = FakeTransport::new();
+	fake.respond(URL, Ok(br#"{"result":null,"error":"boom"}"#.to_vec()));
+	fake
+}
+
+#[test]
+fn anki_error_propagates_from_every_action() {
+	let fake = fake_failure();
+	let client = Client::new(&fake);
+	let boom = Error::Anki("boom".to_owned());
+	assert_eq!(client.cards_info(&[1]).unwrap_err(), boom);
+	assert_eq!(client.notes_info(&[1]).unwrap_err(), boom);
+	assert_eq!(client.retrieve_media_file("a").unwrap_err(), boom);
+	assert_eq!(client.reviews_of_cards(&[1]).unwrap_err(), boom);
+	assert_eq!(client.update_model(&model()).unwrap_err(), boom);
+	assert_eq!(client.set_new_position(1, 1).unwrap_err(), boom);
+}
+
+#[test]
+fn set_new_position_false_is_anki_error_naming_card() {
+	let fake = fake_reply(&parse("[false]"));
+	let error = Client::new(&fake).set_new_position(3, 9).unwrap_err();
+	assert!(matches!(&error, Error::Anki(message) if message.contains("card 3")));
+}
+
+#[test]
+fn set_new_position_non_list_is_anki_error() {
+	let fake = fake_reply(&parse("true"));
+	let error = Client::new(&fake).set_new_position(3, 9).unwrap_err();
+	assert!(matches!(&error, Error::Anki(message) if message.contains("card 3")));
+}
+
+#[test]
+fn retrieve_media_file_other_results_are_decode_errors() {
+	for reply in ["true", "null", "5", "[]", "{}"] {
+		let fake = fake_reply(&parse(reply));
+		let error = Client::new(&fake).retrieve_media_file("a.jpg").unwrap_err();
+		assert!(matches!(error, Error::Decode(_)), "{reply}");
+	}
+}
+
+#[test]
+fn bad_tag_is_rejected_before_any_request() {
+	let fake = FakeTransport::new();
+	let client = Client::new(&fake);
+	for tag in ["", "a b", "a\tb"] {
+		assert!(matches!(client.add_tags(&[1], tag), Err(Error::Anki(_))));
+		assert!(matches!(client.remove_tags(&[1], tag), Err(Error::Anki(_))));
+	}
+	assert_eq!(fake.request_list(), Vec::new());
+}
+
+#[test]
+fn cards_info_keeps_suspended_new_and_learning_values() {
+	let fake = fake_reply(&parse(
+		r#"[
+		{"cardId": 3, "note": 7, "ord": 0, "type": 0, "queue": -1, "interval": 0, "lapses": 0},
+		{"cardId": 4, "note": 7, "ord": 1, "type": 1, "queue": 1, "interval": -600, "lapses": 2},
+		{"cardId": 5, "note": 7, "ord": 2, "type": 3, "queue": 3, "interval": 0, "lapses": 1}
+	]"#,
+	));
+	let result = Client::new(&fake).cards_info(&[3, 4, 5]).unwrap();
+	assert!(result[0].new);
+	assert!(!result[1].new);
+	assert_eq!((result[1].interval, result[1].lapses), (-600, 2));
+	assert!(!result[2].new);
+	assert_eq!((result[2].interval, result[2].lapses), (0, 1));
+}

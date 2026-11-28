@@ -1,0 +1,85 @@
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
+
+use serde::Deserialize;
+
+use crate::card::{CardInfo, Review};
+use crate::note::NoteInfo;
+
+const NEW_CARD_TYPE: u8 = 0;
+
+#[derive(Deserialize)]
+struct WireField {
+	value: String,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct WireNote {
+	cards: Vec<u64>,
+	fields: BTreeMap<String, WireField>,
+	#[serde(rename = "modelName")]
+	model_name: String,
+	#[serde(rename = "mod")]
+	modified: i64,
+	#[serde(rename = "noteId")]
+	note_id: u64,
+	tags: Vec<String>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct WireCard {
+	#[serde(rename = "cardId")]
+	card_id: u64,
+	interval: i64,
+	#[serde(rename = "type")]
+	kind: u8,
+	lapses: u32,
+	note: u64,
+	ord: u32,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct WireReview {
+	id: i64,
+	ivl: i64,
+}
+
+impl From<WireNote> for NoteInfo {
+	fn from(wire: WireNote) -> Self {
+		Self {
+			note_id: wire.note_id,
+			model_name: wire.model_name,
+			tag_list: wire.tags,
+			field: wire
+				.fields
+				.into_iter()
+				.map(|(name, field)| (name, field.value))
+				.collect(),
+			modified: wire.modified,
+			card_list: wire.cards,
+		}
+	}
+}
+
+impl From<WireCard> for CardInfo {
+	fn from(wire: WireCard) -> Self {
+		Self {
+			card_id: wire.card_id,
+			note_id: wire.note,
+			ord: wire.ord,
+			new: wire.kind == NEW_CARD_TYPE,
+			interval: wire.interval,
+			lapses: wire.lapses,
+		}
+	}
+}
+
+impl From<WireReview> for Review {
+	fn from(wire: WireReview) -> Self {
+		Self {
+			time_ms: wire.id,
+			interval: wire.ivl,
+		}
+	}
+}

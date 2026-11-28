@@ -6,6 +6,7 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+anki = { path = "../anki", version = "0.1.0" }
 clock = { path = "../clock", version = "0.1.0" }
 jiff = "1"
 process = { path = "../process", version = "0.1.0" }

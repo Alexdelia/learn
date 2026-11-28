@@ -3,6 +3,17 @@
 version = 4
 
 [[package]]
+name = "anki"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "serde",
+ "serde_json",
+ "test_support",
+ "transport",
+]
+
+[[package]]
 name = "anstream"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -705,6 +716,7 @@ version = "0.1.0"
 name = "test_support"
 version = "0.1.0"
 dependencies = [
+ "anki",
  "clock",
  "jiff",
  "process",
