@@ -1,0 +1,35 @@
+use crate::error::Error;
+
+#[test]
+fn display_names_each_case() {
+	let mismatch = Error::FieldMismatch {
+		expected: vec!["a".to_owned(), "b".to_owned()],
+		found: vec!["a".to_owned()],
+	};
+	let item = Error::Item {
+		id: "iron".to_owned(),
+		message: "bad".to_owned(),
+	};
+
+	assert_eq!(
+		mismatch.to_string(),
+		"note type fields differ: expected [a, b], found [a]"
+	);
+	assert_eq!(item.to_string(), "iron: bad");
+	assert_eq!(
+		Error::from(item::Error::Parse {
+			message: "m".to_owned(),
+			what: "w".to_owned(),
+		})
+		.to_string(),
+		"w: m"
+	);
+	assert_eq!(
+		Error::MissingFile("card/x".to_owned()).to_string(),
+		"card/x: file is missing"
+	);
+	assert_eq!(
+		Error::from(anki::Error::Anki("boom".to_owned())).to_string(),
+		"Anki: boom"
+	);
+}
