@@ -1,0 +1,88 @@
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    crane.url = "github:ipetkov/crane";
+
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs =
+    {
+      nixpkgs,
+      git-hooks,
+      treefmt-nix,
+      crane,
+      rust-overlay,
+      ...
+    }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+      inherit (pkgs) lib;
+      rustBin = rust-overlay.lib.mkRustBin { } pkgs;
+      toolchain = rustBin.fromRustupToolchainFile ./dx/rust/rust-toolchain.toml;
+      craneLib = (crane.mkLib pkgs).overrideToolchain (_: toolchain);
+      rustSrc = lib.cleanSourceWith {
+        src = ./.;
+        filter = path: type: craneLib.filterCargoSources path type || lib.hasInfix "/chemistry/" "${path}/";
+      };
+      rustCheck = import ./dx/rust/check.nix {
+        inherit pkgs craneLib;
+        src = rustSrc;
+      };
+      format = treefmt-nix.lib.evalModule pkgs {
+        imports = [ ./dx/format/treefmt.nix ];
+        programs.rustfmt.package = toolchain;
+      };
+      formatCheck = format.config.build.check;
+      treefmt = format.config.build.wrapper;
+      hook = import ./dx/hook {
+        inherit git-hooks pkgs treefmt;
+        src = ./.;
+        extraHook = lib.mkMerge [
+          (import ./dx/rust/hook { inherit pkgs; })
+          { ascii-only.excludes = [ "^chemistry/.*\\.toml$" ]; }
+        ];
+      };
+      devShell = import ./dx/nix/shell.nix {
+        inherit pkgs hook;
+        packageList = [
+          toolchain
+          pkgs.cargo-llvm-cov
+          (pkgs.anki.withAddons [ pkgs.ankiAddons.anki-connect ])
+        ]
+        ++ import ./dx/rust/wrapper { inherit pkgs; };
+      };
+    in
+    {
+      formatter.${system} = treefmt;
+
+      devShells.${system}.default = devShell;
+
+      checks.${system} = {
+        pre-commit = hook;
+        inherit (rustCheck)
+          clippy
+          clippy-subset
+          coverage
+          deny
+          workspace-lint
+          ;
+        treefmt = formatCheck ./.;
+      };
+    };
+}

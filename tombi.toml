@@ -1,0 +1,7 @@
+[format.rules]
+indent-style = "tab"
+
+[lint.rules]
+dotted-keys-out-of-order = "error"
+key-empty = "error"
+tables-out-of-order = "error"
