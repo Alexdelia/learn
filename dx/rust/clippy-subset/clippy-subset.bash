@@ -25,7 +25,7 @@ fail() {
 }
 
 check_config() {
-	local config=$1 name=${1#"${root}/"} manifest own_type own_text own line own_list expected_list actual_list
+	local config=$1 name=${1#"${root}/"} manifest own_type own_text own line own_list expected_list collapsed_list actual_list
 	local -A own_set=()
 	manifest=${config%/*}/Cargo.toml
 	if [[ ! -f ${manifest} ]]; then
@@ -55,6 +55,15 @@ check_config() {
 		fi
 		expected_list+=("${line}")
 	done
+	collapsed_list=()
+	for line in "${expected_list[@]}"; do
+		if [[ ${line} == ']' && ${#collapsed_list[@]} -gt 0 && ${collapsed_list[-1]} == *' = [' ]]; then
+			collapsed_list[-1]="${collapsed_list[-1]}]"
+		else
+			collapsed_list+=("${line}")
+		fi
+	done
+	expected_list=("${collapsed_list[@]}")
 	mapfile -t actual_list <"${config}"
 	if [[ ${expected_list[*]@Q} != "${actual_list[*]@Q}" ]]; then
 		fail "${name}:1:differs from root clippy.toml minus its owned bans"

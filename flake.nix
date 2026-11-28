@@ -43,6 +43,10 @@
       rustCheck = import ./dx/rust/check.nix {
         inherit pkgs craneLib;
         src = rustSrc;
+        buildArgument = {
+          buildInputs = [ pkgs.openssl ];
+          nativeBuildInputs = [ pkgs.pkg-config ];
+        };
       };
       format = treefmt-nix.lib.evalModule pkgs {
         imports = [ ./dx/format/treefmt.nix ];
@@ -55,7 +59,10 @@
         src = ./.;
         extraHook = lib.mkMerge [
           (import ./dx/rust/hook { inherit pkgs; })
-          { ascii-only.excludes = [ "^chemistry/.*\\.toml$" ]; }
+          {
+            ascii-only.excludes = [ "^chemistry/.*\\.toml$" ];
+            file-size.excludes = [ "^Cargo\\.lock$" ];
+          }
         ];
       };
       devShell = import ./dx/nix/shell.nix {
@@ -63,6 +70,8 @@
         packageList = [
           toolchain
           pkgs.cargo-llvm-cov
+          pkgs.openssl
+          pkgs.pkg-config
           (pkgs.anki.withAddons [ pkgs.ankiAddons.anki-connect ])
         ]
         ++ import ./dx/rust/wrapper { inherit pkgs; };
