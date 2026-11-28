@@ -1,0 +1,83 @@
+use std::fs::{self, DirEntry};
+use std::io::{self, ErrorKind};
+use std::path::{Path, PathBuf};
+
+use crate::error::Error;
+use crate::index::{Entry, INDEX_FILE, parse_index};
+
+const ITEM_FILE: &str = "item.toml";
+
+#[derive(Clone, Debug)]
+pub struct Store {
+	root: PathBuf,
+}
+
+impl Store {
+	pub fn index(&self) -> Result<Vec<Entry>, Error> {
+		let path = self.root.join(INDEX_FILE);
+		parse_index(&at(&path, fs::read_to_string(&path))?)
+	}
+
+	pub fn item_id_list(&self) -> Result<Vec<String>, Error> {
+		let mut id_list: Vec<String> = entry_list(&self.root)?
+			.iter()
+			.filter(|entry| entry.path().join(ITEM_FILE).is_file())
+			.map(|entry| entry.file_name().to_string_lossy().into_owned())
+			.collect();
+		id_list.sort_unstable();
+		Ok(id_list)
+	}
+
+	pub fn item_text(&self, id: &str) -> Result<String, Error> {
+		let path = self.root.join(id).join(ITEM_FILE);
+		at(&path, fs::read_to_string(&path))
+	}
+
+	pub fn list(&self, relative_dir: &str) -> Result<Vec<String>, Error> {
+		let mut name_list: Vec<String> = entry_list(&self.root.join(relative_dir))?
+			.iter()
+			.filter(|entry| entry.path().is_file())
+			.map(|entry| entry.file_name().to_string_lossy().into_owned())
+			.collect();
+		name_list.sort_unstable();
+		Ok(name_list)
+	}
+
+	#[must_use]
+	pub const fn new(root: PathBuf) -> Self {
+		Self { root }
+	}
+
+	pub fn read(&self, relative: &str) -> Result<Option<Vec<u8>>, Error> {
+		let path = self.root.join(relative);
+		match fs::read(&path) {
+			Ok(bytes) => Ok(Some(bytes)),
+			Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
+			Err(error) => Err(Error::io(&path, &error)),
+		}
+	}
+
+	pub fn remove(&self, relative: &str) -> Result<(), Error> {
+		let path = self.root.join(relative);
+		at(&path, fs::remove_file(&path))
+	}
+
+	pub fn write(&self, relative: &str, bytes: &[u8]) -> Result<(), Error> {
+		let path = self.root.join(relative);
+		let parent = path.parent().unwrap_or(&self.root);
+		at(parent, fs::create_dir_all(parent))?;
+		at(&path, fs::write(&path, bytes))
+	}
+
+	pub fn write_item_text(&self, id: &str, text: &str) -> Result<(), Error> {
+		self.write(&format!("{id}/{ITEM_FILE}"), text.as_bytes())
+	}
+}
+
+fn at<T>(path: &Path, result: io::Result<T>) -> Result<T, Error> {
+	result.map_err(|error| Error::io(path, &error))
+}
+
+fn entry_list(directory: &Path) -> Result<Vec<DirEntry>, Error> {
+	Ok(at(directory, fs::read_dir(directory))?.flatten().collect())
+}

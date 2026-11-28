@@ -60,7 +60,7 @@
         extraHook = lib.mkMerge [
           (import ./dx/rust/hook { inherit pkgs; })
           {
-            ascii-only.excludes = [ "^chemistry/.*\\.toml$" ];
+            ascii-only.excludes = [ "^chemistry/.*\\.(toml|tsv)$" ];
             file-size.excludes = [ "^Cargo\\.lock$" ];
           }
         ];

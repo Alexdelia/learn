@@ -1,0 +1,173 @@
+use core::fmt::Debug;
+use std::fs;
+use std::path::Path;
+
+use crate::error::Error;
+use crate::kind::Kind;
+use crate::store::Store;
+
+fn assert_io_error<T>(result: Result<T, Error>, path: &Path)
+where
+	T: Debug,
+{
+	let error = result.unwrap_err();
+
+	assert!(
+		error
+			.to_string()
+			.starts_with(&format!("{}: ", path.display()))
+	);
+}
+
+fn store() -> (tempfile::TempDir, Store) {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	(directory, store)
+}
+
+#[test]
+fn index_reads_index_file() {
+	let (directory, store) = store();
+	fs::write(
+		directory.path().join("index.tsv"),
+		"id\tkind\tname\tsymbol\tnumber\twikipedia\nx\talloy\tX\t\t\tX\n",
+	)
+	.unwrap();
+
+	let entry_list = store.index().unwrap();
+
+	assert_eq!(entry_list.len(), 1);
+	assert_eq!(entry_list[0].kind, Kind::Alloy);
+}
+
+#[test]
+fn index_absent_is_error() {
+	let (directory, store) = store();
+
+	assert_io_error(store.index(), &directory.path().join("index.tsv"));
+}
+
+#[test]
+fn item_id_list_skips_dirs_without_item_file() {
+	let (directory, store) = store();
+	fs::create_dir_all(directory.path().join("zinc")).unwrap();
+	fs::write(directory.path().join("zinc/item.toml"), "").unwrap();
+	fs::create_dir_all(directory.path().join("iron")).unwrap();
+	fs::write(directory.path().join("iron/item.toml"), "").unwrap();
+	fs::create_dir_all(directory.path().join("card")).unwrap();
+	fs::write(directory.path().join("card/style.css"), "").unwrap();
+	fs::write(directory.path().join("index.tsv"), "").unwrap();
+
+	assert_eq!(store.item_id_list().unwrap(), ["iron", "zinc"]);
+}
+
+#[test]
+fn item_text_round_trips() {
+	let (_directory, store) = store();
+
+	store.write_item_text("iron", "id = \"iron\"\n").unwrap();
+
+	assert_eq!(store.item_text("iron").unwrap(), "id = \"iron\"\n");
+}
+
+#[test]
+fn item_text_absent_is_error() {
+	let (directory, store) = store();
+
+	assert_io_error(
+		store.item_text("iron"),
+		&directory.path().join("iron/item.toml"),
+	);
+}
+
+#[test]
+fn read_absent_is_none() {
+	let (_directory, store) = store();
+
+	assert_eq!(store.read("iron/image.jpg").unwrap(), None);
+}
+
+#[test]
+fn read_present_is_some() {
+	let (_directory, store) = store();
+	store.write("iron/image.jpg", &[1, 2, 3]).unwrap();
+
+	assert_eq!(store.read("iron/image.jpg").unwrap(), Some(vec![1, 2, 3]));
+}
+
+#[test]
+fn read_directory_is_error() {
+	let (directory, store) = store();
+	fs::create_dir_all(directory.path().join("iron")).unwrap();
+
+	assert_io_error(store.read("iron"), &directory.path().join("iron"));
+}
+
+#[test]
+fn write_creates_parent() {
+	let (directory, store) = store();
+
+	store.write("a/b/c.bin", b"x").unwrap();
+
+	assert_eq!(fs::read(directory.path().join("a/b/c.bin")).unwrap(), b"x");
+}
+
+#[test]
+fn write_under_a_file_is_error() {
+	let (directory, store) = store();
+	fs::write(directory.path().join("file"), "").unwrap();
+
+	assert_io_error(
+		store.write("file/child", b"x"),
+		&directory.path().join("file"),
+	);
+}
+
+#[test]
+fn remove_then_read_is_none() {
+	let (_directory, store) = store();
+	store.write("iron/image.jpg", b"x").unwrap();
+
+	store.remove("iron/image.jpg").unwrap();
+
+	assert_eq!(store.read("iron/image.jpg").unwrap(), None);
+}
+
+#[test]
+fn remove_absent_is_error() {
+	let (directory, store) = store();
+
+	assert_io_error(store.remove("nothing"), &directory.path().join("nothing"));
+}
+
+#[test]
+fn list_sorted() {
+	let (_directory, store) = store();
+	store.write("iron/b.txt", b"").unwrap();
+	store.write("iron/a.txt", b"").unwrap();
+	store.write("iron/sub/c.txt", b"").unwrap();
+
+	assert_eq!(store.list("iron").unwrap(), ["a.txt", "b.txt"]);
+}
+
+#[test]
+fn io_error_names_path() {
+	let (directory, store) = store();
+
+	let error = store.list("absent").unwrap_err();
+
+	let expected = directory.path().join("absent");
+	assert!(
+		error
+			.to_string()
+			.starts_with(&format!("{}: ", expected.display()))
+	);
+}
+
+#[test]
+fn item_id_list_of_absent_root_is_error() {
+	let directory = tempfile::tempdir().unwrap();
+	let root = directory.path().join("absent");
+
+	assert_io_error(Store::new(root.clone()).item_id_list(), &root);
+}

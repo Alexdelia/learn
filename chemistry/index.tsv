@@ -1,0 +1,139 @@
+id	kind	name	symbol	number	wikipedia
+hydrogen	element	Hydrogen	H	1	Hydrogen
+helium	element	Helium	He	2	Helium
+lithium	element	Lithium	Li	3	Lithium
+beryllium	element	Beryllium	Be	4	Beryllium
+boron	element	Boron	B	5	Boron
+carbon	element	Carbon	C	6	Carbon
+nitrogen	element	Nitrogen	N	7	Nitrogen
+oxygen	element	Oxygen	O	8	Oxygen
+fluorine	element	Fluorine	F	9	Fluorine
+neon	element	Neon	Ne	10	Neon
+sodium	element	Sodium	Na	11	Sodium
+magnesium	element	Magnesium	Mg	12	Magnesium
+aluminium	element	Aluminium	Al	13	Aluminium
+silicon	element	Silicon	Si	14	Silicon
+phosphorus	element	Phosphorus	P	15	Phosphorus
+sulfur	element	Sulfur	S	16	Sulfur
+chlorine	element	Chlorine	Cl	17	Chlorine
+argon	element	Argon	Ar	18	Argon
+potassium	element	Potassium	K	19	Potassium
+calcium	element	Calcium	Ca	20	Calcium
+scandium	element	Scandium	Sc	21	Scandium
+titanium	element	Titanium	Ti	22	Titanium
+vanadium	element	Vanadium	V	23	Vanadium
+chromium	element	Chromium	Cr	24	Chromium
+manganese	element	Manganese	Mn	25	Manganese
+iron	element	Iron	Fe	26	Iron
+cobalt	element	Cobalt	Co	27	Cobalt
+nickel	element	Nickel	Ni	28	Nickel
+copper	element	Copper	Cu	29	Copper
+zinc	element	Zinc	Zn	30	Zinc
+gallium	element	Gallium	Ga	31	Gallium
+germanium	element	Germanium	Ge	32	Germanium
+arsenic	element	Arsenic	As	33	Arsenic
+selenium	element	Selenium	Se	34	Selenium
+bromine	element	Bromine	Br	35	Bromine
+krypton	element	Krypton	Kr	36	Krypton
+rubidium	element	Rubidium	Rb	37	Rubidium
+strontium	element	Strontium	Sr	38	Strontium
+yttrium	element	Yttrium	Y	39	Yttrium
+zirconium	element	Zirconium	Zr	40	Zirconium
+niobium	element	Niobium	Nb	41	Niobium
+molybdenum	element	Molybdenum	Mo	42	Molybdenum
+technetium	element	Technetium	Tc	43	Technetium
+ruthenium	element	Ruthenium	Ru	44	Ruthenium
+rhodium	element	Rhodium	Rh	45	Rhodium
+palladium	element	Palladium	Pd	46	Palladium
+silver	element	Silver	Ag	47	Silver
+cadmium	element	Cadmium	Cd	48	Cadmium
+indium	element	Indium	In	49	Indium
+tin	element	Tin	Sn	50	Tin
+antimony	element	Antimony	Sb	51	Antimony
+tellurium	element	Tellurium	Te	52	Tellurium
+iodine	element	Iodine	I	53	Iodine
+xenon	element	Xenon	Xe	54	Xenon
+caesium	element	Caesium	Cs	55	Caesium
+barium	element	Barium	Ba	56	Barium
+lanthanum	element	Lanthanum	La	57	Lanthanum
+cerium	element	Cerium	Ce	58	Cerium
+praseodymium	element	Praseodymium	Pr	59	Praseodymium
+neodymium	element	Neodymium	Nd	60	Neodymium
+promethium	element	Promethium	Pm	61	Promethium
+samarium	element	Samarium	Sm	62	Samarium
+europium	element	Europium	Eu	63	Europium
+gadolinium	element	Gadolinium	Gd	64	Gadolinium
+terbium	element	Terbium	Tb	65	Terbium
+dysprosium	element	Dysprosium	Dy	66	Dysprosium
+holmium	element	Holmium	Ho	67	Holmium
+erbium	element	Erbium	Er	68	Erbium
+thulium	element	Thulium	Tm	69	Thulium
+ytterbium	element	Ytterbium	Yb	70	Ytterbium
+lutetium	element	Lutetium	Lu	71	Lutetium
+hafnium	element	Hafnium	Hf	72	Hafnium
+tantalum	element	Tantalum	Ta	73	Tantalum
+tungsten	element	Tungsten	W	74	Tungsten
+rhenium	element	Rhenium	Re	75	Rhenium
+osmium	element	Osmium	Os	76	Osmium
+iridium	element	Iridium	Ir	77	Iridium
+platinum	element	Platinum	Pt	78	Platinum
+gold	element	Gold	Au	79	Gold
+mercury	element	Mercury	Hg	80	Mercury (element)
+thallium	element	Thallium	Tl	81	Thallium
+lead	element	Lead	Pb	82	Lead
+bismuth	element	Bismuth	Bi	83	Bismuth
+polonium	element	Polonium	Po	84	Polonium
+astatine	element	Astatine	At	85	Astatine
+radon	element	Radon	Rn	86	Radon
+francium	element	Francium	Fr	87	Francium
+radium	element	Radium	Ra	88	Radium
+actinium	element	Actinium	Ac	89	Actinium
+thorium	element	Thorium	Th	90	Thorium
+protactinium	element	Protactinium	Pa	91	Protactinium
+uranium	element	Uranium	U	92	Uranium
+neptunium	element	Neptunium	Np	93	Neptunium
+plutonium	element	Plutonium	Pu	94	Plutonium
+americium	element	Americium	Am	95	Americium
+curium	element	Curium	Cm	96	Curium
+berkelium	element	Berkelium	Bk	97	Berkelium
+californium	element	Californium	Cf	98	Californium
+einsteinium	element	Einsteinium	Es	99	Einsteinium
+fermium	element	Fermium	Fm	100	Fermium
+mendelevium	element	Mendelevium	Md	101	Mendelevium
+nobelium	element	Nobelium	No	102	Nobelium
+lawrencium	element	Lawrencium	Lr	103	Lawrencium
+rutherfordium	element	Rutherfordium	Rf	104	Rutherfordium
+dubnium	element	Dubnium	Db	105	Dubnium
+seaborgium	element	Seaborgium	Sg	106	Seaborgium
+bohrium	element	Bohrium	Bh	107	Bohrium
+hassium	element	Hassium	Hs	108	Hassium
+meitnerium	element	Meitnerium	Mt	109	Meitnerium
+darmstadtium	element	Darmstadtium	Ds	110	Darmstadtium
+roentgenium	element	Roentgenium	Rg	111	Roentgenium
+copernicium	element	Copernicium	Cn	112	Copernicium
+nihonium	element	Nihonium	Nh	113	Nihonium
+flerovium	element	Flerovium	Fl	114	Flerovium
+moscovium	element	Moscovium	Mc	115	Moscovium
+livermorium	element	Livermorium	Lv	116	Livermorium
+tennessine	element	Tennessine	Ts	117	Tennessine
+oganesson	element	Oganesson	Og	118	Oganesson
+steel	alloy	Steel			Steel
+stainless-steel	alloy	Stainless steel			Stainless steel
+cast-iron	alloy	Cast iron			Cast iron
+brass	alloy	Brass			Brass
+bronze	alloy	Bronze			Bronze
+pewter	alloy	Pewter			Pewter
+solder	alloy	Solder			Solder
+sterling-silver	alloy	Sterling silver			Sterling silver
+white-gold	alloy	White gold			Colored gold
+rose-gold	alloy	Rose gold			Colored gold
+electrum	alloy	Electrum			Electrum
+amalgam	alloy	Amalgam			Amalgam (chemistry)
+duralumin	alloy	Duralumin			Duralumin
+nichrome	alloy	Nichrome			Nichrome
+invar	alloy	Invar			Invar
+cupronickel	alloy	Cupronickel			Cupronickel
+nitinol	alloy	Nitinol			Nickel titanium
+alnico	alloy	Alnico			Alnico
+galinstan	alloy	Galinstan			Galinstan
+inconel	alloy	Inconel			Inconel

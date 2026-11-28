@@ -1,0 +1,18 @@
+[package]
+name = "item"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+toml = "1.2.3"
+toml_edit = "0.25.21"
+tsv = { path = "../tsv", version = "0.1.0" }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints]
+workspace = true
