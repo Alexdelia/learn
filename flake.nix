@@ -70,6 +70,7 @@
         packageList = [
           toolchain
           pkgs.cargo-llvm-cov
+          pkgs.cargo-outdated
           pkgs.openssl
           pkgs.pkg-config
           (pkgs.anki.withAddons [ pkgs.ankiAddons.anki-connect ])

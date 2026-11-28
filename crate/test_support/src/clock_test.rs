@@ -1,7 +1,7 @@
 use core::time::Duration;
 
 use clock::Clock as _;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 
@@ -9,9 +9,9 @@ use crate::clock::FakeClock;
 
 #[test]
 fn now_is_the_fixed_instant() {
-	let zoned: Zoned = date(2026, 11, 28)
+	let zoned: ZonedDateTime = date(2026, 11, 28)
 		.at(10, 0, 0, 0)
-		.to_zoned(TimeZone::UTC)
+		.to_zoned_datetime(TimeZone::UTC)
 		.unwrap();
 
 	assert_eq!(FakeClock::at(zoned.clone()).now(), zoned);
@@ -21,7 +21,7 @@ fn now_is_the_fixed_instant() {
 fn fake_clock_records_sleep() {
 	let zoned = date(2026, 11, 28)
 		.at(10, 0, 0, 0)
-		.to_zoned(TimeZone::UTC)
+		.to_zoned_datetime(TimeZone::UTC)
 		.unwrap();
 	let fake = FakeClock::at(zoned);
 

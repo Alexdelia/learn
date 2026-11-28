@@ -7,7 +7,7 @@ publish.workspace = true
 
 [dependencies]
 clock = { path = "../clock", version = "0.1.0" }
-jiff = "0.2"
+jiff = "1"
 process = { path = "../process", version = "0.1.0" }
 transport = { path = "../transport", version = "0.1.0" }
 

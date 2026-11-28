@@ -60,7 +60,7 @@ fn clock() -> FakeClock {
 	FakeClock::at(
 		date(2026, 11, 28)
 			.at(0, 0, 0, 0)
-			.to_zoned(TimeZone::UTC)
+			.to_zoned_datetime(TimeZone::UTC)
 			.unwrap(),
 	)
 }

@@ -14,8 +14,8 @@ terminal = { path = "../terminal", version = "0.1.0" }
 transport = { path = "../transport", version = "0.1.0" }
 
 [dev-dependencies]
-jiff = "0.2"
-tempfile = "3.27.0"
+jiff = "1"
+tempfile = "3"
 test_support = { path = "../test_support", version = "0.1.0" }
 
 [lints]

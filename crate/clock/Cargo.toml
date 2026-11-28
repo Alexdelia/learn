@@ -9,7 +9,7 @@ publish.workspace = true
 own = ["std::thread::sleep"]
 
 [dependencies]
-jiff = "0.2"
+jiff = "1"
 
 [lints]
 workspace = true

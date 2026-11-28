@@ -28,6 +28,19 @@ check_manifest() {
 	fi
 }
 
+registry_requirement_query='[(.dependencies, .["dev-dependencies"], .["build-dependencies"], .workspace.dependencies, ((.target // {}) | .[] | (.dependencies, .["dev-dependencies"], .["build-dependencies"]))) | select(. != null) | to_entries | .[] | select((.value | type) == "!!str" or ((.value | type) == "!!map" and (.value | has("version")) and (.value | has("path") | not))) | [.key, ((.value | select(type == "!!str")) // .value.version)]] | .[]'
+major_only_pattern='^([1-9][0-9]*|0\.[1-9][0-9]*|0\.0\.[1-9][0-9]*)$'
+
+check_requirement() {
+	local manifest=$1 name requirement text
+	text=$(yq --input-format toml --output-format tsv "${registry_requirement_query}" "${manifest}")
+	while IFS=$'\t' read -r name requirement; do
+		if [[ -n ${name} && ! ${requirement} =~ ${major_only_pattern} ]]; then
+			fail "${manifest#"${root}/"}:1:${name} requires \"${requirement}\", write the latest major only (\"1\", \"0.25\")"
+		fi
+	done <<<"${text}"
+}
+
 collect_member_manifest() {
 	local pattern directory pattern_text exclude_text match_text
 	local -a pattern_list=() exclude_list=() directory_list=()
@@ -66,5 +79,11 @@ fi
 collect_member_manifest
 for manifest in "${manifest_list[@]}"; do
 	check_manifest "${manifest}"
+done
+check_requirement "${root_manifest}"
+for manifest in "${manifest_list[@]}"; do
+	if [[ ${manifest} != "${root_manifest}" ]]; then
+		check_requirement "${manifest}"
+	fi
 done
 exit "${status}"

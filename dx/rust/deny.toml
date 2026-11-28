@@ -15,6 +15,7 @@ ignore = true
 multiple-versions = "deny"
 wildcards = "deny"
 allow-wildcard-paths = true
+skip = [{ crate = "syn@2", reason = "openssl-macros 0.1.1 (ureq -> native-tls -> openssl) uses syn 2 while serde and clap use syn 3, until openssl-macros uses syn 3" }]
 
 [sources]
 unknown-registry = "deny"

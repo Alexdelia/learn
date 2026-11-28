@@ -9,7 +9,7 @@ publish.workspace = true
 own = ["std::process::Command"]
 
 [dev-dependencies]
-tempfile = "3.27.0"
+tempfile = "3"
 
 [lints]
 workspace = true

@@ -1,10 +1,10 @@
 use core::time::Duration;
 use std::thread;
 
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 
 pub trait Clock {
-	fn now(&self) -> Zoned;
+	fn now(&self) -> ZonedDateTime;
 	fn sleep(&self, duration: Duration);
 }
 
@@ -12,8 +12,8 @@ pub trait Clock {
 pub struct SystemClock;
 
 impl Clock for SystemClock {
-	fn now(&self) -> Zoned {
-		Zoned::now()
+	fn now(&self) -> ZonedDateTime {
+		ZonedDateTime::now()
 	}
 
 	fn sleep(&self, duration: Duration) {

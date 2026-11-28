@@ -19,3 +19,4 @@ disallowed-methods = [
 	{ path = "std::time::SystemTime::now", reason = "inject a clock instead" },
 ]
 disallowed-types = []
+allowed-duplicate-crates = ["syn"]

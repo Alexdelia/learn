@@ -9,7 +9,7 @@ publish.workspace = true
 own = ["std::net::TcpListener::bind"]
 
 [dependencies]
-ureq = { version = "3.5.2", default-features = false, features = ["native-tls-no-default"] }
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default"] }
 
 [lints]
 workspace = true

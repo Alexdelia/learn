@@ -19,6 +19,7 @@ in
   clippy-every-target = prePush command.clippyEveryTarget;
   llvm-cov = prePush "env NEXTEST_PROFILE=coverage cargo llvm-cov nextest --locked ${coverageThreshold} --show-missing-lines";
   cargo-deny = prePush "cargo deny check";
+  cargo-outdated = prePush "cargo outdated --workspace --root-deps-only --exit-code 1";
 }
 // lib.optionalAttrs machete {
   cargo-machete = prePush (lib.getExe pkgs.cargo-machete);
