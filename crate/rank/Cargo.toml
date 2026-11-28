@@ -1,0 +1,22 @@
+[package]
+name = "rank"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clock = { path = "../clock", version = "0.1.0" }
+item = { path = "../item", version = "0.1.0" }
+jiff = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+transport = { path = "../transport", version = "0.1.0" }
+tsv = { path = "../tsv", version = "0.1.0" }
+
+[dev-dependencies]
+tempfile = "3"
+test_support = { path = "../test_support", version = "0.1.0" }
+
+[lints]
+workspace = true

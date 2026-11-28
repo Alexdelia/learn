@@ -1,3 +1,5 @@
+use core::time::Duration;
+
 use clock::Clock as _;
 use jiff::Zoned;
 use jiff::civil::date;
@@ -13,4 +15,21 @@ fn now_is_the_fixed_instant() {
 		.unwrap();
 
 	assert_eq!(FakeClock::at(zoned.clone()).now(), zoned);
+}
+
+#[test]
+fn fake_clock_records_sleep() {
+	let zoned = date(2026, 11, 28)
+		.at(10, 0, 0, 0)
+		.to_zoned(TimeZone::UTC)
+		.unwrap();
+	let fake = FakeClock::at(zoned);
+
+	fake.sleep(Duration::from_secs(30));
+	fake.sleep(Duration::from_secs(1));
+
+	assert_eq!(
+		fake.sleep_list(),
+		[Duration::from_secs(30), Duration::from_secs(1)]
+	);
 }

@@ -1,0 +1,50 @@
+use std::ffi::OsString;
+use std::io::Write;
+
+use clap::{Parser, Subcommand};
+use item::{Kind, Store};
+
+use crate::error::Error;
+use crate::world::World;
+
+const CHEMISTRY_DIR: &str = "chemistry";
+
+#[derive(Parser)]
+#[command(name = "learn", about = "Personal learning material and its tools")]
+struct Cli {
+	#[command(subcommand)]
+	command: Command,
+}
+
+#[derive(Subcommand)]
+enum Command {
+	#[command(about = "Refresh the fame rank from Wikipedia pageviews")]
+	Rank,
+}
+
+pub(crate) fn run<I>(argument_list: I, world: &World<'_>, out: &mut dyn Write) -> Result<(), Error>
+where
+	I: IntoIterator<Item = OsString>,
+{
+	match Cli::try_parse_from(argument_list) {
+		Ok(cli) => match cli.command {
+			Command::Rank => rank_command(world, out),
+		},
+		Err(error) if error.use_stderr() => Err(Error::Command(error.to_string())),
+		Err(error) => write!(out, "{error}").map_err(Error::from),
+	}
+}
+
+fn rank_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
+	let store = Store::new(world.root.join(CHEMISTRY_DIR));
+	let file = rank::refresh(&store, world.transport, world.clock, out)?;
+	writeln!(
+		out,
+		"ranked {} elements, {} alloys over {}..{}",
+		file.total(Kind::Element),
+		file.total(Kind::Alloy),
+		file.period.first,
+		file.period.last,
+	)?;
+	Ok(())
+}

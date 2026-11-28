@@ -1,0 +1,25 @@
+use std::io;
+
+use crate::error::Error;
+
+#[test]
+fn debug_renders_display_message() {
+	let error = Error::Command("bad".to_owned());
+
+	assert_eq!(format!("{error:?}"), "bad");
+	assert_eq!(error.to_string(), "bad");
+}
+
+#[test]
+fn io_error_converts() {
+	let error = Error::from(io::Error::other("closed"));
+
+	assert_eq!(error.to_string(), "closed");
+}
+
+#[test]
+fn rank_error_converts() {
+	let error = Error::from(rank::Error::Parse("bad".to_owned()));
+
+	assert_eq!(error.to_string(), "rank.tsv: bad");
+}

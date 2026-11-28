@@ -1,0 +1,112 @@
+use item::Kind;
+use jiff::civil::date;
+
+use crate::period::Period;
+use crate::rank_file::{RankFile, parse, render};
+use crate::ranking::Ranked;
+
+const HEADER: &str = "id\tkind\tviews\trank\tfirst\tlast\n";
+
+fn period() -> Period {
+	Period {
+		first: date(2025, 11, 1),
+		last: date(2026, 10, 31),
+	}
+}
+
+fn file() -> RankFile {
+	RankFile {
+		period: period(),
+		ranked: vec![
+			Ranked {
+				id: "iron".to_owned(),
+				kind: Kind::Element,
+				rank: 12,
+				views: 1_234_567,
+			},
+			Ranked {
+				id: "bronze".to_owned(),
+				kind: Kind::Alloy,
+				rank: 3,
+				views: 456_789,
+			},
+		],
+	}
+}
+
+#[test]
+fn render_then_parse_round_trips() {
+	let text = render(&file()).unwrap();
+
+	assert_eq!(
+		text,
+		format!(
+			"{HEADER}iron\telement\t1234567\t12\t2025-11-01\t2026-10-31\nbronze\talloy\t456789\t3\t2025-11-01\t2026-10-31\n"
+		)
+	);
+	assert_eq!(parse(&text).unwrap(), file());
+}
+
+#[test]
+fn get_finds_id() {
+	assert_eq!(file().get("bronze").map(|ranked| ranked.rank), Some(3));
+	assert_eq!(file().get("gold"), None);
+}
+
+#[test]
+fn total_counts_kind() {
+	assert_eq!(file().total(Kind::Element), 1);
+	assert_eq!(file().total(Kind::Alloy), 1);
+}
+
+#[test]
+fn rows_with_different_periods_are_error() {
+	let text = format!(
+		"{HEADER}iron\telement\t1\t1\t2025-11-01\t2026-10-31\nbronze\talloy\t1\t1\t2025-10-01\t2026-09-30\n"
+	);
+
+	let error = parse(&text).unwrap_err();
+
+	assert!(error.to_string().contains("line 3: period differs"));
+}
+
+#[test]
+fn header_only_is_error() {
+	assert!(parse(HEADER).unwrap_err().to_string().contains("no row"));
+}
+
+#[test]
+fn wrong_header_is_error() {
+	assert!(
+		parse("id\n")
+			.unwrap_err()
+			.to_string()
+			.contains("wrong header")
+	);
+}
+
+#[test]
+fn bad_cell_is_error() {
+	for (row, name) in [
+		("iron\tmetal\t1\t1\t2025-11-01\t2026-10-31", "kind"),
+		("iron\telement\tmany\t1\t2025-11-01\t2026-10-31", "views"),
+		("iron\telement\t1\tfirst\t2025-11-01\t2026-10-31", "rank"),
+		("iron\telement\t1\t1\tsoon\t2026-10-31", "first"),
+		("iron\telement\t1\t1\t2025-11-01\tlate", "last"),
+	] {
+		let error = parse(&format!("{HEADER}{row}\n")).unwrap_err();
+
+		assert!(
+			error.to_string().contains(&format!("line 2: {name}: ")),
+			"{error}"
+		);
+	}
+}
+
+#[test]
+fn render_rejects_tab_in_id() {
+	let mut bad = file();
+	bad.ranked[0].id = "ir\ton".to_owned();
+
+	assert!(render(&bad).unwrap_err().to_string().contains("column 1"));
+}
