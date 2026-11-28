@@ -1,6 +1,7 @@
 use std::ffi::OsString;
 use std::fs;
 use std::io::{self, Write};
+use std::path::PathBuf;
 
 use jiff::civil::date;
 use jiff::tz::TimeZone;
@@ -8,6 +9,8 @@ use test_support::{FakeClock, FakeTransport};
 
 use crate::command::run;
 use crate::world::World;
+
+const THUMB: &str = "https://upload.wikimedia.org/thumb/Bromine_vial.jpg/800px-Bromine_vial.jpg";
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	iron\telement\tIron\tFe\t26\tIron\n\
@@ -140,4 +143,89 @@ fn write_failure_is_error() {
 #[test]
 fn closed_writer_flushes() {
 	ClosedWriter.flush().unwrap();
+}
+
+fn fake_with_image() -> FakeTransport {
+	let fake = FakeTransport::new();
+	fake.respond(
+		&picture::info_url("File:Bromine_vial.jpg"),
+		Ok(format!(
+			r#"{{"query":{{"pages":[{{"imageinfo":[{{"thumburl":"{THUMB}","descriptionurl":"https://d","extmetadata":{{"Artist":{{"value":"Jane"}},"LicenseShortName":{{"value":"CC0"}}}}}}]}}]}}}}"#
+		)
+		.into_bytes()),
+	);
+	fake.respond(THUMB, Ok(vec![7]));
+	fake
+}
+
+fn add_iron(directory: &tempfile::TempDir) -> PathBuf {
+	let item_dir = directory.path().join("chemistry/iron");
+	fs::create_dir_all(&item_dir).unwrap();
+	fs::write(
+		item_dir.join("item.toml"),
+		"id = \"iron\"\nkind = \"element\"\nname = \"Iron\"\n",
+	)
+	.unwrap();
+	item_dir
+}
+
+fn image_arguments() -> Vec<OsString> {
+	argument_list(&["learn", "image", "iron", "File:Bromine_vial.jpg"])
+}
+
+#[test]
+fn image_command_saves() {
+	let directory = repo();
+	let item_dir = add_iron(&directory);
+	let fake = fake_with_image();
+	let clock = clock();
+	let world = world(&directory, &fake, &clock);
+	let mut out = Vec::new();
+
+	run(image_arguments(), &world, &mut out).unwrap();
+
+	assert_eq!(
+		String::from_utf8(out).unwrap(),
+		"saved iron/image.jpg by Jane\n"
+	);
+	assert_eq!(fs::read(item_dir.join("image.jpg")).unwrap(), vec![7]);
+	let text = fs::read_to_string(item_dir.join("item.toml")).unwrap();
+	assert!(text.contains("author = \"Jane\""));
+}
+
+#[test]
+fn image_fetch_failure_is_error() {
+	let directory = repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let world = world(&directory, &fake, &clock);
+
+	let result = run(image_arguments(), &world, &mut Vec::new());
+
+	assert!(result.unwrap_err().to_string().contains("unreachable"));
+}
+
+#[test]
+fn image_for_missing_item_is_error() {
+	let directory = repo();
+	let fake = fake_with_image();
+	let clock = clock();
+	let world = world(&directory, &fake, &clock);
+
+	let result = run(image_arguments(), &world, &mut Vec::new());
+
+	assert_eq!(result.unwrap_err().to_string(), "iron: no such item");
+}
+
+#[test]
+fn image_write_failure_is_error() {
+	let directory = repo();
+	let _item_dir = add_iron(&directory);
+	let fake = fake_with_image();
+	let clock = clock();
+	let world = world(&directory, &fake, &clock);
+
+	let result = run(image_arguments(), &world, &mut ClosedWriter);
+
+	assert_eq!(result.unwrap_err().to_string(), "closed");
 }

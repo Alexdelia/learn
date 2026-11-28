@@ -23,3 +23,10 @@ fn rank_error_converts() {
 
 	assert_eq!(error.to_string(), "rank.tsv: bad");
 }
+
+#[test]
+fn picture_error_converts() {
+	let error = Error::from(picture::Error::NoItem("iron".to_owned()));
+
+	assert_eq!(error.to_string(), "iron: no such item");
+}

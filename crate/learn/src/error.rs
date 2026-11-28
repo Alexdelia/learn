@@ -4,6 +4,7 @@ use std::io;
 #[derive(Clone)]
 pub(crate) enum Error {
 	Command(String),
+	Picture(picture::Error),
 	Rank(rank::Error),
 	Write(String),
 }
@@ -18,6 +19,7 @@ impl fmt::Display for Error {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self.clone() {
 			Self::Command(message) | Self::Write(message) => f.write_str(&message),
+			Self::Picture(source) => write!(f, "{source}"),
 			Self::Rank(source) => write!(f, "{source}"),
 		}
 	}
@@ -32,5 +34,11 @@ impl From<io::Error> for Error {
 impl From<rank::Error> for Error {
 	fn from(error: rank::Error) -> Self {
 		Self::Rank(error)
+	}
+}
+
+impl From<picture::Error> for Error {
+	fn from(error: picture::Error) -> Self {
+		Self::Picture(error)
 	}
 }

@@ -9,6 +9,7 @@ publish.workspace = true
 clap = { version = "4", features = ["derive"] }
 clock = { path = "../clock", version = "0.1.0" }
 item = { path = "../item", version = "0.1.0" }
+picture = { path = "../picture", version = "0.1.0" }
 rank = { path = "../rank", version = "0.1.0" }
 terminal = { path = "../terminal", version = "0.1.0" }
 transport = { path = "../transport", version = "0.1.0" }

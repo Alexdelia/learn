@@ -18,6 +18,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+	#[command(about = "Fetch a Commons image and its attribution into an item")]
+	Image { id: String, file: String },
 	#[command(about = "Refresh the fame rank from Wikipedia pageviews")]
 	Rank,
 }
@@ -28,6 +30,7 @@ where
 {
 	match Cli::try_parse_from(argument_list) {
 		Ok(cli) => match cli.command {
+			Command::Image { id, file } => image_command(&id, &file, world, out),
 			Command::Rank => rank_command(world, out),
 		},
 		Err(error) if error.use_stderr() => Err(Error::Command(error.to_string())),
@@ -45,6 +48,23 @@ fn rank_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
 		file.total(Kind::Alloy),
 		file.period.first,
 		file.period.last,
+	)?;
+	Ok(())
+}
+
+fn image_command(
+	id: &str,
+	file: &str,
+	world: &World<'_>,
+	out: &mut dyn Write,
+) -> Result<(), Error> {
+	let store = Store::new(world.root.join(CHEMISTRY_DIR));
+	let fetched = picture::fetch(world.transport, file)?;
+	picture::save(&store, id, &fetched)?;
+	writeln!(
+		out,
+		"saved {id}/image.{} by {}",
+		fetched.extension, fetched.author
 	)?;
 	Ok(())
 }
