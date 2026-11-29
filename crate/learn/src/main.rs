@@ -7,6 +7,7 @@ mod entry_test;
 mod error;
 #[cfg(test)]
 mod error_test;
+mod sync_help;
 mod world;
 
 use entry::main;

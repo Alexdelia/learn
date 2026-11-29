@@ -5,6 +5,7 @@ use clap::{Parser, Subcommand};
 use item::{Kind, Store};
 
 use crate::error::Error;
+use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
 const CHEMISTRY_DIR: &str = "chemistry";
@@ -22,6 +23,8 @@ enum Command {
 	Image { id: String, file: String },
 	#[command(about = "Refresh the fame rank from Wikipedia pageviews")]
 	Rank,
+	#[command(about = SYNC_ABOUT, long_about = SYNC_LONG_ABOUT)]
+	Sync,
 }
 
 pub(crate) fn run<I>(argument_list: I, world: &World<'_>, out: &mut dyn Write) -> Result<(), Error>
@@ -32,6 +35,7 @@ where
 		Ok(cli) => match cli.command {
 			Command::Image { id, file } => image_command(&id, &file, world, out),
 			Command::Rank => rank_command(world, out),
+			Command::Sync => sync_command(world, out),
 		},
 		Err(error) if error.use_stderr() => Err(Error::Command(error.to_string())),
 		Err(error) => write!(out, "{error}").map_err(Error::from),
@@ -66,5 +70,18 @@ fn image_command(
 		"saved {id}/image.{} by {}",
 		fetched.extension, fetched.author
 	)?;
+	Ok(())
+}
+
+fn sync_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
+	let store = Store::new(world.root.join(CHEMISTRY_DIR));
+	let report = sync::run(&sync::World {
+		clock: world.clock,
+		collection: world.collection,
+		repo_root: &world.root,
+		runner: world.runner,
+		store: &store,
+	})?;
+	write!(out, "{}", sync::render_report(&report))?;
 	Ok(())
 }

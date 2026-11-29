@@ -53,3 +53,22 @@ fn display_names_each_case() {
 		"2 Anki notes have id gold: delete one in Anki"
 	);
 }
+
+#[test]
+fn dirty_lists_each_path_and_asks_for_commit() {
+	let message = Error::Dirty(vec![
+		" M chemistry/iron/item.toml".to_owned(),
+		"?? chemistry/gold/".to_owned(),
+	])
+	.to_string();
+
+	assert_eq!(
+		message,
+		"chemistry/ has uncommitted changes, commit it first:\n M chemistry/iron/item.toml\n?? chemistry/gold/"
+	);
+}
+
+#[test]
+fn git_names_its_source() {
+	assert_eq!(Error::Git("boom".to_owned()).to_string(), "git: boom");
+}

@@ -6,6 +6,7 @@ pub(crate) enum Error {
 	Command(String),
 	Picture(picture::Error),
 	Rank(rank::Error),
+	Sync(sync::Error),
 	Write(String),
 }
 
@@ -21,6 +22,7 @@ impl fmt::Display for Error {
 			Self::Command(message) | Self::Write(message) => f.write_str(&message),
 			Self::Picture(source) => write!(f, "{source}"),
 			Self::Rank(source) => write!(f, "{source}"),
+			Self::Sync(source) => write!(f, "{source}"),
 		}
 	}
 }
@@ -40,5 +42,11 @@ impl From<rank::Error> for Error {
 impl From<picture::Error> for Error {
 	fn from(error: picture::Error) -> Self {
 		Self::Picture(error)
+	}
+}
+
+impl From<sync::Error> for Error {
+	fn from(error: sync::Error) -> Self {
+		Self::Sync(error)
 	}
 }

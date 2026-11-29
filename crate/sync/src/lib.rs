@@ -4,6 +4,9 @@ mod decision_test;
 mod error;
 #[cfg(test)]
 mod error_test;
+mod gate;
+#[cfg(test)]
+mod gate_test;
 mod html;
 #[cfg(test)]
 mod html_test;

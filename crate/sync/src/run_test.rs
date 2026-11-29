@@ -9,6 +9,7 @@ use anki::{Collection as _, Error as AnkiError, NewNote, NoteInfo, Review};
 use item::Store;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
+use process::Output;
 use test_support::{FakeClock, FakeCollection, FakeRunner};
 
 use crate::error::Error;
@@ -74,8 +75,21 @@ fn clock() -> FakeClock {
 	)
 }
 
-fn run_on(repo: &Repo, collection: &FakeCollection) -> Result<Report, Error> {
+fn clean_runner() -> FakeRunner {
 	let runner = FakeRunner::new();
+	runner.respond(
+		"git status --porcelain --untracked-files=all -- chemistry",
+		Output {
+			success: true,
+			stdout: String::new(),
+			stderr: String::new(),
+		},
+	);
+	runner
+}
+
+fn run_on(repo: &Repo, collection: &FakeCollection) -> Result<Report, Error> {
+	let runner = clean_runner();
 	let clock = clock();
 	run(&World {
 		clock: &clock,
@@ -1031,4 +1045,38 @@ fn mastered_inside_card_table_is_error() {
 		"gold/progress.toml: mastered must be above the first [table]"
 	);
 	assert_eq!(read(&repo, "gold/progress.toml"), text);
+}
+
+#[test]
+fn dirty_tree_stops_before_anki() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	runner.respond(
+		"git status --porcelain --untracked-files=all -- chemistry",
+		Output {
+			success: true,
+			stdout: " M chemistry/gold/item.toml\n".to_owned(),
+			stderr: String::new(),
+		},
+	);
+	let clock = clock();
+	fs::write(repo.root.join("gold/item.toml"), "not toml [").unwrap();
+	let before = read(&repo, "gold/item.toml");
+
+	let result = run(&World {
+		clock: &clock,
+		collection: &collection,
+		repo_root: &repo.root,
+		runner: &runner,
+		store: &repo.store,
+	});
+
+	assert_eq!(
+		result,
+		Err(Error::Dirty(vec![" M chemistry/gold/item.toml".to_owned()]))
+	);
+	assert_eq!(collection.sync_count(), 0);
+	assert_eq!(read(&repo, "gold/item.toml"), before);
+	assert!(!repo.root.join("sync.tsv").exists());
 }

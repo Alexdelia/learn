@@ -353,12 +353,15 @@ dependencies = [
 name = "learn"
 version = "0.1.0"
 dependencies = [
+ "anki",
  "clap",
  "clock",
  "item",
  "jiff",
  "picture",
+ "process",
  "rank",
+ "sync",
  "tempfile",
  "terminal",
  "test_support",

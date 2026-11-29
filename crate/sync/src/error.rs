@@ -3,6 +3,7 @@ use core::fmt;
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Error {
 	Anki(anki::Error),
+	Dirty(Vec<String>),
 	DuplicateNote {
 		count: usize,
 		id: String,
@@ -11,6 +12,7 @@ pub enum Error {
 		expected: Vec<String>,
 		found: Vec<String>,
 	},
+	Git(String),
 	Item {
 		id: String,
 		message: String,
@@ -28,6 +30,11 @@ impl fmt::Display for Error {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self.clone() {
 			Self::Anki(source) => write!(f, "{source}"),
+			Self::Dirty(line_list) => write!(
+				f,
+				"chemistry/ has uncommitted changes, commit it first:\n{}",
+				line_list.join("\n")
+			),
 			Self::DuplicateNote { count, id } => {
 				write!(f, "{count} Anki notes have id {id}: delete one in Anki")
 			}
@@ -37,6 +44,7 @@ impl fmt::Display for Error {
 				expected.join(", "),
 				found.join(", ")
 			),
+			Self::Git(message) => write!(f, "git: {message}"),
 			Self::Item { id, message } => write!(f, "{id}: {message}"),
 			Self::MissingFile(path) => write!(f, "{path}: file is missing"),
 			Self::Parse { file, message } => write!(f, "{file}: {message}"),

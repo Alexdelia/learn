@@ -1,5 +1,5 @@
 use std::io::ErrorKind;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use process::{Output, Runner as _};
 
@@ -42,4 +42,18 @@ fn unmatched_call_is_error_and_recorded() {
 
 	assert_eq!(error.kind(), ErrorKind::NotFound);
 	assert_eq!(runner.call_list(), ["git log"]);
+}
+
+#[test]
+fn directory_is_recorded_per_call() {
+	let runner = FakeRunner::new();
+	runner.respond("pwd", output("/"));
+
+	let _result = runner.run("pwd", &[], Path::new("/repo")).unwrap();
+	let _missing = runner.run("ls", &[], Path::new("/other"));
+
+	assert_eq!(
+		runner.directory_list(),
+		[PathBuf::from("/repo"), PathBuf::from("/other")]
+	);
 }

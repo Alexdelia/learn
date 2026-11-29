@@ -10,6 +10,7 @@ use item::Store;
 use process::Runner;
 
 use crate::error::Error;
+use crate::gate::ensure_clean;
 use crate::load::{Loaded, load_all};
 use crate::model::{ensure_model, load_model};
 use crate::next_state::next_state;
@@ -37,6 +38,7 @@ impl fmt::Debug for World<'_> {
 }
 
 pub fn run(world: &World<'_>) -> Result<Report, Error> {
+	ensure_clean(world.runner, world.repo_root)?;
 	let loaded_list = load_all(world.store)?;
 	let rank = load_rank(world.store)?;
 	let previous = load_state(world.store)?;

@@ -30,3 +30,10 @@ fn picture_error_converts() {
 
 	assert_eq!(error.to_string(), "iron: no such item");
 }
+
+#[test]
+fn sync_error_converts() {
+	let error = Error::from(sync::Error::Git("boom".to_owned()));
+
+	assert_eq!(error.to_string(), "git: boom");
+}

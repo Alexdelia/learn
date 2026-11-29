@@ -1,14 +1,21 @@
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs;
 use std::io::{self, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use jiff::civil::date;
 use jiff::tz::TimeZone;
-use test_support::{FakeClock, FakeTransport};
+use process::Output;
+use test_support::{FakeClock, FakeCollection, FakeRunner, FakeTransport};
 
 use crate::command::run;
+use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
+
+const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry";
 
 const THUMB: &str = "https://upload.wikimedia.org/thumb/Bromine_vial.jpg/800px-Bromine_vial.jpg";
 
@@ -54,10 +61,14 @@ fn world<'world>(
 	directory: &tempfile::TempDir,
 	transport: &'world FakeTransport,
 	clock: &'world FakeClock,
+	collection: &'world FakeCollection,
+	runner: &'world FakeRunner,
 ) -> World<'world> {
 	World {
 		transport,
 		clock,
+		collection,
+		runner,
 		root: directory.path().to_path_buf(),
 	}
 }
@@ -79,7 +90,9 @@ fn rank_command_prints_summary() {
 	let directory = repo();
 	let fake = fake_with_views();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 	let mut out = Vec::new();
 
 	run(argument_list(&["learn", "rank"]), &world, &mut out).unwrap();
@@ -96,7 +109,9 @@ fn unknown_command_is_error() {
 	let directory = repo();
 	let fake = FakeTransport::new();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 
 	let result = run(argument_list(&["learn", "fly"]), &world, &mut Vec::new());
 
@@ -108,7 +123,9 @@ fn help_lists_commands() {
 	let directory = repo();
 	let fake = FakeTransport::new();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 	let mut out = Vec::new();
 
 	run(argument_list(&["learn", "--help"]), &world, &mut out).unwrap();
@@ -121,7 +138,9 @@ fn rank_failure_is_error() {
 	let directory = repo();
 	let fake = FakeTransport::new();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 
 	let result = run(argument_list(&["learn", "rank"]), &world, &mut Vec::new());
 
@@ -133,7 +152,9 @@ fn write_failure_is_error() {
 	let directory = repo();
 	let fake = fake_with_views();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 
 	let result = run(argument_list(&["learn", "rank"]), &world, &mut ClosedWriter);
 
@@ -179,7 +200,9 @@ fn image_command_saves() {
 	let item_dir = add_iron(&directory);
 	let fake = fake_with_image();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 	let mut out = Vec::new();
 
 	run(image_arguments(), &world, &mut out).unwrap();
@@ -198,7 +221,9 @@ fn image_fetch_failure_is_error() {
 	let directory = repo();
 	let fake = FakeTransport::new();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 
 	let result = run(image_arguments(), &world, &mut Vec::new());
 
@@ -210,7 +235,9 @@ fn image_for_missing_item_is_error() {
 	let directory = repo();
 	let fake = fake_with_image();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 
 	let result = run(image_arguments(), &world, &mut Vec::new());
 
@@ -223,9 +250,190 @@ fn image_write_failure_is_error() {
 	let _item_dir = add_iron(&directory);
 	let fake = fake_with_image();
 	let clock = clock();
-	let world = world(&directory, &fake, &clock);
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
 
 	let result = run(image_arguments(), &world, &mut ClosedWriter);
 
 	assert_eq!(result.unwrap_err().to_string(), "closed");
+}
+
+fn clean_runner() -> FakeRunner {
+	let runner = FakeRunner::new();
+	runner.respond(
+		GIT_STATUS,
+		Output {
+			success: true,
+			stdout: String::new(),
+			stderr: String::new(),
+		},
+	);
+	runner
+}
+
+fn sync_repo() -> tempfile::TempDir {
+	let directory = repo();
+	let chemistry = directory.path().join("chemistry");
+	fs::write(
+		chemistry.join("index.tsv"),
+		"id\tkind\tname\tsymbol\tnumber\twikipedia\niron\telement\tIron\tFe\t26\tIron\n",
+	)
+	.unwrap();
+	fs::create_dir_all(chemistry.join("card")).unwrap();
+	for name in ["image", "name", "symbol"] {
+		for side in ["front", "back"] {
+			fs::write(chemistry.join(format!("card/{name}_{side}.html")), name).unwrap();
+		}
+	}
+	fs::write(chemistry.join("card/style.css"), "css").unwrap();
+	fs::create_dir_all(chemistry.join("iron")).unwrap();
+	fs::write(
+		chemistry.join("iron/item.toml"),
+		"hook = \"h\"\nid = \"iron\"\nkind = \"element\"\nname = \"Iron\"\nnumber = 26\nsources = [\"https://example.org\"]\nsymbol = \"Fe\"\ntags = [\"metal\"]\n\n[image]\nauthor = \"A\"\ncaption = \"Cap\"\nfile = \"image.jpg\"\nlicense = \"CC0\"\nsource = \"https://example.org/i\"\n",
+	)
+	.unwrap();
+	fs::write(chemistry.join("iron/image.jpg"), "iron").unwrap();
+	directory
+}
+
+fn tree(path: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
+	let mut found = BTreeMap::new();
+	for entry in fs::read_dir(path).unwrap() {
+		let entry_path = entry.unwrap().path();
+		if entry_path.is_dir() {
+			found.extend(tree(&entry_path));
+		} else {
+			let bytes = fs::read(&entry_path).unwrap();
+			drop(found.insert(entry_path, bytes));
+		}
+	}
+	found
+}
+
+#[test]
+fn sync_command_prints_report() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = clean_runner();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let mut out = Vec::new();
+
+	run(argument_list(&["learn", "sync"]), &world, &mut out).unwrap();
+
+	assert_eq!(String::from_utf8(out).unwrap(), "created iron\n");
+	assert_eq!(collection.sync_count(), 2);
+	assert_eq!(runner.call_list(), [GIT_STATUS]);
+}
+
+#[test]
+fn anki_closed_writes_nothing() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	collection.set_unreachable();
+	let runner = clean_runner();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let before = tree(directory.path());
+
+	let result = run(argument_list(&["learn", "sync"]), &world, &mut Vec::new());
+
+	let message = result.unwrap_err().to_string();
+	assert!(message.contains("http://127.0.0.1:8765"));
+	assert!(message.contains("start Anki from the dev shell"));
+	assert_eq!(tree(directory.path()), before);
+}
+
+#[test]
+fn dirty_chemistry_stops_the_command() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	runner.respond(
+		GIT_STATUS,
+		Output {
+			success: true,
+			stdout: " M chemistry/iron/item.toml\n".to_owned(),
+			stderr: String::new(),
+		},
+	);
+	let world = world(&directory, &fake, &clock, &collection, &runner);
+
+	let result = run(argument_list(&["learn", "sync"]), &world, &mut Vec::new());
+
+	assert!(
+		result
+			.unwrap_err()
+			.to_string()
+			.contains("chemistry/iron/item.toml")
+	);
+	assert_eq!(collection.sync_count(), 0);
+}
+
+#[test]
+fn sync_help_names_setup() {
+	let directory = repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let mut out = Vec::new();
+
+	run(
+		argument_list(&["learn", "sync", "--help"]),
+		&world,
+		&mut out,
+	)
+	.unwrap();
+
+	let text = String::from_utf8(out).unwrap();
+	for needle in [
+		"AnkiWeb",
+		"AnkiDroid",
+		"https://docs.ankiweb.net/syncing.html",
+		"mastered",
+		"committed",
+		"progress.toml",
+		"new cards",
+	] {
+		assert!(text.contains(needle), "missing {needle}");
+	}
+	assert!(text.is_ascii());
+	assert_eq!(runner.call_list(), Vec::<String>::new());
+}
+
+#[test]
+fn sync_write_failure_is_error() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = clean_runner();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
+
+	let result = run(argument_list(&["learn", "sync"]), &world, &mut ClosedWriter);
+
+	assert_eq!(result.unwrap_err().to_string(), "closed");
+}
+
+#[test]
+fn sync_help_fits_eighty_columns() {
+	for line in SYNC_LONG_ABOUT.lines() {
+		assert!(line.len() <= 80, "{} columns: {line}", line.len());
+	}
+	assert!(SYNC_ABOUT.len() <= 80);
+}
+
+#[test]
+fn sync_help_explains_phone_unmaster() {
+	assert!(
+		SYNC_LONG_ABOUT.contains("adds it back"),
+		"phone-only tag removal is explained"
+	);
 }
