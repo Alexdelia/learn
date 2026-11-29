@@ -43,13 +43,17 @@ Note type changed:
   it once; the review history of its cards is lost:
   1. Sync AnkiDroid, then leave it unused until step 6.
   2. In Anki desktop, Tools > Manage Note Types: delete learn-chemistry.
-     Its notes and cards go with it.
-  3. Sync Anki desktop by hand and choose Upload.
+     Its notes and cards go with it. If the collection is now empty (no
+     other notes), add one temporary note (Add, note type Basic): Anki
+     offers only Download for an empty collection, and Download here would
+     bring the old note type back.
+  3. Sync Anki desktop by hand and choose Upload, never Download.
   4. Run `learn sync`: it creates the note type and every note. Its final
      sync fails asking for a one-way sync: expected.
   5. Sync Anki desktop by hand again and choose Upload.
   6. On AnkiDroid, sync and accept the download.
   7. Optional: Tools > Check Media in Anki desktop deletes unused pictures.
+  8. If you added a temporary note, delete it in Anki desktop and sync.
 
 Removing a picture:
   - After the sync that removes a picture, every run reports

@@ -522,6 +522,8 @@ fn sync_help_lists_note_type_steps() {
 		"Check Media",
 		"Removing a picture",
 		"Empty Cards",
+		"temporary",
+		"Basic",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}

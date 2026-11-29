@@ -1,7 +1,7 @@
 const BELOW: &str = "<0.1%";
 const PERMILLE: u128 = 1000;
 const PERCENT: u128 = 100;
-const WHOLE_FROM: u128 = 100;
+const WHOLE_FROM_TENTHS: u128 = 100;
 
 pub(crate) fn views_share(item_views: u64, top_views: u64) -> String {
 	let views = u128::from(item_views);
@@ -10,7 +10,7 @@ pub(crate) fn views_share(item_views: u64, top_views: u64) -> String {
 		return BELOW.to_owned();
 	}
 	match rounded(views.saturating_mul(PERMILLE), top) {
-		Some(tenths) if tenths >= WHOLE_FROM => format!(
+		Some(tenths) if tenths >= WHOLE_FROM_TENTHS => format!(
 			"{}%",
 			rounded(views.saturating_mul(PERCENT), top).unwrap_or_default()
 		),
