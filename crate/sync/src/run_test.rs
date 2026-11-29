@@ -13,8 +13,9 @@ use process::Output;
 use test_support::{FakeClock, FakeCollection, FakeRunner};
 
 use crate::error::Error;
+use crate::model::load_model;
 use crate::report::Report;
-use crate::run::{World, run};
+use crate::run::{Synced, World, run};
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	gold\telement\tGold\tAu\t79\tGold\n\
@@ -88,7 +89,7 @@ fn clean_runner() -> FakeRunner {
 	runner
 }
 
-fn run_on(repo: &Repo, collection: &FakeCollection) -> Result<Report, Error> {
+fn synced_on(repo: &Repo, collection: &FakeCollection) -> Result<Synced, Error> {
 	let runner = clean_runner();
 	let clock = clock();
 	run(&World {
@@ -98,6 +99,12 @@ fn run_on(repo: &Repo, collection: &FakeCollection) -> Result<Report, Error> {
 		runner: &runner,
 		store: &repo.store,
 	})
+}
+
+fn run_on(repo: &Repo, collection: &FakeCollection) -> Result<Report, Error> {
+	let synced = synced_on(repo, collection)?;
+	synced.final_sync?;
+	Ok(synced.report)
 }
 
 fn note_of(collection: &FakeCollection, id: &str) -> NoteInfo {
@@ -346,14 +353,19 @@ fn invalid_item_stops_before_anki() {
 }
 
 #[test]
-fn unparsable_item_is_a_store_error() {
+fn unparsable_item_error_names_its_id() {
 	let repo = repo();
-	fs::write(repo.root.join("gold/item.toml"), "hook = [").unwrap();
+	fs::write(
+		repo.root.join("gold/item.toml"),
+		item_text("gold", "Gold", "Au", 79).replace("hook = \"hook of gold\"\n", ""),
+	)
+	.unwrap();
 
-	assert!(matches!(
-		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Store(_))
-	));
+	let error = run_on(&repo, &FakeCollection::new()).unwrap_err();
+
+	assert!(matches!(&error, Error::Item { id, message: _message } if id == "gold"));
+	assert!(error.to_string().starts_with("gold: "));
+	assert!(error.to_string().contains("hook"));
 }
 
 #[test]
@@ -506,7 +518,7 @@ fn unreadable_rank_file_is_store_error() {
 
 	assert!(matches!(
 		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Store(_))
+		Err(Error::Rank(rank::Error::Store(_)))
 	));
 }
 
@@ -1072,11 +1084,248 @@ fn dirty_tree_stops_before_anki() {
 		store: &repo.store,
 	});
 
-	assert_eq!(
+	assert!(matches!(
 		result,
-		Err(Error::Dirty(vec![" M chemistry/gold/item.toml".to_owned()]))
-	);
+		Err(Error::Dirty(line_list)) if line_list == [" M chemistry/gold/item.toml"]
+	));
 	assert_eq!(collection.sync_count(), 0);
 	assert_eq!(read(&repo, "gold/item.toml"), before);
 	assert!(!repo.root.join("sync.tsv").exists());
+}
+
+#[test]
+fn invalid_utf8_progress_file_fails_untouched() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let path = repo.root.join("gold/progress.toml");
+	let bytes = b"mastered = 2026-11-01 # \xe9t\xe9\n".to_vec();
+	fs::write(&path, &bytes).unwrap();
+
+	let outcome = run_on(&repo, &collection);
+
+	assert_eq!(
+		outcome,
+		Err(Error::Store(item::Error::Decode { path: path.clone() }))
+	);
+	assert_eq!(fs::read(&path).unwrap(), bytes);
+}
+
+#[test]
+fn phone_emptied_hook_is_restored_not_pulled() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let item_before = read(&repo, "gold/item.toml");
+	edit_note(&collection, "gold", "hook", "");
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(read(&repo, "gold/item.toml"), item_before);
+	let restored = run_on(&repo, &collection).unwrap();
+	assert_eq!(
+		restored,
+		Report {
+			pushed: id_list(&["gold"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(note_of(&collection, "gold").field["hook"], "hook of gold");
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+}
+
+#[test]
+fn invalid_progress_file_stops_before_anki() {
+	let repo = repo();
+	set_repo_mastered(&repo, "gold", "mastered = 29-11-2026\n");
+	let collection = FakeCollection::new();
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert!(error.to_string().starts_with("gold/progress.toml: "));
+	assert_eq!(collection.sync_count(), 0);
+	assert!(repo.store.read("sync.tsv").unwrap().is_none());
+}
+
+#[test]
+fn failure_after_push_keeps_recorded_mod() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let first_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "First");
+	fs::write(repo.root.join("iron/item.toml"), first_edit).unwrap();
+	collection.fail_call("cards_info", 0);
+	assert!(fails(&repo, &collection));
+	let second_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "Second");
+	fs::write(repo.root.join("iron/item.toml"), &second_edit).unwrap();
+	collection.fail_call("none", 0);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pushed: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(read(&repo, "iron/item.toml"), second_edit);
+	assert_eq!(note_of(&collection, "iron").field["hook"], "Second");
+}
+
+#[test]
+fn both_changed_writes_anki_then_pushes_kept_repo_text() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let state_before = read(&repo, "sync.tsv");
+	let repo_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "Repo text");
+	fs::write(repo.root.join("iron/item.toml"), &repo_edit).unwrap();
+	edit_note(&collection, "iron", "hook", "Phone text");
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pulled: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+	assert!(read(&repo, "iron/item.toml").contains("hook = \"Phone text\""));
+	assert_ne!(read(&repo, "sync.tsv"), state_before);
+	fs::write(repo.root.join("iron/item.toml"), &repo_edit).unwrap();
+	let kept = run_on(&repo, &collection).unwrap();
+	assert_eq!(
+		kept,
+		Report {
+			pushed: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(note_of(&collection, "iron").field["hook"], "Repo text");
+	assert_eq!(read(&repo, "iron/item.toml"), repo_edit);
+}
+
+#[test]
+fn failed_final_sync_still_reports() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	collection.fail_call("sync", 1);
+
+	let synced = synced_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		synced.report,
+		Report {
+			created: id_list(&["gold", "iron"]),
+			..Report::default()
+		}
+	);
+	assert!(matches!(synced.final_sync, Err(Error::Anki(_))));
+	assert!(read(&repo, "sync.tsv").contains("gold\t"));
+}
+
+#[test]
+fn second_run_does_not_update_model() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+
+	let _second = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(collection.update_model_count(), 0);
+}
+
+#[test]
+fn changed_css_updates_model() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	fs::write(repo.root.join("card/style.css"), "new css").unwrap();
+
+	let _second = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(collection.update_model_count(), 1);
+	assert_eq!(collection.css_of("learn-chemistry").unwrap(), "new css");
+}
+
+#[test]
+fn added_template_fails_naming_it() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let mut old_model = load_model(&repo.store).unwrap();
+	old_model.template_list.truncate(2);
+	collection.create_model(&old_model).unwrap();
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert_eq!(
+		error.to_string(),
+		"note type card templates differ: expected [image, name, symbol], found [image, name]"
+	);
+	assert_eq!(collection.update_model_count(), 0);
+}
+
+fn state_row(repo: &Repo, id: &str) -> String {
+	read(repo, "sync.tsv")
+		.lines()
+		.find(|line| line.starts_with(&format!("{id}\t")))
+		.unwrap()
+		.to_owned()
+}
+
+#[test]
+fn unreachable_after_push_keeps_recorded_mod() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let first_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "First");
+	fs::write(repo.root.join("iron/item.toml"), first_edit).unwrap();
+	collection.unreachable_after("notes_info", 1);
+
+	assert_eq!(
+		run_on(&repo, &collection),
+		Err(Error::Anki(AnkiError::Unreachable))
+	);
+	collection.set_reachable();
+	let second_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "Second");
+	fs::write(repo.root.join("iron/item.toml"), &second_edit).unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pushed: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(read(&repo, "iron/item.toml"), second_edit);
+	assert_eq!(note_of(&collection, "iron").field["hook"], "Second");
+}
+
+#[test]
+fn failure_inside_apply_keeps_rows_of_unreached_items() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let iron_row = state_row(&repo, "iron");
+	for (id, name, symbol, number) in [("gold", "Gold", "Au", 79), ("iron", "Iron", "Fe", 26)] {
+		let edited =
+			item_text(id, name, symbol, number).replace(&format!("hook of {id}"), "Edited");
+		fs::write(repo.root.join(id).join("item.toml"), edited).unwrap();
+	}
+	collection.fail_call("update_note_fields", 1);
+
+	assert!(fails(&repo, &collection));
+
+	let gold = note_of(&collection, "gold");
+	assert_eq!(gold.field["hook"], "Edited");
+	assert_eq!(
+		state_row(&repo, "gold"),
+		format!("gold\t{}\tfalse", gold.modified)
+	);
+	assert_eq!(state_row(&repo, "iron"), iron_row);
 }

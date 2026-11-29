@@ -23,6 +23,8 @@ pub(crate) struct State {
 	pub review_map: BTreeMap<u64, Vec<Review>>,
 	pub sync_count: u32,
 	pub unreachable: bool,
+	pub unreachable_after: Option<(String, u32)>,
+	pub update_model_count: u32,
 }
 
 impl State {
@@ -91,6 +93,23 @@ impl State {
 		Ok(())
 	}
 
+	pub(crate) fn count_toward_unreachable(&mut self, action: &str) {
+		if let Some(trigger) = self.unreachable_after.as_mut()
+			&& trigger.0 == action
+		{
+			if trigger.1 == 0 {
+				self.unreachable = true;
+				self.unreachable_after = None;
+			} else {
+				trigger.1 = trigger.1.saturating_sub(1);
+			}
+		}
+	}
+
+	pub(crate) fn model(&self, name: &str) -> Result<&Model, Error> {
+		self.model_map.get(name).ok_or_else(model_not_found)
+	}
+
 	pub(crate) fn new() -> Self {
 		Self {
 			card_map: BTreeMap::new(),
@@ -106,6 +125,8 @@ impl State {
 			review_map: BTreeMap::new(),
 			sync_count: 0,
 			unreachable: false,
+			unreachable_after: None,
+			update_model_count: 0,
 		}
 	}
 
@@ -145,4 +166,39 @@ impl State {
 		self.note_map.extend([(note, info)]);
 		Ok(())
 	}
+
+	pub(crate) fn update_model(&mut self, model: &Model) -> Result<(), Error> {
+		let stored = self
+			.model_map
+			.get_mut(&model.name)
+			.ok_or_else(model_not_found)?;
+		if let Some(unknown) = model.template_list.iter().find(|template| {
+			!stored
+				.template_list
+				.iter()
+				.any(|existing| existing.name == template.name)
+		}) {
+			return Err(Error::Anki(format!(
+				"template was not found: {}",
+				unknown.name
+			)));
+		}
+		stored.css.clone_from(&model.css);
+		for template in &mut stored.template_list {
+			if let Some(update) = model
+				.template_list
+				.iter()
+				.find(|update| update.name == template.name)
+			{
+				template.front.clone_from(&update.front);
+				template.back.clone_from(&update.back);
+			}
+		}
+		self.update_model_count = self.update_model_count.saturating_add(1);
+		Ok(())
+	}
+}
+
+fn model_not_found() -> Error {
+	Error::Anki("model was not found".to_owned())
 }

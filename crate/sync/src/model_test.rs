@@ -166,13 +166,75 @@ fn missing_template_file_is_error() {
 }
 
 #[test]
-fn update_failure_is_error() {
+fn template_name_mismatch_is_error() {
 	let collection = FakeCollection::new();
 	let mut stale = committed_model();
 	stale.template_list.truncate(1);
 	collection.create_model(&stale).unwrap();
 
 	let error = ensure_model(&collection, &committed_model()).unwrap_err();
+
+	assert_eq!(
+		error,
+		Error::TemplateMismatch {
+			expected: vec!["image".to_owned(), "name".to_owned(), "symbol".to_owned()],
+			found: vec!["image".to_owned()],
+		}
+	);
+	assert_eq!(collection.update_model_count(), 0);
+}
+
+#[test]
+fn same_model_is_not_updated() {
+	let collection = FakeCollection::new();
+	ensure_model(&collection, &committed_model()).unwrap();
+
+	ensure_model(&collection, &committed_model()).unwrap();
+
+	assert_eq!(collection.update_model_count(), 0);
+}
+
+#[test]
+fn changed_template_updates_model() {
+	let collection = FakeCollection::new();
+	ensure_model(&collection, &committed_model()).unwrap();
+	let mut changed = committed_model();
+	changed.template_list[2].back.push_str("<hr>");
+
+	ensure_model(&collection, &changed).unwrap();
+
+	assert_eq!(collection.update_model_count(), 1);
+	assert!(
+		collection
+			.template_of(MODEL_NAME, "symbol")
+			.unwrap()
+			.1
+			.ends_with("<hr>")
+	);
+}
+
+#[test]
+fn template_or_styling_read_failure_is_error() {
+	for action in ["model_templates", "model_styling"] {
+		let collection = FakeCollection::new();
+		ensure_model(&collection, &committed_model()).unwrap();
+		collection.fail_call(action, 0);
+
+		let error = ensure_model(&collection, &committed_model()).unwrap_err();
+
+		assert!(matches!(error, Error::Anki(_)), "{action}");
+	}
+}
+
+#[test]
+fn update_failure_is_error() {
+	let collection = FakeCollection::new();
+	ensure_model(&collection, &committed_model()).unwrap();
+	collection.fail_call("update_model", 0);
+	let mut changed = committed_model();
+	changed.css.push_str(".x {}");
+
+	let error = ensure_model(&collection, &changed).unwrap_err();
 
 	assert!(matches!(error, Error::Anki(_)));
 }
@@ -234,9 +296,22 @@ fn invalid_utf8_card_file_is_error() {
 
 	assert_eq!(
 		error,
-		Error::Item {
-			id: "card/style.css".to_owned(),
-			message: "not valid UTF-8".to_owned(),
-		}
+		Error::Store(item::Error::Decode {
+			path: directory.path().join("card/style.css")
+		})
 	);
+}
+
+#[test]
+fn rank_dash_only_with_rank() {
+	for template in &committed_model().template_list {
+		let back = &template.back;
+
+		assert!(
+			back.contains("{{kind}}{{#rank}} - {{rank}}{{/rank}}"),
+			"{}",
+			template.name
+		);
+		assert!(!back.contains("{{kind}} - {{rank}}"), "{}", template.name);
+	}
 }

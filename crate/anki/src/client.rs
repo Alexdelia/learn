@@ -12,9 +12,9 @@ use crate::card::{CardInfo, Review};
 use crate::collection::Collection;
 use crate::envelope::{call, call_unit};
 use crate::error::Error;
-use crate::model::Model;
+use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
-use crate::wire::{WireCard, WireNote, WireReview};
+use crate::wire::{WireCard, WireNote, WireReview, WireStyling, WireTemplate};
 
 #[derive(Clone, Copy)]
 pub struct Client<'transport> {
@@ -72,10 +72,6 @@ impl Collection for Client<'_> {
 		call_unit(self.transport, "createModel", &params)
 	}
 
-	fn deck_names(&self) -> Result<Vec<String>, Error> {
-		call(self.transport, "deckNames", &json!({}))
-	}
-
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error> {
 		call(self.transport, "findNotes", &json!({"query": query}))
 	}
@@ -90,6 +86,24 @@ impl Collection for Client<'_> {
 
 	fn model_names(&self) -> Result<Vec<String>, Error> {
 		call(self.transport, "modelNames", &json!({}))
+	}
+
+	fn model_styling(&self, model: &str) -> Result<String, Error> {
+		let styling: WireStyling =
+			call(self.transport, "modelStyling", &json!({"modelName": model}))?;
+		Ok(styling.css)
+	}
+
+	fn model_templates(&self, model: &str) -> Result<Vec<Template>, Error> {
+		let wire_map: BTreeMap<String, WireTemplate> = call(
+			self.transport,
+			"modelTemplates",
+			&json!({"modelName": model}),
+		)?;
+		Ok(wire_map
+			.into_iter()
+			.map(|(name, wire)| wire.into_template(name))
+			.collect())
 	}
 
 	fn notes_info(&self, note_list: &[u64]) -> Result<Vec<NoteInfo>, Error> {
@@ -155,7 +169,7 @@ impl Collection for Client<'_> {
 	}
 
 	fn sync(&self) -> Result<(), Error> {
-		call_unit(self.transport, "sync", &json!({}))
+		call_unit(self.transport, "sync", &json!({})).map_err(Error::of_sync)
 	}
 
 	fn update_model(&self, model: &Model) -> Result<(), Error> {

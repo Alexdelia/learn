@@ -2,9 +2,10 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
+use html_text::html_from_text;
 use item::{Entry, Item, TextField};
 
-use crate::html::html_from_text;
+use crate::model::MODEL_NAME;
 
 pub(crate) const FIELD_LIST: [&str; 18] = [
 	"id",
@@ -72,5 +73,5 @@ pub(crate) fn fields(
 
 #[must_use]
 pub(crate) fn media_name(id: &str, extension: &str) -> String {
-	format!("learn-chemistry-{id}.{extension}")
+	format!("{MODEL_NAME}-{id}.{extension}")
 }

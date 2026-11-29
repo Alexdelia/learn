@@ -1,5 +1,5 @@
 use crate::error::Error;
-use crate::progress_step::locate;
+use crate::repo_progress::locate;
 
 #[test]
 fn parse_error_is_moved_to_the_item_path() {

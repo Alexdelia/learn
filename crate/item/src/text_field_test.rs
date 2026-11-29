@@ -19,3 +19,16 @@ fn note_name_is_snake_case() {
 	assert_eq!(TextField::DiscoveryWhere.note_name(), "discovery_where");
 	assert_eq!(TextField::Caption.note_name(), "caption");
 }
+
+#[test]
+fn required_fields_are_name_hook_caption() {
+	let required_list: Vec<TextField> = TextField::ALL
+		.into_iter()
+		.filter(|field| field.required())
+		.collect();
+
+	assert_eq!(
+		required_list,
+		[TextField::Name, TextField::Hook, TextField::Caption]
+	);
+}

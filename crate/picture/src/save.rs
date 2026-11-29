@@ -4,12 +4,9 @@ use crate::commons::Fetched;
 use crate::error::Error;
 
 const IMAGE_PREFIX: &str = "image.";
-const ITEM_FILE: &str = "item.toml";
 
 pub fn save(store: &Store, id: &str, fetched: &Fetched) -> Result<(), Error> {
-	let Some(bytes) = store.read(&format!("{id}/{ITEM_FILE}"))? else {
-		return Err(Error::NoItem(id.to_owned()));
-	};
+	let text = store.item_text(id)?;
 	let file = format!("{IMAGE_PREFIX}{}", fetched.extension);
 	let attribution = Attribution {
 		author: fetched.author.clone(),
@@ -17,8 +14,6 @@ pub fn save(store: &Store, id: &str, fetched: &Fetched) -> Result<(), Error> {
 		license: fetched.license.clone(),
 		source: fetched.source.clone(),
 	};
-	let text = String::from_utf8(bytes)
-		.map_err(|_invalid| Error::Decode(format!("{id}/{ITEM_FILE}: not valid UTF-8")))?;
 	let written = write_attribution(&text, &attribution)?;
 	store.write(&format!("{id}/{file}"), &fetched.bytes)?;
 	store.write_item_text(id, &written)?;

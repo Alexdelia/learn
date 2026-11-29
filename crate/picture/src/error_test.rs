@@ -16,10 +16,6 @@ fn display_each_variant() {
 	);
 	assert_eq!(fetch.to_string(), "http://a/: unreachable");
 	assert_eq!(
-		Error::NoItem("iron".to_owned()).to_string(),
-		"iron: no such item"
-	);
-	assert_eq!(
 		Error::NotFound("X.jpg".to_owned()).to_string(),
 		"X.jpg: not on Commons"
 	);

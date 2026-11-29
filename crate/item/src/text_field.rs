@@ -62,6 +62,11 @@ impl TextField {
 			Self::Uses => "uses",
 		}
 	}
+
+	#[must_use]
+	pub const fn required(self) -> bool {
+		matches!(self, Self::Name | Self::Hook | Self::Caption)
+	}
 }
 
 impl Item {

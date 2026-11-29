@@ -55,12 +55,43 @@ fn sync_is_counted() {
 }
 
 #[test]
-fn decks_start_with_default_and_create_is_idempotent() {
+fn created_deck_takes_notes_and_create_is_idempotent() {
 	let fake = FakeCollection::new();
-	assert_eq!(fake.deck_names().unwrap(), ["Default"]);
+	fake.create_model(&model()).unwrap();
+	assert!(matches!(
+		fake.add_note(&new_note("Water", "H2O")),
+		Err(Error::Anki(_))
+	));
 	fake.create_deck("Chem").unwrap();
 	fake.create_deck("Chem").unwrap();
-	assert_eq!(fake.deck_names().unwrap(), ["Chem", "Default"]);
+	let _note = fake.add_note(&new_note("Water", "H2O")).unwrap();
+}
+
+#[test]
+fn model_templates_and_styling_read_the_stored_model() {
+	let fake = ready();
+	fake.update_model(&Model {
+		css: ".x {}".to_owned(),
+		..model()
+	})
+	.unwrap();
+
+	let template_list = fake.model_templates("Chem").unwrap();
+
+	assert_eq!(template_list, model().template_list);
+	assert_eq!(fake.model_styling("Chem").unwrap(), ".x {}");
+	assert!(matches!(fake.model_templates("x"), Err(Error::Anki(_))));
+	assert!(matches!(fake.model_styling("x"), Err(Error::Anki(_))));
+}
+
+#[test]
+fn update_model_is_counted() {
+	let fake = ready();
+	assert_eq!(fake.update_model_count(), 0);
+
+	fake.update_model(&model()).unwrap();
+
+	assert_eq!(fake.update_model_count(), 1);
 }
 
 #[test]
@@ -308,7 +339,8 @@ fn unreachable_fails_every_call() {
 	assert_eq!(fake.cards_info(&[1]), Err(Error::Unreachable));
 	assert_eq!(fake.create_deck("d"), Err(Error::Unreachable));
 	assert_eq!(fake.create_model(&model()), Err(Error::Unreachable));
-	assert_eq!(fake.deck_names(), Err(Error::Unreachable));
+	assert_eq!(fake.model_styling("m"), Err(Error::Unreachable));
+	assert_eq!(fake.model_templates("m"), Err(Error::Unreachable));
 	assert_eq!(fake.find_notes(""), Err(Error::Unreachable));
 	assert_eq!(fake.model_field_names("m"), Err(Error::Unreachable));
 	assert_eq!(fake.model_names(), Err(Error::Unreachable));
@@ -330,7 +362,10 @@ fn debug_names_type() {
 
 #[test]
 fn default_is_new() {
-	assert_eq!(FakeCollection::default().deck_names().unwrap(), ["Default"]);
+	assert_eq!(
+		FakeCollection::default().model_names().unwrap(),
+		Vec::<String>::new()
+	);
 }
 
 #[test]
@@ -354,4 +389,19 @@ fn fail_call_fails_the_named_action_after_skipped_calls() {
 	);
 	assert_eq!(collection.model_names().unwrap().len(), 1);
 	assert_eq!(collection.sync_count(), 1);
+}
+
+#[test]
+fn unreachable_after_fails_every_later_call_until_reachable() {
+	let fake = ready();
+	fake.unreachable_after("sync", 1);
+
+	assert_eq!(fake.sync(), Ok(()));
+	assert_eq!(fake.model_names().unwrap(), ["Chem"]);
+	assert_eq!(fake.sync(), Ok(()));
+	assert_eq!(fake.model_names(), Err(Error::Unreachable));
+	assert_eq!(fake.sync(), Err(Error::Unreachable));
+	fake.set_reachable();
+	assert_eq!(fake.sync(), Ok(()));
+	assert_eq!(fake.sync_count(), 3);
 }

@@ -4,7 +4,9 @@ use std::path::{Path, PathBuf};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Error {
+	Decode { path: PathBuf },
 	Io { message: String, path: PathBuf },
+	NoItem(String),
 	Parse { message: String, what: String },
 }
 
@@ -27,7 +29,9 @@ impl Error {
 impl fmt::Display for Error {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self.clone() {
+			Self::Decode { path } => write!(f, "{}: not valid UTF-8", path.display()),
 			Self::Io { message, path } => write!(f, "{}: {message}", path.display()),
+			Self::NoItem(id) => write!(f, "{id}: no such item"),
 			Self::Parse { message, what } => write!(f, "{what}: {message}"),
 		}
 	}

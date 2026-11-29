@@ -157,6 +157,24 @@ fn no_source_is_reported() {
 }
 
 #[test]
+fn tag_with_space_is_problem() {
+	let mut tagged = item();
+	tagged.tags = vec![
+		"metal".to_owned(),
+		"Davy electrolysis".to_owned(),
+		String::new(),
+	];
+
+	assert_eq!(
+		problem_list(&tagged, "iron", true),
+		[
+			Problem::BadTag("Davy electrolysis".to_owned()),
+			Problem::BadTag(String::new())
+		]
+	);
+}
+
+#[test]
 fn problem_display_names_the_problem() {
 	assert_eq!(Problem::Missing("hook").to_string(), "hook is missing");
 	assert_eq!(
@@ -170,6 +188,10 @@ fn problem_display_names_the_problem() {
 	);
 	assert_eq!(Problem::ImageMissing.to_string(), "image file is missing");
 	assert_eq!(Problem::NoSource.to_string(), "no source");
+	assert_eq!(
+		Problem::BadTag("a b".to_owned()).to_string(),
+		"tag \"a b\" is empty or contains whitespace"
+	);
 }
 
 fn assert_store_content_valid(store: &Store) {

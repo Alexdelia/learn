@@ -71,13 +71,67 @@ fn item_text_round_trips() {
 }
 
 #[test]
-fn item_text_absent_is_error() {
-	let (directory, store) = store();
+fn item_text_absent_is_no_item() {
+	let (_directory, store) = store();
 
-	assert_io_error(
+	assert_eq!(
 		store.item_text("iron"),
-		&directory.path().join("iron/item.toml"),
+		Err(Error::NoItem("iron".to_owned()))
 	);
+}
+
+#[test]
+fn item_text_rejects_invalid_utf8() {
+	let (directory, store) = store();
+	store.write("iron/item.toml", &[0xff, 0xfe]).unwrap();
+
+	assert_eq!(
+		store.item_text("iron"),
+		Err(Error::Decode {
+			path: directory.path().join("iron/item.toml")
+		})
+	);
+}
+
+#[test]
+fn read_text_absent_is_none() {
+	let (_directory, store) = store();
+
+	assert_eq!(store.read_text("iron/progress.toml").unwrap(), None);
+}
+
+#[test]
+fn read_text_present_is_text() {
+	let (_directory, store) = store();
+	store
+		.write("iron/progress.toml", "W\u{f6}hler".as_bytes())
+		.unwrap();
+
+	assert_eq!(
+		store.read_text("iron/progress.toml").unwrap(),
+		Some("W\u{f6}hler".to_owned())
+	);
+}
+
+#[test]
+fn read_text_rejects_invalid_utf8() {
+	let (directory, store) = store();
+	store.write("iron/progress.toml", &[b'a', 0xe9]).unwrap();
+
+	assert_eq!(
+		store.read_text("iron/progress.toml"),
+		Err(Error::Decode {
+			path: directory.path().join("iron/progress.toml")
+		})
+	);
+}
+
+#[test]
+fn read_text_of_directory_is_error() {
+	let (directory, store) = store();
+	fs::create_dir_all(directory.path().join("iron")).unwrap();
+
+	assert_io_error(store.read_text("iron"), &directory.path().join("iron"));
 }
 
 #[test]

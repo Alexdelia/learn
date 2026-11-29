@@ -7,12 +7,12 @@ use jiff::civil::Date;
 use toml_edit::{DocumentMut, Item, Table, Value, value};
 
 use crate::error::Error;
+use crate::model::CARD_LIST;
 use crate::progress::CardProgress;
 
 const FILE: &str = "progress.toml";
 const MASTERED: &str = "mastered";
 const KEY_LIST: [&str; 5] = ["first_seen", "first_mature", "mature", "reviews", "lapses"];
-pub(crate) const CARD_NAME: [&str; 3] = ["image", "name", "symbol"];
 
 pub(crate) fn read_mastered(progress_text: Option<&str>) -> Result<Option<Date>, Error> {
 	mastered_of(&parse_document(progress_text)?)
@@ -59,7 +59,7 @@ fn parse_document(text: Option<&str>) -> Result<DocumentMut, Error> {
 }
 
 fn check_card_table(document: &DocumentMut) -> Result<(), Error> {
-	let stray = CARD_NAME
+	let stray = CARD_LIST
 		.iter()
 		.filter_map(|name| document.get(name).and_then(Item::as_table))
 		.flat_map(Table::iter)

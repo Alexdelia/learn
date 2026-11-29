@@ -8,6 +8,7 @@ use rank::RankFile;
 
 use crate::decision::{Decision, decide};
 use crate::error::Error;
+use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
 use crate::model::MODEL_NAME;
 use crate::note::fields;
@@ -21,7 +22,7 @@ use crate::tag::{has_tag, is_item_tag};
 pub(crate) const DECK: &str = "learn::chemistry";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum Applied {
+enum Applied {
 	Reread(u64),
 	Unchanged(i64),
 }
@@ -39,18 +40,22 @@ pub(crate) fn apply(
 	note: Option<&NoteInfo>,
 	seen: Option<&Seen>,
 	report: &mut Report,
-) -> Result<Applied, Error> {
+) -> Result<i64, Error> {
 	let field = fields(
 		&loaded.item,
 		&loaded.entry,
 		&rank_label(context.rank, &loaded.item),
 		&media_file(&loaded.item),
 	);
-	match (note, decide(&field, note, seen, &loaded.item.tags)) {
+	let applied = match (note, decide(&field, note, seen, &loaded.item.tags)) {
 		(None, decision) => create(context, loaded, field, decision, report),
 		(Some(found), Decision::Push) => push(context, loaded, found, &field, report),
 		(Some(found), Decision::Same) => keep(context, loaded, found),
 		(Some(found), _) => write_pulled(context, loaded, found, report),
+	}?;
+	match applied {
+		Applied::Reread(found) => fresh_modified(context.collection, found),
+		Applied::Unchanged(kept) => Ok(kept),
 	}
 }
 

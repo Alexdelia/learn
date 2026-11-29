@@ -75,13 +75,13 @@ fn image_command(
 
 fn sync_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
 	let store = Store::new(world.root.join(CHEMISTRY_DIR));
-	let report = sync::run(&sync::World {
+	let synced = sync::run(&sync::World {
 		clock: world.clock,
 		collection: world.collection,
 		repo_root: &world.root,
 		runner: world.runner,
 		store: &store,
 	})?;
-	write!(out, "{}", sync::render_report(&report))?;
-	Ok(())
+	write!(out, "{}", sync::render_report(&synced.report))?;
+	Ok(synced.final_sync?)
 }

@@ -59,13 +59,30 @@ fn sync_sends_sync() {
 }
 
 #[test]
-fn deck_names_lists_decks() {
-	let fake = fake_reply(&parse(r#"["Default", "Chem"]"#));
-	let result = Client::new(&fake).deck_names().unwrap();
-	assert_eq!(result, ["Default", "Chem"]);
+fn model_templates_reads_templates_by_name() {
+	let fake = fake_reply(&parse(
+		r#"{"image": {"Front": "{{name}}", "Back": "{{FrontSide}}"}}"#,
+	));
+
+	let result = Client::new(&fake).model_templates("Chem").unwrap();
+
+	assert_eq!(result, model().template_list);
 	assert_eq!(
 		sent(&fake),
-		parse(r#"{"action": "deckNames", "version": 6, "params": {}}"#)
+		parse(r#"{"action": "modelTemplates", "version": 6, "params": {"modelName": "Chem"}}"#)
+	);
+}
+
+#[test]
+fn model_styling_reads_css() {
+	let fake = fake_reply(&parse(r#"{"css": ".card {}"}"#));
+
+	let result = Client::new(&fake).model_styling("Chem").unwrap();
+
+	assert_eq!(result, ".card {}");
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "modelStyling", "version": 6, "params": {"modelName": "Chem"}}"#)
 	);
 }
 
@@ -414,7 +431,7 @@ fn malformed_reply_is_decode_error() {
 fn unexpected_result_shape_is_decode_error() {
 	let fake = fake_reply(&parse("5"));
 	assert!(matches!(
-		Client::new(&fake).deck_names().unwrap_err(),
+		Client::new(&fake).model_names().unwrap_err(),
 		Error::Decode(_)
 	));
 }
@@ -441,6 +458,8 @@ fn anki_error_propagates_from_every_action() {
 	assert_eq!(client.retrieve_media_file("a").unwrap_err(), boom);
 	assert_eq!(client.reviews_of_cards(&[1]).unwrap_err(), boom);
 	assert_eq!(client.update_model(&model()).unwrap_err(), boom);
+	assert_eq!(client.model_templates("Chem").unwrap_err(), boom);
+	assert_eq!(client.model_styling("Chem").unwrap_err(), boom);
 	assert_eq!(client.set_new_position(1, 1).unwrap_err(), boom);
 }
 
@@ -493,4 +512,59 @@ fn cards_info_keeps_suspended_new_and_learning_values() {
 	assert_eq!((result[1].interval, result[1].lapses), (-600, 2));
 	assert!(!result[2].new);
 	assert_eq!((result[2].interval, result[2].lapses), (0, 1));
+}
+
+fn fake_error(message: &str) -> FakeTransport {
+	let fake = FakeTransport::new();
+	let body = serde_json::json!({"result": null, "error": message}).to_string();
+	fake.respond(URL, Ok(body.into_bytes()));
+	fake
+}
+
+#[test]
+fn sync_status_4_is_full_sync_needed() {
+	let fake = fake_error("Sync status 4 not one of [0, 1] - see the Anki desktop app");
+
+	let error = Client::new(&fake).sync().unwrap_err();
+
+	assert_eq!(error, Error::FullSyncNeeded);
+	let message = error.to_string();
+	assert!(message.starts_with("Anki needs a one-way full sync: "));
+	assert!(message.contains("Upload keeps desktop"));
+	assert!(message.contains("Download keeps AnkiWeb"));
+	assert!(message.contains("only on a new or empty AnkiWeb account"));
+}
+
+#[test]
+fn sync_without_login_names_login() {
+	let fake = fake_error("sync: auth not configured");
+
+	let error = Client::new(&fake).sync().unwrap_err();
+
+	assert_eq!(error, Error::NotLoggedIn);
+	assert!(
+		error
+			.to_string()
+			.contains("log in to AnkiWeb in Anki desktop")
+	);
+}
+
+#[test]
+fn other_sync_error_stays_anki_error() {
+	let fake = fake_error("network down");
+
+	assert_eq!(
+		Client::new(&fake).sync().unwrap_err(),
+		Error::Anki("network down".to_owned())
+	);
+}
+
+#[test]
+fn sync_status_text_from_other_action_stays_anki_error() {
+	let fake = fake_error("Sync status 4");
+
+	assert_eq!(
+		Client::new(&fake).find_notes("x").unwrap_err(),
+		Error::Anki("Sync status 4".to_owned())
+	);
 }

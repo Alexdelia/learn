@@ -1,11 +1,19 @@
 use core::fmt::Display;
 use core::num::ParseIntError;
 
+use tsv::Row;
+
 use crate::error::Error;
 use crate::kind::Kind;
 
 pub(crate) const INDEX_FILE: &str = "index.tsv";
-const HEADER: [&str; 6] = ["id", "kind", "name", "symbol", "number", "wikipedia"];
+const ID: &str = "id";
+const KIND: &str = "kind";
+const NAME: &str = "name";
+const NUMBER: &str = "number";
+const SYMBOL: &str = "symbol";
+const WIKIPEDIA: &str = "wikipedia";
+const HEADER: [&str; 6] = [ID, KIND, NAME, SYMBOL, NUMBER, WIKIPEDIA];
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Entry {
@@ -20,11 +28,8 @@ pub struct Entry {
 pub fn parse_index(text: &str) -> Result<Vec<Entry>, Error> {
 	tsv::parse(text, &HEADER)
 		.map_err(|error| Error::parse(INDEX_FILE, &error))?
-		.into_iter()
-		.enumerate()
-		.map(|(index, row)| {
-			parse_entry(row).map_err(|message| row_error(index.saturating_add(2), &message))
-		})
+		.iter()
+		.map(|row| parse_entry(row).map_err(|message| row_error(row.line(), &message)))
 		.collect()
 }
 
@@ -32,27 +37,19 @@ fn row_error(line: usize, message: &impl Display) -> Error {
 	Error::parse(INDEX_FILE, &format!("line {line}: {message}"))
 }
 
-fn parse_entry(row: Vec<String>) -> Result<Entry, String> {
-	let mut cell = row.into_iter();
-	let mut next = || cell.next().unwrap_or_default();
-	let id = next();
-	let kind = next().parse()?;
-	let name = next();
-	let symbol = non_empty(next());
-	let number = parse_number(&next()).map_err(|error| error.to_string())?;
-	let wikipedia = next();
+fn parse_entry(row: &Row) -> Result<Entry, String> {
 	Ok(Entry {
-		id,
-		kind,
-		name,
-		number,
-		symbol,
-		wikipedia,
+		id: row.cell(ID).to_owned(),
+		kind: row.cell(KIND).parse()?,
+		name: row.cell(NAME).to_owned(),
+		number: parse_number(row.cell(NUMBER)).map_err(|error| error.to_string())?,
+		symbol: non_empty(row.cell(SYMBOL)),
+		wikipedia: row.cell(WIKIPEDIA).to_owned(),
 	})
 }
 
-fn non_empty(cell: String) -> Option<String> {
-	(!cell.is_empty()).then_some(cell)
+fn non_empty(cell: &str) -> Option<String> {
+	(!cell.is_empty()).then(|| cell.to_owned())
 }
 
 fn parse_number(cell: &str) -> Result<Option<u16>, ParseIntError> {

@@ -6,39 +6,40 @@ use core::num::ParseIntError;
 use core::str::ParseBoolError;
 
 use item::Store;
+use tsv::Row;
 
 use crate::error::Error;
 
 const FILE: &str = "sync.tsv";
-const HEADER: [&str; 3] = ["id", "modified", "mastered"];
+const ID: &str = "id";
+const MASTERED: &str = "mastered";
+const MODIFIED: &str = "modified";
+const HEADER: [&str; 3] = [ID, MODIFIED, MASTERED];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub struct Seen {
+pub(crate) struct Seen {
 	pub mastered: bool,
 	pub modified: i64,
 }
 
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
-pub struct State {
+pub(crate) struct State {
 	pub note: BTreeMap<String, Seen>,
 }
 
 pub(crate) fn load_state(store: &Store) -> Result<State, Error> {
-	store.read(FILE)?.map_or_else(
-		|| Ok(State::default()),
-		|bytes| parse_state(&String::from_utf8_lossy(&bytes)),
-	)
+	store
+		.read_text(FILE)?
+		.map_or_else(|| Ok(State::default()), |text| parse_state(&text))
 }
 
 pub(crate) fn parse_state(text: &str) -> Result<State, Error> {
 	let note = tsv::parse(text, &HEADER)
 		.map_err(|error| parse_error(&error))?
-		.into_iter()
-		.enumerate()
-		.map(|(index, row)| {
-			parse_row(row).map_err(|message| {
-				parse_error(&format!("line {}: {message}", index.saturating_add(2)))
-			})
+		.iter()
+		.map(|row| {
+			parse_row(row)
+				.map_err(|message| parse_error(&format!("line {}: {message}", row.line())))
 		})
 		.collect::<Result<_, _>>()?;
 	Ok(State { note })
@@ -71,15 +72,14 @@ fn parse_error(message: &impl Display) -> Error {
 	}
 }
 
-fn parse_row(row: Vec<String>) -> Result<(String, Seen), String> {
-	let mut cell = row.into_iter();
-	let mut next = || cell.next().unwrap_or_default();
-	let id = next();
-	let modified = next()
+fn parse_row(row: &Row) -> Result<(String, Seen), String> {
+	let modified = row
+		.cell(MODIFIED)
 		.parse()
 		.map_err(|error: ParseIntError| format!("modified: {error}"))?;
-	let mastered = next()
+	let mastered = row
+		.cell(MASTERED)
 		.parse()
 		.map_err(|error: ParseBoolError| format!("mastered: {error}"))?;
-	Ok((id, Seen { mastered, modified }))
+	Ok((row.cell(ID).to_owned(), Seen { mastered, modified }))
 }

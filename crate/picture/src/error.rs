@@ -4,7 +4,6 @@ use core::fmt;
 pub enum Error {
 	Decode(String),
 	Fetch(transport::Error),
-	NoItem(String),
 	NotFound(String),
 	Store(item::Error),
 }
@@ -14,7 +13,6 @@ impl fmt::Display for Error {
 		match self.clone() {
 			Self::Decode(message) => write!(f, "bad Commons body: {message}"),
 			Self::Fetch(source) => write!(f, "{source}"),
-			Self::NoItem(id) => write!(f, "{id}: no such item"),
 			Self::NotFound(title) => write!(f, "{title}: not on Commons"),
 			Self::Store(source) => write!(f, "{source}"),
 		}

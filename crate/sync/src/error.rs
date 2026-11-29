@@ -24,6 +24,10 @@ pub enum Error {
 	},
 	Rank(rank::Error),
 	Store(item::Error),
+	TemplateMismatch {
+		expected: Vec<String>,
+		found: Vec<String>,
+	},
 }
 
 impl fmt::Display for Error {
@@ -50,6 +54,12 @@ impl fmt::Display for Error {
 			Self::Parse { file, message } => write!(f, "{file}: {message}"),
 			Self::Rank(source) => write!(f, "{source}"),
 			Self::Store(source) => write!(f, "{source}"),
+			Self::TemplateMismatch { expected, found } => write!(
+				f,
+				"note type card templates differ: expected [{}], found [{}]",
+				expected.join(", "),
+				found.join(", ")
+			),
 		}
 	}
 }

@@ -2,13 +2,19 @@ use core::fmt::Display;
 use core::str::FromStr;
 
 use item::Kind;
-use jiff::civil::Date;
+use tsv::Row;
 
 use crate::error::Error;
 use crate::period::Period;
 use crate::ranking::Ranked;
 
-const HEADER: [&str; 6] = ["id", "kind", "views", "rank", "first", "last"];
+const FIRST: &str = "first";
+const ID: &str = "id";
+const KIND: &str = "kind";
+const LAST: &str = "last";
+const RANK: &str = "rank";
+const VIEWS: &str = "views";
+const HEADER: [&str; 6] = [ID, KIND, VIEWS, RANK, FIRST, LAST];
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RankFile {
@@ -37,8 +43,8 @@ pub fn parse(text: &str) -> Result<RankFile, Error> {
 	let row_list = tsv::parse(text, &HEADER).map_err(|error| Error::parse(&error))?;
 	let mut period = None;
 	let mut ranked = Vec::new();
-	for (index, row) in row_list.into_iter().enumerate() {
-		let line = index.saturating_add(2);
+	for row in &row_list {
+		let line = row.line();
 		let (row_ranked, row_period) =
 			parse_row(row).map_err(|message| Error::parse(&format!("line {line}: {message}")))?;
 		if period.is_some_and(|known| known != row_period) {
@@ -73,30 +79,27 @@ pub fn render(file: &RankFile) -> Result<String, Error> {
 	tsv::render(&HEADER, &row_list).map_err(|error| Error::parse(&error))
 }
 
-fn cell<T>(text: &str, name: &str) -> Result<T, String>
+fn cell<T>(row: &Row, name: &str) -> Result<T, String>
 where
 	T: FromStr,
 	T::Err: Display,
 {
-	text.parse().map_err(|error| format!("{name}: {error}"))
+	row.cell(name)
+		.parse()
+		.map_err(|error| format!("{name}: {error}"))
 }
 
-fn parse_row(row: Vec<String>) -> Result<(Ranked, Period), String> {
-	let mut cell_iter = row.into_iter();
-	let mut next = || cell_iter.next().unwrap_or_default();
-	let id = next();
-	let kind = cell(&next(), "kind")?;
-	let views = cell(&next(), "views")?;
-	let rank = cell(&next(), "rank")?;
-	let first: Date = cell(&next(), "first")?;
-	let last: Date = cell(&next(), "last")?;
+fn parse_row(row: &Row) -> Result<(Ranked, Period), String> {
 	Ok((
 		Ranked {
-			id,
-			kind,
-			rank,
-			views,
+			id: row.cell(ID).to_owned(),
+			kind: cell(row, KIND)?,
+			rank: cell(row, RANK)?,
+			views: cell(row, VIEWS)?,
 		},
-		Period { first, last },
+		Period {
+			first: cell(row, FIRST)?,
+			last: cell(row, LAST)?,
+		},
 	))
 }

@@ -4,7 +4,7 @@ use alloc::collections::BTreeMap;
 
 use crate::card::{CardInfo, Review};
 use crate::error::Error;
-use crate::model::Model;
+use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
 
 pub trait Collection {
@@ -13,10 +13,11 @@ pub trait Collection {
 	fn cards_info(&self, card_list: &[u64]) -> Result<Vec<CardInfo>, Error>;
 	fn create_deck(&self, name: &str) -> Result<(), Error>;
 	fn create_model(&self, model: &Model) -> Result<(), Error>;
-	fn deck_names(&self) -> Result<Vec<String>, Error>;
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error>;
 	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error>;
 	fn model_names(&self) -> Result<Vec<String>, Error>;
+	fn model_styling(&self, model: &str) -> Result<String, Error>;
+	fn model_templates(&self, model: &str) -> Result<Vec<Template>, Error>;
 	fn notes_info(&self, note_list: &[u64]) -> Result<Vec<NoteInfo>, Error>;
 	fn remove_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error>;
 	fn retrieve_media_file(&self, name: &str) -> Result<Option<Vec<u8>>, Error>;

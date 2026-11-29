@@ -6,10 +6,13 @@ use anki::{CardInfo, NoteInfo};
 use jiff::ZonedDateTime;
 
 use crate::error::Error;
+use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
 use crate::mastered_step::settle_mastered;
+use crate::model::CARD_LIST;
 use crate::progress::{CardProgress, card_progress};
-use crate::progress_file::{CARD_NAME, read_mastered, write_progress};
+use crate::progress_file::write_progress;
+use crate::repo_progress::{locate, progress_path};
 use crate::state::State;
 use crate::step::Context;
 
@@ -17,8 +20,7 @@ use crate::step::Context;
 pub(crate) struct Outcome {
 	pub card_list: Vec<CardInfo>,
 	pub mastered: bool,
-	pub note_id: u64,
-	pub touched: bool,
+	pub modified: Option<i64>,
 }
 
 pub(crate) fn review_all(
@@ -34,43 +36,42 @@ pub(crate) fn review_all(
 		.map(|(loaded, note)| {
 			let id = &loaded.item.id;
 			let was_mastered = previous.note.get(id).is_some_and(|seen| seen.mastered);
-			review_one(context, id, note, was_mastered, now).map(|outcome| (id.clone(), outcome))
+			review_one(context, loaded, note, was_mastered, now)
+				.map(|outcome| (id.clone(), outcome))
 		})
 		.collect()
 }
 
 fn review_one(
 	context: &Context<'_>,
-	id: &str,
+	loaded: &Loaded,
 	note: &NoteInfo,
 	was_mastered: bool,
 	now: &ZonedDateTime,
 ) -> Result<Outcome, Error> {
-	let path = format!("{id}/progress.toml");
-	let text = context
-		.store
-		.read(&path)?
-		.map(|bytes| String::from_utf8_lossy(&bytes).into_owned());
-	let repo_date = read_mastered(text.as_deref()).map_err(|error| locate(error, &path))?;
+	let path = progress_path(&loaded.item.id);
+	let text = loaded.progress.text.as_deref();
 	let settled = settle_mastered(
 		context.collection,
 		note,
-		repo_date,
+		loaded.progress.mastered,
 		was_mastered,
 		now.date(),
 	)?;
 	let card_list = context.collection.cards_info(&note.card_list)?;
 	let progress = card_progress_map(context, note, &card_list, now)?;
-	let written = write_progress(text.as_deref(), &progress, settled.date)
-		.map_err(|error| locate(error, &path))?;
+	let written =
+		write_progress(text, &progress, settled.date).map_err(|error| locate(error, &path))?;
 	if written != text.unwrap_or_default() {
 		context.store.write(&path, written.as_bytes())?;
 	}
 	Ok(Outcome {
 		card_list,
 		mastered: settled.mastered,
-		note_id: note.note_id,
-		touched: settled.touched,
+		modified: settled
+			.touched
+			.then(|| fresh_modified(context.collection, note.note_id))
+			.transpose()?,
 	})
 }
 
@@ -81,7 +82,7 @@ fn card_progress_map(
 	now: &ZonedDateTime,
 ) -> Result<BTreeMap<&'static str, CardProgress>, Error> {
 	let review_map = context.collection.reviews_of_cards(&note.card_list)?;
-	Ok(CARD_NAME
+	Ok(CARD_LIST
 		.iter()
 		.zip(0_u32..)
 		.filter_map(|(name, ord)| {
@@ -91,18 +92,4 @@ fn card_progress_map(
 			})
 		})
 		.collect())
-}
-
-pub(crate) fn locate(error: Error, path: &str) -> Error {
-	let Error::Parse {
-		file: _file,
-		message,
-	} = error
-	else {
-		return error;
-	};
-	Error::Parse {
-		file: path.to_owned(),
-		message,
-	}
 }

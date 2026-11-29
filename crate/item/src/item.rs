@@ -4,6 +4,7 @@ use crate::error::Error;
 use crate::kind::Kind;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Image {
 	#[serde(default)]
 	pub author: String,
@@ -17,6 +18,7 @@ pub struct Image {
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Discovery {
 	#[serde(rename = "where")]
 	pub place: Option<String>,
@@ -25,6 +27,7 @@ pub struct Discovery {
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
+#[serde(deny_unknown_fields)]
 pub struct Item {
 	pub composition: Option<String>,
 	pub discovery: Option<Discovery>,

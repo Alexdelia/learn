@@ -82,3 +82,14 @@ fn invalid_item_text_fails() {
 		Err(Error::Store(_))
 	));
 }
+
+#[test]
+fn empty_required_field_keeps_repo_value() {
+	let pulled = pull(
+		ITEM,
+		&note(&[("name", ""), ("hook", "<br>"), ("caption", "")]),
+	)
+	.unwrap();
+
+	assert_eq!(pulled, ITEM);
+}

@@ -1,26 +1,35 @@
 use crate::error::Error;
 use crate::parse::parse;
+use crate::row::Row;
 
 const HEADER: [&str; 3] = ["id", "name", "number"];
+
+fn cell_list(row: &Row) -> [&str; 3] {
+	HEADER.map(|name| row.cell(name))
+}
 
 #[test]
 fn parses_rows_after_header() {
 	let row_list = parse("id\tname\tnumber\na\tAlpha\t1\nb\tBeta\t2\n", &HEADER).unwrap();
 
 	assert_eq!(
-		row_list,
-		[
-			["a", "Alpha", "1"].map(str::to_owned),
-			["b", "Beta", "2"].map(str::to_owned)
-		]
+		row_list.iter().map(cell_list).collect::<Vec<_>>(),
+		[["a", "Alpha", "1"], ["b", "Beta", "2"]]
 	);
+}
+
+#[test]
+fn row_knows_its_line() {
+	let row_list = parse("id\tname\tnumber\na\tAlpha\t1\nb\tBeta\t2\n", &HEADER).unwrap();
+
+	assert_eq!(row_list.iter().map(Row::line).collect::<Vec<_>>(), [2, 3]);
 }
 
 #[test]
 fn empty_cell_is_empty_string() {
 	let row_list = parse("id\tname\tnumber\na\t\t\n", &HEADER).unwrap();
 
-	assert_eq!(row_list, [["a", "", ""].map(str::to_owned)]);
+	assert_eq!(cell_list(&row_list[0]), ["a", "", ""]);
 }
 
 #[test]
@@ -70,8 +79,5 @@ fn missing_trailing_newline_is_accepted() {
 
 #[test]
 fn header_only_has_no_row() {
-	assert_eq!(
-		parse("id\tname\tnumber\n", &HEADER).unwrap(),
-		Vec::<Vec<String>>::new()
-	);
+	assert_eq!(parse("id\tname\tnumber\n", &HEADER).unwrap(), Vec::new());
 }

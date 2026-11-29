@@ -5,21 +5,44 @@ use crate::error::Error;
 use crate::note::FIELD_LIST;
 
 pub(crate) const MODEL_NAME: &str = "learn-chemistry";
-const TEMPLATE_LIST: [&str; 3] = ["image", "name", "symbol"];
+pub(crate) const CARD_LIST: [&str; 3] = ["image", "name", "symbol"];
 
 pub(crate) fn ensure_model(collection: &dyn Collection, model: &Model) -> Result<(), Error> {
-	let existing = existing_field_list(collection, &model.name)?;
-	let outcome = match existing {
-		None => collection.create_model(model),
-		Some(found) if found != model.field_list => {
-			return Err(Error::FieldMismatch {
-				expected: model.field_list.clone(),
-				found,
-			});
-		}
-		Some(_) => collection.update_model(model),
-	};
-	Ok(outcome?)
+	match existing_field_list(collection, &model.name)? {
+		None => Ok(collection.create_model(model)?),
+		Some(found) if found != model.field_list => Err(Error::FieldMismatch {
+			expected: model.field_list.clone(),
+			found,
+		}),
+		Some(_) => update_if_changed(collection, model),
+	}
+}
+
+fn update_if_changed(collection: &dyn Collection, model: &Model) -> Result<(), Error> {
+	let found = by_name(collection.model_templates(&model.name)?);
+	let expected = by_name(model.template_list.clone());
+	if name_list(&found) != name_list(&expected) {
+		return Err(Error::TemplateMismatch {
+			expected: name_list(&model.template_list),
+			found: name_list(&found),
+		});
+	}
+	if found != expected || collection.model_styling(&model.name)? != model.css {
+		collection.update_model(model)?;
+	}
+	Ok(())
+}
+
+fn by_name(mut template_list: Vec<Template>) -> Vec<Template> {
+	template_list.sort_by(|left, right| left.name.cmp(&right.name));
+	template_list
+}
+
+fn name_list(template_list: &[Template]) -> Vec<String> {
+	template_list
+		.iter()
+		.map(|template| template.name.clone())
+		.collect()
 }
 
 pub(crate) fn load_model(store: &Store) -> Result<Model, Error> {
@@ -27,7 +50,7 @@ pub(crate) fn load_model(store: &Store) -> Result<Model, Error> {
 		css: read(store, "style.css")?,
 		field_list: FIELD_LIST.iter().map(|field| (*field).to_owned()).collect(),
 		name: MODEL_NAME.to_owned(),
-		template_list: TEMPLATE_LIST
+		template_list: CARD_LIST
 			.iter()
 			.map(|name| load_template(store, name))
 			.collect::<Result<_, _>>()?,
@@ -44,13 +67,7 @@ fn load_template(store: &Store, name: &str) -> Result<Template, Error> {
 
 fn read(store: &Store, file: &str) -> Result<String, Error> {
 	let path = format!("card/{file}");
-	let bytes = store
-		.read(&path)?
-		.ok_or_else(|| Error::MissingFile(path.clone()))?;
-	String::from_utf8(bytes).map_err(|_error| Error::Item {
-		id: path,
-		message: "not valid UTF-8".to_owned(),
-	})
+	store.read_text(&path)?.ok_or(Error::MissingFile(path))
 }
 
 fn existing_field_list(

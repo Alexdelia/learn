@@ -132,3 +132,16 @@ fn missing_hook_is_error() {
 
 	assert!(error.to_string().starts_with("item: "));
 }
+
+#[test]
+fn unknown_key_is_error() {
+	for text in [
+		MINIMAL.replace("hook =", "found-in = \"ore\"\nhook ="),
+		MINIMAL.replace("file =", "fil = \"x\"\nfile ="),
+		format!("{MINIMAL}\n[discovery]\nyear = \"1783\"\n"),
+	] {
+		let error = parse_item(&text).unwrap_err();
+
+		assert!(error.to_string().contains("unknown field"), "{text}");
+	}
+}

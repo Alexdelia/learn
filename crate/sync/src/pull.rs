@@ -2,7 +2,7 @@ use anki::NoteInfo;
 use item::{Item, TextField, parse_item, write_text};
 
 use crate::error::Error;
-use crate::html::{field_text, trim_newline};
+use crate::field_text::{field_text, trim_newline};
 
 pub(crate) fn pull(item_text: &str, note: &NoteInfo) -> Result<String, Error> {
 	let item = parse_item(item_text)?;
@@ -23,7 +23,8 @@ fn pull_field(
 		return Ok(text);
 	};
 	let value = field_text(html);
-	if trim_newline(item.text(field).unwrap_or_default()) == value {
+	let emptied_required = value.is_empty() && field.required();
+	if emptied_required || trim_newline(item.text(field).unwrap_or_default()) == value {
 		return Ok(text);
 	}
 	write_text(&text, field, &value).map_err(Error::from)

@@ -3,7 +3,7 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
-use anki::{CardInfo, Collection, Error, Model, NewNote, NoteInfo, Review};
+use anki::{CardInfo, Collection, Error, Model, NewNote, NoteInfo, Review, Template};
 
 use crate::query::Query;
 use crate::state::State;
@@ -46,6 +46,7 @@ impl FakeCollection {
 			return Err(Error::Unreachable);
 		}
 		state.check_failure(action)?;
+		state.count_toward_unreachable(action);
 		Ok(state)
 	}
 
@@ -69,6 +70,10 @@ impl FakeCollection {
 		}
 	}
 
+	pub fn set_reachable(&self) {
+		self.state.borrow_mut().unreachable = false;
+	}
+
 	pub fn set_unreachable(&self) {
 		self.state.borrow_mut().unreachable = true;
 	}
@@ -87,6 +92,15 @@ impl FakeCollection {
 			.iter()
 			.find(|template| template.name == name)
 			.map(|template| (template.front.clone(), template.back.clone()))
+	}
+
+	pub fn unreachable_after(&self, action: &str, skip: u32) {
+		self.state.borrow_mut().unreachable_after = Some((action.to_owned(), skip));
+	}
+
+	#[must_use]
+	pub fn update_model_count(&self) -> u32 {
+		self.state.borrow().update_model_count
 	}
 }
 
@@ -132,10 +146,6 @@ impl Collection for FakeCollection {
 		Ok(())
 	}
 
-	fn deck_names(&self) -> Result<Vec<String>, Error> {
-		Ok(self.open("deck_names")?.deck_set.iter().cloned().collect())
-	}
-
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error> {
 		let state = self.open("find_notes")?;
 		let parsed = Query::parse(query)?;
@@ -151,11 +161,11 @@ impl Collection for FakeCollection {
 	}
 
 	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error> {
-		self.open("model_field_names")?
-			.model_map
-			.get(model)
-			.map(|found| found.field_list.clone())
-			.ok_or_else(|| Error::Anki("model was not found".to_owned()))
+		Ok(self
+			.open("model_field_names")?
+			.model(model)?
+			.field_list
+			.clone())
 	}
 
 	fn model_names(&self) -> Result<Vec<String>, Error> {
@@ -165,6 +175,18 @@ impl Collection for FakeCollection {
 			.keys()
 			.cloned()
 			.collect())
+	}
+
+	fn model_styling(&self, model: &str) -> Result<String, Error> {
+		Ok(self.open("model_styling")?.model(model)?.css.clone())
+	}
+
+	fn model_templates(&self, model: &str) -> Result<Vec<Template>, Error> {
+		Ok(self
+			.open("model_templates")?
+			.model(model)?
+			.template_list
+			.clone())
 	}
 
 	fn notes_info(&self, note_list: &[u64]) -> Result<Vec<NoteInfo>, Error> {
@@ -230,34 +252,7 @@ impl Collection for FakeCollection {
 	}
 
 	fn update_model(&self, model: &Model) -> Result<(), Error> {
-		let mut state = self.open("update_model")?;
-		let stored = state
-			.model_map
-			.get_mut(&model.name)
-			.ok_or_else(|| Error::Anki("model was not found".to_owned()))?;
-		if let Some(unknown) = model.template_list.iter().find(|template| {
-			!stored
-				.template_list
-				.iter()
-				.any(|existing| existing.name == template.name)
-		}) {
-			return Err(Error::Anki(format!(
-				"template was not found: {}",
-				unknown.name
-			)));
-		}
-		stored.css.clone_from(&model.css);
-		for template in &mut stored.template_list {
-			if let Some(update) = model
-				.template_list
-				.iter()
-				.find(|update| update.name == template.name)
-			{
-				template.front.clone_from(&update.front);
-				template.back.clone_from(&update.back);
-			}
-		}
-		Ok(())
+		self.open("update_model")?.update_model(model)
 	}
 
 	fn update_note_fields(&self, note: u64, field: &BTreeMap<String, String>) -> Result<(), Error> {

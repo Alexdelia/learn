@@ -437,3 +437,51 @@ fn sync_help_explains_phone_unmaster() {
 		"phone-only tag removal is explained"
 	);
 }
+
+#[test]
+fn final_sync_failure_still_prints_report() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	collection.fail_call("sync", 1);
+	let runner = clean_runner();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let mut out = Vec::new();
+
+	let result = run(argument_list(&["learn", "sync"]), &world, &mut out);
+
+	assert_eq!(String::from_utf8(out).unwrap(), "created iron\n");
+	assert!(
+		result
+			.unwrap_err()
+			.to_string()
+			.contains("forced failure of sync")
+	);
+}
+
+#[test]
+fn sync_help_names_review_step() {
+	assert!(SYNC_LONG_ABOUT.contains("commit `sync.tsv`"));
+	assert!(SYNC_LONG_ABOUT.contains("revert that hunk"));
+}
+
+#[test]
+fn sync_help_says_upload_on_first_sync() {
+	assert!(SYNC_LONG_ABOUT.contains("before the first `learn sync`"));
+	assert!(SYNC_LONG_ABOUT.contains("choose Upload"));
+}
+
+#[test]
+fn sync_help_names_sibling_burying() {
+	assert!(SYNC_LONG_ABOUT.contains("learn::chemistry"));
+	assert!(SYNC_LONG_ABOUT.contains("\"Bury new siblings\""));
+	assert!(SYNC_LONG_ABOUT.contains("\"Bury review siblings\""));
+}
+
+#[test]
+fn sync_help_names_both_full_sync_sides() {
+	assert!(SYNC_LONG_ABOUT.contains("Upload keeps"));
+	assert!(SYNC_LONG_ABOUT.contains("Download keeps"));
+	assert!(SYNC_LONG_ABOUT.contains("new or empty AnkiWeb account"));
+}

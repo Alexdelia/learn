@@ -15,7 +15,12 @@ fn render_then_parse_round_trips() {
 	let text = render(&HEADER, &row_list).unwrap();
 
 	assert_eq!(text, "id\tname\na\tW\u{f6}hler\nb\t\n");
-	assert_eq!(parse(&text, &HEADER).unwrap(), row_list);
+	let parsed: Vec<Vec<String>> = parse(&text, &HEADER)
+		.unwrap()
+		.iter()
+		.map(|row| HEADER.map(|name| row.cell(name).to_owned()).to_vec())
+		.collect();
+	assert_eq!(parsed, row_list);
 }
 
 #[test]

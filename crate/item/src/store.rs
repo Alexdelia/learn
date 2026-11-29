@@ -29,8 +29,8 @@ impl Store {
 	}
 
 	pub fn item_text(&self, id: &str) -> Result<String, Error> {
-		let path = self.root.join(id).join(ITEM_FILE);
-		at(&path, fs::read_to_string(&path))
+		self.read_text(&item_path(id))?
+			.ok_or_else(|| Error::NoItem(id.to_owned()))
 	}
 
 	pub fn list(&self, relative_dir: &str) -> Result<Vec<String>, Error> {
@@ -57,6 +57,16 @@ impl Store {
 		}
 	}
 
+	pub fn read_text(&self, relative: &str) -> Result<Option<String>, Error> {
+		self.read(relative)?
+			.map(|bytes| {
+				String::from_utf8(bytes).map_err(|_invalid| Error::Decode {
+					path: self.root.join(relative),
+				})
+			})
+			.transpose()
+	}
+
 	pub fn remove(&self, relative: &str) -> Result<(), Error> {
 		let path = self.root.join(relative);
 		at(&path, fs::remove_file(&path))
@@ -70,8 +80,12 @@ impl Store {
 	}
 
 	pub fn write_item_text(&self, id: &str, text: &str) -> Result<(), Error> {
-		self.write(&format!("{id}/{ITEM_FILE}"), text.as_bytes())
+		self.write(&item_path(id), text.as_bytes())
 	}
+}
+
+fn item_path(id: &str) -> String {
+	format!("{id}/{ITEM_FILE}")
 }
 
 fn at<T>(path: &Path, result: io::Result<T>) -> Result<T, Error> {

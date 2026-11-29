@@ -249,6 +249,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
+name = "html_text"
+version = "0.1.0"
+
+[[package]]
 name = "http"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -483,6 +487,7 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 name = "picture"
 version = "0.1.0"
 dependencies = [
+ "html_text",
  "item",
  "serde",
  "serde_json",
@@ -704,6 +709,7 @@ version = "0.1.0"
 dependencies = [
  "anki",
  "clock",
+ "html_text",
  "item",
  "jiff",
  "process",

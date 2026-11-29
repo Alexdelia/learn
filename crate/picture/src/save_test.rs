@@ -62,7 +62,7 @@ fn item_missing_is_error() {
 
 	assert_eq!(
 		save(&store, "gold", &fetched("jpg")),
-		Err(Error::NoItem("gold".to_owned()))
+		Err(Error::Store(item::Error::NoItem("gold".to_owned())))
 	);
 }
 
@@ -158,9 +158,9 @@ fn invalid_utf8_item_is_error_and_nothing_written() {
 
 	assert_eq!(
 		result,
-		Err(Error::Decode(
-			"bromine/item.toml: not valid UTF-8".to_owned()
-		))
+		Err(Error::Store(item::Error::Decode {
+			path: item_dir.join("item.toml")
+		}))
 	);
 	assert!(!item_dir.join("image.jpg").exists());
 	assert_eq!(

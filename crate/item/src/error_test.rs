@@ -21,3 +21,20 @@ fn parse_display_names_what_and_message() {
 
 	assert_eq!(error.to_string(), "item: bad");
 }
+
+#[test]
+fn decode_display_names_path() {
+	let error = Error::Decode {
+		path: PathBuf::from("iron/progress.toml"),
+	};
+
+	assert_eq!(error.to_string(), "iron/progress.toml: not valid UTF-8");
+}
+
+#[test]
+fn no_item_display_names_id() {
+	assert_eq!(
+		Error::NoItem("iron".to_owned()).to_string(),
+		"iron: no such item"
+	);
+}

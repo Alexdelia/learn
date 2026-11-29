@@ -2,50 +2,42 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
-use anki::Collection;
-
-use crate::error::Error;
+use crate::load::Loaded;
 use crate::progress_step::Outcome;
 use crate::state::{Seen, State};
-use crate::step::Applied;
 
 pub(crate) fn next_state(
-	collection: &dyn Collection,
-	applied_list: Vec<(String, Applied)>,
+	loaded_list: &[Loaded],
+	applied: &BTreeMap<String, i64>,
 	outcome_map: &BTreeMap<String, Outcome>,
-) -> Result<State, Error> {
-	let reread_list: Vec<u64> = applied_list
+	previous: &State,
+) -> State {
+	let note = loaded_list
 		.iter()
-		.filter_map(|entry| reread_note(&entry.1, outcome_map.get(&entry.0)))
-		.collect();
-	let fresh: BTreeMap<u64, i64> = collection
-		.notes_info(&reread_list)?
-		.into_iter()
-		.map(|note| (note.note_id, note.modified))
-		.collect();
-	let fresh_of = |note: u64| fresh.get(&note).copied().unwrap_or_default();
-	let note = applied_list
-		.into_iter()
-		.map(|(id, applied)| {
-			let outcome = outcome_map.get(&id);
-			let modified = match applied {
-				Applied::Reread(found) => fresh_of(found),
-				Applied::Unchanged(kept) => outcome
-					.filter(|touched| touched.touched)
-					.map_or(kept, |touched| fresh_of(touched.note_id)),
-			};
-			let mastered = outcome.is_some_and(|known| known.mastered);
-			(id, Seen { mastered, modified })
+		.filter_map(|loaded| {
+			let id = &loaded.item.id;
+			let seen = applied.get(id).map_or_else(
+				|| previous.note.get(id).copied(),
+				|&recorded| {
+					Some(applied_seen(
+						recorded,
+						outcome_map.get(id),
+						previous.note.get(id),
+					))
+				},
+			);
+			seen.map(|found| (id.clone(), found))
 		})
 		.collect();
-	Ok(State { note })
+	State { note }
 }
 
-fn reread_note(applied: &Applied, outcome: Option<&Outcome>) -> Option<u64> {
-	match *applied {
-		Applied::Reread(note) => Some(note),
-		Applied::Unchanged(_) => outcome
-			.filter(|known| known.touched)
-			.map(|known| known.note_id),
+fn applied_seen(recorded: i64, outcome: Option<&Outcome>, previous: Option<&Seen>) -> Seen {
+	Seen {
+		mastered: outcome.map_or_else(
+			|| previous.is_some_and(|seen| seen.mastered),
+			|known| known.mastered,
+		),
+		modified: outcome.and_then(|known| known.modified).unwrap_or(recorded),
 	}
 }

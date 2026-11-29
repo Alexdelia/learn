@@ -5,6 +5,7 @@ use alloc::collections::BTreeMap;
 use serde::Deserialize;
 
 use crate::card::{CardInfo, Review};
+use crate::model::Template;
 use crate::note::NoteInfo;
 
 const NEW_CARD_TYPE: u8 = 0;
@@ -45,6 +46,29 @@ pub(crate) struct WireReview {
 	ease: i64,
 	id: i64,
 	ivl: i64,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct WireStyling {
+	pub css: String,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct WireTemplate {
+	#[serde(rename = "Back")]
+	back: String,
+	#[serde(rename = "Front")]
+	front: String,
+}
+
+impl WireTemplate {
+	pub(crate) fn into_template(self, name: String) -> Template {
+		Template {
+			back: self.back,
+			front: self.front,
+			name,
+		}
+	}
 }
 
 impl From<WireNote> for NoteInfo {

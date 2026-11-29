@@ -6,13 +6,13 @@ use item::{Entry, Store};
 use transport::Transport;
 
 use crate::error::Error;
+use crate::load::RANK_FILE;
 use crate::pageview::fetch_views;
 use crate::period::{Period, last_twelve_months};
 use crate::rank_file::{RankFile, render};
 use crate::ranking::{Views, rank};
 
 const MAX_ATTEMPT: u8 = 10;
-const RANK_FILE: &str = "rank.tsv";
 const RATE_LIMIT_CODE: u16 = 429;
 const RATE_LIMIT_WAIT: Duration = Duration::from_secs(30);
 

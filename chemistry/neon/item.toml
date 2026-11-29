@@ -3,7 +3,7 @@ kind = "element"
 name = "Neon"
 symbol = "Ne"
 number = 10
-hook = "Gave its name to neon signs, but only the red ones hold pure neon: other colours come from other gases."
+hook = "Gave its name to neon signs, but only the red ones hold pure neon: other colours come from other gases or coated tubes."
 name_origin = "Greek neos, new"
 sources = [
 	"https://en.wikipedia.org/wiki/Neon",

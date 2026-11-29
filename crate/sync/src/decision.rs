@@ -5,7 +5,7 @@ use alloc::collections::BTreeMap;
 use anki::NoteInfo;
 use item::TextField;
 
-use crate::html::field_text;
+use crate::field_text::field_text;
 use crate::state::Seen;
 use crate::tag::{has_tag, is_item_tag};
 
