@@ -16,7 +16,7 @@ use crate::push::{media_file, push_media};
 use crate::rank_label::rank_label;
 use crate::report::Report;
 use crate::state::Seen;
-use crate::tag::has_tag;
+use crate::tag::{has_tag, is_item_tag};
 
 pub(crate) const DECK: &str = "learn::chemistry";
 
@@ -65,7 +65,13 @@ fn create(
 		deck: DECK.to_owned(),
 		field,
 		model: MODEL_NAME.to_owned(),
-		tag_list: loaded.item.tags.clone(),
+		tag_list: loaded
+			.item
+			.tags
+			.iter()
+			.filter(|tag| is_item_tag(tag))
+			.cloned()
+			.collect(),
 	})?;
 	push_media(context.collection, context.store, &loaded.item)?;
 	let group = if matches!(decision, Decision::Create { recreated: true }) {
@@ -131,7 +137,7 @@ fn missing_tag_list<'loaded>(loaded: &'loaded Loaded, found: &NoteInfo) -> Vec<&
 		.item
 		.tags
 		.iter()
-		.filter(|tag| !has_tag(&found.tag_list, tag))
+		.filter(|tag| is_item_tag(tag) && !has_tag(&found.tag_list, tag))
 		.collect()
 }
 

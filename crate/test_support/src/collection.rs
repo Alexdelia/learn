@@ -208,9 +208,11 @@ impl Collection for FakeCollection {
 	}
 
 	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error> {
-		self.open("set_new_position")?
-			.position_map
-			.extend([(card, position)]);
+		let mut state = self.open("set_new_position")?;
+		state.position_map.extend([(card, position)]);
+		if let Some(info) = state.card_map.get_mut(&card) {
+			info.due = i64::from(position);
+		}
 		Ok(())
 	}
 

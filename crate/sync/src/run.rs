@@ -12,10 +12,13 @@ use process::Runner;
 use crate::error::Error;
 use crate::load::{Loaded, load_all};
 use crate::model::{ensure_model, load_model};
+use crate::next_state::next_state;
+use crate::order_step::order_new_card;
+use crate::progress_step::review_all;
 use crate::rank_label::load_rank;
 use crate::report::Report;
-use crate::state::{Seen, State, load_state, save_state};
-use crate::step::{Applied, Context, DECK, apply};
+use crate::state::{load_state, save_state};
+use crate::step::{Context, DECK, apply};
 
 const NOTE_QUERY: &str = "note:learn-chemistry";
 
@@ -62,9 +65,17 @@ pub fn run(world: &World<'_>) -> Result<Report, Error> {
 		applied_list.push((id.clone(), applied));
 	}
 	report.unknown = unknown_list(&note_map, &loaded_list);
+	let outcome_map = review_all(
+		&context,
+		&loaded_list,
+		&note_by_id(collection)?,
+		&previous,
+		&world.clock.now(),
+	)?;
+	order_new_card(collection, rank.as_ref(), &loaded_list, &outcome_map)?;
 	save_state(
 		world.store,
-		&next_state(collection, &previous, applied_list)?,
+		&next_state(collection, applied_list, &outcome_map)?,
 	)?;
 	collection.sync()?;
 	Ok(report)
@@ -99,35 +110,4 @@ fn unknown_list(note_map: &BTreeMap<String, NoteInfo>, loaded_list: &[Loaded]) -
 		.filter(|id| !loaded_list.iter().any(|loaded| loaded.item.id == **id))
 		.cloned()
 		.collect()
-}
-
-fn next_state(
-	collection: &dyn Collection,
-	previous: &State,
-	applied_list: Vec<(String, Applied)>,
-) -> Result<State, Error> {
-	let reread_list: Vec<u64> = applied_list
-		.iter()
-		.filter_map(|entry| match entry.1 {
-			Applied::Reread(note) => Some(note),
-			Applied::Unchanged(_) => None,
-		})
-		.collect();
-	let fresh: BTreeMap<u64, i64> = collection
-		.notes_info(&reread_list)?
-		.into_iter()
-		.map(|note| (note.note_id, note.modified))
-		.collect();
-	let note = applied_list
-		.into_iter()
-		.map(|(id, applied)| {
-			let modified = match applied {
-				Applied::Reread(found) => fresh.get(&found).copied().unwrap_or_default(),
-				Applied::Unchanged(kept) => kept,
-			};
-			let mastered = previous.note.get(&id).is_some_and(|seen| seen.mastered);
-			(id, Seen { mastered, modified })
-		})
-		.collect();
-	Ok(State { note })
 }

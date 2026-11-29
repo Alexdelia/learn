@@ -8,12 +8,30 @@ mod html;
 #[cfg(test)]
 mod html_test;
 mod load;
+mod mastered;
+mod mastered_step;
+#[cfg(test)]
+mod mastered_test;
 mod model;
 #[cfg(test)]
 mod model_test;
+mod next_state;
 mod note;
 #[cfg(test)]
 mod note_test;
+mod order;
+mod order_step;
+#[cfg(test)]
+mod order_test;
+mod progress;
+mod progress_file;
+#[cfg(test)]
+mod progress_file_test;
+mod progress_step;
+#[cfg(test)]
+mod progress_step_test;
+#[cfg(test)]
+mod progress_test;
 mod pull;
 #[cfg(test)]
 mod pull_test;

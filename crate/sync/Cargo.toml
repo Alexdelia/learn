@@ -9,12 +9,13 @@ publish.workspace = true
 anki = { path = "../anki", version = "0.1.0" }
 clock = { path = "../clock", version = "0.1.0" }
 item = { path = "../item", version = "0.1.0" }
+jiff = "1"
 process = { path = "../process", version = "0.1.0" }
 rank = { path = "../rank", version = "0.1.0" }
+toml_edit = "0.25"
 tsv = { path = "../tsv", version = "0.1.0" }
 
 [dev-dependencies]
-jiff = "1"
 tempfile = "3"
 test_support = { path = "../test_support", version = "0.1.0" }
 

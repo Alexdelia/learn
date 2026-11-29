@@ -5,7 +5,7 @@ use std::fs::{self, Permissions};
 use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
-use anki::{Collection as _, Error as AnkiError, NewNote, NoteInfo};
+use anki::{Collection as _, Error as AnkiError, NewNote, NoteInfo, Review};
 use item::Store;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
@@ -21,6 +21,8 @@ const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 
 const RANK: &str = "id\tkind\tviews\trank\tfirst\tlast\n\
 	gold\telement\t10\t1\t2025-11-01\t2026-10-31\n";
+
+const REVIEW_TIME: i64 = 1_795_908_600_000;
 
 struct Repo {
 	_directory: tempfile::TempDir,
@@ -697,4 +699,336 @@ fn failed_tag_add_on_pull_is_reported() {
 	collection.fail_call("add_tags", 0);
 
 	assert!(fails(&repo, &collection));
+}
+
+fn card_of(collection: &FakeCollection, id: &str, ord: usize) -> u64 {
+	note_of(collection, id).card_list[ord]
+}
+
+fn tag_list_of(collection: &FakeCollection, id: &str) -> Vec<String> {
+	note_of(collection, id).tag_list
+}
+
+fn set_repo_mastered(repo: &Repo, id: &str, text: &str) {
+	fs::write(repo.root.join(id).join("progress.toml"), text).unwrap();
+}
+
+fn snapshot(repo: &Repo) -> Vec<String> {
+	["sync.tsv", "gold/progress.toml", "gold/item.toml"]
+		.iter()
+		.map(|path| read(repo, path))
+		.collect()
+}
+
+#[test]
+fn writes_progress_per_item() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	assert!(read(&repo, "iron/progress.toml").contains("[symbol]\nmature = false\n"));
+	let card = card_of(&collection, "gold", 0);
+	collection.seed_reviews(
+		card,
+		vec![
+			Review {
+				ease: 3,
+				interval: 3,
+				time_ms: REVIEW_TIME,
+			},
+			Review {
+				ease: 3,
+				interval: 25,
+				time_ms: REVIEW_TIME + 86_400_000 * 22,
+			},
+		],
+	);
+	collection.set_card_state(card, false, 25, 2);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(
+		read(&repo, "gold/progress.toml"),
+		"[image]\nfirst_seen = 2026-11-28\nfirst_mature = 2026-12-20\nmature = true\nreviews = 2\nlapses = 2\n\n[name]\nmature = false\nreviews = 0\nlapses = 0\n\n[symbol]\nmature = false\nreviews = 0\nlapses = 0\n"
+	);
+	let before = snapshot(&repo);
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+	assert_eq!(snapshot(&repo), before);
+}
+
+#[test]
+fn progress_is_not_rewritten_when_text_is_same() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let path = repo.root.join("gold/progress.toml");
+
+	assert!(with_mode(&path, 0o444, || run_on(&repo, &collection).is_ok()));
+}
+
+#[test]
+fn phone_tag_writes_mastered_date() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let gold = note_of(&collection, "gold");
+	collection.add_tags(&[gold.note_id], "mastered").unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert!(read(&repo, "gold/progress.toml").starts_with("mastered = 2026-11-29\n"));
+	assert!(read(&repo, "sync.tsv").contains("gold\t"));
+	assert!(read(&repo, "sync.tsv").contains("\ttrue\n"));
+	assert_eq!(tag_list_of(&collection, "gold"), ["metal", "mastered"]);
+	let before = snapshot(&repo);
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+	assert_eq!(snapshot(&repo), before);
+}
+
+#[test]
+fn repo_mastered_adds_tag() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(tag_list_of(&collection, "gold"), ["metal", "mastered"]);
+	assert!(read(&repo, "gold/progress.toml").starts_with("mastered = 2026-11-01\n"));
+	assert!(read(&repo, "sync.tsv").contains("gold\t"));
+	assert!(read(&repo, "sync.tsv").contains("\ttrue\niron\t"));
+}
+
+#[test]
+fn mastered_change_then_quiet_run() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+	let _second = run_on(&repo, &collection).unwrap();
+	let before = snapshot(&repo);
+
+	let third = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(third, Report::default());
+	assert_eq!(snapshot(&repo), before);
+}
+
+#[test]
+fn repo_unmaster_removes_tag() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+	let _second = run_on(&repo, &collection).unwrap();
+	set_repo_mastered(&repo, "gold", "");
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(tag_list_of(&collection, "gold"), ["metal"]);
+	assert!(!read(&repo, "gold/progress.toml").contains("mastered"));
+	assert!(!read(&repo, "sync.tsv").contains("true"));
+	let before = snapshot(&repo);
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+	assert_eq!(snapshot(&repo), before);
+}
+
+#[test]
+fn tag_removed_only_in_anki_is_re_added() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+	let _second = run_on(&repo, &collection).unwrap();
+	let gold = note_of(&collection, "gold");
+	collection.remove_tags(&[gold.note_id], "mastered").unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(tag_list_of(&collection, "gold"), ["metal", "mastered"]);
+}
+
+#[test]
+fn item_tag_named_mastered_is_never_applied() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let edited = item_text("gold", "Gold", "Au", 79).replace("[\"metal\"]", "[\"mastered\"]");
+	fs::write(repo.root.join("gold/item.toml"), edited).unwrap();
+
+	let _first = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(tag_list_of(&collection, "gold"), Vec::<String>::new());
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+	assert_eq!(tag_list_of(&collection, "gold"), Vec::<String>::new());
+}
+
+#[test]
+fn sets_position_of_new_cards_only() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	for ord in 0..3 {
+		assert_eq!(
+			collection.position(card_of(&collection, "gold", ord)),
+			Some(0)
+		);
+		assert_eq!(
+			collection.position(card_of(&collection, "iron", ord)),
+			Some(1)
+		);
+	}
+	let reviewed = card_of(&collection, "gold", 0);
+	collection.set_card_state(reviewed, false, 5, 0);
+	collection.set_new_position(reviewed, 99).unwrap();
+	collection
+		.set_new_position(card_of(&collection, "gold", 1), 99)
+		.unwrap();
+
+	let _second = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(collection.position(reviewed), Some(99));
+	assert_eq!(
+		collection.position(card_of(&collection, "gold", 1)),
+		Some(0)
+	);
+}
+
+#[test]
+fn missing_rank_file_orders_every_item_unranked() {
+	let repo = repo();
+	repo.store.remove("rank.tsv").unwrap();
+	let collection = FakeCollection::new();
+
+	let _report = run_on(&repo, &collection).unwrap();
+
+	let mut position_list = [
+		collection.position(card_of(&collection, "gold", 0)),
+		collection.position(card_of(&collection, "iron", 0)),
+	];
+	position_list.sort_unstable();
+	assert_eq!(position_list, [Some(0), Some(1)]);
+}
+
+#[test]
+fn invalid_progress_file_names_its_path() {
+	let repo = repo();
+	set_repo_mastered(&repo, "gold", "mastered = [");
+	let collection = FakeCollection::new();
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert!(error.to_string().starts_with("gold/progress.toml: "));
+}
+
+#[test]
+fn unwritable_progress_file_is_store_error() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let path = repo.root.join("gold/progress.toml");
+	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+
+	assert!(with_mode(&path, 0o444, || {
+		matches!(run_on(&repo, &collection), Err(Error::Store(_)))
+	}));
+}
+
+#[test]
+fn progress_phase_anki_failures_are_reported() {
+	for (action, skip, mastered) in [
+		("cards_info", 0, false),
+		("reviews_of_cards", 0, false),
+		("set_new_position", 0, false),
+		("add_tags", 0, true),
+		("notes_info", 2, false),
+		("find_notes", 1, false),
+		("notes_info", 2, true),
+	] {
+		let repo = repo();
+		let collection = FakeCollection::new();
+		if mastered {
+			let _first = run_on(&repo, &collection).unwrap();
+			set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+		}
+		collection.fail_call(action, skip);
+
+		assert!(fails(&repo, &collection), "{action} {skip}");
+	}
+}
+
+#[test]
+fn failed_tag_removal_is_reported() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let gold = note_of(&collection, "gold");
+	collection.add_tags(&[gold.note_id], "mastered").unwrap();
+	let _second = run_on(&repo, &collection).unwrap();
+	set_repo_mastered(&repo, "gold", "");
+	collection.fail_call("remove_tags", 0);
+
+	assert!(fails(&repo, &collection));
+}
+
+#[test]
+fn unreadable_progress_file_is_store_error() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let path = repo.root.join("gold/progress.toml");
+
+	assert!(with_mode(&path, 0o000, || {
+		matches!(run_on(&repo, &collection), Err(Error::Store(_)))
+	}));
+}
+
+#[test]
+fn review_before_year_one_fails_naming_the_progress_file() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	collection.seed_reviews(
+		card_of(&collection, "gold", 0),
+		vec![Review {
+			ease: 3,
+			interval: 1,
+			time_ms: -70_000_000_000_000,
+		}],
+	);
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert!(error.to_string().starts_with("gold/progress.toml: "));
+}
+
+#[test]
+fn quiet_run_does_not_reposition_cards() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	collection.fail_call("set_new_position", 0);
+
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+}
+
+#[test]
+fn mastered_inside_card_table_is_error() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let text = "[image]\nmastered = 2026-12-01\n";
+	set_repo_mastered(&repo, "gold", text);
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert_eq!(
+		error.to_string(),
+		"gold/progress.toml: mastered must be above the first [table]"
+	);
+	assert_eq!(read(&repo, "gold/progress.toml"), text);
 }

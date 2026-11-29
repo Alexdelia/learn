@@ -289,8 +289,8 @@ fn retrieve_media_file_bad_base64_is_decode_error() {
 fn cards_info_maps_card_fields() {
 	let fake = fake_reply(&parse(
 		r#"[
-		{"cardId": 3, "note": 7, "ord": 1, "type": 0, "interval": 0, "lapses": 0},
-		{"cardId": 4, "note": 7, "ord": 2, "type": 2, "interval": 30, "lapses": 1}
+		{"cardId": 3, "note": 7, "ord": 1, "type": 0, "due": 12, "interval": 0, "lapses": 0},
+		{"cardId": 4, "note": 7, "ord": 2, "type": 2, "due": 400, "interval": 30, "lapses": 1}
 	]"#,
 	));
 	let result = Client::new(&fake).cards_info(&[3, 4]).unwrap();
@@ -302,6 +302,7 @@ fn cards_info_maps_card_fields() {
 	assert!(result[0].new);
 	assert!(!result[1].new);
 	assert_eq!((result[1].interval, result[1].lapses), (30, 1));
+	assert_eq!((result[0].due, result[1].due), (12, 400));
 	assert_eq!(
 		sent(&fake),
 		parse(r#"{"action": "cardsInfo", "version": 6, "params": {"cards": [3, 4]}}"#)
@@ -310,11 +311,14 @@ fn cards_info_maps_card_fields() {
 
 #[test]
 fn reviews_of_cards_parses_string_keys() {
-	let fake = fake_reply(&parse(r#"{"3": [{"id": 1000, "ivl": 5}], "4": []}"#));
+	let fake = fake_reply(&parse(
+		r#"{"3": [{"id": 1000, "ivl": 5, "ease": 3}, {"id": 2000, "ivl": 0, "ease": 0}], "4": []}"#,
+	));
 	let result = Client::new(&fake).reviews_of_cards(&[3, 4]).unwrap();
 	assert_eq!(result.len(), 2);
 	assert_eq!(result[&3][0].time_ms, 1000);
 	assert_eq!(result[&3][0].interval, 5);
+	assert_eq!((result[&3][0].ease, result[&3][1].ease), (3, 0));
 	assert_eq!(result[&4], Vec::new());
 	assert_eq!(
 		sent(&fake),
@@ -478,9 +482,9 @@ fn bad_tag_is_rejected_before_any_request() {
 fn cards_info_keeps_suspended_new_and_learning_values() {
 	let fake = fake_reply(&parse(
 		r#"[
-		{"cardId": 3, "note": 7, "ord": 0, "type": 0, "queue": -1, "interval": 0, "lapses": 0},
-		{"cardId": 4, "note": 7, "ord": 1, "type": 1, "queue": 1, "interval": -600, "lapses": 2},
-		{"cardId": 5, "note": 7, "ord": 2, "type": 3, "queue": 3, "interval": 0, "lapses": 1}
+		{"cardId": 3, "note": 7, "ord": 0, "type": 0, "queue": -1, "due": 1, "interval": 0, "lapses": 0},
+		{"cardId": 4, "note": 7, "ord": 1, "type": 1, "queue": 1, "due": 1, "interval": -600, "lapses": 2},
+		{"cardId": 5, "note": 7, "ord": 2, "type": 3, "queue": 3, "due": 1, "interval": 0, "lapses": 1}
 	]"#,
 	));
 	let result = Client::new(&fake).cards_info(&[3, 4, 5]).unwrap();

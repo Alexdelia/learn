@@ -7,7 +7,7 @@ use item::TextField;
 
 use crate::html::field_text;
 use crate::state::Seen;
-use crate::tag::has_tag;
+use crate::tag::{has_tag, is_item_tag};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum Decision {
@@ -33,6 +33,7 @@ pub(crate) fn decide(
 	} else if repo.iter().any(|(key, value)| differs(key, value, found))
 		|| item_tag_list
 			.iter()
+			.filter(|tag| is_item_tag(tag))
 			.any(|tag| !has_tag(&found.tag_list, tag))
 	{
 		Decision::Push

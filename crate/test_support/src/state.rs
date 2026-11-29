@@ -64,6 +64,7 @@ impl State {
 				let card_id = self.next_id();
 				let card = CardInfo {
 					card_id,
+					due: i64::try_from(card_id).unwrap_or_default(),
 					interval: 0,
 					lapses: 0,
 					new: true,

@@ -268,6 +268,7 @@ fn media_round_trip() {
 fn reviews_are_seeded_and_default_empty() {
 	let fake = FakeCollection::new();
 	let review = Review {
+		ease: 3,
 		time_ms: 5,
 		interval: 3,
 	};
@@ -283,6 +284,18 @@ fn new_position_is_recorded() {
 	assert_eq!(fake.position(3), None);
 	fake.set_new_position(3, 9).unwrap();
 	assert_eq!(fake.position(3), Some(9));
+}
+
+#[test]
+fn new_position_sets_card_due() {
+	let fake = ready();
+	let id = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	let card = fake.notes_info(&[id]).unwrap()[0].card_list[0];
+	assert_ne!(fake.cards_info(&[card]).unwrap()[0].due, 9);
+
+	fake.set_new_position(card, 9).unwrap();
+
+	assert_eq!(fake.cards_info(&[card]).unwrap()[0].due, 9);
 }
 
 #[test]

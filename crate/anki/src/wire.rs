@@ -31,6 +31,7 @@ pub(crate) struct WireNote {
 pub(crate) struct WireCard {
 	#[serde(rename = "cardId")]
 	card_id: u64,
+	due: i64,
 	interval: i64,
 	#[serde(rename = "type")]
 	kind: u8,
@@ -41,6 +42,7 @@ pub(crate) struct WireCard {
 
 #[derive(Deserialize)]
 pub(crate) struct WireReview {
+	ease: i64,
 	id: i64,
 	ivl: i64,
 }
@@ -66,6 +68,7 @@ impl From<WireCard> for CardInfo {
 	fn from(wire: WireCard) -> Self {
 		Self {
 			card_id: wire.card_id,
+			due: wire.due,
 			note_id: wire.note,
 			ord: wire.ord,
 			new: wire.kind == NEW_CARD_TYPE,
@@ -78,6 +81,7 @@ impl From<WireCard> for CardInfo {
 impl From<WireReview> for Review {
 	fn from(wire: WireReview) -> Self {
 		Self {
+			ease: wire.ease,
 			time_ms: wire.id,
 			interval: wire.ivl,
 		}
