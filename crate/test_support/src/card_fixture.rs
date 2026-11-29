@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::{fs, io};
 
-const CARD_FILE_LIST: [(&str, &str); 10] = [
+const CARD_FILE_LIST: [(&str, &str); 11] = [
 	("fact_front.html", "{{hook}}"),
 	("fact_back.html", "fact"),
 	(
@@ -14,6 +14,7 @@ const CARD_FILE_LIST: [(&str, &str); 10] = [
 	("symbol_front.html", "{{#symbol}}{{symbol}}{{/symbol}}"),
 	("symbol_back.html", "symbol"),
 	("style.css", "css"),
+	("head.css", "head"),
 	("table.css", "table"),
 ];
 

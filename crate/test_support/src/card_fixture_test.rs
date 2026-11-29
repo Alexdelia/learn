@@ -19,6 +19,7 @@ fn writes_every_card_file() {
 		[
 			"fact_back.html",
 			"fact_front.html",
+			"head.css",
 			"picture_back.html",
 			"picture_front.html",
 			"style.css",

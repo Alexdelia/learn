@@ -19,6 +19,8 @@
   --tile-text: #f8fafc;
   --use: #1d4ed8;
   --uses: #1d4ed8;
+  --views: #e7e5e4;
+  --views-text: #1c1917;
   --warning: #facc15;
   --warning-text: #1c1917;
   font-family: sans-serif;
@@ -50,6 +52,8 @@
   --tile-text: #0f172a;
   --use: #60a5fa;
   --uses: #60a5fa;
+  --views: #3f3f46;
+  --views-text: #f5f5f4;
 }
 img {
   max-width: 100%;
@@ -115,52 +119,6 @@ img {
   margin: 0 auto;
   max-width: 34em;
   text-align: left;
-}
-.head {
-  margin-bottom: 0.8em;
-  text-align: center;
-}
-.name {
-  font-size: 30px;
-  font-weight: bold;
-}
-.meta {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 14px;
-  gap: 0.4em;
-  justify-content: center;
-}
-.meta span {
-  border-radius: 999px;
-  font-weight: bold;
-  padding: 0.1em 0.7em;
-}
-.meta .symbol {
-  background: var(--tile);
-  border-radius: 4px;
-  color: var(--tile-text);
-  font-size: 20px;
-  min-width: 1.6em;
-  padding: 0.1em 0.4em;
-}
-.meta .number {
-  background: var(--number);
-  color: var(--number-text);
-}
-.number::before {
-  content: "no.\00a0";
-  font-weight: normal;
-}
-.meta .kind {
-  border: 2px solid var(--kind-chip);
-  color: var(--kind-chip);
-}
-.meta .rank {
-  border: 2px solid var(--rank);
-  color: var(--rank);
-  font-weight: normal;
 }
 .sheet section {
   border-left: 4px solid var(--accent);

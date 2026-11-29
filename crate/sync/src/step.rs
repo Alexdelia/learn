@@ -44,7 +44,7 @@ pub(crate) fn apply(
 	let field = fields(
 		&loaded.item,
 		&loaded.entry,
-		&rank_label(context.rank, &loaded.item),
+		&rank_label(context.rank, &loaded.item.id, loaded.item.kind),
 	);
 	let applied = match (note, decide(&field, note, seen, &loaded.item.tags)) {
 		(None, decision) => create(context, loaded, field, decision, report),

@@ -1,9 +1,6 @@
 mod error;
 #[cfg(test)]
 mod error_test;
-mod label;
-#[cfg(test)]
-mod label_test;
 mod load;
 #[cfg(test)]
 mod load_test;
@@ -24,7 +21,6 @@ mod refresh;
 mod refresh_test;
 
 pub use error::Error;
-pub use label::label;
 pub use load::load;
 pub use pageview::{fetch_views, pageview_url};
 pub use period::{Period, last_twelve_months};

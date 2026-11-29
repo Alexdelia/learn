@@ -46,6 +46,8 @@ mod push;
 #[cfg(test)]
 mod push_test;
 mod rank_label;
+#[cfg(test)]
+mod rank_label_test;
 mod repo_progress;
 #[cfg(test)]
 mod repo_progress_test;
@@ -62,6 +64,9 @@ mod step;
 mod tag;
 #[cfg(test)]
 mod tag_test;
+mod views_share;
+#[cfg(test)]
+mod views_share_test;
 
 pub use error::Error;
 pub use report::{Report, render_report};

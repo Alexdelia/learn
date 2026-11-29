@@ -60,6 +60,28 @@ fn total_counts_kind() {
 }
 
 #[test]
+fn top_views_per_kind() {
+	let mut ranked = file();
+	ranked.ranked.push(Ranked {
+		id: "gold".to_owned(),
+		kind: Kind::Element,
+		rank: 1,
+		views: 2_000_000,
+	});
+
+	assert_eq!(ranked.top_views(Kind::Element), 2_000_000);
+	assert_eq!(ranked.top_views(Kind::Alloy), 456_789);
+	assert_eq!(
+		RankFile {
+			ranked: Vec::new(),
+			..file()
+		}
+		.top_views(Kind::Alloy),
+		0
+	);
+}
+
+#[test]
 fn rows_with_different_periods_are_error() {
 	let text = format!(
 		"{HEADER}iron\telement\t1\t1\t2025-11-01\t2026-10-31\nbronze\talloy\t1\t1\t2025-10-01\t2026-09-30\n"

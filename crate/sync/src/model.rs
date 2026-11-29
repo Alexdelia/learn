@@ -17,7 +17,7 @@ pub(crate) const CARD_LIST: [&str; 9] = [
 	"table",
 	"symbol",
 ];
-const CSS_LIST: [&str; 2] = ["style.css", "table.css"];
+const CSS_LIST: [&str; 3] = ["style.css", "head.css", "table.css"];
 const PICTURE_SOURCE: &str = "picture";
 
 pub(crate) fn ensure_model(collection: &dyn Collection, model: &Model) -> Result<(), Error> {

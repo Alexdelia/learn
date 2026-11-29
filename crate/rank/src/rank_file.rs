@@ -29,6 +29,16 @@ impl RankFile {
 	}
 
 	#[must_use]
+	pub fn top_views(&self, kind: Kind) -> u64 {
+		self.ranked
+			.iter()
+			.filter(|ranked| ranked.kind == kind)
+			.map(|ranked| ranked.views)
+			.max()
+			.unwrap_or_default()
+	}
+
+	#[must_use]
 	pub fn total(&self, kind: Kind) -> u16 {
 		let count = self
 			.ranked

@@ -152,7 +152,10 @@ fn first_run_creates_every_note() {
 	);
 	let gold = note_of(&collection, "gold");
 	assert_eq!(gold.field["name"], "Gold");
-	assert_eq!(gold.field["rank"], "1st most known / 1st least known of 1");
+	assert_eq!(
+		gold.field["rank"],
+		"<span class=\"least\">1</span><span class=\"of\">1</span><span class=\"views\">100%</span>"
+	);
 	assert_eq!(
 		gold.field["picture_1"],
 		"<img src=\"learn-chemistry-gold-1.jpg\">"
@@ -1280,7 +1283,7 @@ fn changed_css_updates_model() {
 	assert_eq!(collection.update_model_count(), 1);
 	assert_eq!(
 		collection.css_of("learn-chemistry").unwrap(),
-		"new css\ntable"
+		"new css\nhead\ntable"
 	);
 }
 

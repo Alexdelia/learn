@@ -28,6 +28,7 @@ fn temp_store() -> (tempfile::TempDir, Store) {
 		}
 	}
 	fs::write(card.join("style.css"), "css").unwrap();
+	fs::write(card.join("head.css"), "head").unwrap();
 	fs::write(card.join("table.css"), "table").unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 	(directory, store)
@@ -60,7 +61,7 @@ fn updates_existing_model() {
 
 	ensure_model(&collection, &load_model(&store).unwrap()).unwrap();
 
-	assert_eq!(collection.css_of(MODEL_NAME).unwrap(), "css\ntable");
+	assert_eq!(collection.css_of(MODEL_NAME).unwrap(), "css\nhead\ntable");
 	assert_eq!(
 		collection.template_of(MODEL_NAME, "fact").unwrap(),
 		(
@@ -315,7 +316,7 @@ fn picture_templates_from_one_file() {
 fn css_joins_files() {
 	let (_directory, store) = temp_store();
 
-	assert_eq!(load_model(&store).unwrap().css, "css\ntable");
+	assert_eq!(load_model(&store).unwrap().css, "css\nhead\ntable");
 }
 
 #[test]
@@ -420,4 +421,9 @@ fn real_templates_hold_no_marker() {
 		assert!(!template.front.contains('@'), "{} front", template.name);
 		assert!(!template.back.contains('@'), "{} back", template.name);
 	}
+}
+
+#[test]
+fn views_icon_is_inline_svg() {
+	assert!(committed_model().css.contains("data:image/svg+xml"));
 }
