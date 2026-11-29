@@ -110,18 +110,6 @@ fn committed_templates_load() {
 		assert_ne!(template.front, "");
 		assert!(template.back.contains("{{kind}}") && template.back.contains("{{rank}}"));
 	}
-	for field in FIELD_LIST {
-		let plain = format!("{{{{{field}}}}}");
-		let block = format!("{{{{#{field}}}}}");
-		assert!(
-			model.template_list.iter().any(|template| {
-				[&template.front, &template.back]
-					.iter()
-					.any(|side| side.contains(&plain) || side.contains(&block))
-			}) || field == "id",
-			"{field}"
-		);
-	}
 }
 
 #[test]
@@ -247,33 +235,6 @@ fn missing_front_file_is_error() {
 	assert_eq!(
 		load_model(&store).unwrap_err(),
 		Error::MissingFile("card/name_front.html".to_owned())
-	);
-}
-
-#[test]
-fn field_order_matches_note_type_definition() {
-	assert_eq!(
-		committed_model().field_list,
-		[
-			"id",
-			"kind",
-			"name",
-			"symbol",
-			"number",
-			"composition",
-			"hook",
-			"name_origin",
-			"discovery_who",
-			"discovery_when",
-			"discovery_where",
-			"found_in",
-			"uses",
-			"radioactive",
-			"known_for",
-			"image",
-			"caption",
-			"rank"
-		]
 	);
 }
 

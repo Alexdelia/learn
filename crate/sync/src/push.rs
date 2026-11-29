@@ -1,28 +1,28 @@
-use std::ffi::OsStr;
-use std::path::Path;
-
 use anki::Collection;
-use item::{Item, Store};
+use item::{Item, Picture, Store};
 
 use crate::error::Error;
-use crate::note::media_name;
-
-pub(crate) fn media_file(item: &Item) -> String {
-	let extension = Path::new(&item.image.file)
-		.extension()
-		.and_then(OsStr::to_str)
-		.unwrap_or_default();
-	media_name(&item.id, extension)
-}
+use crate::note::picture_media_name;
 
 pub(crate) fn push_media(
 	collection: &dyn Collection,
 	store: &Store,
 	item: &Item,
 ) -> Result<(), Error> {
-	let path = format!("{}/{}", item.id, item.image.file);
+	item.picture_list
+		.iter()
+		.try_for_each(|picture| push_picture(collection, store, &item.id, picture))
+}
+
+fn push_picture(
+	collection: &dyn Collection,
+	store: &Store,
+	id: &str,
+	picture: &Picture,
+) -> Result<(), Error> {
+	let path = format!("{id}/{}", picture.file);
 	let bytes = store.read(&path)?.ok_or(Error::MissingFile(path))?;
-	let name = media_file(item);
+	let name = picture_media_name(id, picture);
 	if collection.retrieve_media_file(&name)?.as_deref() == Some(bytes.as_slice()) {
 		return Ok(());
 	}

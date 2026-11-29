@@ -1,8 +1,6 @@
-use crate::item::{Discovery, Item};
-
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum TextField {
-	Caption,
+	Caption(u8),
 	Composition,
 	DiscoveryWhen,
 	DiscoveryWhere,
@@ -15,8 +13,15 @@ pub enum TextField {
 	Uses,
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum Location {
+	Caption(u8),
+	Nested(&'static str, &'static str),
+	Top(&'static str),
+}
+
 impl TextField {
-	pub const ALL: [Self; 11] = [
+	pub const ALL: [Self; 16] = [
 		Self::Name,
 		Self::Hook,
 		Self::Composition,
@@ -27,67 +32,41 @@ impl TextField {
 		Self::FoundIn,
 		Self::Uses,
 		Self::KnownFor,
-		Self::Caption,
+		Self::Caption(1),
+		Self::Caption(2),
+		Self::Caption(3),
+		Self::Caption(4),
+		Self::Caption(5),
+		Self::Caption(6),
 	];
 
-	pub(crate) const fn location(self) -> (Option<&'static str>, &'static str) {
+	pub(crate) const fn location(self) -> Location {
 		match self {
-			Self::Caption => (Some("image"), "caption"),
-			Self::Composition => (None, "composition"),
-			Self::DiscoveryWhen => (Some("discovery"), "when"),
-			Self::DiscoveryWhere => (Some("discovery"), "where"),
-			Self::DiscoveryWho => (Some("discovery"), "who"),
-			Self::FoundIn => (None, "found_in"),
-			Self::Hook => (None, "hook"),
-			Self::KnownFor => (None, "known_for"),
-			Self::Name => (None, "name"),
-			Self::NameOrigin => (None, "name_origin"),
-			Self::Uses => (None, "uses"),
+			Self::Caption(slot) => Location::Caption(slot),
+			Self::Composition => Location::Top("composition"),
+			Self::DiscoveryWhen => Location::Nested("discovery", "when"),
+			Self::DiscoveryWhere => Location::Nested("discovery", "where"),
+			Self::DiscoveryWho => Location::Nested("discovery", "who"),
+			Self::FoundIn => Location::Top("found_in"),
+			Self::Hook => Location::Top("hook"),
+			Self::KnownFor => Location::Top("known_for"),
+			Self::Name => Location::Top("name"),
+			Self::NameOrigin => Location::Top("name_origin"),
+			Self::Uses => Location::Top("uses"),
 		}
 	}
 
 	#[must_use]
-	pub const fn note_name(self) -> &'static str {
-		match self {
-			Self::Caption => "caption",
-			Self::Composition => "composition",
-			Self::DiscoveryWhen => "discovery_when",
-			Self::DiscoveryWhere => "discovery_where",
-			Self::DiscoveryWho => "discovery_who",
-			Self::FoundIn => "found_in",
-			Self::Hook => "hook",
-			Self::KnownFor => "known_for",
-			Self::Name => "name",
-			Self::NameOrigin => "name_origin",
-			Self::Uses => "uses",
+	pub fn note_name(self) -> String {
+		match self.location() {
+			Location::Caption(slot) => format!("caption_{slot}"),
+			Location::Nested(table, key) => format!("{table}_{key}"),
+			Location::Top(key) => key.to_owned(),
 		}
 	}
 
 	#[must_use]
 	pub const fn required(self) -> bool {
-		matches!(self, Self::Name | Self::Hook | Self::Caption)
-	}
-}
-
-impl Item {
-	fn discovery_text(&self, part: impl FnOnce(&Discovery) -> Option<&String>) -> Option<&str> {
-		self.discovery.as_ref().and_then(part).map(String::as_str)
-	}
-
-	#[must_use]
-	pub fn text(&self, field: TextField) -> Option<&str> {
-		match field {
-			TextField::Caption => Some(&self.image.caption),
-			TextField::Composition => self.composition.as_deref(),
-			TextField::DiscoveryWhen => self.discovery_text(|discovery| discovery.when.as_ref()),
-			TextField::DiscoveryWhere => self.discovery_text(|discovery| discovery.place.as_ref()),
-			TextField::DiscoveryWho => self.discovery_text(|discovery| discovery.who.as_ref()),
-			TextField::FoundIn => self.found_in.as_deref(),
-			TextField::Hook => Some(&self.hook),
-			TextField::KnownFor => self.known_for.as_deref(),
-			TextField::Name => Some(&self.name),
-			TextField::NameOrigin => self.name_origin.as_deref(),
-			TextField::Uses => self.uses.as_deref(),
-		}
+		matches!(self, Self::Name | Self::Hook | Self::Caption(_))
 	}
 }

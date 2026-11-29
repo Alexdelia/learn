@@ -6,7 +6,7 @@ use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
 use anki::{Collection as _, Error as AnkiError, NewNote, NoteInfo, Review};
-use item::Store;
+use item::{SLOT_LIST, Store};
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
@@ -34,7 +34,7 @@ struct Repo {
 
 fn item_text(id: &str, name: &str, symbol: &str, number: u16) -> String {
 	format!(
-		"hook = \"hook of {id}\"\nid = \"{id}\"\nkind = \"element\"\nname = \"{name}\"\nnumber = {number}\nsources = [\"https://example.org\"]\nsymbol = \"{symbol}\"\ntags = [\"metal\"]\n\n[image]\nauthor = \"A\"\ncaption = \"Cap\"\nfile = \"image.jpg\"\nlicense = \"CC0\"\nsource = \"https://example.org/i\"\n"
+		"hook = \"hook of {symbol}\"\nid = \"{id}\"\nkind = \"element\"\nname = \"{name}\"\nnumber = {number}\nsources = [\"https://example.org\"]\nsymbol = \"{symbol}\"\ntags = [\"metal\"]\n\n[[picture]]\nauthor = \"A\"\ncaption = \"Cap\"\nfile = \"picture-1.jpg\"\nkind = \"nature\"\nlicense = \"CC0\"\nslot = 1\nsource = \"https://example.org/i\"\n"
 	)
 }
 
@@ -57,7 +57,7 @@ fn repo() -> Repo {
 			item_text(id, name, symbol, number),
 		)
 		.unwrap();
-		fs::write(root.join(id).join("image.jpg"), id).unwrap();
+		fs::write(root.join(id).join("picture-1.jpg"), id).unwrap();
 	}
 	let store = Store::new(root.clone());
 	Repo {
@@ -160,14 +160,14 @@ fn first_run_creates_every_note() {
 	assert_eq!(gold.field["name"], "Gold");
 	assert_eq!(gold.field["rank"], "1st most known / 1st least known of 1");
 	assert_eq!(
-		gold.field["image"],
-		"<img src=\"learn-chemistry-gold.jpg\">"
+		gold.field["picture_1"],
+		"<img src=\"learn-chemistry-gold-1.jpg\">"
 	);
 	assert_eq!(gold.tag_list, ["metal"]);
 	assert_eq!(note_of(&collection, "iron").field["rank"], "");
 	assert_eq!(
 		collection
-			.retrieve_media_file("learn-chemistry-iron.jpg")
+			.retrieve_media_file("learn-chemistry-iron-1.jpg")
 			.unwrap(),
 		Some(b"iron".to_vec())
 	);
@@ -212,7 +212,7 @@ fn repo_edit_is_pushed() {
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
 	let edited = item_text("iron", "Iron", "Fe", 26)
-		.replace("hook of iron", "Hard")
+		.replace("hook of Fe", "Hard")
 		.replace("[\"metal\"]", "[\"metal\", \"hard\"]");
 	fs::write(repo.root.join("iron/item.toml"), edited).unwrap();
 
@@ -262,7 +262,7 @@ fn note_without_record_is_pulled() {
 	edit_note(&collection, "gold", "hook", "From phone");
 	fs::write(
 		repo.root.join("iron/item.toml"),
-		item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "Lost edit"),
+		item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "Lost edit"),
 	)
 	.unwrap();
 
@@ -276,7 +276,7 @@ fn note_without_record_is_pulled() {
 		}
 	);
 	assert!(read(&repo, "gold/item.toml").contains("hook = \"From phone\""));
-	assert!(read(&repo, "iron/item.toml").contains("hook = \"hook of iron\""));
+	assert!(read(&repo, "iron/item.toml").contains("hook = \"hook of Fe\""));
 }
 
 #[test]
@@ -330,6 +330,29 @@ fn unknown_note_is_reported_and_left_alone() {
 }
 
 #[test]
+fn inline_picture_array_stops_before_anki() {
+	let repo = repo();
+	fs::write(
+		repo.root.join("gold/item.toml"),
+		item_text("gold", "Gold", "Au", 79).replace(
+			"\n[[picture]]\nauthor = \"A\"\ncaption = \"Cap\"\nfile = \"picture-1.jpg\"\nkind = \"nature\"\nlicense = \"CC0\"\nslot = 1\nsource = \"https://example.org/i\"\n",
+			"picture = [{ author = \"A\", caption = \"Cap\", file = \"picture-1.jpg\", kind = \"nature\", license = \"CC0\", slot = 1, source = \"https://example.org/i\" }]\n",
+		),
+	)
+	.unwrap();
+	let collection = FakeCollection::new();
+
+	assert_eq!(
+		run_on(&repo, &collection),
+		Err(Error::Item {
+			id: "gold".to_owned(),
+			message: "picture must be written as [[picture]] tables".to_owned(),
+		})
+	);
+	assert_eq!(collection.sync_count(), 0);
+}
+
+#[test]
 fn invalid_item_stops_before_anki() {
 	let repo = repo();
 	fs::write(
@@ -357,7 +380,7 @@ fn unparsable_item_error_names_its_id() {
 	let repo = repo();
 	fs::write(
 		repo.root.join("gold/item.toml"),
-		item_text("gold", "Gold", "Au", 79).replace("hook = \"hook of gold\"\n", ""),
+		item_text("gold", "Gold", "Au", 79).replace("hook = \"hook of Au\"\n", ""),
 	)
 	.unwrap();
 
@@ -499,15 +522,28 @@ fn unreadable_item_is_store_error() {
 }
 
 #[test]
-fn unreadable_image_is_store_error() {
+fn picture_path_holding_a_directory_is_missing() {
 	let repo = repo();
-	fs::remove_file(repo.root.join("gold/image.jpg")).unwrap();
-	fs::create_dir_all(repo.root.join("gold/image.jpg")).unwrap();
+	fs::remove_file(repo.root.join("gold/picture-1.jpg")).unwrap();
+	fs::create_dir_all(repo.root.join("gold/picture-1.jpg")).unwrap();
 
-	assert!(matches!(
+	assert_eq!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Item {
+			id: "gold".to_owned(),
+			message: "picture 1 file is missing".to_owned(),
+		})
+	);
+}
+
+#[test]
+fn unlistable_item_dir_is_store_error() {
+	let repo = repo();
+
+	assert!(with_mode(&repo.root.join("gold"), 0o311, || matches!(
 		run_on(&repo, &FakeCollection::new()),
 		Err(Error::Store(_))
-	));
+	)));
 }
 
 #[test]
@@ -560,10 +596,10 @@ fn push_failures_are_reported() {
 		let collection = FakeCollection::new();
 		let _first = run_on(&repo, &collection).unwrap();
 		let edited = item_text("iron", "Iron", "Fe", 26)
-			.replace("hook of iron", "Hard")
+			.replace("hook of Fe", "Hard")
 			.replace("[\"metal\"]", "[\"metal\", \"hard\"]");
 		fs::write(repo.root.join("iron/item.toml"), edited).unwrap();
-		fs::write(repo.root.join("iron/image.jpg"), "other").unwrap();
+		fs::write(repo.root.join("iron/picture-1.jpg"), "other").unwrap();
 		collection.fail_call(action, 0);
 
 		assert!(fails(&repo, &collection), "{action}");
@@ -571,11 +607,11 @@ fn push_failures_are_reported() {
 }
 
 #[test]
-fn unchanged_note_with_new_image_fails_on_media_store() {
+fn unchanged_note_with_new_picture_fails_on_media_store() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
-	fs::write(repo.root.join("iron/image.jpg"), "other").unwrap();
+	fs::write(repo.root.join("iron/picture-1.jpg"), "other").unwrap();
 	collection.fail_call("store_media_file", 0);
 
 	assert!(fails(&repo, &collection));
@@ -1131,7 +1167,7 @@ fn phone_emptied_hook_is_restored_not_pulled() {
 			..Report::default()
 		}
 	);
-	assert_eq!(note_of(&collection, "gold").field["hook"], "hook of gold");
+	assert_eq!(note_of(&collection, "gold").field["hook"], "hook of Au");
 	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
 }
 
@@ -1153,11 +1189,11 @@ fn failure_after_push_keeps_recorded_mod() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
-	let first_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "First");
+	let first_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "First");
 	fs::write(repo.root.join("iron/item.toml"), first_edit).unwrap();
 	collection.fail_call("cards_info", 0);
 	assert!(fails(&repo, &collection));
-	let second_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "Second");
+	let second_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "Second");
 	fs::write(repo.root.join("iron/item.toml"), &second_edit).unwrap();
 	collection.fail_call("none", 0);
 
@@ -1180,7 +1216,7 @@ fn both_changed_writes_anki_then_pushes_kept_repo_text() {
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
 	let state_before = read(&repo, "sync.tsv");
-	let repo_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "Repo text");
+	let repo_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "Repo text");
 	fs::write(repo.root.join("iron/item.toml"), &repo_edit).unwrap();
 	edit_note(&collection, "iron", "hook", "Phone text");
 
@@ -1281,7 +1317,7 @@ fn unreachable_after_push_keeps_recorded_mod() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
-	let first_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "First");
+	let first_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "First");
 	fs::write(repo.root.join("iron/item.toml"), first_edit).unwrap();
 	collection.unreachable_after("notes_info", 1);
 
@@ -1290,7 +1326,7 @@ fn unreachable_after_push_keeps_recorded_mod() {
 		Err(Error::Anki(AnkiError::Unreachable))
 	);
 	collection.set_reachable();
-	let second_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "Second");
+	let second_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "Second");
 	fs::write(repo.root.join("iron/item.toml"), &second_edit).unwrap();
 
 	let report = run_on(&repo, &collection).unwrap();
@@ -1314,7 +1350,7 @@ fn failure_inside_apply_keeps_rows_of_unreached_items() {
 	let iron_row = state_row(&repo, "iron");
 	for (id, name, symbol, number) in [("gold", "Gold", "Au", 79), ("iron", "Iron", "Fe", 26)] {
 		let edited =
-			item_text(id, name, symbol, number).replace(&format!("hook of {id}"), "Edited");
+			item_text(id, name, symbol, number).replace(&format!("hook of {symbol}"), "Edited");
 		fs::write(repo.root.join(id).join("item.toml"), edited).unwrap();
 	}
 	collection.fail_call("update_note_fields", 1);
@@ -1328,4 +1364,67 @@ fn failure_inside_apply_keeps_rows_of_unreached_items() {
 		format!("gold\t{}\tfalse", gold.modified)
 	);
 	assert_eq!(state_row(&repo, "iron"), iron_row);
+}
+
+#[test]
+fn emptied_picture_is_reported() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let with_second = format!(
+		"{}\n[[picture]]\nauthor = \"A\"\ncaption = \"Bar\"\nfile = \"picture-2.jpg\"\nkind = \"use\"\nlicense = \"CC0\"\nslot = 2\nsource = \"https://example.org/j\"\n",
+		item_text("iron", "Iron", "Fe", 26)
+	);
+	fs::write(repo.root.join("iron/item.toml"), with_second).unwrap();
+	fs::write(repo.root.join("iron/picture-2.jpg"), "bar").unwrap();
+	let _first = run_on(&repo, &collection).unwrap();
+	assert_eq!(
+		note_of(&collection, "iron").field["picture_2"],
+		"<img src=\"learn-chemistry-iron-2.jpg\">"
+	);
+	fs::write(
+		repo.root.join("iron/item.toml"),
+		item_text("iron", "Iron", "Fe", 26),
+	)
+	.unwrap();
+	fs::remove_file(repo.root.join("iron/picture-2.jpg")).unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pushed: id_list(&["iron"]),
+			emptied: vec![("iron".to_owned(), 2)],
+			..Report::default()
+		}
+	);
+	let iron = note_of(&collection, "iron");
+	assert_eq!(iron.field["picture_2"], "");
+	assert_eq!(iron.field["caption_2"], "");
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+}
+
+#[test]
+fn item_without_picture_syncs() {
+	let repo = repo();
+	let bare = item_text("iron", "Iron", "Fe", 26);
+	let (head, _picture) = bare.split_once("\n[[picture]]").unwrap();
+	fs::write(repo.root.join("iron/item.toml"), head).unwrap();
+	fs::remove_file(repo.root.join("iron/picture-1.jpg")).unwrap();
+	let collection = FakeCollection::new();
+	collection
+		.store_media_file("learn-chemistry-gold-1.jpg", b"gold")
+		.unwrap();
+	collection.fail_call("store_media_file", 0);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report.created, id_list(&["gold", "iron"]));
+	let iron = note_of(&collection, "iron");
+	for slot in SLOT_LIST {
+		for name in ["picture", "picture_kind", "caption"] {
+			let key = format!("{name}_{slot}");
+			assert_eq!(iron.field[&key], "", "{key}");
+		}
+	}
 }

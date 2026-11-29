@@ -8,9 +8,14 @@ pub(crate) fn pull(item_text: &str, note: &NoteInfo) -> Result<String, Error> {
 	let item = parse_item(item_text)?;
 	TextField::ALL
 		.iter()
+		.filter(|field| has_slot(&item, **field))
 		.try_fold(item_text.to_owned(), |text, field| {
 			pull_field(text, &item, *field, note)
 		})
+}
+
+fn has_slot(item: &Item, field: TextField) -> bool {
+	!matches!(field, TextField::Caption(slot) if item.picture(slot).is_none())
 }
 
 fn pull_field(
@@ -19,7 +24,7 @@ fn pull_field(
 	field: TextField,
 	note: &NoteInfo,
 ) -> Result<String, Error> {
-	let Some(html) = note.field.get(field.note_name()) else {
+	let Some(html) = note.field.get(&field.note_name()) else {
 		return Ok(text);
 	};
 	let value = field_text(html);

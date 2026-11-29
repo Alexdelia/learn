@@ -12,6 +12,7 @@ fn renders_each_group() {
 		pushed: id_list(&["argon"]),
 		recreated: id_list(&["tin"]),
 		unknown: id_list(&["mystery"]),
+		emptied: Vec::new(),
 	};
 
 	assert_eq!(
@@ -23,4 +24,20 @@ fn renders_each_group() {
 #[test]
 fn empty_report_says_nothing_to_do() {
 	assert_eq!(render_report(&Report::default()), "nothing to do\n");
+}
+
+#[test]
+fn emptied_picture_line() {
+	let report = Report {
+		unknown: id_list(&["mystery"]),
+		emptied: vec![("iron".to_owned(), 2), ("gold".to_owned(), 6)],
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"unknown mystery\n\
+		iron picture 2 removed: in Anki desktop run Tools > Empty Cards before giving slot 2 a new subject\n\
+		gold picture 6 removed: in Anki desktop run Tools > Empty Cards before giving slot 6 a new subject\n"
+	);
 }

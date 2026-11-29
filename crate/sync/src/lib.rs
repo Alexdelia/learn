@@ -1,6 +1,7 @@
 mod decision;
 #[cfg(test)]
 mod decision_test;
+mod emptied_slot;
 mod error;
 #[cfg(test)]
 mod error_test;

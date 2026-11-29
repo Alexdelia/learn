@@ -1,5 +1,6 @@
 use crate::item::parse_item;
 use crate::kind::Kind;
+use crate::picture_kind::PictureKind;
 use crate::text_field::TextField;
 
 const FULL: &str = r#"id = "tungsten"
@@ -17,8 +18,10 @@ radioactive = false
 known_for = "melting point"
 tags = ["metal", "swedish"]
 
-[image]
-file = "image.jpg"
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
 caption = "A rod"
 source = "https://commons.example.org/rod"
 author = "Someone"
@@ -36,9 +39,11 @@ name = "Iron"
 hook = "Rusts."
 sources = ["https://example.org/iron"]
 
-[image]
-file = "image.jpg"
-caption = "Iron"
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Ore"
 source = "https://commons.example.org/iron"
 author = "Someone"
 license = "CC0"
@@ -52,11 +57,13 @@ fn parses_full_item() {
 	assert_eq!(item.kind, Kind::Element);
 	assert_eq!(item.name, "Tungsten");
 	assert_eq!(item.hook, "Highest melting point of any metal.");
-	assert_eq!(item.image.file, "image.jpg");
-	assert_eq!(item.image.caption, "A rod");
-	assert_eq!(item.image.source, "https://commons.example.org/rod");
-	assert_eq!(item.image.author, "Someone");
-	assert_eq!(item.image.license, "CC BY 4.0");
+	let picture = item.picture(1).unwrap();
+	assert_eq!(picture.kind, PictureKind::Pure);
+	assert_eq!(picture.file, "picture-1.jpg");
+	assert_eq!(picture.caption, "A rod");
+	assert_eq!(picture.source, "https://commons.example.org/rod");
+	assert_eq!(picture.author, "Someone");
+	assert_eq!(picture.license, "CC BY 4.0");
 	assert_eq!(item.sources.len(), 2);
 	assert_eq!(item.symbol.as_deref(), Some("W"));
 	assert_eq!(item.number, Some(74));
@@ -110,7 +117,7 @@ fn text_reads_each_field() {
 		(TextField::FoundIn, "wolframite"),
 		(TextField::Uses, "filaments"),
 		(TextField::KnownFor, "melting point"),
-		(TextField::Caption, "A rod"),
+		(TextField::Caption(1), "A rod"),
 	];
 	for (field, value) in expected {
 		assert_eq!(item.text(field), Some(value), "{field:?}");

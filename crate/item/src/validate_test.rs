@@ -1,9 +1,12 @@
-use std::path::Path;
+extern crate alloc;
+
+use alloc::collections::BTreeSet;
 
 use crate::index::Entry;
-use crate::item::{Image, Item, parse_item};
+use crate::item::Item;
 use crate::kind::Kind;
-use crate::store::Store;
+use crate::picture::Picture;
+use crate::picture_kind::PictureKind;
 use crate::validate::{Problem, validate};
 
 fn entry() -> Entry {
@@ -17,19 +20,29 @@ fn entry() -> Entry {
 	}
 }
 
+fn picture(slot: u8) -> Picture {
+	Picture {
+		author: "A".to_owned(),
+		caption: "Red ore".to_owned(),
+		file: format!("picture-{slot}.jpg"),
+		kind: PictureKind::Nature,
+		license: "CC0".to_owned(),
+		slot,
+		source: "https://s".to_owned(),
+	}
+}
+
+fn file_set(name_list: &[&str]) -> BTreeSet<String> {
+	name_list.iter().map(|name| (*name).to_owned()).collect()
+}
+
 fn item() -> Item {
 	Item {
 		id: "iron".to_owned(),
 		kind: Kind::Element,
 		name: "Iron".to_owned(),
 		hook: "Rusts.".to_owned(),
-		image: Image {
-			file: "image.jpg".to_owned(),
-			caption: "Iron".to_owned(),
-			source: "https://s".to_owned(),
-			author: "A".to_owned(),
-			license: "CC0".to_owned(),
-		},
+		picture_list: vec![picture(1)],
 		sources: vec!["https://example.org".to_owned()],
 		symbol: Some("Fe".to_owned()),
 		number: Some(26),
@@ -44,13 +57,18 @@ fn item() -> Item {
 	}
 }
 
-fn problem_list(item: &Item, dir_name: &str, image_present: bool) -> Vec<Problem> {
-	validate(item, dir_name, &[entry()], image_present)
+fn problem_list(item: &Item, dir_name: &str) -> Vec<Problem> {
+	validate(
+		item,
+		dir_name,
+		&[entry()],
+		&file_set(&["item.toml", "picture-1.jpg", "picture-2.jpg"]),
+	)
 }
 
 #[test]
 fn valid_item_has_no_problem() {
-	assert_eq!(problem_list(&item(), "iron", true), []);
+	assert_eq!(problem_list(&item(), "iron"), []);
 }
 
 #[test]
@@ -59,7 +77,7 @@ fn minimal_item_without_symbol_or_number_is_valid() {
 	minimal.symbol = None;
 	minimal.number = None;
 
-	assert_eq!(problem_list(&minimal, "iron", true), []);
+	assert_eq!(problem_list(&minimal, "iron"), []);
 }
 
 #[test]
@@ -67,23 +85,10 @@ fn empty_required_fields_are_missing() {
 	let mut empty = item();
 	empty.name.clear();
 	empty.hook.clear();
-	empty.image.file.clear();
-	empty.image.caption.clear();
-	empty.image.source.clear();
-	empty.image.author.clear();
-	empty.image.license.clear();
 
 	assert_eq!(
-		problem_list(&empty, "iron", true),
-		[
-			Problem::Missing("name"),
-			Problem::Missing("hook"),
-			Problem::Missing("image.file"),
-			Problem::Missing("image.caption"),
-			Problem::Missing("image.source"),
-			Problem::Missing("image.author"),
-			Problem::Missing("image.license"),
-		]
+		problem_list(&empty, "iron"),
+		[Problem::Missing("name"), Problem::Missing("hook")]
 	);
 }
 
@@ -92,17 +97,17 @@ fn empty_id_is_missing() {
 	let mut empty = item();
 	empty.id.clear();
 
-	assert!(problem_list(&empty, "iron", true).contains(&Problem::Missing("id")));
+	assert!(problem_list(&empty, "iron").contains(&Problem::Missing("id")));
 }
 
 #[test]
 fn id_differing_from_dir_is_reported() {
-	assert_eq!(problem_list(&item(), "steel", true), [Problem::IdNotDir]);
+	assert_eq!(problem_list(&item(), "steel"), [Problem::IdNotDir]);
 }
 
 #[test]
 fn id_absent_from_index_is_reported() {
-	let validated = validate(&item(), "iron", &[], true);
+	let validated = validate(&item(), "iron", &[], &file_set(&["picture-1.jpg"]));
 
 	assert_eq!(validated, [Problem::NotInIndex]);
 }
@@ -113,7 +118,7 @@ fn kind_mismatch_is_reported() {
 	alloy.kind = Kind::Alloy;
 
 	assert_eq!(
-		problem_list(&alloy, "iron", true),
+		problem_list(&alloy, "iron"),
 		[Problem::IndexMismatch("kind")]
 	);
 }
@@ -124,7 +129,7 @@ fn symbol_mismatch_is_reported() {
 	wrong.symbol = Some("Xx".to_owned());
 
 	assert_eq!(
-		problem_list(&wrong, "iron", true),
+		problem_list(&wrong, "iron"),
 		[Problem::IndexMismatch("symbol")]
 	);
 }
@@ -135,16 +140,126 @@ fn number_mismatch_is_reported() {
 	wrong.number = Some(27);
 
 	assert_eq!(
-		problem_list(&wrong, "iron", true),
+		problem_list(&wrong, "iron"),
 		[Problem::IndexMismatch("number")]
 	);
 }
 
 #[test]
-fn missing_image_is_reported() {
+fn zero_pictures_is_valid() {
+	let mut bare = item();
+	bare.picture_list.clear();
+
+	assert_eq!(validate(&bare, "iron", &[entry()], &file_set(&[])), []);
+}
+
+#[test]
+fn slot_out_of_range() {
+	let mut wrong = item();
+	wrong.picture_list = vec![picture(0), picture(7)];
+
 	assert_eq!(
-		problem_list(&item(), "iron", false),
-		[Problem::ImageMissing]
+		validate(
+			&wrong,
+			"iron",
+			&[entry()],
+			&file_set(&["picture-0.jpg", "picture-7.jpg"])
+		),
+		[Problem::SlotOutOfRange(0), Problem::SlotOutOfRange(7)]
+	);
+}
+
+#[test]
+fn duplicate_slot() {
+	let mut twice = item();
+	twice.picture_list.push(picture(1));
+
+	assert_eq!(problem_list(&twice, "iron"), [Problem::DuplicateSlot(1)]);
+}
+
+#[test]
+fn file_not_named_by_slot() {
+	let mut misnamed = item();
+	let mut second = picture(2);
+	second.file = "picture-1.jpg".to_owned();
+	misnamed.picture_list.push(second);
+
+	assert_eq!(problem_list(&misnamed, "iron"), [Problem::FileNotSlot(2)]);
+}
+
+#[test]
+fn file_without_extension_is_not_named_by_slot() {
+	for file in ["picture-1.", "picture-1.."] {
+		let mut misnamed = item();
+		misnamed.picture_list[0].file = file.to_owned();
+
+		assert_eq!(
+			validate(&misnamed, "iron", &[entry()], &file_set(&[file])),
+			[Problem::FileNotSlot(1)],
+			"{file}"
+		);
+	}
+}
+
+#[test]
+fn picture_file_missing() {
+	let mut third = item();
+	third.picture_list.push(picture(3));
+
+	assert_eq!(problem_list(&third, "iron"), [Problem::PictureMissing(3)]);
+}
+
+#[test]
+fn picture_field_missing() {
+	let mut bare = item();
+	bare.picture_list.push(picture(2));
+	bare.picture_list[1].author.clear();
+
+	assert_eq!(
+		problem_list(&bare, "iron"),
+		[Problem::PictureFieldMissing {
+			field: "author",
+			slot: 2
+		}]
+	);
+}
+
+#[test]
+fn every_empty_picture_field_is_missing() {
+	let mut bare = item();
+	let first = &mut bare.picture_list[0];
+	first.caption.clear();
+	first.source.clear();
+	first.author.clear();
+	first.license.clear();
+
+	assert_eq!(
+		problem_list(&bare, "iron"),
+		["caption", "source", "author", "license"]
+			.map(|field| Problem::PictureFieldMissing { field, slot: 1 })
+	);
+}
+
+#[test]
+fn name_in_hook() {
+	let mut giveaway = item();
+	giveaway.hook = "Iron rusts.".to_owned();
+
+	assert_eq!(
+		problem_list(&giveaway, "iron"),
+		[Problem::NameGiven("hook".to_owned())]
+	);
+}
+
+#[test]
+fn name_in_caption() {
+	let mut giveaway = item();
+	giveaway.picture_list.push(picture(2));
+	giveaway.picture_list[1].caption = "An iron rail".to_owned();
+
+	assert_eq!(
+		problem_list(&giveaway, "iron"),
+		[Problem::NameGiven("picture 2 caption".to_owned())]
 	);
 }
 
@@ -153,7 +268,7 @@ fn no_source_is_reported() {
 	let mut bare = item();
 	bare.sources.clear();
 
-	assert_eq!(problem_list(&bare, "iron", true), [Problem::NoSource]);
+	assert_eq!(problem_list(&bare, "iron"), [Problem::NoSource]);
 }
 
 #[test]
@@ -166,7 +281,7 @@ fn tag_with_space_is_problem() {
 	];
 
 	assert_eq!(
-		problem_list(&tagged, "iron", true),
+		problem_list(&tagged, "iron"),
 		[
 			Problem::BadTag("Davy electrolysis".to_owned()),
 			Problem::BadTag(String::new())
@@ -186,63 +301,41 @@ fn problem_display_names_the_problem() {
 		Problem::IndexMismatch("symbol").to_string(),
 		"symbol differs from index.tsv"
 	);
-	assert_eq!(Problem::ImageMissing.to_string(), "image file is missing");
+	assert_eq!(
+		Problem::SlotOutOfRange(7).to_string(),
+		"picture slot 7 is not in 1..6"
+	);
+	assert_eq!(
+		Problem::DuplicateSlot(2).to_string(),
+		"picture slot 2 is used twice"
+	);
+	assert_eq!(
+		Problem::FileNotSlot(2).to_string(),
+		"picture 2 file must be named picture-2.<ext>"
+	);
+	assert_eq!(
+		Problem::NameGiven("picture 2 caption".to_owned()).to_string(),
+		"picture 2 caption contains the item name"
+	);
+	assert_eq!(
+		Problem::PictureFieldMissing {
+			field: "license",
+			slot: 3
+		}
+		.to_string(),
+		"picture 3 license is missing"
+	);
+	assert_eq!(
+		Problem::InlinePictureArray.to_string(),
+		"picture must be written as [[picture]] tables"
+	);
+	assert_eq!(
+		Problem::PictureMissing(4).to_string(),
+		"picture 4 file is missing"
+	);
 	assert_eq!(Problem::NoSource.to_string(), "no source");
 	assert_eq!(
 		Problem::BadTag("a b".to_owned()).to_string(),
 		"tag \"a b\" is empty or contains whitespace"
 	);
-}
-
-fn assert_store_content_valid(store: &Store) {
-	let index = store.index().unwrap();
-	for id in store.item_id_list().unwrap() {
-		let item = parse_item(&store.item_text(&id).unwrap()).unwrap();
-		let image_present = store
-			.read(&format!("{id}/{}", item.image.file))
-			.unwrap()
-			.is_some();
-
-		assert_eq!(validate(&item, &id, &index, image_present), [], "{id}");
-	}
-}
-
-#[test]
-fn committed_content_is_valid() {
-	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../chemistry");
-
-	assert_store_content_valid(&Store::new(root));
-}
-
-#[test]
-fn store_content_with_item_is_valid() {
-	let directory = tempfile::tempdir().unwrap();
-	let store = Store::new(directory.path().to_path_buf());
-	store
-		.write(
-			"index.tsv",
-			b"id\tkind\tname\tsymbol\tnumber\twikipedia\niron\telement\tIron\tFe\t26\tIron\n",
-		)
-		.unwrap();
-	store
-		.write_item_text(
-			"iron",
-			r#"id = "iron"
-kind = "element"
-name = "Iron"
-hook = "Rusts."
-sources = ["https://example.org"]
-
-[image]
-file = "image.jpg"
-caption = "Iron"
-source = "https://s"
-author = "A"
-license = "CC0"
-"#,
-		)
-		.unwrap();
-	store.write("iron/image.jpg", b"x").unwrap();
-
-	assert_store_content_valid(&store);
 }

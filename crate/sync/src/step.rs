@@ -7,13 +7,14 @@ use item::Store;
 use rank::RankFile;
 
 use crate::decision::{Decision, decide};
+use crate::emptied_slot::emptied_slot_list;
 use crate::error::Error;
 use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
 use crate::model::MODEL_NAME;
 use crate::note::fields;
 use crate::pull::pull;
-use crate::push::{media_file, push_media};
+use crate::push::push_media;
 use crate::rank_label::rank_label;
 use crate::report::Report;
 use crate::state::Seen;
@@ -45,7 +46,6 @@ pub(crate) fn apply(
 		&loaded.item,
 		&loaded.entry,
 		&rank_label(context.rank, &loaded.item),
-		&media_file(&loaded.item),
 	);
 	let applied = match (note, decide(&field, note, seen, &loaded.item.tags)) {
 		(None, decision) => create(context, loaded, field, decision, report),
@@ -101,6 +101,11 @@ fn push(
 	add_missing_tags(context, loaded, found)?;
 	push_media(context.collection, context.store, &loaded.item)?;
 	report.pushed.push(loaded.item.id.clone());
+	report.emptied.extend(
+		emptied_slot_list(found, field)
+			.into_iter()
+			.map(|slot| (loaded.item.id.clone(), slot)),
+	);
 	Ok(Applied::Reread(found.note_id))
 }
 

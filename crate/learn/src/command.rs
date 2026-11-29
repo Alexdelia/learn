@@ -2,7 +2,7 @@ use std::ffi::OsString;
 use std::io::Write;
 
 use clap::{Parser, Subcommand};
-use item::{Kind, Store};
+use item::{Kind, PictureKind, Store};
 
 use crate::error::Error;
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
@@ -19,8 +19,14 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-	#[command(about = "Fetch a Commons image and its attribution into an item")]
-	Image { id: String, file: String },
+	#[command(about = "Fetch a Commons image and its attribution into a picture slot of an item")]
+	Image {
+		id: String,
+		#[arg(value_parser = clap::value_parser!(u8).range(1..=6))]
+		slot: u8,
+		kind: PictureKind,
+		file: String,
+	},
 	#[command(about = "Refresh the fame rank from Wikipedia pageviews")]
 	Rank,
 	#[command(about = SYNC_ABOUT, long_about = SYNC_LONG_ABOUT)]
@@ -33,7 +39,12 @@ where
 {
 	match Cli::try_parse_from(argument_list) {
 		Ok(cli) => match cli.command {
-			Command::Image { id, file } => image_command(&id, &file, world, out),
+			Command::Image {
+				id,
+				slot,
+				kind,
+				file,
+			} => image_command(&id, slot, kind, &file, world, out),
 			Command::Rank => rank_command(world, out),
 			Command::Sync => sync_command(world, out),
 		},
@@ -58,18 +69,16 @@ fn rank_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
 
 fn image_command(
 	id: &str,
-	file: &str,
+	slot: u8,
+	kind: PictureKind,
+	title: &str,
 	world: &World<'_>,
 	out: &mut dyn Write,
 ) -> Result<(), Error> {
 	let store = Store::new(world.root.join(CHEMISTRY_DIR));
-	let fetched = picture::fetch(world.transport, file)?;
-	picture::save(&store, id, &fetched)?;
-	writeln!(
-		out,
-		"saved {id}/image.{} by {}",
-		fetched.extension, fetched.author
-	)?;
+	let fetched = picture::fetch(world.transport, title)?;
+	let file = picture::save(&store, id, slot, kind, &fetched)?;
+	writeln!(out, "saved {id}/{file} by {}", fetched.author)?;
 	Ok(())
 }
 

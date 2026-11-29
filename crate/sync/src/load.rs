@@ -1,4 +1,8 @@
-use item::{Entry, Item, Store, parse_item, validate};
+extern crate alloc;
+
+use alloc::collections::BTreeSet;
+
+use item::{Entry, Item, Store, parse_item, picture_form_problem, validate};
 
 use crate::error::Error;
 use crate::repo_progress::{RepoProgress, load_progress};
@@ -23,8 +27,9 @@ pub(crate) fn load_all(store: &Store) -> Result<Vec<Loaded>, Error> {
 fn load_one(store: &Store, index: &[Entry], id: &str) -> Result<Loaded, Error> {
 	let text = store.item_text(id)?;
 	let item = parse_item(&text).map_err(|error| item_error(id, error.to_string()))?;
-	let image_present = store.read(&format!("{id}/{}", item.image.file))?.is_some();
-	let problem_list = validate(&item, id, index, image_present);
+	let file_set: BTreeSet<String> = store.list(id)?.into_iter().collect();
+	let mut problem_list = validate(&item, id, index, &file_set);
+	problem_list.extend(picture_form_problem(&text));
 	match (
 		problem_list.is_empty(),
 		index.iter().find(|entry| entry.id == item.id),

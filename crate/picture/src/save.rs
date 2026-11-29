@@ -1,28 +1,41 @@
-use item::{Attribution, Store, write_attribution};
+use item::{Picture, PictureKind, Store, write_picture};
 
 use crate::commons::Fetched;
 use crate::error::Error;
 
-const IMAGE_PREFIX: &str = "image.";
-
-pub fn save(store: &Store, id: &str, fetched: &Fetched) -> Result<(), Error> {
+pub fn save(
+	store: &Store,
+	id: &str,
+	slot: u8,
+	kind: PictureKind,
+	fetched: &Fetched,
+) -> Result<String, Error> {
 	let text = store.item_text(id)?;
-	let file = format!("{IMAGE_PREFIX}{}", fetched.extension);
-	let attribution = Attribution {
+	let file = format!("{}{}", slot_prefix(slot), fetched.extension);
+	let picture = Picture {
 		author: fetched.author.clone(),
+		caption: String::new(),
 		file: file.clone(),
+		kind,
 		license: fetched.license.clone(),
+		slot,
 		source: fetched.source.clone(),
 	};
-	let written = write_attribution(&text, &attribution)?;
+	let written = write_picture(&text, &picture)?;
 	store.write(&format!("{id}/{file}"), &fetched.bytes)?;
 	store.write_item_text(id, &written)?;
-	remove_other_image(store, id, &file)
+	remove_other_file(store, id, slot, &file)?;
+	Ok(file)
 }
 
-fn remove_other_image(store: &Store, id: &str, keep: &str) -> Result<(), Error> {
+fn slot_prefix(slot: u8) -> String {
+	format!("picture-{slot}.")
+}
+
+fn remove_other_file(store: &Store, id: &str, slot: u8, keep: &str) -> Result<(), Error> {
+	let prefix = slot_prefix(slot);
 	for name in store.list(id)? {
-		if name.starts_with(IMAGE_PREFIX) && name != keep {
+		if name.starts_with(&prefix) && name != keep {
 			store.remove(&format!("{id}/{name}"))?;
 		}
 	}

@@ -12,12 +12,13 @@ use process::Output;
 use test_support::{FakeClock, FakeCollection, FakeRunner, FakeTransport};
 
 use crate::command::run;
+use crate::error::Error;
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
 const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry";
 
-const THUMB: &str = "https://upload.wikimedia.org/thumb/Bromine_vial.jpg/500px-Bromine_vial.jpg";
+const THUMB: &str = "https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg";
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	iron\telement\tIron\tFe\t26\tIron\n\
@@ -169,9 +170,9 @@ fn closed_writer_flushes() {
 fn fake_with_image() -> FakeTransport {
 	let fake = FakeTransport::new();
 	fake.respond(
-		&picture::info_url("File:Bromine_vial.jpg"),
+		&picture::info_url("File:X.jpg"),
 		Ok(format!(
-			r#"{{"query":{{"pages":[{{"imageinfo":[{{"thumburl":"{THUMB}","descriptionurl":"https://d","extmetadata":{{"Artist":{{"value":"Jane"}},"LicenseShortName":{{"value":"CC0"}}}}}}]}}]}}}}"#
+			r#"{{"query":{{"pages":[{{"imageinfo":[{{"thumburl":"{THUMB}","descriptionurl":"https://d","extmetadata":{{"Artist":{{"value":"A"}},"LicenseShortName":{{"value":"CC0"}}}}}}]}}]}}}}"#
 		)
 		.into_bytes()),
 	);
@@ -191,11 +192,11 @@ fn add_iron(directory: &tempfile::TempDir) -> PathBuf {
 }
 
 fn image_arguments() -> Vec<OsString> {
-	argument_list(&["learn", "image", "iron", "File:Bromine_vial.jpg"])
+	argument_list(&["learn", "image", "iron", "2", "use", "File:X.jpg"])
 }
 
 #[test]
-fn image_command_saves() {
+fn image_takes_slot_and_kind() {
 	let directory = repo();
 	let item_dir = add_iron(&directory);
 	let fake = fake_with_image();
@@ -209,11 +210,43 @@ fn image_command_saves() {
 
 	assert_eq!(
 		String::from_utf8(out).unwrap(),
-		"saved iron/image.jpg by Jane\n"
+		"saved iron/picture-2.jpg by A\n"
 	);
-	assert_eq!(fs::read(item_dir.join("image.jpg")).unwrap(), vec![7]);
+	assert_eq!(fs::read(item_dir.join("picture-2.jpg")).unwrap(), vec![7]);
 	let text = fs::read_to_string(item_dir.join("item.toml")).unwrap();
-	assert!(text.contains("author = \"Jane\""));
+	assert!(text.contains("[[picture]]\nslot = 2\nkind = \"use\"\nfile = \"picture-2.jpg\""));
+	assert!(text.contains("author = \"A\""));
+}
+
+fn image_usage_error(argument: &[&str]) -> String {
+	let directory = repo();
+	let _item_dir = add_iron(&directory);
+	let fake = fake_with_image();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner);
+
+	let error = run(argument_list(argument), &world, &mut Vec::new()).unwrap_err();
+
+	assert!(matches!(error, Error::Command(_)), "{error}");
+	error.to_string()
+}
+
+#[test]
+fn image_slot_out_of_range_is_usage_error() {
+	for slot in ["0", "7"] {
+		let message = image_usage_error(&["learn", "image", "iron", slot, "use", "File:X.jpg"]);
+
+		assert!(message.contains("1..=6"), "{message}");
+	}
+}
+
+#[test]
+fn image_unknown_kind_is_usage_error() {
+	let message = image_usage_error(&["learn", "image", "iron", "2", "ore", "File:X.jpg"]);
+
+	assert!(message.contains("unknown picture kind ore"), "{message}");
 }
 
 #[test]
@@ -290,10 +323,10 @@ fn sync_repo() -> tempfile::TempDir {
 	fs::create_dir_all(chemistry.join("iron")).unwrap();
 	fs::write(
 		chemistry.join("iron/item.toml"),
-		"hook = \"h\"\nid = \"iron\"\nkind = \"element\"\nname = \"Iron\"\nnumber = 26\nsources = [\"https://example.org\"]\nsymbol = \"Fe\"\ntags = [\"metal\"]\n\n[image]\nauthor = \"A\"\ncaption = \"Cap\"\nfile = \"image.jpg\"\nlicense = \"CC0\"\nsource = \"https://example.org/i\"\n",
+		"hook = \"h\"\nid = \"iron\"\nkind = \"element\"\nname = \"Iron\"\nnumber = 26\nsources = [\"https://example.org\"]\nsymbol = \"Fe\"\ntags = [\"metal\"]\n\n[[picture]]\nauthor = \"A\"\ncaption = \"Cap\"\nfile = \"picture-1.jpg\"\nkind = \"nature\"\nlicense = \"CC0\"\nslot = 1\nsource = \"https://example.org/i\"\n",
 	)
 	.unwrap();
-	fs::write(chemistry.join("iron/image.jpg"), "iron").unwrap();
+	fs::write(chemistry.join("iron/picture-1.jpg"), "iron").unwrap();
 	directory
 }
 

@@ -12,12 +12,33 @@ number = 80
 radioactive = true
 symbol = "Hg"
 
-[image]
+[[picture]]
 caption = "Quicksilver"
-file = "image.jpg"
+file = "picture-1.jpg"
+kind = "pure"
+slot = 1
 
 [discovery]
 who = "Ancients"
+"#;
+
+const TWO_PICTURE: &str = r#"
+hook = "Rusts"
+id = "iron"
+kind = "element"
+name = "Iron"
+
+[[picture]]
+caption = "Rail"
+file = "picture-2.jpg"
+kind = "use"
+slot = 2
+
+[[picture]]
+caption = "Ore"
+file = "picture-5.png"
+kind = "nature"
+slot = 5
 "#;
 
 const BARE: &str = r#"
@@ -25,9 +46,6 @@ hook = "Strong"
 id = "steel"
 kind = "alloy"
 name = "Steel"
-
-[image]
-file = "image.jpg"
 "#;
 
 fn entry(kind: Kind, symbol: Option<&str>, number: Option<u16>) -> Entry {
@@ -43,14 +61,14 @@ fn entry(kind: Kind, symbol: Option<&str>, number: Option<u16>) -> Entry {
 
 fn field_of(text: &str, name: &str) -> String {
 	let item = parse_item(text).unwrap();
-	let map = fields(&item, &entry(item.kind, None, None), "rank", "m.jpg");
+	let map = fields(&item, &entry(item.kind, None, None), "rank");
 	map[name].clone()
 }
 
 #[test]
 fn fields_hold_every_note_field() {
 	let item: Item = parse_item(FULL).unwrap();
-	let map = fields(&item, &entry(Kind::Element, None, None), "r", "m.jpg");
+	let map = fields(&item, &entry(Kind::Element, None, None), "r");
 	let mut expected: Vec<&str> = FIELD_LIST.to_vec();
 	expected.sort_unstable();
 
@@ -63,7 +81,7 @@ fn fields_hold_every_note_field() {
 	assert_eq!(field_of(FULL, "radioactive"), "radioactive");
 	assert_eq!(field_of(FULL, "name_origin"), "Planet<br>Mercury");
 	assert_eq!(field_of(FULL, "discovery_who"), "Ancients");
-	assert_eq!(field_of(FULL, "caption"), "Quicksilver");
+	assert_eq!(field_of(FULL, "caption_1"), "Quicksilver");
 }
 
 #[test]
@@ -80,7 +98,9 @@ fn absent_optional_is_empty() {
 		"uses",
 		"radioactive",
 		"known_for",
-		"caption",
+		"picture_1",
+		"picture_kind_1",
+		"caption_1",
 	] {
 		assert_eq!(field_of(BARE, name), "", "{name}");
 	}
@@ -94,8 +114,64 @@ fn radioactive_false_is_empty() {
 }
 
 #[test]
-fn image_field_is_img_tag() {
-	assert_eq!(field_of(BARE, "image"), "<img src=\"m.jpg\">");
+fn picture_fields_per_slot() {
+	assert_eq!(
+		field_of(TWO_PICTURE, "picture_2"),
+		"<img src=\"learn-chemistry-iron-2.jpg\">"
+	);
+	assert_eq!(field_of(TWO_PICTURE, "picture_kind_2"), "use");
+	assert_eq!(field_of(TWO_PICTURE, "caption_2"), "Rail");
+	assert_eq!(
+		field_of(TWO_PICTURE, "picture_5"),
+		"<img src=\"learn-chemistry-iron-5.png\">"
+	);
+	assert_eq!(field_of(TWO_PICTURE, "picture_kind_5"), "nature");
+	for name in ["picture_1", "picture_kind_1", "caption_1", "picture_6"] {
+		assert_eq!(field_of(TWO_PICTURE, name), "", "{name}");
+	}
+}
+
+#[test]
+fn field_list_order() {
+	assert_eq!(
+		FIELD_LIST,
+		[
+			"id",
+			"kind",
+			"name",
+			"symbol",
+			"number",
+			"composition",
+			"hook",
+			"name_origin",
+			"discovery_who",
+			"discovery_when",
+			"discovery_where",
+			"found_in",
+			"uses",
+			"radioactive",
+			"known_for",
+			"rank",
+			"picture_1",
+			"picture_kind_1",
+			"caption_1",
+			"picture_2",
+			"picture_kind_2",
+			"caption_2",
+			"picture_3",
+			"picture_kind_3",
+			"caption_3",
+			"picture_4",
+			"picture_kind_4",
+			"caption_4",
+			"picture_5",
+			"picture_kind_5",
+			"caption_5",
+			"picture_6",
+			"picture_kind_6",
+			"caption_6",
+		]
+	);
 }
 
 #[test]
@@ -106,21 +182,21 @@ fn rank_field_is_label() {
 #[test]
 fn symbol_and_number_fall_back_to_index_entry() {
 	let item = parse_item(BARE).unwrap();
-	let map = fields(&item, &entry(Kind::Element, Some("Fe"), Some(26)), "r", "m");
+	let map = fields(&item, &entry(Kind::Element, Some("Fe"), Some(26)), "r");
 
 	assert_eq!(&map["symbol"], "Fe");
 	assert_eq!(&map["number"], "26");
 }
 
 #[test]
-fn media_name_embeds_id_and_extension() {
-	assert_eq!(media_name("iron", "jpg"), "learn-chemistry-iron.jpg");
+fn media_name_embeds_id_slot_and_extension() {
+	assert_eq!(media_name("iron", 3, "jpg"), "learn-chemistry-iron-3.jpg");
 }
 
 #[test]
 fn item_symbol_and_number_win_over_index_entry() {
 	let item = parse_item(FULL).unwrap();
-	let map = fields(&item, &entry(Kind::Element, Some("Fe"), Some(26)), "r", "m");
+	let map = fields(&item, &entry(Kind::Element, Some("Fe"), Some(26)), "r");
 
 	assert_eq!(&map["symbol"], "Hg");
 	assert_eq!(&map["number"], "80");

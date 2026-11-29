@@ -7,7 +7,7 @@ use anki::NoteInfo;
 use crate::error::Error;
 use crate::pull::pull;
 
-const ITEM: &str = "hook = \"Strong\"\nid = \"iron\"\nkind = \"element\"\nname = \"Iron\"\nuses = \"tools\"\n\n[image]\ncaption = \"Rust\"\nfile = \"image.jpg\"\n";
+const ITEM: &str = "hook = \"Strong\"\nid = \"iron\"\nkind = \"element\"\nname = \"Iron\"\nuses = \"tools\"\n\n[[picture]]\ncaption = \"Rust\"\nfile = \"picture-2.jpg\"\nkind = \"nature\"\nslot = 2\n";
 
 fn note(pair_list: &[(&str, &str)]) -> NoteInfo {
 	NoteInfo {
@@ -30,7 +30,7 @@ fn writes_changed_text_only() {
 		&note(&[
 			("name", "Iron"),
 			("hook", "<div>Hard</div>"),
-			("caption", "Rust"),
+			("caption_2", "Rust"),
 		]),
 	)
 	.unwrap();
@@ -87,9 +87,35 @@ fn invalid_item_text_fails() {
 fn empty_required_field_keeps_repo_value() {
 	let pulled = pull(
 		ITEM,
-		&note(&[("name", ""), ("hook", "<br>"), ("caption", "")]),
+		&note(&[("name", ""), ("hook", "<br>"), ("caption_2", "")]),
 	)
 	.unwrap();
 
 	assert_eq!(pulled, ITEM);
+}
+
+#[test]
+fn pulls_caption_of_slot() {
+	let pulled = pull(ITEM, &note(&[("caption_2", "Red <b>rust</b>")])).unwrap();
+
+	assert_eq!(pulled, ITEM.replace("\"Rust\"", "\"Red rust\""));
+}
+
+#[test]
+fn emptied_caption_keeps_repo_value() {
+	let pulled = pull(ITEM, &note(&[("caption_2", "<div></div>")])).unwrap();
+
+	assert_eq!(pulled, ITEM);
+}
+
+#[test]
+fn caption_of_removed_slot_is_not_pulled() {
+	let pulled = pull(
+		ITEM,
+		&note(&[("caption_1", "Old subject"), ("caption_6", "Other")]),
+	)
+	.unwrap();
+
+	assert_eq!(pulled, ITEM);
+	assert!(!pulled.contains("slot = 1"));
 }

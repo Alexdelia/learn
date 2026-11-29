@@ -1,36 +1,26 @@
-use toml_edit::{DocumentMut, Item, TableLike, Value, table};
+use toml_edit::{DocumentMut, TableLike, Value, table};
 
 use crate::error::Error;
-use crate::text_field::TextField;
-
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct Attribution {
-	pub author: String,
-	pub file: String,
-	pub license: String,
-	pub source: String,
-}
+use crate::picture::Picture;
+use crate::picture_table::{caption_table, write_picture_table};
+use crate::set_value::set_value;
+use crate::text_field::{Location, TextField};
 
 pub fn write_text(text: &str, field: TextField, value: &str) -> Result<String, Error> {
 	let mut document = parse_document(text)?;
-	let (table_name, key) = field.location();
-	match table_name {
-		None => set_or_remove(document.as_table_mut(), key, value),
-		Some(name) => write_nested(&mut document, name, key, value)?,
+	match field.location() {
+		Location::Caption(slot) => {
+			set_or_remove(caption_table(&mut document, slot)?, "caption", value);
+		}
+		Location::Nested(name, key) => write_nested(&mut document, name, key, value)?,
+		Location::Top(key) => set_or_remove(document.as_table_mut(), key, value),
 	}
 	Ok(document.to_string())
 }
 
-pub fn write_attribution(text: &str, attribution: &Attribution) -> Result<String, Error> {
+pub fn write_picture(text: &str, picture: &Picture) -> Result<String, Error> {
 	let mut document = parse_document(text)?;
-	let image = table_like(&mut document, "image")?;
-	set_value(image, "file", &attribution.file);
-	if !image.contains_key("caption") {
-		set_value(image, "caption", "");
-	}
-	set_value(image, "source", &attribution.source);
-	set_value(image, "author", &attribution.author);
-	set_value(image, "license", &attribution.license);
+	write_picture_table(&mut document, picture)?;
 	Ok(document.to_string())
 }
 
@@ -70,14 +60,6 @@ fn set_or_remove(target: &mut dyn TableLike, key: &str, value: &str) {
 	if value.is_empty() {
 		let _removed = target.remove(key);
 	} else {
-		set_value(target, key, value);
+		set_value(target, key, Value::from(value));
 	}
-}
-
-fn set_value(target: &mut dyn TableLike, key: &str, value: &str) {
-	let mut new_value = Value::from(value);
-	if let Some(old_value) = target.get(key).and_then(Item::as_value) {
-		*new_value.decor_mut() = old_value.decor().clone();
-	}
-	let _replaced = target.insert(key, Item::Value(new_value));
 }
