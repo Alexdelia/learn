@@ -3,7 +3,9 @@ kind = "element"
 name = "Iron"
 symbol = "Fe"
 number = 26
-hook = "By mass the most common element on Earth, mostly in its core, and the metal of steel: about 90% of all metal refined today is iron."
+hook = """
+most common element on Earth by mass (mostly in its core)
+92.74% (~2.6b ton) of global metal/ore output by weight (across 35 tracked metals in 2026)"""
 sources = [
 	"https://en.wikipedia.org/wiki/Iron",
 	"https://periodic-table.rsc.org/element/26/iron",
