@@ -3,22 +3,31 @@ kind = "element"
 name = "Ytterbium"
 symbol = "Yb"
 number = 70
-hook = "One of four elements named after a single Swedish village, Ytterby, with yttrium, terbium and erbium."
-name_origin = "Ytterby, a village on Resarö island, Sweden"
+hook = "Element 70, the last of four elements named after the same Swedish village, found in 1878."
+name_origin = "Ytterby, a village on Resarö island, Sweden, like yttrium, terbium and erbium"
+uses = "Dopant in laser crystals (Yb:YAG) and in stainless steel; atomic clocks"
+known_for = "Atomic clocks (NIST, 2013) so stable they would stay within a second over the age of the universe"
+tags = ["story-ytterby", "origin-place"]
 sources = [
 	"https://en.wikipedia.org/wiki/Ytterbium",
 	"https://en.wikipedia.org/wiki/Ytterby",
 	"https://periodic-table.rsc.org/element/70/ytterbium",
 ]
 
-[discovery]
-who = "Jean Charles Galissard de Marignac"
-when = "1878"
-where = "Geneva, Switzerland"
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Soft silvery rare-earth metal, element 70"
+source = "https://commons.wikimedia.org/wiki/File:Ytterbium-3.jpg"
+author = "Jurii"
+license = "CC BY 3.0"
 
-[image]
-caption = "Old mine on Resarö island, Sweden"
-file = "image.jpg"
-source = "https://commons.wikimedia.org/wiki/File:Ytterby_gruva_2769.jpg"
-author = "Svens Welt"
-license = "CC BY-SA 3.0"
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "NIST atomic clock: atoms of element 70, laser-cooled and trapped in a lattice of light"
+source = "https://commons.wikimedia.org/wiki/File:Ytterbium_Lattice_Double_Clock_with_Photons_at_NIST.jpg"
+author = "Credit: N. Phillips/NIST"
+license = "Public domain"

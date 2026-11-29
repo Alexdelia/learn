@@ -3,17 +3,31 @@ kind = "element"
 name = "Gold"
 symbol = "Au"
 number = 79
-hook = "Symbol Au from Latin aurum. So unreactive it is often found as the metal itself, as nuggets in rock and stream beds, and does not corrode."
+hook = "Element 79, so unreactive it is found as the bare metal, in nuggets and grains in rock and stream beds."
+name_origin = "Proto-Germanic gulþą, from a root meaning to shine or to be yellow; symbol Au from Latin aurum"
 uses = "Jewellery, investment bullion, corrosion-free electrical connectors"
-known_for = "All gold above ground, about 201,000 tonnes, would fit in a cube 21.7 m on a side"
+known_for = "All gold above ground, about 201,000 tonnes in 2020, would fit in a cube 21.7 m on a side"
+tags = ["story-ancient", "latin-symbol"]
 sources = [
 	"https://en.wikipedia.org/wiki/Gold",
+	"https://en.wikipedia.org/wiki/Mask_of_Tutankhamun",
 	"https://periodic-table.rsc.org/element/79/gold",
 ]
 
-[image]
-caption = "Nugget from Australia"
-file = "image.jpg"
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Nugget from Australia, almost 2 kg"
 source = "https://commons.wikimedia.org/wiki/File:Gold_nugget_(Australia)_4_(16848647509).jpg"
 author = "James St. John"
 license = "CC BY 2.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Funeral mask of Tutankhamun: over 10 kg of the metal, buried for over 3,000 years"
+source = "https://commons.wikimedia.org/wiki/File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg"
+author = "Roland Unger"
+license = "Public domain"

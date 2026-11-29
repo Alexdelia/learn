@@ -3,9 +3,10 @@ kind = "element"
 name = "Oganesson"
 symbol = "Og"
 number = 118
-hook = "Element 118, the heaviest known, named after Yuri Oganessian, who led the team that first made it."
+hook = "Element 118, the heaviest known, named after the physicist who led the team that first made it."
 name_origin = "Yuri Oganessian, Russian nuclear physicist"
 radioactive = true
+tags = ["story-transfermium", "origin-person"]
 sources = [
 	"https://en.wikipedia.org/wiki/Oganesson",
 	"https://periodic-table.rsc.org/element/118/oganesson",
@@ -16,9 +17,11 @@ who = "Russian and American team led by Yuri Oganessian (JINR and Lawrence Liver
 when = "2002, announced 2006"
 where = "Dubna, Russia"
 
-[image]
-caption = "Russian nuclear physicist, pioneer of superheavy elements"
-file = "image.jpg"
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Nuclear physicist whose team and techniques led to elements 107 to 118"
 source = "https://commons.wikimedia.org/wiki/File:Yuri_Oganessian_(cropped).jpg"
 author = "VPRO"
 license = "CC BY-SA 3.0 nl"

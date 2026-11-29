@@ -7,19 +7,17 @@ hook = "One of only two elements liquid at room temperature (the other is mercur
 name_origin = "Greek bromos, stench, for its sharp, pungent smell"
 found_in = "Salt lakes and brine wells, such as the Dead Sea"
 uses = "Flame retardants, its largest use"
+tags = ["origin-property"]
 sources = [
 	"https://en.wikipedia.org/wiki/Bromine",
 	"https://periodic-table.rsc.org/element/35/bromine",
 ]
 
-[discovery]
-who = "Carl Jacob Löwig and Antoine Jérôme Balard, independently"
-when = "1825 (Löwig) and 1826 (Balard)"
-where = "Heidelberg, Germany and Montpellier, France"
-
-[image]
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
 caption = "Red-brown liquid sealed in a glass ampoule"
-file = "image.jpg"
 source = "https://commons.wikimedia.org/wiki/File:Bromine-ampoule.jpg"
 author = "Jurii"
 license = "CC BY 3.0"

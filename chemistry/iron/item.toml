@@ -3,19 +3,42 @@ kind = "element"
 name = "Iron"
 symbol = "Fe"
 number = 26
-hook = """
-most common element on Earth by mass (mostly in its core)
-about 95% of all metal produced each year by weight, as iron and steel (~1.9 billion tonnes of steel in 2024)"""
+hook = "By mass the most common element on Earth, forming much of its core, and over 90% of all metal produced."
+name_origin = "Symbol Fe from Latin ferrum"
+uses = "Steel, about 1.9 billion tonnes of it made in 2024"
+tags = ["story-ancient", "latin-symbol"]
 sources = [
 	"https://en.wikipedia.org/wiki/Iron",
+	"https://en.wikipedia.org/wiki/Banded_iron_formation",
+	"https://en.wikipedia.org/wiki/Eiffel_Tower",
+	"https://en.wikipedia.org/wiki/Ironsand",
 	"https://periodic-table.rsc.org/element/26/iron",
-	"https://www.usgs.gov/centers/national-minerals-information-center/iron-and-steel-statistics-and-information",
 	"https://worldsteel.org/media/press-releases/2025/december-2024-crude-steel-production-and-2024-global-totals/",
 ]
 
-[image]
-caption = "Rusty chain links"
-file = "image.jpg"
-source = "https://commons.wikimedia.org/wiki/File:RustyChainEdit1.jpg"
-author = "Marlith"
-license = "CC BY-SA 3.0"
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Red-banded rock 2.5 billion years old, Hamersley Range, Australia: most ore of this metal comes from such rock"
+source = "https://commons.wikimedia.org/wiki/File:Banded_Iron_Formation_of_Hamersley_Range_DSCN2938.jpg"
+author = "USGS"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Paris tower of 1889: 7,300 tonnes of the wrought metal"
+source = "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+author = "Benh LIEU SONG"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Black sand from a New Zealand surf beach bristling on a magnet: grains of this metal's magnetic oxide"
+source = "https://commons.wikimedia.org/wiki/File:Magnetic_sand_on_the_beach.jpg"
+author = "Tatiana Gerus from Brisbane, Australia"
+license = "CC BY 2.0"

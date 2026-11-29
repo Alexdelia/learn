@@ -8,19 +8,18 @@ name_origin = "Thor, Norse god of thunder, as uranium is named after the planet 
 found_in = "Monazite sands; over three times as abundant as uranium in Earth's crust"
 uses = "Once the glowing gas mantles of lamps; proposed as a nuclear fuel to replace uranium"
 radioactive = true
+tags = ["story-planet-myth"]
 sources = [
 	"https://en.wikipedia.org/wiki/Thorium",
+	"https://en.wikipedia.org/wiki/Gas_mantle",
 	"https://periodic-table.rsc.org/element/90/thorium",
 ]
 
-[discovery]
-who = "Jöns Jacob Berzelius"
-when = "1828, published 1829"
-where = "Stockholm, from a mineral found in Norway"
-
-[image]
-caption = "Old gas mantle in its box"
-file = "image.jpg"
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Old gas lamp mantle in its box: its glowing oxide is radioactive"
 source = "https://commons.wikimedia.org/wiki/File:Old_thorium_dioxide_gas_mantle_-_round_shape.JPG"
 author = "Łukasz Karolewski"
 license = "CC BY-SA 4.0"

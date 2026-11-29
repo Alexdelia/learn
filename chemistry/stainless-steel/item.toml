@@ -1,18 +1,21 @@
 id = "stainless-steel"
 kind = "alloy"
 name = "Stainless steel"
-composition = "Iron with at least 10.5% chromium, often with nickel; the most common grade, type 304, has 18% chromium"
-hook = "Steel with at least 10.5% chromium, which forms a thin film that stops rust and heals itself in air."
+composition = "Iron with at least 10.5% chromium, often with nickel; the most common grade, type 304 (18/8), has 18% chromium"
+hook = "Iron with at least 10.5% chromium, which forms an invisible surface film that heals itself in air."
 uses = "Cutlery, cookware, surgical instruments, buildings"
 sources = [
 	"https://en.wikipedia.org/wiki/Stainless_steel",
+	"https://en.wikipedia.org/wiki/Gateway_Arch",
 	"https://periodic-table.rsc.org/element/26/iron",
 	"https://periodic-table.rsc.org/element/24/chromium",
 ]
 
-[image]
-caption = "Set of cutlery"
-file = "image.jpg"
-source = "https://commons.wikimedia.org/wiki/File:Cubiertos_LYPSA_cutlery.jpg"
-author = "Buen Gastronomico"
-license = "Public domain"
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Arch in St. Louis, 192 m tall: the world's tallest monument of this alloy"
+source = "https://commons.wikimedia.org/wiki/File:Gateway_Arch,_St._Louis.jpg"
+author = "Lewis Hulbert"
+license = "CC BY-SA 4.0"

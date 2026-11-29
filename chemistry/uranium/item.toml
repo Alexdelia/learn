@@ -3,24 +3,53 @@ kind = "element"
 name = "Uranium"
 symbol = "U"
 number = 92
-hook = "The nuclear fuel: its uranium-235 is the only fissile isotope found in nature in more than trace amounts. Radioactivity itself was discovered with it, by Henri Becquerel in 1896."
-name_origin = "The planet Uranus, discovered eight years before"
+hook = "Element 92, fuel of nuclear power: the only element with a fissile isotope found in nature in more than trace amounts. Radioactivity itself was discovered with it, by Henri Becquerel in 1896."
+name_origin = "The planet Uranus, discovered eight years before the element (1789)"
 found_in = "Uraninite, also called pitchblende"
 uses = "Nuclear power, nuclear weapons (Little Boy, Hiroshima); depleted uranium in armour-piercing shells"
 radioactive = true
+tags = ["story-planet-myth"]
 sources = [
 	"https://en.wikipedia.org/wiki/Uranium",
+	"https://en.wikipedia.org/wiki/Autunite",
+	"https://en.wikipedia.org/wiki/Uraninite",
+	"https://en.wikipedia.org/wiki/Uranium_glass",
+	"https://en.wikipedia.org/wiki/Yellowcake",
 	"https://periodic-table.rsc.org/element/92/uranium",
 ]
 
-[discovery]
-who = "Martin Heinrich Klaproth"
-when = "1789"
-where = "Berlin"
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Pitch-black ore from Příbram, Czechia, mined for the main nuclear fuel"
+source = "https://commons.wikimedia.org/wiki/File:Uraninite_w11.JPG"
+author = "Weirdmeister"
+license = "CC BY-SA 4.0"
 
-[image]
-caption = "Yellow powder in a sealed test tube, held in a gloved hand"
-file = "image.jpg"
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "1930s Belgian glass dish glowing green under UV light"
+source = "https://commons.wikimedia.org/wiki/File:Uranium_glass_in_UV.JPG"
+author = "Jędrzej Pełka"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Yellow-green mineral formed when the black ore oxidises, in daylight (A) and glowing under UV (B)"
+source = "https://commons.wikimedia.org/wiki/File:Autunite_UV(AB)_France.jpg"
+author = "Didier Descouens"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Yellow ore concentrate in a sealed test tube, a step toward nuclear fuel"
 source = "https://commons.wikimedia.org/wiki/File:Yellowcake_in_a_test_tube.jpg"
 author = "Weirdmeister"
 license = "CC BY-SA 4.0"
