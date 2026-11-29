@@ -1,0 +1,21 @@
+id = "oxygen"
+kind = "element"
+name = "Oxygen"
+symbol = "O"
+number = 8
+hook = "About 21% of the air, released by plants and algae, and almost half of Earth's crust by mass, bound in rock."
+name_origin = "Greek oxys, acid, and -genes, producer: Lavoisier (1777) wrongly believed every acid contains it"
+uses = "Steelmaking (55% of commercial supply), welding and cutting, rocket propellant, oxygen therapy and life support"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Oxygen",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Light sky-blue liquid, boiling at −183 °C, so magnetic it clings between a magnet's poles"
+source = "https://commons.wikimedia.org/wiki/File:Liquid_oxygen_in_a_beaker_(cropped_and_retouched).jpg"
+author = "Staff Sgt. Nika Glover, U.S. Air Force"
+license = "Public domain"

@@ -1,0 +1,31 @@
+id = "aluminium"
+kind = "element"
+name = "Aluminium"
+symbol = "Al"
+number = 13
+hook = "The most abundant metal in Earth's crust, yet so hard to extract that it once cost more than gold; electrolysis made it cheap from 1886."
+name_origin = "Alumine, an old name for its oxide alumina, from Latin alumen, alum"
+found_in = "Bauxite, a rock rich in its oxides; virtually never as free metal"
+uses = "Transport (cars, aircraft, ships), packaging (cans, foil), construction; the most produced non-ferrous metal since 1954"
+sources = [
+	"https://en.wikipedia.org/wiki/Aluminium",
+	"https://en.wikipedia.org/wiki/Washington_Monument",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Bauxite from Hérault, France: the red rock this light metal is extracted from"
+source = "https://commons.wikimedia.org/wiki/File:Bauxite_h%C3%A9rault.JPG"
+author = "saphon"
+license = "CC BY-SA 1.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Setting the tip of the Washington Monument, 1884: the largest single piece of this metal cast at the time"
+source = "https://commons.wikimedia.org/wiki/File:Washington_Monument-setting_the_capstone.jpg"
+author = "S.H. Nealy"
+license = "Public domain"

@@ -1,0 +1,31 @@
+id = "carbon"
+kind = "element"
+name = "Carbon"
+symbol = "C"
+number = 6
+hook = "Backbone of all known life; pure, it is both soft black graphite and diamond, the hardest natural material."
+name_origin = "Latin carbo, coal"
+found_in = "Coal, oil, limestone, carbon dioxide; diamonds in kimberlite pipes"
+known_for = "More known compounds contain it than do not: over a hundred million described"
+tags = ["story-ancient"]
+sources = [
+	"https://en.wikipedia.org/wiki/Carbon",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Black graphite beside a diamond crystal: one element, its atoms arranged two ways"
+source = "https://commons.wikimedia.org/wiki/File:Graphite-and-diamond-with-scale.jpg"
+author = "Robert M. Lavinsky"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Octahedral crystal of the hardest natural material in its volcanic host rock, South Africa"
+source = "https://commons.wikimedia.org/wiki/File:Diamant_sur_kimberlite_(R%C3%A9publique_d%27Afrique_du_Sud).JPG"
+author = "Parent Géry"
+license = "CC BY-SA 3.0"

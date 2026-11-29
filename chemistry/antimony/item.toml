@@ -1,0 +1,23 @@
+id = "antimony"
+kind = "element"
+name = "Antimony"
+symbol = "Sb"
+number = 51
+hook = "Its grey sulfide, ground to powder, was the kohl eyeliner of Egypt as early as 3100 BC; its largest use today is in flame retardants."
+name_origin = "Medieval Latin antimonium, of uncertain origin (a folk tale says monk-killer); symbol Sb from Latin stibium"
+found_in = "Stibnite, its sulfide; China mined over half of it in 2022 (USGS)"
+uses = "Flame retardants (48%), lead-acid batteries (33%), plastics (8%), in 2017"
+tags = ["story-ancient", "latin-symbol"]
+sources = [
+	"https://en.wikipedia.org/wiki/Antimony",
+	"https://en.wikipedia.org/wiki/Stibnite",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Grey blade crystals of its sulfide, Herja mine, Romania: ground, the eye make-up of ancient Egypt"
+source = "https://commons.wikimedia.org/wiki/File:Stibnite_-_Herja_mine,_Maramures,_Romania.jpg"
+author = "Ivar Leidus"
+license = "CC BY-SA 4.0"

@@ -1,0 +1,32 @@
+id = "copper"
+kind = "element"
+name = "Copper"
+symbol = "Cu"
+number = 29
+hook = "Orange-red metal worked by humans since about 8000 BC, the first cast in a mould and the first alloyed; today 60% of it becomes electrical wire."
+name_origin = "Latin aes cyprium, metal of Cyprus, later cuprum, hence the symbol Cu"
+found_in = "Native metal, but mostly sulfide ores from huge open-pit mines such as Chuquicamata, Chile"
+uses = "Electrical wire (60%), roofing and plumbing (20%), industrial machinery (15%); alloys such as brass and bronze"
+tags = ["story-ancient", "latin-symbol", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Copper",
+	"https://en.wikipedia.org/wiki/Statue_of_Liberty",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Lump of the native metal, 4 cm: found pure in nature, it was worked from about 8000 BC"
+source = "https://commons.wikimedia.org/wiki/File:NatCopper.jpg"
+author = "Jonathan Zander (Digon3); derivative work: Materialscientist"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "New York statue of 1886: its 2.4 mm skin of this metal turned green with patina by 1906"
+source = "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg"
+author = "AskALotl"
+license = "CC0"

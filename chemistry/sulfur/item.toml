@@ -1,0 +1,42 @@
+id = "sulfur"
+kind = "element"
+name = "Sulfur"
+symbol = "S"
+number = 16
+hook = "Bright yellow crystals found pure around volcanoes; it burns with a blue flame, and its compound with hydrogen gives rotten eggs their smell."
+name_origin = "Latin sulpur, respelt sulphur in the mistaken belief that it came from Greek"
+found_in = "Volcanic regions and hot springs; today mostly recovered from natural gas and petroleum"
+uses = "Sulfuric acid (about 85% of it in 1989), mainly for fertiliser; vulcanised rubber, matches, gunpowder"
+known_for = "Brimstone, burning stone, of the Bible's 'fire and brimstone'"
+tags = ["story-ancient"]
+sources = [
+	"https://en.wikipedia.org/wiki/Sulfur",
+	"https://en.wikipedia.org/wiki/Ijen",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Bright yellow crystals of the pure non-metal, El Desierto mine, Bolivia"
+source = "https://commons.wikimedia.org/wiki/File:Sulfur_-_El_Desierto_mine,_San_Pablo_de_Napa,_Daniel_Campos_Province,_Potos%C3%AD,_Bolivia.jpg"
+author = "Ivar Leidus"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Miner carrying yellow blocks condensed from volcanic gas out of the Ijen crater, Java: loads of 75 to 90 kg"
+source = "https://commons.wikimedia.org/wiki/File:Kawah_Ijen_-East_Java_-Indonesia_-sulphur-31July2009.jpg"
+author = "Jean-Marie Hullot"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Blue flames of the burning yellow non-metal at night in the Ijen crater, Java"
+source = "https://commons.wikimedia.org/wiki/File:Blue_flames_in_the_Ijen_Caldera.jpg"
+author = "Isderion"
+license = "CC BY-SA 3.0 de"

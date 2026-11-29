@@ -1,0 +1,38 @@
+id = "helium"
+kind = "element"
+name = "Helium"
+symbol = "He"
+number = 2
+hook = "First seen as an unknown yellow line in the light of an 1868 eclipse, 27 years before chemists isolated it on Earth."
+name_origin = "Greek helios, sun"
+found_in = "Natural gas, up to 7%, made by radioactive decay of uranium and thorium"
+uses = "Cooling MRI magnets and other cryogenics, welding, balloons and airships"
+known_for = "The only element that stays liquid down to absolute zero at normal pressure"
+tags = ["story-ramsay", "story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Helium",
+	"https://en.wikipedia.org/wiki/Goodyear_Blimp",
+]
+
+[discovery]
+who = "Jules Janssen and Norman Lockyer (spectral line); William Ramsay, and independently Per Teodor Cleve and Abraham Langlet (on Earth)"
+when = "1868; isolated 1895"
+where = "Eclipse seen from Guntur, India; Ramsay's sample from the uranium ore cleveite"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Vial of the second-lightest gas glowing pinkish violet"
+source = "https://commons.wikimedia.org/wiki/File:Helium-glow.jpg"
+author = "Jurii"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Blimp kept aloft by the second-lightest gas, chosen because it cannot burn"
+source = "https://commons.wikimedia.org/wiki/File:Goodyear_Blimp_-_Spirit_of_Innovation.jpg"
+author = "w:en:Hughs"
+license = "CC BY-SA 3.0"

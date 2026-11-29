@@ -1,0 +1,31 @@
+id = "mercury"
+kind = "element"
+name = "Mercury"
+symbol = "Hg"
+number = 80
+hook = "The only metal liquid at room temperature. Its compounds poisoned felt-hat makers, giving the phrase 'mad as a hatter'."
+name_origin = "The planet Mercury: alchemy paired the seven known metals with the seven classical planets; symbol Hg from Greek hydrargyros, water-silver"
+found_in = "Cinnabar, a red sulfide also ground into the pigment vermilion; the Almadén mine in Spain was worked for 2,500 years"
+uses = "Thermometers, barometers, fluorescent lamps, dental amalgam; cut back for its toxicity"
+tags = ["story-ancient", "story-planet-myth", "latin-symbol"]
+sources = [
+	"https://en.wikipedia.org/wiki/Mercury_(element)",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Dark red ore crystals on quartz from Almadén, Spain, where this metal was mined for 2,500 years"
+source = "https://commons.wikimedia.org/wiki/File:Cinnabar-1cm-_xl-Almaden.jpg"
+author = "Bergminer"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Liquid metal poured into a glass dish at room temperature"
+source = "https://commons.wikimedia.org/wiki/File:Pouring_liquid_mercury_bionerd.jpg"
+author = "Bionerd"
+license = "CC BY 3.0"

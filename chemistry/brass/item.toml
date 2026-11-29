@@ -1,0 +1,18 @@
+id = "brass"
+kind = "alloy"
+name = "Brass"
+composition = "Copper and zinc, usually about two parts copper to one of zinc"
+hook = "Golden copper alloy made with zinc instead of tin; low friction and non-sparking, it makes locks, zips, valves and cartridge cases."
+uses = "Locks, hinges, zips, plumbing valves, ammunition casings, doorknobs, musical instruments such as horns and bells"
+sources = [
+	"https://en.wikipedia.org/wiki/Brass",
+]
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Spent firearm cartridge cases of the golden copper-zinc alloy"
+source = "https://commons.wikimedia.org/wiki/File:Brass_Shells_Ferndale_CA.JPG"
+author = "Ellin Beltz"
+license = "CC BY-SA 3.0"

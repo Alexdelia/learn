@@ -1,0 +1,23 @@
+id = "platinum"
+kind = "element"
+name = "Platinum"
+symbol = "Pt"
+number = 78
+hook = "Precious white metal that never tarnishes, first worked by pre-Columbian South Americans; in 2014 almost half of it went into car exhaust catalysts."
+name_origin = "Spanish platina, little silver, from plata, silver"
+found_in = "Native grains in river sands, and in nickel and copper ores; South Africa's Merensky Reef holds about 75% of known reserves"
+uses = "Catalytic converters (45% in 2014), jewellery (34%), chemical catalysts, cancer drugs such as cisplatin"
+known_for = "The metre bar (1889-1960) and the kilogram prototype (until 2019) were made of its alloy with 10% iridium"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Platinum",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Nugget of the native white precious metal that never tarnishes, 112 g, Kondyor mine, Russia"
+source = "https://commons.wikimedia.org/wiki/File:Platinum-nugget.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"

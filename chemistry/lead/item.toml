@@ -1,0 +1,33 @@
+id = "lead"
+kind = "element"
+name = "Lead"
+symbol = "Pb"
+number = 82
+hook = "Soft, heavy and toxic: Romans piped their water through it, and its largest use today is in batteries."
+name_origin = "Proto-Germanic *lauda-; symbol Pb from Latin plumbum, which also gave the words plumber and plumbing"
+found_in = "Galena, a sulfide that often carries silver"
+uses = "Batteries (largest use), radiation shielding, bullets and shot, weights; paint, petrol and water pipes, now phased out in many countries"
+tags = ["story-ancient", "latin-symbol"]
+sources = [
+	"https://en.wikipedia.org/wiki/Lead",
+	"https://en.wikipedia.org/wiki/Plumbing",
+	"https://en.wikipedia.org/wiki/Plumber",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Dull grey cube of its main ore, a sulfide that often also carries silver, Tennessee"
+source = "https://commons.wikimedia.org/wiki/File:Galena-elm55a.jpg"
+author = "Robert M. Lavinsky"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Roman pipe that fed the Great Bath at Bath, England; plumbers are named after this metal"
+source = "https://commons.wikimedia.org/wiki/File:Lead_pipe_-_Bath_Roman_Baths.jpg"
+author = "Andrew Dunn"
+license = "CC BY-SA 2.0"

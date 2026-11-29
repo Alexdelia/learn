@@ -1,0 +1,21 @@
+id = "hydrogen"
+kind = "element"
+name = "Hydrogen"
+symbol = "H"
+number = 1
+hook = "Element 1, the lightest of all, and about 75% of all normal matter in the universe; stars are mostly made of it."
+name_origin = "Greek for water-former: Cavendish found in 1781 that it burns to water"
+uses = "Fossil fuel processing and ammonia for fertiliser, its main uses; fuel cells"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Hydrogen",
+]
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "German airship filled with this gas bursting into flames at Lakehurst, New Jersey, 1937"
+source = "https://commons.wikimedia.org/wiki/File:Hindenburg_disaster.jpg"
+author = "Sam Shere"
+license = "Public domain"
