@@ -1,3 +1,6 @@
+mod card_file;
+#[cfg(test)]
+mod card_file_test;
 mod decision;
 #[cfg(test)]
 mod decision_test;

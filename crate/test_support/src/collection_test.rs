@@ -14,12 +14,23 @@ fn template(name: &str) -> Template {
 	}
 }
 
+fn guarded(name: &str, field: &str) -> Template {
+	Template {
+		front: format!(" {{{{#{field}}}}}{{{{{field}}}}}{{{{/{field}}}}}"),
+		..template(name)
+	}
+}
+
 fn model() -> Model {
 	Model {
 		name: "Chem".to_owned(),
 		field_list: vec!["name".to_owned(), "symbol".to_owned()],
 		css: String::new(),
-		template_list: vec![template("image"), template("name"), template("symbol")],
+		template_list: vec![
+			template("image"),
+			template("name"),
+			guarded("symbol", "symbol"),
+		],
 	}
 }
 
@@ -404,4 +415,68 @@ fn unreachable_after_fails_every_later_call_until_reachable() {
 	fake.set_reachable();
 	assert_eq!(fake.sync(), Ok(()));
 	assert_eq!(fake.sync_count(), 3);
+}
+
+fn ord_list(fake: &FakeCollection, note: u64) -> Vec<u32> {
+	let card_list = fake.notes_info(&[note]).unwrap()[0].card_list.clone();
+	fake.cards_info(&card_list)
+		.unwrap()
+		.iter()
+		.map(|card| card.ord)
+		.collect()
+}
+
+#[test]
+fn guarded_card_in_the_middle_follows_its_field() {
+	let fake = FakeCollection::new();
+	fake.create_deck("Chem").unwrap();
+	fake.create_model(&Model {
+		template_list: vec![
+			template("name"),
+			guarded("symbol", "symbol"),
+			template("last"),
+		],
+		..model()
+	})
+	.unwrap();
+	let id = fake.add_note(&new_note("Salt", "")).unwrap();
+	assert_eq!(ord_list(&fake, id), [0, 2]);
+
+	fake.update_note_fields(id, &field("Salt", "NaCl")).unwrap();
+
+	assert_eq!(ord_list(&fake, id), [0, 2, 1]);
+}
+
+#[test]
+fn emptied_field_keeps_card_until_empty_cards() {
+	let fake = ready();
+	let id = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	let other = fake.add_note(&new_note("Salt", "NaCl")).unwrap();
+	fake.update_note_fields(id, &field("Water", "")).unwrap();
+	assert_eq!(ord_list(&fake, id), [0, 1, 2]);
+	let symbol_card = fake.notes_info(&[id]).unwrap()[0].card_list[2];
+
+	fake.empty_cards();
+
+	assert_eq!(ord_list(&fake, id), [0, 1]);
+	assert_eq!(ord_list(&fake, other), [0, 1, 2]);
+	assert_eq!(fake.cards_info(&[symbol_card]).unwrap(), Vec::new());
+}
+
+#[test]
+fn unfinished_guard_requires_nothing() {
+	let fake = FakeCollection::new();
+	fake.create_deck("Chem").unwrap();
+	fake.create_model(&Model {
+		template_list: vec![Template {
+			front: "{{#symbol".to_owned(),
+			..template("open")
+		}],
+		..model()
+	})
+	.unwrap();
+
+	let id = fake.add_note(&new_note("Salt", "")).unwrap();
+
+	assert_eq!(ord_list(&fake, id), [0]);
 }

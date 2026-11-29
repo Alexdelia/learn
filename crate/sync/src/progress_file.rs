@@ -43,6 +43,9 @@ pub(crate) fn write_progress(
 			None => drop(document.remove(MASTERED)),
 		}
 	}
+	for name in CARD_LIST.iter().filter(|name| !card.contains_key(*name)) {
+		drop(document.remove(name));
+	}
 	for (name, progress) in card {
 		set(&mut document, name, Item::Table(card_table(progress)?));
 	}

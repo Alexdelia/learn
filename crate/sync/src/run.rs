@@ -9,6 +9,7 @@ use clock::Clock;
 use item::Store;
 use process::Runner;
 
+use crate::emptied_slot::emptied_slot_list;
 use crate::error::Error;
 use crate::gate::ensure_clean;
 use crate::load::{Loaded, load_all};
@@ -70,7 +71,9 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 		&mut report,
 		&mut applied,
 	)
-	.and_then(|()| review_and_order(world, &context, &loaded_list, &previous));
+	.and_then(|()| {
+		review_order_and_flag_emptied(world, &context, &loaded_list, &previous, &mut report)
+	});
 	let unreviewed = BTreeMap::new();
 	let outcome_map = finished.as_ref().unwrap_or(&unreviewed);
 	let state = next_state(&loaded_list, &applied, outcome_map, &previous);
@@ -104,20 +107,23 @@ fn apply_all(
 	Ok(())
 }
 
-fn review_and_order(
+fn review_order_and_flag_emptied(
 	world: &World<'_>,
 	context: &Context<'_>,
 	loaded_list: &[Loaded],
 	previous: &State,
+	report: &mut Report,
 ) -> Result<BTreeMap<String, Outcome>, Error> {
+	let note_map = note_by_id(context.collection)?;
 	let outcome_map = review_all(
 		context,
 		loaded_list,
-		&note_by_id(context.collection)?,
+		&note_map,
 		previous,
 		&world.clock.now(),
 	)?;
 	order_new_card(context.collection, context.rank, loaded_list, &outcome_map)?;
+	report.emptied = emptied_slot_list(&note_map, &outcome_map);
 	Ok(outcome_map)
 }
 

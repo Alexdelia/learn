@@ -1,3 +1,9 @@
+mod card_fixture;
+#[cfg(test)]
+mod card_fixture_test;
+mod card_rule;
+#[cfg(test)]
+mod card_rule_test;
 mod clock;
 #[cfg(test)]
 mod clock_test;
@@ -13,6 +19,7 @@ mod transport;
 #[cfg(test)]
 mod transport_test;
 
+pub use self::card_fixture::write_card_fixture;
 pub use self::clock::FakeClock;
 pub use self::collection::FakeCollection;
 pub use self::runner::FakeRunner;

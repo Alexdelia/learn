@@ -7,7 +7,6 @@ use item::Store;
 use rank::RankFile;
 
 use crate::decision::{Decision, decide};
-use crate::emptied_slot::emptied_slot_list;
 use crate::error::Error;
 use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
@@ -101,11 +100,6 @@ fn push(
 	add_missing_tags(context, loaded, found)?;
 	push_media(context.collection, context.store, &loaded.item)?;
 	report.pushed.push(loaded.item.id.clone());
-	report.emptied.extend(
-		emptied_slot_list(found, field)
-			.into_iter()
-			.map(|slot| (loaded.item.id.clone(), slot)),
-	);
 	Ok(Applied::Reread(found.note_id))
 }
 

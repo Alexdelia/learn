@@ -1,5 +1,7 @@
 use core::fmt;
 
+const MISMATCH_HINT: &str = "; see learn sync --help, \"Note type changed\"";
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Error {
 	Anki(anki::Error),
@@ -44,7 +46,7 @@ impl fmt::Display for Error {
 			}
 			Self::FieldMismatch { expected, found } => write!(
 				f,
-				"note type fields differ: expected [{}], found [{}]",
+				"note type fields differ: expected [{}], found [{}]{MISMATCH_HINT}",
 				expected.join(", "),
 				found.join(", ")
 			),
@@ -56,7 +58,7 @@ impl fmt::Display for Error {
 			Self::Store(source) => write!(f, "{source}"),
 			Self::TemplateMismatch { expected, found } => write!(
 				f,
-				"note type card templates differ: expected [{}], found [{}]",
+				"note type card templates differ: expected [{}], found [{}]{MISMATCH_HINT}",
 				expected.join(", "),
 				found.join(", ")
 			),

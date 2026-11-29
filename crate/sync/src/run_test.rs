@@ -10,7 +10,7 @@ use item::{SLOT_LIST, Store};
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
-use test_support::{FakeClock, FakeCollection, FakeRunner};
+use test_support::{FakeClock, FakeCollection, FakeRunner, write_card_fixture};
 
 use crate::error::Error;
 use crate::model::load_model;
@@ -41,13 +41,7 @@ fn item_text(id: &str, name: &str, symbol: &str, number: u16) -> String {
 fn repo() -> Repo {
 	let directory = tempfile::tempdir().unwrap();
 	let root = directory.path().to_path_buf();
-	fs::create_dir_all(root.join("card")).unwrap();
-	for name in ["image", "name", "symbol"] {
-		for side in ["front", "back"] {
-			fs::write(root.join(format!("card/{name}_{side}.html")), name).unwrap();
-		}
-	}
-	fs::write(root.join("card/style.css"), "css").unwrap();
+	write_card_fixture(&root.join("card")).unwrap();
 	fs::write(root.join("index.tsv"), INDEX).unwrap();
 	fs::write(root.join("rank.tsv"), RANK).unwrap();
 	for (id, name, symbol, number) in [("gold", "Gold", "Au", 79), ("iron", "Iron", "Fe", 26)] {
@@ -811,7 +805,7 @@ fn writes_progress_per_item() {
 	assert_eq!(report, Report::default());
 	assert_eq!(
 		read(&repo, "gold/progress.toml"),
-		"[image]\nfirst_seen = 2026-11-28\nfirst_mature = 2026-12-20\nmature = true\nreviews = 2\nlapses = 2\n\n[name]\nmature = false\nreviews = 0\nlapses = 0\n\n[symbol]\nmature = false\nreviews = 0\nlapses = 0\n"
+		"[fact]\nfirst_seen = 2026-11-28\nfirst_mature = 2026-12-20\nmature = true\nreviews = 2\nlapses = 2\n\n[picture_1]\nmature = false\nreviews = 0\nlapses = 0\n\n[symbol]\nmature = false\nreviews = 0\nlapses = 0\n\n[table]\nmature = false\nreviews = 0\nlapses = 0\n"
 	);
 	let before = snapshot(&repo);
 	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
@@ -1083,7 +1077,7 @@ fn mastered_inside_card_table_is_error() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
-	let text = "[image]\nmastered = 2026-12-01\n";
+	let text = "[fact]\nmastered = 2026-12-01\n";
 	set_repo_mastered(&repo, "gold", text);
 
 	let error = run_on(&repo, &collection).unwrap_err();
@@ -1284,7 +1278,10 @@ fn changed_css_updates_model() {
 	let _second = run_on(&repo, &collection).unwrap();
 
 	assert_eq!(collection.update_model_count(), 1);
-	assert_eq!(collection.css_of("learn-chemistry").unwrap(), "new css");
+	assert_eq!(
+		collection.css_of("learn-chemistry").unwrap(),
+		"new css\ntable"
+	);
 }
 
 #[test]
@@ -1299,7 +1296,7 @@ fn added_template_fails_naming_it() {
 
 	assert_eq!(
 		error.to_string(),
-		"note type card templates differ: expected [image, name, symbol], found [image, name]"
+		"note type card templates differ: expected [fact, picture_1, picture_2, picture_3, picture_4, picture_5, picture_6, table, symbol], found [fact, picture_1]; see learn sync --help, \"Note type changed\""
 	);
 	assert_eq!(collection.update_model_count(), 0);
 }
@@ -1366,27 +1363,39 @@ fn failure_inside_apply_keeps_rows_of_unreached_items() {
 	assert_eq!(state_row(&repo, "iron"), iron_row);
 }
 
-#[test]
-fn emptied_picture_is_reported() {
-	let repo = repo();
-	let collection = FakeCollection::new();
+fn iron_with_second_picture(repo: &Repo) {
 	let with_second = format!(
 		"{}\n[[picture]]\nauthor = \"A\"\ncaption = \"Bar\"\nfile = \"picture-2.jpg\"\nkind = \"use\"\nlicense = \"CC0\"\nslot = 2\nsource = \"https://example.org/j\"\n",
 		item_text("iron", "Iron", "Fe", 26)
 	);
 	fs::write(repo.root.join("iron/item.toml"), with_second).unwrap();
 	fs::write(repo.root.join("iron/picture-2.jpg"), "bar").unwrap();
-	let _first = run_on(&repo, &collection).unwrap();
-	assert_eq!(
-		note_of(&collection, "iron").field["picture_2"],
-		"<img src=\"learn-chemistry-iron-2.jpg\">"
-	);
+}
+
+fn drop_second_picture(repo: &Repo) {
 	fs::write(
 		repo.root.join("iron/item.toml"),
 		item_text("iron", "Iron", "Fe", 26),
 	)
 	.unwrap();
 	fs::remove_file(repo.root.join("iron/picture-2.jpg")).unwrap();
+}
+
+fn emptied_iron() -> Vec<(String, u8)> {
+	vec![("iron".to_owned(), 2)]
+}
+
+#[test]
+fn emptied_picture_reported_until_card_deleted() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	iron_with_second_picture(&repo);
+	let _first = run_on(&repo, &collection).unwrap();
+	assert_eq!(
+		note_of(&collection, "iron").field["picture_2"],
+		"<img src=\"learn-chemistry-iron-2.jpg\">"
+	);
+	drop_second_picture(&repo);
 
 	let report = run_on(&repo, &collection).unwrap();
 
@@ -1394,14 +1403,62 @@ fn emptied_picture_is_reported() {
 		report,
 		Report {
 			pushed: id_list(&["iron"]),
-			emptied: vec![("iron".to_owned(), 2)],
+			emptied: emptied_iron(),
 			..Report::default()
 		}
 	);
 	let iron = note_of(&collection, "iron");
 	assert_eq!(iron.field["picture_2"], "");
 	assert_eq!(iron.field["caption_2"], "");
+	assert_eq!(
+		run_on(&repo, &collection).unwrap(),
+		Report {
+			emptied: emptied_iron(),
+			..Report::default()
+		}
+	);
+	assert!(read(&repo, "iron/progress.toml").contains("[picture_2]"));
+	collection.empty_cards();
 	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+	assert!(!read(&repo, "iron/progress.toml").contains("[picture_2]"));
+}
+
+#[test]
+fn emptied_picture_reported_after_failed_run() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	iron_with_second_picture(&repo);
+	let _first = run_on(&repo, &collection).unwrap();
+	drop_second_picture(&repo);
+	collection.fail_call("cards_info", 0);
+	assert!(fails(&repo, &collection));
+	collection.fail_call("none", 0);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			emptied: emptied_iron(),
+			..Report::default()
+		}
+	);
+}
+
+#[test]
+fn picture_card_appears_only_for_filled_slot() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+
+	let ord_list: Vec<u32> = collection
+		.cards_info(&note_of(&collection, "iron").card_list)
+		.unwrap()
+		.iter()
+		.map(|card| card.ord)
+		.collect();
+
+	assert_eq!(ord_list, [0, 1, 7, 8]);
 }
 
 #[test]

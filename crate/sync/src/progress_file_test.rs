@@ -29,20 +29,20 @@ fn unseen() -> CardProgress {
 
 #[test]
 fn write_sets_mastered() {
-	let card = BTreeMap::from([("image", seen())]);
+	let card = BTreeMap::from([("fact", seen())]);
 
 	let text = write_progress(None, &card, Some(date(2026, 11, 28))).unwrap();
 
 	assert_eq!(
 		text,
-		"mastered = 2026-11-28\n\n[image]\nfirst_seen = 2026-11-29\nfirst_mature = 2027-01-10\nmature = true\nreviews = 7\nlapses = 1\n"
+		"mastered = 2026-11-28\n\n[fact]\nfirst_seen = 2026-11-29\nfirst_mature = 2027-01-10\nmature = true\nreviews = 7\nlapses = 1\n"
 	);
 }
 
 #[test]
 fn write_keeps_mastered() {
-	let before = "mastered = 2026-11-28\n\n[image]\nmature = false\n";
-	let card = BTreeMap::from([("image", seen())]);
+	let before = "mastered = 2026-11-28\n\n[fact]\nmature = false\n";
+	let card = BTreeMap::from([("fact", seen())]);
 
 	let text = write_progress(Some(before), &card, Some(date(2026, 11, 28))).unwrap();
 
@@ -64,19 +64,19 @@ fn write_removes_mastered_when_none() {
 
 #[test]
 fn write_is_stable() {
-	let card = BTreeMap::from([("image", seen()), ("name", unseen()), ("symbol", seen())]);
+	let card = BTreeMap::from([("fact", seen()), ("picture_1", unseen()), ("table", seen())]);
 	let first = write_progress(None, &card, Some(date(2026, 11, 28))).unwrap();
 
 	let second = write_progress(Some(&first), &card, Some(date(2026, 11, 28))).unwrap();
 
 	assert_eq!(second, first);
-	assert!(first.contains("\n\n[name]\nmature = false\nreviews = 0\nlapses = 0\n"));
+	assert!(first.contains("\n\n[picture_1]\nmature = false\nreviews = 0\nlapses = 0\n"));
 }
 
 #[test]
 fn write_updates_a_card_table_in_place() {
-	let card = BTreeMap::from([("image", seen())]);
-	let first = write_progress(None, &BTreeMap::from([("image", unseen())]), None).unwrap();
+	let card = BTreeMap::from([("fact", seen())]);
+	let first = write_progress(None, &BTreeMap::from([("fact", unseen())]), None).unwrap();
 
 	let second = write_progress(Some(&first), &card, None).unwrap();
 
@@ -93,7 +93,7 @@ fn write_rejects_unparsable_text() {
 
 #[test]
 fn write_rejects_date_outside_toml_range() {
-	let card = BTreeMap::from([("image", seen())]);
+	let card = BTreeMap::from([("fact", seen())]);
 
 	assert!(
 		write_progress(None, &card, Some(date(-1, 1, 1)))
@@ -106,7 +106,7 @@ fn write_rejects_date_outside_toml_range() {
 		..seen()
 	};
 	assert!(
-		write_progress(None, &BTreeMap::from([("image", early)]), None)
+		write_progress(None, &BTreeMap::from([("fact", early)]), None)
 			.unwrap_err()
 			.to_string()
 			.starts_with("progress.toml: ")
@@ -120,7 +120,7 @@ fn read_absent_text_is_none() {
 
 #[test]
 fn read_without_key_is_none() {
-	assert_eq!(read_mastered(Some("[image]\nreviews = 1\n")).unwrap(), None);
+	assert_eq!(read_mastered(Some("[fact]\nreviews = 1\n")).unwrap(), None);
 }
 
 #[test]
@@ -157,7 +157,7 @@ fn write_rejects_first_mature_outside_toml_range() {
 		..seen()
 	};
 
-	let error = write_progress(None, &BTreeMap::from([("image", early)]), None).unwrap_err();
+	let error = write_progress(None, &BTreeMap::from([("fact", early)]), None).unwrap_err();
 
 	assert!(error.to_string().starts_with("progress.toml: "));
 }
@@ -179,7 +179,7 @@ fn mastered_inside_card_table_is_rejected() {
 
 #[test]
 fn unknown_key_inside_card_table_is_rejected() {
-	let error = read_mastered(Some("[name]\nnote = 1\n")).unwrap_err();
+	let error = read_mastered(Some("[table]\nnote = 1\n")).unwrap_err();
 
 	assert_eq!(
 		error.to_string(),
@@ -189,7 +189,20 @@ fn unknown_key_inside_card_table_is_rejected() {
 
 #[test]
 fn known_keys_inside_card_table_are_accepted() {
-	let text = "[image]\nfirst_seen = 2026-11-29\nfirst_mature = 2027-01-10\nmature = true\nreviews = 7\nlapses = 1\n";
+	let text = "[fact]\nfirst_seen = 2026-11-29\nfirst_mature = 2027-01-10\nmature = true\nreviews = 7\nlapses = 1\n";
 
 	assert_eq!(read_mastered(Some(text)).unwrap(), None);
+}
+
+#[test]
+fn write_drops_table_of_absent_card() {
+	let before = "mastered = 2026-11-28\n\n[fact]\nmature = false\n\n[picture_2]\nmature = true\nreviews = 9\nlapses = 0\n\n[notes]\nkept = true\n";
+	let card = BTreeMap::from([("fact", unseen())]);
+
+	let text = write_progress(Some(before), &card, Some(date(2026, 11, 28))).unwrap();
+
+	assert_eq!(
+		text,
+		"mastered = 2026-11-28\n\n[fact]\nmature = false\nreviews = 0\nlapses = 0\n\n[notes]\nkept = true\n"
+	);
 }

@@ -13,7 +13,7 @@ fn display_names_each_case() {
 
 	assert_eq!(
 		mismatch.to_string(),
-		"note type fields differ: expected [a, b], found [a]"
+		"note type fields differ: expected [a, b], found [a]; see learn sync --help, \"Note type changed\""
 	);
 	assert_eq!(item.to_string(), "iron: bad");
 	assert_eq!(
@@ -71,4 +71,26 @@ fn dirty_lists_each_path_and_asks_for_commit() {
 #[test]
 fn git_names_its_source() {
 	assert_eq!(Error::Git("boom".to_owned()).to_string(), "git: boom");
+}
+
+#[test]
+fn mismatch_points_to_help() {
+	let hint = "; see learn sync --help, \"Note type changed\"";
+	let template = Error::TemplateMismatch {
+		expected: vec!["fact".to_owned()],
+		found: vec!["image".to_owned()],
+	};
+
+	assert_eq!(
+		template.to_string(),
+		format!("note type card templates differ: expected [fact], found [image]{hint}")
+	);
+	assert!(
+		Error::FieldMismatch {
+			expected: Vec::new(),
+			found: Vec::new(),
+		}
+		.to_string()
+		.ends_with(hint)
+	);
 }

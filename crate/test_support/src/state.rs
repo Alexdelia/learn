@@ -4,8 +4,8 @@ use alloc::collections::{BTreeMap, BTreeSet};
 
 use anki::{CardInfo, Error, Model, NewNote, NoteInfo, Review};
 
-const SYMBOL_ORD: u32 = 2;
-const SYMBOL_FIELD: &str = "symbol";
+use crate::card_rule::makes_card;
+
 const DEFAULT_DECK: &str = "Default";
 
 #[derive(Debug)]
@@ -52,17 +52,8 @@ impl State {
 	}
 
 	fn attach_cards(&mut self, info: &mut NoteInfo) {
-		let has_symbol = info
-			.field
-			.get(SYMBOL_FIELD)
-			.is_some_and(|value| !value.is_empty());
-		let template_count = self
-			.model_map
-			.get(&info.model_name)
-			.map_or(0, |model| model.template_list.len());
-		for position in info.card_list.len()..template_count {
-			let ord = u32::try_from(position).unwrap_or(u32::MAX);
-			if ord != SYMBOL_ORD || has_symbol {
+		for (front, ord) in self.front_list(info).iter().zip(0_u32..) {
+			if makes_card(front, &info.field) && !self.has_card(info, ord) {
 				let card_id = self.next_id();
 				let card = CardInfo {
 					card_id,
@@ -77,6 +68,15 @@ impl State {
 				info.card_list.push(card_id);
 			}
 		}
+	}
+
+	fn card_is_filled(&self, card: &CardInfo) -> bool {
+		self.note_map.get(&card.note_id).is_some_and(|info| {
+			self.front_list(info)
+				.iter()
+				.zip(0_u32..)
+				.any(|(front, ord)| ord == card.ord && makes_card(front, &info.field))
+		})
 	}
 
 	pub(crate) fn check_failure(&mut self, action: &str) -> Result<(), Error> {
@@ -104,6 +104,39 @@ impl State {
 				trigger.1 = trigger.1.saturating_sub(1);
 			}
 		}
+	}
+
+	pub(crate) fn empty_cards(&mut self) {
+		let empty_list: Vec<u64> = self
+			.card_map
+			.values()
+			.filter(|card| !self.card_is_filled(card))
+			.map(|card| card.card_id)
+			.collect();
+		self.card_map.retain(|card, _| !empty_list.contains(card));
+		for info in self.note_map.values_mut() {
+			info.card_list.retain(|card| !empty_list.contains(card));
+		}
+	}
+
+	fn front_list(&self, info: &NoteInfo) -> Vec<String> {
+		self.model_map
+			.get(&info.model_name)
+			.map_or_default(|model| {
+				model
+					.template_list
+					.iter()
+					.map(|template| template.front.clone())
+					.collect()
+			})
+	}
+
+	fn has_card(&self, info: &NoteInfo, ord: u32) -> bool {
+		info.card_list.iter().any(|card| {
+			self.card_map
+				.get(card)
+				.is_some_and(|found| found.ord == ord)
+		})
 	}
 
 	pub(crate) fn model(&self, name: &str) -> Result<&Model, Error> {

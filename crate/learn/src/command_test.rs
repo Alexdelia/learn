@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
-use test_support::{FakeClock, FakeCollection, FakeRunner, FakeTransport};
+use test_support::{FakeClock, FakeCollection, FakeRunner, FakeTransport, write_card_fixture};
 
 use crate::command::run;
 use crate::error::Error;
@@ -313,13 +313,7 @@ fn sync_repo() -> tempfile::TempDir {
 		"id\tkind\tname\tsymbol\tnumber\twikipedia\niron\telement\tIron\tFe\t26\tIron\n",
 	)
 	.unwrap();
-	fs::create_dir_all(chemistry.join("card")).unwrap();
-	for name in ["image", "name", "symbol"] {
-		for side in ["front", "back"] {
-			fs::write(chemistry.join(format!("card/{name}_{side}.html")), name).unwrap();
-		}
-	}
-	fs::write(chemistry.join("card/style.css"), "css").unwrap();
+	write_card_fixture(&chemistry.join("card")).unwrap();
 	fs::create_dir_all(chemistry.join("iron")).unwrap();
 	fs::write(
 		chemistry.join("iron/item.toml"),
@@ -517,4 +511,18 @@ fn sync_help_names_both_full_sync_sides() {
 	assert!(SYNC_LONG_ABOUT.contains("Upload keeps"));
 	assert!(SYNC_LONG_ABOUT.contains("Download keeps"));
 	assert!(SYNC_LONG_ABOUT.contains("new or empty AnkiWeb account"));
+}
+
+#[test]
+fn sync_help_lists_note_type_steps() {
+	for needle in [
+		"Note type changed",
+		"Manage Note Types",
+		"Upload",
+		"Check Media",
+		"Removing a picture",
+		"Empty Cards",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
 }

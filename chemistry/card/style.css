@@ -1,33 +1,271 @@
 .card {
+  --cell: #d4d4d8;
+  --composition: #9a3412;
+  --discovery: #0f766e;
+  --found: #15803d;
+  --hook: #be123c;
+  --kind-chip: #0e7490;
+  --known: #a16207;
+  --namesake: #7e22ce;
+  --nature: #15803d;
+  --number: #4338ca;
+  --number-text: #ffffff;
+  --origin: #7e22ce;
+  --pure: #64748b;
+  --rank: #a21caf;
+  --soft: #57534e;
+  --spot: #dc2626;
+  --tile: #1e293b;
+  --tile-text: #f8fafc;
+  --use: #1d4ed8;
+  --uses: #1d4ed8;
+  --warning: #facc15;
+  --warning-text: #1c1917;
   font-family: sans-serif;
-  font-size: 22px;
+  font-size: 20px;
+  line-height: 1.4;
   text-align: center;
 }
-.symbol {
-  font-size: 72px;
+.card.nightMode,
+.card.night_mode,
+.nightMode .card,
+.night_mode .card {
+  --cell: #52525b;
+  --composition: #fb923c;
+  --discovery: #2dd4bf;
+  --found: #4ade80;
+  --hook: #fb7185;
+  --kind-chip: #67e8f9;
+  --known: #d4a72c;
+  --namesake: #c084fc;
+  --nature: #4ade80;
+  --number: #a5b4fc;
+  --number-text: #1e1b4b;
+  --origin: #c084fc;
+  --pure: #cbd5e1;
+  --rank: #f0abfc;
+  --soft: #a8a29e;
+  --spot: #f87171;
+  --tile: #e2e8f0;
+  --tile-text: #0f172a;
+  --use: #60a5fa;
+  --uses: #60a5fa;
 }
-.name {
-  font-size: 32px;
+img {
+  max-width: 100%;
+}
+.cue {
+  font-size: 24px;
+  margin: 0 auto;
+  max-width: 28em;
+}
+.cue-symbol {
+  font-size: 80px;
+  font-weight: bold;
+}
+.photo img {
+  max-height: 55vh;
 }
 .caption {
   font-style: italic;
 }
-.meta {
-  font-size: 16px;
-  margin-top: 1em;
-  opacity: 0.7;
+.nature {
+  --kind: var(--nature);
 }
-.field {
-  margin: 0.4em 0;
+.pure {
+  --kind: var(--pure);
+}
+.use {
+  --kind: var(--use);
+}
+.namesake {
+  --kind: var(--namesake);
+}
+.tag {
+  color: var(--kind);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.front .tag {
+  border: 2px solid var(--kind);
+  border-radius: 999px;
+  display: inline-block;
+  margin: 0.5em 0 0.3em;
+  padding: 0.1em 0.8em;
+}
+.tag.nature::before {
+  content: "in nature";
+}
+.tag.pure::before {
+  content: "pure sample";
+}
+.alloy .tag.pure::before {
+  content: "sample";
+}
+.tag.use::before {
+  content: "in use";
+}
+.tag.namesake::before {
+  content: "namesake";
+}
+.sheet {
+  font-size: 17px;
+  margin: 0 auto;
+  max-width: 34em;
   text-align: left;
 }
-.label {
-  font-weight: bold;
-  text-transform: uppercase;
-  font-size: 14px;
-  margin-right: 0.5em;
+.head {
+  margin-bottom: 0.8em;
+  text-align: center;
 }
-img {
-  max-height: 320px;
-  max-width: 100%;
+.name {
+  font-size: 30px;
+  font-weight: bold;
+}
+.meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 0.4em;
+  justify-content: center;
+}
+.meta span {
+  border-radius: 999px;
+  font-weight: bold;
+  padding: 0.1em 0.7em;
+}
+.meta .symbol {
+  background: var(--tile);
+  border-radius: 4px;
+  color: var(--tile-text);
+  font-size: 20px;
+  min-width: 1.6em;
+  padding: 0.1em 0.4em;
+}
+.meta .number {
+  background: var(--number);
+  color: var(--number-text);
+}
+.number::before {
+  content: "no.\00a0";
+  font-weight: normal;
+}
+.meta .kind {
+  border: 2px solid var(--kind-chip);
+  color: var(--kind-chip);
+}
+.meta .rank {
+  border: 2px solid var(--rank);
+  color: var(--rank);
+  font-weight: normal;
+}
+.sheet section {
+  border-left: 4px solid var(--accent);
+  margin: 0.7em 0;
+  padding: 0.1em 0 0.1em 0.7em;
+}
+.sheet section::before {
+  color: var(--accent);
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hook {
+  --accent: var(--hook);
+}
+.hook::before {
+  content: "fact";
+}
+.origin {
+  --accent: var(--origin);
+}
+.origin::before {
+  content: "name origin";
+}
+.discovery {
+  --accent: var(--discovery);
+}
+.discovery::before {
+  content: "discovery";
+}
+.sheet .discovery:empty {
+  display: none;
+}
+.discovery p {
+  margin: 0;
+}
+.who::before,
+.when::before,
+.where::before {
+  color: var(--soft);
+  font-size: 14px;
+}
+.who::before {
+  content: "who\00a0";
+}
+.when::before {
+  content: "when\00a0";
+}
+.where::before {
+  content: "where\00a0";
+}
+.found {
+  --accent: var(--found);
+}
+.found::before {
+  content: "found in";
+}
+.uses {
+  --accent: var(--uses);
+}
+.uses::before {
+  content: "uses";
+}
+.composition {
+  --accent: var(--composition);
+}
+.composition::before {
+  content: "composition";
+}
+.radioactive {
+  --accent: var(--warning);
+}
+.badge {
+  background: var(--warning);
+  border-radius: 4px;
+  color: var(--warning-text);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  padding: 0.1em 0.6em;
+  text-transform: uppercase;
+}
+.badge::before {
+  content: "\2622\00a0";
+}
+.known {
+  --accent: var(--known);
+}
+.known::before {
+  content: "known for";
+}
+.shot {
+  border-left: 4px solid var(--kind);
+  margin: 0.7em 0;
+  padding-left: 0.7em;
+}
+.shot img {
+  display: block;
+  max-height: 160px;
+}
+.shot figcaption {
+  font-size: 15px;
+}
+.shot .tag {
+  margin-right: 0.6em;
 }

@@ -29,6 +29,10 @@ impl FakeCollection {
 			.map(|found| found.css.clone())
 	}
 
+	pub fn empty_cards(&self) {
+		self.state.borrow_mut().empty_cards();
+	}
+
 	pub fn fail_call(&self, action: &str, skip: u32) {
 		self.state.borrow_mut().failure = Some((action.to_owned(), skip));
 	}

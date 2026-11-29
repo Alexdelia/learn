@@ -1,11 +1,24 @@
 use anki::{Collection, Model, Template};
-use item::Store;
+use item::{SLOT_LIST, Store};
 
+use crate::card_file::{expand, read};
 use crate::error::Error;
 use crate::note::FIELD_LIST;
 
 pub(crate) const MODEL_NAME: &str = "learn-chemistry";
-pub(crate) const CARD_LIST: [&str; 3] = ["image", "name", "symbol"];
+pub(crate) const CARD_LIST: [&str; 9] = [
+	"fact",
+	"picture_1",
+	"picture_2",
+	"picture_3",
+	"picture_4",
+	"picture_5",
+	"picture_6",
+	"table",
+	"symbol",
+];
+const CSS_LIST: [&str; 2] = ["style.css", "table.css"];
+const PICTURE_SOURCE: &str = "picture";
 
 pub(crate) fn ensure_model(collection: &dyn Collection, model: &Model) -> Result<(), Error> {
 	match existing_field_list(collection, &model.name)? {
@@ -47,7 +60,11 @@ fn name_list(template_list: &[Template]) -> Vec<String> {
 
 pub(crate) fn load_model(store: &Store) -> Result<Model, Error> {
 	Ok(Model {
-		css: read(store, "style.css")?,
+		css: CSS_LIST
+			.iter()
+			.map(|file| read(store, file))
+			.collect::<Result<Vec<String>, Error>>()?
+			.join("\n"),
 		field_list: FIELD_LIST.iter().map(|field| (*field).to_owned()).collect(),
 		name: MODEL_NAME.to_owned(),
 		template_list: CARD_LIST
@@ -58,16 +75,22 @@ pub(crate) fn load_model(store: &Store) -> Result<Model, Error> {
 }
 
 fn load_template(store: &Store, name: &str) -> Result<Template, Error> {
+	let (source, slot) = source_of(name);
+	let side = |side: &str| -> Result<String, Error> {
+		expand(store, &read(store, &format!("{source}_{side}.html"))?, slot)
+	};
 	Ok(Template {
-		back: read(store, &format!("{name}_back.html"))?,
-		front: read(store, &format!("{name}_front.html"))?,
+		back: side("back")?,
+		front: side("front")?,
 		name: name.to_owned(),
 	})
 }
 
-fn read(store: &Store, file: &str) -> Result<String, Error> {
-	let path = format!("card/{file}");
-	store.read_text(&path)?.ok_or(Error::MissingFile(path))
+fn source_of(name: &str) -> (&str, Option<u8>) {
+	SLOT_LIST
+		.into_iter()
+		.find(|slot| name == format!("{PICTURE_SOURCE}_{slot}"))
+		.map_or((name, None), |slot| (PICTURE_SOURCE, Some(slot)))
 }
 
 fn existing_field_list(
