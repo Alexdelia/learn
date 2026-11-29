@@ -1,0 +1,26 @@
+id = "uranium"
+kind = "element"
+name = "Uranium"
+symbol = "U"
+number = 92
+hook = "The nuclear fuel: its uranium-235 is the only fissile isotope found in nature in more than trace amounts. Radioactivity itself was discovered with it, by Henri Becquerel in 1896."
+name_origin = "The planet Uranus, discovered eight years before"
+found_in = "Uraninite, also called pitchblende"
+uses = "Nuclear power, nuclear weapons (Little Boy, Hiroshima); depleted uranium in armour-piercing shells"
+radioactive = true
+sources = [
+	"https://en.wikipedia.org/wiki/Uranium",
+	"https://periodic-table.rsc.org/element/92/uranium",
+]
+
+[discovery]
+who = "Martin Heinrich Klaproth"
+when = "1789"
+where = "Berlin"
+
+[image]
+caption = "Yellow powder in a sealed test tube, held in a gloved hand"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Yellowcake_in_a_test_tube.jpg"
+author = "Weirdmeister"
+license = "CC BY-SA 4.0"

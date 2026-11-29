@@ -1,0 +1,24 @@
+id = "germanium"
+kind = "element"
+name = "Germanium"
+symbol = "Ge"
+number = 32
+hook = "Named after Germany by its German discoverer, Clemens Winkler, who first wanted to call it neptunium. It filled a gap Mendeleev had predicted 17 years earlier as eka-silicon."
+name_origin = "Latin Germania, Germany, homeland of its discoverer"
+uses = "Early transistors; today fibre optics and infrared optics"
+sources = [
+	"https://en.wikipedia.org/wiki/Germanium",
+	"https://periodic-table.rsc.org/element/32/germanium",
+]
+
+[discovery]
+who = "Clemens Winkler"
+when = "1886"
+where = "Freiberg, Germany"
+
+[image]
+caption = "Vintage TG50 transistors"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Polis_germanium_transistors_TG50.jpg"
+author = "RJB1"
+license = "Public domain"

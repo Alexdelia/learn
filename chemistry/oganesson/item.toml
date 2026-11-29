@@ -1,0 +1,24 @@
+id = "oganesson"
+kind = "element"
+name = "Oganesson"
+symbol = "Og"
+number = 118
+hook = "Element 118, the heaviest known, named after Yuri Oganessian, who led the team that first made it."
+name_origin = "Yuri Oganessian, Russian nuclear physicist"
+radioactive = true
+sources = [
+	"https://en.wikipedia.org/wiki/Oganesson",
+	"https://periodic-table.rsc.org/element/118/oganesson",
+]
+
+[discovery]
+who = "Russian and American team led by Yuri Oganessian (JINR and Lawrence Livermore)"
+when = "2002, announced 2006"
+where = "Dubna, Russia"
+
+[image]
+caption = "Russian nuclear physicist who led superheavy element research at Dubna"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Yuri_Oganessian_(cropped).jpg"
+author = "VPRO"
+license = "CC BY-SA 3.0 nl"

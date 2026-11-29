@@ -3,7 +3,7 @@ use test_support::FakeTransport;
 use crate::commons::{fetch, info_url};
 use crate::error::Error;
 
-const THUMB: &str = "https://upload.wikimedia.org/thumb/Bromine_vial.jpg/800px-Bromine_vial.jpg";
+const THUMB: &str = "https://upload.wikimedia.org/thumb/Bromine_vial.jpg/500px-Bromine_vial.jpg";
 
 fn info_body(thumb: &str, artist: &str) -> Vec<u8> {
 	format!(
@@ -30,7 +30,7 @@ fn fake(thumb: &str, html: &str) -> FakeTransport {
 fn info_url_for_title() {
 	assert_eq!(
 		info_url("File:Bromine_vial.jpg"),
-		"https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=800&iiurlheight=800&titles=File%3ABromine_vial.jpg"
+		"https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=500&titles=File%3ABromine_vial.jpg"
 	);
 }
 
@@ -68,10 +68,40 @@ fn fetches_thumbnail_and_attribution() {
 fn svg_thumbnail_is_png() {
 	let fake = fake_for(
 		"X.svg",
-		"https://upload.wikimedia.org/thumb/X.svg/800px-X.svg.PNG",
+		"https://upload.wikimedia.org/thumb/X.svg/500px-X.svg.PNG",
 	);
 
 	assert_eq!(fetch(&fake, "X.svg").unwrap().extension, "png");
+}
+
+#[test]
+fn thumbnail_query_is_ignored() {
+	let fake = fake_for(
+		"X.jpg",
+		"https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg?utm_source=a.b&utm_content=thumbnail",
+	);
+
+	assert_eq!(fetch(&fake, "X.jpg").unwrap().extension, "jpg");
+}
+
+#[test]
+fn thumbnail_fragment_is_ignored() {
+	let fake = fake_for(
+		"X.jpg",
+		"https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg#frag.x",
+	);
+
+	assert_eq!(fetch(&fake, "X.jpg").unwrap().extension, "jpg");
+}
+
+#[test]
+fn thumbnail_query_then_fragment_is_ignored() {
+	let fake = fake_for(
+		"X.jpg",
+		"https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg?a=b#c.d",
+	);
+
+	assert_eq!(fetch(&fake, "X.jpg").unwrap().extension, "jpg");
 }
 
 fn fake_for(title: &str, thumb: &str) -> FakeTransport {

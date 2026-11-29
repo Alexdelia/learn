@@ -1,3 +1,8 @@
+Everything in this repository is released under CC0 1.0 Universal (text
+below), except files named by a `file` key in an `item.toml`: each keeps
+the license given by the `license` key beside that `file` key, with the
+`author` and `source` given there.
+
 Creative Commons Legal Code
 
 CC0 1.0 Universal

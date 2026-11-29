@@ -1,0 +1,18 @@
+id = "bronze"
+kind = "alloy"
+name = "Bronze"
+composition = "Copper with about 12% tin, often plus other metals"
+hook = "Copper hardened with tin: the alloy that named the Bronze Age, before iron took over."
+uses = "Statues, bells, coins, third-place medals"
+sources = [
+	"https://en.wikipedia.org/wiki/Bronze",
+	"https://periodic-table.rsc.org/element/29/copper",
+	"https://periodic-table.rsc.org/element/50/tin",
+]
+
+[image]
+caption = "Ancient axe and knives, Bashkortostan National Museum, Russia"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Axe,_knives_-_Bronze_Age_-_Bashkortostan_National_Museum.jpg"
+author = "Лапоть"
+license = "CC0"

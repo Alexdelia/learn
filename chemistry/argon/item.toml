@@ -1,0 +1,24 @@
+id = "argon"
+kind = "element"
+name = "Argon"
+symbol = "Ar"
+number = 18
+hook = "Almost 1% of the air you breathe, the third most common gas in the atmosphere, yet it barely reacts with anything."
+name_origin = "Greek argos, lazy or inactive"
+uses = "Inert shielding gas for welding"
+sources = [
+	"https://en.wikipedia.org/wiki/Argon",
+	"https://periodic-table.rsc.org/element/18/argon",
+]
+
+[discovery]
+who = "Lord Rayleigh and William Ramsay"
+when = "1894"
+where = "London"
+
+[image]
+caption = "Vial of gas glowing violet"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Argon-glow.jpg"
+author = "Jurii"
+license = "CC BY 3.0"

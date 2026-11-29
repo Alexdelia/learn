@@ -1,0 +1,24 @@
+id = "ytterbium"
+kind = "element"
+name = "Ytterbium"
+symbol = "Yb"
+number = 70
+hook = "One of four elements named after a single Swedish village, Ytterby, with yttrium, terbium and erbium."
+name_origin = "Ytterby, a village on Resarö island, Sweden"
+sources = [
+	"https://en.wikipedia.org/wiki/Ytterbium",
+	"https://en.wikipedia.org/wiki/Ytterby",
+	"https://periodic-table.rsc.org/element/70/ytterbium",
+]
+
+[discovery]
+who = "Jean Charles Galissard de Marignac"
+when = "1878"
+where = "Geneva, Switzerland"
+
+[image]
+caption = "Old mine on Resarö island, Sweden"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Ytterby_gruva_2769.jpg"
+author = "Svens Welt"
+license = "CC BY-SA 3.0"

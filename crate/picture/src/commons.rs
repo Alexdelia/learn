@@ -4,7 +4,7 @@ use transport::Transport;
 use crate::artist::clean;
 use crate::error::Error;
 
-const API_URL: &str = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=800&iiurlheight=800&titles=";
+const API_URL: &str = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=500&titles=";
 const FILE_PREFIX: &str = "File:";
 const UNRESERVED: &[u8] = b"-_.~";
 
@@ -98,7 +98,8 @@ fn encode_byte(byte: u8) -> String {
 }
 
 fn extension(thumburl: &str) -> Result<String, Error> {
-	let segment = thumburl.rsplit('/').next().unwrap_or(thumburl);
+	let path = thumburl.split(['?', '#']).next().unwrap_or(thumburl);
+	let segment = path.rsplit('/').next().unwrap_or(path);
 	segment
 		.rsplit_once('.')
 		.map(|(_, extension)| extension)

@@ -1,0 +1,24 @@
+id = "tungsten"
+kind = "element"
+name = "Tungsten"
+symbol = "W"
+number = 74
+hook = "Highest melting point of all metals, 3,422 °C, and the glowing filament of old light bulbs. Symbol W from its German name, wolfram, after the ore wolframite."
+name_origin = "Swedish tung sten, heavy stone"
+uses = "Tungsten carbide cutting tools (its largest use), light bulb filaments"
+sources = [
+	"https://en.wikipedia.org/wiki/Tungsten",
+	"https://periodic-table.rsc.org/element/74/tungsten",
+]
+
+[discovery]
+who = "The Elhuyar brothers"
+when = "1783"
+where = "Bergara, Spain"
+
+[image]
+caption = "Glowing filament of an incandescent bulb"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Tungsten_filament_in_an_incandescent_light.JPG"
+author = "Pixelmaniac pictures"
+license = "CC0"

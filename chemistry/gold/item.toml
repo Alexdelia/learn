@@ -1,0 +1,19 @@
+id = "gold"
+kind = "element"
+name = "Gold"
+symbol = "Au"
+number = 79
+hook = "Symbol Au from Latin aurum. So unreactive it is often found as the metal itself, as nuggets in rock and stream beds, and does not corrode."
+uses = "Jewellery, investment bullion, corrosion-free electrical connectors"
+known_for = "All gold above ground, about 201,000 tonnes, would fit in a cube 21.7 m on a side"
+sources = [
+	"https://en.wikipedia.org/wiki/Gold",
+	"https://periodic-table.rsc.org/element/79/gold",
+]
+
+[image]
+caption = "Nugget from Australia"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Gold_nugget_(Australia)_4_(16848647509).jpg"
+author = "James St. John"
+license = "CC BY 2.0"

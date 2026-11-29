@@ -1,0 +1,23 @@
+id = "neon"
+kind = "element"
+name = "Neon"
+symbol = "Ne"
+number = 10
+hook = "Gave its name to neon signs, but only the red ones hold pure neon: other colours come from other gases."
+name_origin = "Greek neos, new"
+sources = [
+	"https://en.wikipedia.org/wiki/Neon",
+	"https://periodic-table.rsc.org/element/10/neon",
+]
+
+[discovery]
+who = "William Ramsay and Morris Travers"
+when = "1898"
+where = "London"
+
+[image]
+caption = "Vial of gas glowing red-orange"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Neon-glow.jpg"
+author = "Jurii"
+license = "CC BY 3.0"

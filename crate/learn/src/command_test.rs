@@ -17,7 +17,7 @@ use crate::world::World;
 
 const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry";
 
-const THUMB: &str = "https://upload.wikimedia.org/thumb/Bromine_vial.jpg/800px-Bromine_vial.jpg";
+const THUMB: &str = "https://upload.wikimedia.org/thumb/Bromine_vial.jpg/500px-Bromine_vial.jpg";
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	iron\telement\tIron\tFe\t26\tIron\n\

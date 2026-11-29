@@ -1,0 +1,26 @@
+id = "thorium"
+kind = "element"
+name = "Thorium"
+symbol = "Th"
+number = 90
+hook = "Uranium's twin: the only other element with no stable or nearly stable isotope still found in large amounts in nature."
+name_origin = "Thor, Norse god of thunder, as uranium is named after the planet Uranus"
+found_in = "Monazite sands; over three times as abundant as uranium in Earth's crust"
+uses = "Once the glowing gas mantles of lamps; proposed as a nuclear fuel to replace uranium"
+radioactive = true
+sources = [
+	"https://en.wikipedia.org/wiki/Thorium",
+	"https://periodic-table.rsc.org/element/90/thorium",
+]
+
+[discovery]
+who = "Jöns Jacob Berzelius"
+when = "1828, published 1829"
+where = "Stockholm, from a mineral found in Norway"
+
+[image]
+caption = "Old gas mantle in its box"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Old_thorium_dioxide_gas_mantle_-_round_shape.JPG"
+author = "Łukasz Karolewski"
+license = "CC BY-SA 4.0"

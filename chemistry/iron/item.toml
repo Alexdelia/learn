@@ -1,0 +1,17 @@
+id = "iron"
+kind = "element"
+name = "Iron"
+symbol = "Fe"
+number = 26
+hook = "By mass the most common element on Earth, mostly in its core, and the metal of steel: about 90% of all metal refined today is iron."
+sources = [
+	"https://en.wikipedia.org/wiki/Iron",
+	"https://periodic-table.rsc.org/element/26/iron",
+]
+
+[image]
+caption = "Rusty chain links"
+file = "image.jpg"
+source = "https://commons.wikimedia.org/wiki/File:RustyChainEdit1.jpg"
+author = "Marlith"
+license = "CC BY-SA 3.0"
