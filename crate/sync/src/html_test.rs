@@ -1,4 +1,4 @@
-use crate::html::{html_from_text, text_from_html};
+use crate::html::{field_text, html_from_text, text_from_html};
 
 #[test]
 fn escapes_markup() {
@@ -119,4 +119,9 @@ fn raw_newline_is_a_space() {
 #[test]
 fn greater_than_decodes() {
 	assert_eq!(text_from_html("a &gt; b"), "a > b");
+}
+
+#[test]
+fn field_text_drops_trailing_newline() {
+	assert_eq!(field_text("<div>a</div><div>b</div><br>"), "a\nb");
 }

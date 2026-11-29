@@ -1,5 +1,5 @@
 #[must_use]
-pub fn html_from_text(text: &str) -> String {
+pub(crate) fn html_from_text(text: &str) -> String {
 	text.replace('&', "&amp;")
 		.replace('<', "&lt;")
 		.replace('>', "&gt;")
@@ -7,7 +7,7 @@ pub fn html_from_text(text: &str) -> String {
 }
 
 #[must_use]
-pub fn text_from_html(html: &str) -> String {
+pub(crate) fn text_from_html(html: &str) -> String {
 	decode_entity(&strip_tag(html))
 }
 
@@ -84,4 +84,14 @@ fn numeric_entity(digit: &str) -> Option<char> {
 		.strip_prefix(['x', 'X'])
 		.map_or_else(|| digit.parse(), |hex| u32::from_str_radix(hex, 16));
 	code.ok().and_then(char::from_u32)
+}
+
+#[must_use]
+pub(crate) fn field_text(html: &str) -> String {
+	trim_newline(&text_from_html(html)).to_owned()
+}
+
+#[must_use]
+pub(crate) fn trim_newline(text: &str) -> &str {
+	text.trim_end_matches('\n')
 }

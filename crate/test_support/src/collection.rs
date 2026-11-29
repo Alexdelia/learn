@@ -29,6 +29,10 @@ impl FakeCollection {
 			.map(|found| found.css.clone())
 	}
 
+	pub fn fail_call(&self, action: &str, skip: u32) {
+		self.state.borrow_mut().failure = Some((action.to_owned(), skip));
+	}
+
 	#[must_use]
 	pub fn new() -> Self {
 		Self {
@@ -36,11 +40,12 @@ impl FakeCollection {
 		}
 	}
 
-	fn open(&self) -> Result<RefMut<'_, State>, Error> {
-		let state = self.state.borrow_mut();
+	fn open(&self, action: &str) -> Result<RefMut<'_, State>, Error> {
+		let mut state = self.state.borrow_mut();
 		if state.unreachable {
 			return Err(Error::Unreachable);
 		}
+		state.check_failure(action)?;
 		Ok(state)
 	}
 
@@ -87,11 +92,11 @@ impl FakeCollection {
 
 impl Collection for FakeCollection {
 	fn add_note(&self, note: &NewNote) -> Result<u64, Error> {
-		self.open()?.add_note(note)
+		self.open("add_note")?.add_note(note)
 	}
 
 	fn add_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error> {
-		let mut state = self.open()?;
+		let mut state = self.open("add_tags")?;
 		for note in note_list {
 			if let Some(info) = state.note_map.get_mut(note)
 				&& !info.tag_list.iter().any(|existing| existing == tag)
@@ -104,7 +109,7 @@ impl Collection for FakeCollection {
 	}
 
 	fn cards_info(&self, card_list: &[u64]) -> Result<Vec<CardInfo>, Error> {
-		let state = self.open()?;
+		let state = self.open("cards_info")?;
 		Ok(card_list
 			.iter()
 			.filter_map(|card| state.card_map.get(card).copied())
@@ -112,12 +117,12 @@ impl Collection for FakeCollection {
 	}
 
 	fn create_deck(&self, name: &str) -> Result<(), Error> {
-		self.open()?.deck_set.extend([name.to_owned()]);
+		self.open("create_deck")?.deck_set.extend([name.to_owned()]);
 		Ok(())
 	}
 
 	fn create_model(&self, model: &Model) -> Result<(), Error> {
-		let mut state = self.open()?;
+		let mut state = self.open("create_model")?;
 		if state.model_map.contains_key(&model.name) {
 			return Err(Error::Anki("Model name already exists".to_owned()));
 		}
@@ -128,11 +133,11 @@ impl Collection for FakeCollection {
 	}
 
 	fn deck_names(&self) -> Result<Vec<String>, Error> {
-		Ok(self.open()?.deck_set.iter().cloned().collect())
+		Ok(self.open("deck_names")?.deck_set.iter().cloned().collect())
 	}
 
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error> {
-		let state = self.open()?;
+		let state = self.open("find_notes")?;
 		let parsed = Query::parse(query)?;
 		Ok(state
 			.note_map
@@ -146,7 +151,7 @@ impl Collection for FakeCollection {
 	}
 
 	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error> {
-		self.open()?
+		self.open("model_field_names")?
 			.model_map
 			.get(model)
 			.map(|found| found.field_list.clone())
@@ -154,11 +159,16 @@ impl Collection for FakeCollection {
 	}
 
 	fn model_names(&self) -> Result<Vec<String>, Error> {
-		Ok(self.open()?.model_map.keys().cloned().collect())
+		Ok(self
+			.open("model_names")?
+			.model_map
+			.keys()
+			.cloned()
+			.collect())
 	}
 
 	fn notes_info(&self, note_list: &[u64]) -> Result<Vec<NoteInfo>, Error> {
-		let state = self.open()?;
+		let state = self.open("notes_info")?;
 		Ok(note_list
 			.iter()
 			.filter_map(|note| state.note_map.get(note).cloned())
@@ -166,7 +176,7 @@ impl Collection for FakeCollection {
 	}
 
 	fn remove_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error> {
-		let mut state = self.open()?;
+		let mut state = self.open("remove_tags")?;
 		for note in note_list {
 			if let Some(info) = state.note_map.get_mut(note) {
 				info.tag_list.retain(|existing| existing != tag);
@@ -177,11 +187,15 @@ impl Collection for FakeCollection {
 	}
 
 	fn retrieve_media_file(&self, name: &str) -> Result<Option<Vec<u8>>, Error> {
-		Ok(self.open()?.media_map.get(name).cloned())
+		Ok(self
+			.open("retrieve_media_file")?
+			.media_map
+			.get(name)
+			.cloned())
 	}
 
 	fn reviews_of_cards(&self, card_list: &[u64]) -> Result<BTreeMap<u64, Vec<Review>>, Error> {
-		let state = self.open()?;
+		let state = self.open("reviews_of_cards")?;
 		Ok(card_list
 			.iter()
 			.map(|card| {
@@ -194,25 +208,27 @@ impl Collection for FakeCollection {
 	}
 
 	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error> {
-		self.open()?.position_map.extend([(card, position)]);
+		self.open("set_new_position")?
+			.position_map
+			.extend([(card, position)]);
 		Ok(())
 	}
 
 	fn store_media_file(&self, name: &str, bytes: &[u8]) -> Result<(), Error> {
-		self.open()?
+		self.open("store_media_file")?
 			.media_map
 			.extend([(name.to_owned(), bytes.to_vec())]);
 		Ok(())
 	}
 
 	fn sync(&self) -> Result<(), Error> {
-		let mut state = self.open()?;
+		let mut state = self.open("sync")?;
 		state.sync_count = state.sync_count.saturating_add(1);
 		Ok(())
 	}
 
 	fn update_model(&self, model: &Model) -> Result<(), Error> {
-		let mut state = self.open()?;
+		let mut state = self.open("update_model")?;
 		let stored = state
 			.model_map
 			.get_mut(&model.name)
@@ -243,6 +259,6 @@ impl Collection for FakeCollection {
 	}
 
 	fn update_note_fields(&self, note: u64, field: &BTreeMap<String, String>) -> Result<(), Error> {
-		self.open()?.update_fields(note, field)
+		self.open("update_note_fields")?.update_fields(note, field)
 	}
 }

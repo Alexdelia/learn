@@ -700,9 +700,14 @@ name = "sync"
 version = "0.1.0"
 dependencies = [
  "anki",
+ "clock",
  "item",
+ "jiff",
+ "process",
+ "rank",
  "tempfile",
  "test_support",
+ "tsv",
 ]
 
 [[package]]

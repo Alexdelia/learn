@@ -326,3 +326,19 @@ fn set_card_state_ignores_unknown_card() {
 	fake.set_card_state(404, false, 1, 1);
 	assert_eq!(fake.cards_info(&[404]).unwrap(), Vec::new());
 }
+
+#[test]
+fn fail_call_fails_the_named_action_after_skipped_calls() {
+	let collection = ready();
+	collection.fail_call("sync", 1);
+
+	assert_eq!(collection.sync(), Ok(()));
+	assert_eq!(
+		collection.sync(),
+		Err(Error::Anki(
+			"fake collection: forced failure of sync".to_owned()
+		))
+	);
+	assert_eq!(collection.model_names().unwrap().len(), 1);
+	assert_eq!(collection.sync_count(), 1);
+}

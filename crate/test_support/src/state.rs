@@ -14,6 +14,7 @@ pub(crate) struct State {
 	pub clock: i64,
 	pub deck_of: BTreeMap<u64, String>,
 	pub deck_set: BTreeSet<String>,
+	pub failure: Option<(String, u32)>,
 	pub media_map: BTreeMap<String, Vec<u8>>,
 	pub model_map: BTreeMap<String, Model>,
 	pub next_id: u64,
@@ -75,12 +76,27 @@ impl State {
 		}
 	}
 
+	pub(crate) fn check_failure(&mut self, action: &str) -> Result<(), Error> {
+		if let Some(failure) = self.failure.as_mut()
+			&& failure.0 == action
+		{
+			if failure.1 == 0 {
+				return Err(Error::Anki(format!(
+					"fake collection: forced failure of {action}"
+				)));
+			}
+			failure.1 = failure.1.saturating_sub(1);
+		}
+		Ok(())
+	}
+
 	pub(crate) fn new() -> Self {
 		Self {
 			card_map: BTreeMap::new(),
 			clock: 0,
 			deck_of: BTreeMap::new(),
 			deck_set: BTreeSet::from([DEFAULT_DECK.to_owned()]),
+			failure: None,
 			media_map: BTreeMap::new(),
 			model_map: BTreeMap::new(),
 			next_id: 0,

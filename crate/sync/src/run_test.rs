@@ -1,0 +1,700 @@
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
+use std::fs::{self, Permissions};
+use std::os::unix::fs::PermissionsExt as _;
+use std::path::{Path, PathBuf};
+
+use anki::{Collection as _, Error as AnkiError, NewNote, NoteInfo};
+use item::Store;
+use jiff::civil::date;
+use jiff::tz::TimeZone;
+use test_support::{FakeClock, FakeCollection, FakeRunner};
+
+use crate::error::Error;
+use crate::report::Report;
+use crate::run::{World, run};
+
+const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
+	gold\telement\tGold\tAu\t79\tGold\n\
+	iron\telement\tIron\tFe\t26\tIron\n";
+
+const RANK: &str = "id\tkind\tviews\trank\tfirst\tlast\n\
+	gold\telement\t10\t1\t2025-11-01\t2026-10-31\n";
+
+struct Repo {
+	_directory: tempfile::TempDir,
+	root: PathBuf,
+	store: Store,
+}
+
+fn item_text(id: &str, name: &str, symbol: &str, number: u16) -> String {
+	format!(
+		"hook = \"hook of {id}\"\nid = \"{id}\"\nkind = \"element\"\nname = \"{name}\"\nnumber = {number}\nsources = [\"https://example.org\"]\nsymbol = \"{symbol}\"\ntags = [\"metal\"]\n\n[image]\nauthor = \"A\"\ncaption = \"Cap\"\nfile = \"image.jpg\"\nlicense = \"CC0\"\nsource = \"https://example.org/i\"\n"
+	)
+}
+
+fn repo() -> Repo {
+	let directory = tempfile::tempdir().unwrap();
+	let root = directory.path().to_path_buf();
+	fs::create_dir_all(root.join("card")).unwrap();
+	for name in ["image", "name", "symbol"] {
+		for side in ["front", "back"] {
+			fs::write(root.join(format!("card/{name}_{side}.html")), name).unwrap();
+		}
+	}
+	fs::write(root.join("card/style.css"), "css").unwrap();
+	fs::write(root.join("index.tsv"), INDEX).unwrap();
+	fs::write(root.join("rank.tsv"), RANK).unwrap();
+	for (id, name, symbol, number) in [("gold", "Gold", "Au", 79), ("iron", "Iron", "Fe", 26)] {
+		fs::create_dir_all(root.join(id)).unwrap();
+		fs::write(
+			root.join(id).join("item.toml"),
+			item_text(id, name, symbol, number),
+		)
+		.unwrap();
+		fs::write(root.join(id).join("image.jpg"), id).unwrap();
+	}
+	let store = Store::new(root.clone());
+	Repo {
+		_directory: directory,
+		root,
+		store,
+	}
+}
+
+fn clock() -> FakeClock {
+	FakeClock::at(
+		date(2026, 11, 29)
+			.at(0, 0, 0, 0)
+			.to_zoned_datetime(TimeZone::UTC)
+			.unwrap(),
+	)
+}
+
+fn run_on(repo: &Repo, collection: &FakeCollection) -> Result<Report, Error> {
+	let runner = FakeRunner::new();
+	let clock = clock();
+	run(&World {
+		clock: &clock,
+		collection,
+		repo_root: &repo.root,
+		runner: &runner,
+		store: &repo.store,
+	})
+}
+
+fn note_of(collection: &FakeCollection, id: &str) -> NoteInfo {
+	let found = collection.find_notes("note:learn-chemistry").unwrap();
+	collection
+		.notes_info(&found)
+		.unwrap()
+		.into_iter()
+		.find(|note| note.field.get("id").is_some_and(|value| value == id))
+		.unwrap()
+}
+
+fn edit_note(collection: &FakeCollection, id: &str, key: &str, value: &str) {
+	let note = note_of(collection, id);
+	collection
+		.update_note_fields(
+			note.note_id,
+			&BTreeMap::from([(key.to_owned(), value.to_owned())]),
+		)
+		.unwrap();
+}
+
+fn read(repo: &Repo, path: &str) -> String {
+	fs::read_to_string(repo.root.join(path)).unwrap()
+}
+
+fn id_list(list: &[&str]) -> Vec<String> {
+	list.iter().map(|name| (*name).to_owned()).collect()
+}
+
+#[test]
+fn first_run_creates_every_note() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			created: id_list(&["gold", "iron"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(
+		collection
+			.find_notes("deck:learn::chemistry")
+			.unwrap()
+			.len(),
+		2
+	);
+	let gold = note_of(&collection, "gold");
+	assert_eq!(gold.field["name"], "Gold");
+	assert_eq!(gold.field["rank"], "1st most known / 1st least known of 1");
+	assert_eq!(
+		gold.field["image"],
+		"<img src=\"learn-chemistry-gold.jpg\">"
+	);
+	assert_eq!(gold.tag_list, ["metal"]);
+	assert_eq!(note_of(&collection, "iron").field["rank"], "");
+	assert_eq!(
+		collection
+			.retrieve_media_file("learn-chemistry-iron.jpg")
+			.unwrap(),
+		Some(b"iron".to_vec())
+	);
+	let state = read(&repo, "sync.tsv");
+	assert!(state.starts_with("id\tmodified\tmastered\ngold\t"));
+	assert!(state.contains("\tfalse\niron\t"));
+}
+
+#[test]
+fn second_run_changes_nothing() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let state = read(&repo, "sync.tsv");
+
+	let second = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(second, Report::default());
+	assert_eq!(read(&repo, "sync.tsv"), state);
+
+	edit_note(&collection, "gold", "uses", "<div>a</div><div>b</div>");
+	let pulled = run_on(&repo, &collection).unwrap();
+	assert_eq!(
+		pulled,
+		Report {
+			pulled: id_list(&["gold"]),
+			..Report::default()
+		}
+	);
+	assert!(read(&repo, "gold/item.toml").contains("uses = \"\"\"\na\nb\"\"\"\n"));
+	let state_after_pull = read(&repo, "sync.tsv");
+
+	let third = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(third, Report::default());
+	assert_eq!(read(&repo, "sync.tsv"), state_after_pull);
+}
+
+#[test]
+fn repo_edit_is_pushed() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let edited = item_text("iron", "Iron", "Fe", 26)
+		.replace("hook of iron", "Hard")
+		.replace("[\"metal\"]", "[\"metal\", \"hard\"]");
+	fs::write(repo.root.join("iron/item.toml"), edited).unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pushed: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+	let iron = note_of(&collection, "iron");
+	assert_eq!(iron.field["hook"], "Hard");
+	assert_eq!(iron.tag_list, ["metal", "hard"]);
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+}
+
+#[test]
+fn anki_edit_is_pulled_not_pushed() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	edit_note(&collection, "gold", "name", "Aurum");
+	let edited_modified = note_of(&collection, "gold").modified;
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pulled: id_list(&["gold"]),
+			..Report::default()
+		}
+	);
+	assert!(read(&repo, "gold/item.toml").contains("name = \"Aurum\""));
+	assert_eq!(note_of(&collection, "gold").field["name"], "Aurum");
+	assert_eq!(note_of(&collection, "gold").modified, edited_modified);
+}
+
+#[test]
+fn note_without_record_is_pulled() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	repo.store.remove("sync.tsv").unwrap();
+	edit_note(&collection, "gold", "hook", "From phone");
+	fs::write(
+		repo.root.join("iron/item.toml"),
+		item_text("iron", "Iron", "Fe", 26).replace("hook of iron", "Lost edit"),
+	)
+	.unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pulled: id_list(&["gold", "iron"]),
+			..Report::default()
+		}
+	);
+	assert!(read(&repo, "gold/item.toml").contains("hook = \"From phone\""));
+	assert!(read(&repo, "iron/item.toml").contains("hook = \"hook of iron\""));
+}
+
+#[test]
+fn recorded_note_missing_is_recreated() {
+	let repo = repo();
+	let _first = run_on(&repo, &FakeCollection::new()).unwrap();
+	let collection = FakeCollection::new();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			recreated: id_list(&["gold", "iron"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(
+		collection.find_notes("note:learn-chemistry").unwrap().len(),
+		2
+	);
+}
+
+#[test]
+fn unknown_note_is_reported_and_left_alone() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let id = collection
+		.add_note(&NewNote {
+			deck: "learn::chemistry".to_owned(),
+			field: BTreeMap::from([("id".to_owned(), "mystery".to_owned())]),
+			model: "learn-chemistry".to_owned(),
+			tag_list: Vec::new(),
+		})
+		.unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			unknown: id_list(&["mystery"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(
+		collection.notes_info(&[id]).unwrap()[0].field["id"],
+		"mystery"
+	);
+}
+
+#[test]
+fn invalid_item_stops_before_anki() {
+	let repo = repo();
+	fs::write(
+		repo.root.join("gold/item.toml"),
+		item_text("gold", "Gold", "Au", 79).replace("id = \"gold\"", "id = \"other\""),
+	)
+	.unwrap();
+	let collection = FakeCollection::new();
+
+	let outcome = run_on(&repo, &collection);
+
+	assert_eq!(
+		outcome,
+		Err(Error::Item {
+			id: "gold".to_owned(),
+			message: "id differs from its directory name, id is not in index.tsv".to_owned(),
+		})
+	);
+	assert_eq!(collection.sync_count(), 0);
+	assert!(repo.store.read("sync.tsv").unwrap().is_none());
+}
+
+#[test]
+fn unparsable_item_is_a_store_error() {
+	let repo = repo();
+	fs::write(repo.root.join("gold/item.toml"), "hook = [").unwrap();
+
+	assert!(matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Store(_))
+	));
+}
+
+#[test]
+fn syncs_anki_before_and_after() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+
+	let _report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(collection.sync_count(), 2);
+}
+
+#[test]
+fn missing_rank_file_gives_empty_rank() {
+	let repo = repo();
+	repo.store.remove("rank.tsv").unwrap();
+	let collection = FakeCollection::new();
+
+	let _report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(note_of(&collection, "gold").field["rank"], "");
+}
+
+#[test]
+fn invalid_rank_file_fails() {
+	let repo = repo();
+	fs::write(repo.root.join("rank.tsv"), "wrong\n").unwrap();
+
+	assert!(matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Rank(_))
+	));
+}
+
+#[test]
+fn invalid_state_file_fails() {
+	let repo = repo();
+	fs::write(repo.root.join("sync.tsv"), "wrong\n").unwrap();
+
+	assert!(matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(error) if error.to_string().starts_with("sync.tsv:")
+	));
+}
+
+#[test]
+fn unreachable_anki_fails() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	collection.set_unreachable();
+
+	assert_eq!(
+		run_on(&repo, &collection),
+		Err(Error::Anki(AnkiError::Unreachable))
+	);
+}
+
+#[test]
+fn world_debug_is_opaque() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let clock = clock();
+	let world = World {
+		clock: &clock,
+		collection: &collection,
+		repo_root: &repo.root,
+		runner: &runner,
+		store: &repo.store,
+	};
+
+	assert_eq!(format!("{world:?}"), "World { .. }");
+}
+
+#[test]
+fn unwritable_state_file_fails() {
+	let repo = repo();
+	let path = repo.root.join("sync.tsv");
+	fs::write(&path, "id\tmodified\tmastered\n").unwrap();
+	let mut permission = fs::metadata(&path).unwrap().permissions();
+	permission.set_readonly(true);
+	fs::set_permissions(&path, permission).unwrap();
+
+	assert!(matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Store(_))
+	));
+}
+
+fn fails(repo: &Repo, collection: &FakeCollection) -> bool {
+	matches!(run_on(repo, collection), Err(Error::Anki(_)))
+}
+
+fn with_mode(path: &Path, mode: u32, action: impl FnOnce() -> bool) -> bool {
+	fs::set_permissions(path, Permissions::from_mode(mode)).unwrap();
+	let outcome = action();
+	fs::set_permissions(path, Permissions::from_mode(0o755)).unwrap();
+	outcome
+}
+
+#[test]
+fn missing_index_is_store_error() {
+	let repo = repo();
+	repo.store.remove("index.tsv").unwrap();
+
+	assert!(matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Store(_))
+	));
+}
+
+#[test]
+fn unlistable_root_is_store_error() {
+	let repo = repo();
+
+	assert!(with_mode(&repo.root, 0o311, || matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Store(_))
+	)));
+}
+
+#[test]
+fn unreadable_item_is_store_error() {
+	let repo = repo();
+	let item_file = repo.root.join("gold/item.toml");
+
+	assert!(with_mode(&item_file, 0o200, || matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Store(_))
+	)));
+}
+
+#[test]
+fn unreadable_image_is_store_error() {
+	let repo = repo();
+	fs::remove_file(repo.root.join("gold/image.jpg")).unwrap();
+	fs::create_dir_all(repo.root.join("gold/image.jpg")).unwrap();
+
+	assert!(matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Store(_))
+	));
+}
+
+#[test]
+fn unreadable_rank_file_is_store_error() {
+	let repo = repo();
+	fs::remove_file(repo.root.join("rank.tsv")).unwrap();
+	fs::create_dir_all(repo.root.join("rank.tsv")).unwrap();
+
+	assert!(matches!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::Store(_))
+	));
+}
+
+#[test]
+fn missing_card_file_is_error() {
+	let repo = repo();
+	repo.store.remove("card/style.css").unwrap();
+
+	assert_eq!(
+		run_on(&repo, &FakeCollection::new()),
+		Err(Error::MissingFile("card/style.css".to_owned()))
+	);
+}
+
+#[test]
+fn every_anki_call_failure_is_reported() {
+	for (action, skip) in [
+		("add_note", 0),
+		("create_deck", 0),
+		("create_model", 0),
+		("find_notes", 0),
+		("notes_info", 0),
+		("notes_info", 1),
+		("store_media_file", 0),
+		("sync", 1),
+	] {
+		let repo = repo();
+		let collection = FakeCollection::new();
+		collection.fail_call(action, skip);
+
+		assert!(fails(&repo, &collection), "{action} {skip}");
+	}
+}
+
+#[test]
+fn push_failures_are_reported() {
+	for action in ["update_note_fields", "add_tags", "store_media_file"] {
+		let repo = repo();
+		let collection = FakeCollection::new();
+		let _first = run_on(&repo, &collection).unwrap();
+		let edited = item_text("iron", "Iron", "Fe", 26)
+			.replace("hook of iron", "Hard")
+			.replace("[\"metal\"]", "[\"metal\", \"hard\"]");
+		fs::write(repo.root.join("iron/item.toml"), edited).unwrap();
+		fs::write(repo.root.join("iron/image.jpg"), "other").unwrap();
+		collection.fail_call(action, 0);
+
+		assert!(fails(&repo, &collection), "{action}");
+	}
+}
+
+#[test]
+fn unchanged_note_with_new_image_fails_on_media_store() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	fs::write(repo.root.join("iron/image.jpg"), "other").unwrap();
+	collection.fail_call("store_media_file", 0);
+
+	assert!(fails(&repo, &collection));
+}
+
+#[test]
+fn unwritable_item_on_pull_is_store_error() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	edit_note(&collection, "gold", "name", "Aurum");
+	let item_file = repo.root.join("gold/item.toml");
+
+	assert!(with_mode(&item_file, 0o444, || matches!(
+		run_on(&repo, &collection),
+		Err(Error::Store(_))
+	)));
+}
+
+#[test]
+fn tag_only_repo_edit_is_pushed() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	fs::write(
+		repo.root.join("iron/item.toml"),
+		item_text("iron", "Iron", "Fe", 26).replace("[\"metal\"]", "[\"metal\", \"hard\"]"),
+	)
+	.unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pushed: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(note_of(&collection, "iron").tag_list, ["metal", "hard"]);
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+}
+
+#[test]
+fn lost_state_over_unchanged_items_pulls_nothing() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let state = read(&repo, "sync.tsv");
+	repo.store.remove("sync.tsv").unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(read(&repo, "sync.tsv"), state);
+}
+
+#[test]
+fn lost_state_run_restores_missing_item_tag() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let gold = note_of(&collection, "gold");
+	collection.remove_tags(&[gold.note_id], "metal").unwrap();
+	repo.store.remove("sync.tsv").unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(note_of(&collection, "gold").tag_list, ["metal"]);
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+}
+
+fn add_note_with_id(collection: &FakeCollection, id: &str) -> u64 {
+	collection
+		.add_note(&NewNote {
+			deck: "learn::chemistry".to_owned(),
+			field: BTreeMap::from([("id".to_owned(), id.to_owned())]),
+			model: "learn-chemistry".to_owned(),
+			tag_list: Vec::new(),
+		})
+		.unwrap()
+}
+
+#[test]
+fn duplicate_id_notes_fail_before_any_write() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let _duplicate = add_note_with_id(&collection, "gold");
+	edit_note(&collection, "iron", "name", "Fer");
+	let item_before = read(&repo, "iron/item.toml");
+	let state_before = read(&repo, "sync.tsv");
+
+	let outcome = run_on(&repo, &collection);
+
+	assert_eq!(
+		outcome,
+		Err(Error::DuplicateNote {
+			count: 2,
+			id: "gold".to_owned(),
+		})
+	);
+	assert_eq!(read(&repo, "iron/item.toml"), item_before);
+	assert_eq!(read(&repo, "sync.tsv"), state_before);
+}
+
+#[test]
+fn note_without_id_is_reported_by_note_id() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let nameless = add_note_with_id(&collection, "");
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			unknown: vec![format!("note {nameless}")],
+			..Report::default()
+		}
+	);
+}
+
+#[test]
+fn missing_card_file_stops_before_anki() {
+	let repo = repo();
+	repo.store.remove("card/style.css").unwrap();
+	let collection = FakeCollection::new();
+
+	assert!(matches!(
+		run_on(&repo, &collection),
+		Err(Error::MissingFile(_))
+	));
+	assert_eq!(collection.sync_count(), 0);
+}
+
+#[test]
+fn failed_tag_add_on_pull_is_reported() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let gold = note_of(&collection, "gold");
+	collection.remove_tags(&[gold.note_id], "metal").unwrap();
+	repo.store.remove("sync.tsv").unwrap();
+	collection.fail_call("add_tags", 0);
+
+	assert!(fails(&repo, &collection));
+}

@@ -28,7 +28,7 @@ pub(crate) const FIELD_LIST: [&str; 18] = [
 ];
 
 #[must_use]
-pub fn fields(
+pub(crate) fn fields(
 	item: &Item,
 	entry: &Entry,
 	rank_label: &str,
@@ -71,6 +71,6 @@ pub fn fields(
 }
 
 #[must_use]
-pub fn media_name(id: &str, extension: &str) -> String {
+pub(crate) fn media_name(id: &str, extension: &str) -> String {
 	format!("learn-chemistry-{id}.{extension}")
 }

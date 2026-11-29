@@ -7,7 +7,7 @@ use crate::note::FIELD_LIST;
 pub(crate) const MODEL_NAME: &str = "learn-chemistry";
 const TEMPLATE_LIST: [&str; 3] = ["image", "name", "symbol"];
 
-pub fn ensure_model(collection: &dyn Collection, model: &Model) -> Result<(), Error> {
+pub(crate) fn ensure_model(collection: &dyn Collection, model: &Model) -> Result<(), Error> {
 	let existing = existing_field_list(collection, &model.name)?;
 	let outcome = match existing {
 		None => collection.create_model(model),
@@ -22,7 +22,7 @@ pub fn ensure_model(collection: &dyn Collection, model: &Model) -> Result<(), Er
 	Ok(outcome?)
 }
 
-pub fn load_model(store: &Store) -> Result<Model, Error> {
+pub(crate) fn load_model(store: &Store) -> Result<Model, Error> {
 	Ok(Model {
 		css: read(store, "style.css")?,
 		field_list: FIELD_LIST.iter().map(|field| (*field).to_owned()).collect(),

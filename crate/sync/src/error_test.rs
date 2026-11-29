@@ -32,4 +32,24 @@ fn display_names_each_case() {
 		Error::from(anki::Error::Anki("boom".to_owned())).to_string(),
 		"Anki: boom"
 	);
+	assert_eq!(
+		Error::Parse {
+			file: "sync.tsv".to_owned(),
+			message: "bad".to_owned(),
+		}
+		.to_string(),
+		"sync.tsv: bad"
+	);
+	assert_eq!(
+		Error::from(rank::Error::Parse("m".to_owned())).to_string(),
+		"rank.tsv: m"
+	);
+	assert_eq!(
+		Error::DuplicateNote {
+			count: 2,
+			id: "gold".to_owned(),
+		}
+		.to_string(),
+		"2 Anki notes have id gold: delete one in Anki"
+	);
 }
