@@ -1,4 +1,5 @@
 import time
+from functools import partial
 from typing import TYPE_CHECKING
 
 from anki_bridge.action.card import (
@@ -7,6 +8,7 @@ from anki_bridge.action.card import (
 	set_specific_value_of_card,
 )
 from anki_bridge.action.deck import create_deck
+from anki_bridge.action.login import login
 from anki_bridge.action.media import retrieve_media_file, store_media_file
 from anki_bridge.action.model import (
 	create_model,
@@ -23,6 +25,7 @@ from anki_bridge.action.note import (
 	notes_info,
 	update_note_fields,
 )
+from anki_bridge.action.sync import sync
 from anki_bridge.action.tag import add_tags, remove_tags
 from anki_bridge.handler_map import handler_map
 
@@ -31,7 +34,15 @@ if TYPE_CHECKING:
 
 
 def test_handler_map_holds_every_action(tmp_path: Path) -> None:
-	assert dict(handler_map(tmp_path, time.sleep)) == {
+	mapping = dict(handler_map(tmp_path, time.sleep))
+	login_handler = mapping.pop("login")
+	sync_handler = mapping.pop("sync")
+	assert isinstance(login_handler, partial)
+	assert isinstance(sync_handler, partial)
+	assert (login_handler.func, login_handler.args) == (login, (tmp_path,))
+	assert (sync_handler.func, sync_handler.args) == (sync, (tmp_path, time.sleep))
+	assert login_handler.keywords == sync_handler.keywords == {}
+	assert mapping == {
 		"addNote": add_note,
 		"findNotes": find_notes,
 		"notesInfo": notes_info,

@@ -2,14 +2,13 @@ from typing import TYPE_CHECKING, TextIO
 
 from anki.collection import Collection
 
+from anki_bridge.collection_file import COLLECTION_FILE
 from anki_bridge.data_dir import data_dir
 from anki_bridge.handler_map import handler_map
 from anki_bridge.serve import serve
 
 if TYPE_CHECKING:
 	from collections.abc import Callable, Mapping
-
-COLLECTION_FILE = "collection.anki2"
 
 
 def run(

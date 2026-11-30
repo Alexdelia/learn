@@ -1,4 +1,5 @@
 from collections.abc import Callable, Mapping
+from functools import partial
 from typing import TYPE_CHECKING
 
 from anki_bridge.action.card import (
@@ -7,6 +8,7 @@ from anki_bridge.action.card import (
 	set_specific_value_of_card,
 )
 from anki_bridge.action.deck import create_deck
+from anki_bridge.action.login import login
 from anki_bridge.action.media import retrieve_media_file, store_media_file
 from anki_bridge.action.model import (
 	create_model,
@@ -23,6 +25,7 @@ from anki_bridge.action.note import (
 	notes_info,
 	update_note_fields,
 )
+from anki_bridge.action.sync import sync
 from anki_bridge.action.tag import add_tags, remove_tags
 
 if TYPE_CHECKING:
@@ -34,7 +37,7 @@ type Handler = Callable[[Collection, dict[str, object]], object]
 
 
 def handler_map(
-	_directory: Path, _sleep: Callable[[float], None]
+	directory: Path, sleep: Callable[[float], None]
 ) -> Mapping[str, Handler]:
 	return {
 		"addNote": add_note,
@@ -56,4 +59,6 @@ def handler_map(
 		"setSpecificValueOfCard": set_specific_value_of_card,
 		"storeMediaFile": store_media_file,
 		"retrieveMediaFile": retrieve_media_file,
+		"login": partial(login, directory),
+		"sync": partial(sync, directory, sleep),
 	}
