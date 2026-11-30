@@ -3,6 +3,8 @@ use std::collections::HashMap;
 
 use transport::{Error, Transport};
 
+const REFUSED: &str = "connection refused";
+
 type Response = Result<Vec<u8>, Error>;
 
 #[derive(Debug, Default)]
@@ -22,6 +24,7 @@ impl FakeTransport {
 			.cloned()
 			.unwrap_or_else(|| {
 				Err(Error::Unreachable {
+					message: REFUSED.to_owned(),
 					url: url.to_owned(),
 				})
 			})

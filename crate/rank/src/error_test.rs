@@ -5,6 +5,7 @@ fn display_names_id() {
 	let fetch = Error::Fetch {
 		id: "iron".to_owned(),
 		source: transport::Error::Unreachable {
+			message: "refused".to_owned(),
 			url: "http://a/".to_owned(),
 		},
 	};
@@ -13,7 +14,7 @@ fn display_names_id() {
 		message: "bad".to_owned(),
 	};
 
-	assert_eq!(fetch.to_string(), "iron: http://a/: unreachable");
+	assert_eq!(fetch.to_string(), "iron: http://a/: unreachable: refused");
 	assert_eq!(decode.to_string(), "gold: bad pageview body: bad");
 }
 

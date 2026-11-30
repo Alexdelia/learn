@@ -21,7 +21,13 @@ impl Error {
 	}
 
 	pub(crate) fn from_transport(source: transport::Error) -> Self {
-		if matches!(&source, transport::Error::Unreachable { url: _url }) {
+		if matches!(
+			&source,
+			transport::Error::Unreachable {
+				message: _message,
+				url: _url
+			}
+		) {
 			Self::Unreachable
 		} else {
 			Self::Transport(source)

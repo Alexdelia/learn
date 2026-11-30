@@ -48,7 +48,8 @@ impl Transport for Ureq {
 }
 
 fn checked(url: &str, result: Result<Response<Body>, ureq::Error>) -> Result<Body, Error> {
-	let response = result.map_err(|_error| Error::Unreachable {
+	let response = result.map_err(|error| Error::Unreachable {
+		message: error.to_string(),
 		url: url.to_owned(),
 	})?;
 	let code = response.status().as_u16();

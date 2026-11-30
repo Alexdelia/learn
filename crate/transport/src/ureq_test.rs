@@ -139,7 +139,13 @@ fn closed_port_is_unreachable() {
 
 	let error = client().get(&url).unwrap_err();
 
-	assert_eq!(error, Error::Unreachable { url });
+	let message = error
+		.to_string()
+		.strip_prefix(&format!("{url}: unreachable: "))
+		.unwrap()
+		.to_owned();
+	assert!(message.contains("Connection refused"));
+	assert_eq!(error, Error::Unreachable { message, url });
 }
 
 #[test]
@@ -147,9 +153,12 @@ fn error_display_names_url() {
 	let url = "http://x/".to_owned();
 
 	assert!(
-		Error::Unreachable { url: url.clone() }
-			.to_string()
-			.contains(&url)
+		Error::Unreachable {
+			url: url.clone(),
+			message: "refused".to_owned()
+		}
+		.to_string()
+		.contains(&url)
 	);
 	assert!(
 		Error::Status {

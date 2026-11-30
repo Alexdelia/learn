@@ -51,6 +51,7 @@ impl Transport for ScriptedTransport {
 
 	fn post_json(&self, url: &str, _body: &str) -> Result<String, TransportError> {
 		Err(TransportError::Unreachable {
+			message: "refused".to_owned(),
 			url: url.to_owned(),
 		})
 	}
@@ -207,6 +208,7 @@ fn scripted_transport_has_no_post() {
 	assert_eq!(
 		transport.post_json("u", "{}"),
 		Err(TransportError::Unreachable {
+			message: "refused".to_owned(),
 			url: "u".to_owned()
 		})
 	);

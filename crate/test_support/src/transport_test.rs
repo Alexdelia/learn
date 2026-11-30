@@ -42,6 +42,7 @@ fn unmatched_url_is_unreachable() {
 	assert_eq!(
 		fake.get("http://b/").unwrap_err(),
 		Error::Unreachable {
+			message: "connection refused".to_owned(),
 			url: "http://b/".to_owned()
 		}
 	);
