@@ -14,5 +14,9 @@
 # rust
 target/
 
+# python
+__pycache__/
+/.coverage
+
 # doc
 /.doc

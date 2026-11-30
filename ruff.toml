@@ -1,0 +1,5 @@
+extend = "dx/python/ruff.toml"
+cache-dir = ".cache/ruff"
+
+[lint.extend-per-file-ignores]
+"anki_bridge/serve.py" = ["BLE001"]

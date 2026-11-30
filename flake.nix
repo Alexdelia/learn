@@ -52,6 +52,16 @@
         imports = [ ./dx/format/treefmt.nix ];
         programs.rustfmt.package = toolchain;
       };
+      python =
+        (import ./dx/python/environment.nix {
+          inherit pkgs;
+          packageList = [ (pkgs.python3Packages.toPythonModule pkgs.anki.lib) ];
+        }).override
+          { ignoreCollisions = true; };
+      pythonCheck = import ./dx/python/check.nix {
+        inherit pkgs python;
+        src = ./.;
+      };
       formatCheck = format.config.build.check;
       treefmt = format.config.build.wrapper;
       hook = import ./dx/hook {
@@ -59,7 +69,9 @@
         src = ./.;
         extraHook = lib.mkMerge [
           (import ./dx/rust/hook { inherit pkgs; })
+          (import ./dx/python/hook { inherit pkgs python; })
           {
+            python-coverage.after = [ "ty-check" ];
             ascii-only.excludes = [ "^chemistry/.*\\.(toml|tsv)$" ];
             file-size.excludes = [ "^Cargo\\.lock$" ];
           }
@@ -73,9 +85,14 @@
           pkgs.cargo-outdated
           pkgs.openssl
           pkgs.pkg-config
+          python
+          pkgs.ruff
+          pkgs.ty
+          (import ./dx/python/coverage { inherit pkgs python; })
           (pkgs.anki.withAddons [ pkgs.ankiAddons.anki-connect ])
         ]
         ++ import ./dx/rust/wrapper { inherit pkgs; };
+        shellHook = ''export COVERAGE_RCFILE="$DX_DIR/python/coverage.toml"'';
       };
     in
     {
@@ -93,6 +110,8 @@
           workspace-lint
           ;
         treefmt = formatCheck ./.;
+        inherit (pythonCheck) ruff ty;
+        python-coverage = pythonCheck.coverage;
       };
     };
 }
