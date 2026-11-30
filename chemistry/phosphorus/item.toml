@@ -5,12 +5,14 @@ symbol = "P"
 number = 15
 hook = "First element discovered since antiquity: in 1669 a Hamburg alchemist hunting the philosopher's stone boiled it out of urine. Its white form catches fire by itself in air."
 name_origin = "Greek phosphoros, light-bearer, the morning star Venus, for the glow of its white form; it also gave the word phosphorescence"
-found_in = "Phosphate rock (apatite); Morocco holds about two thirds of the world's exploitable reserves"
+found_in = "Phosphate rock (apatite); Morocco holds about two thirds of the world's exploitable reserves; Nauru's rich deposits were strip-mined until virtually exhausted by 2000"
 uses = "Phosphate fertiliser (most of production), red form on the striker strip of safety matches, incendiary and smoke munitions"
 known_for = "Essential to all known life: DNA, RNA, ATP, and the mineral of bones and teeth"
 tags = ["origin-property", "story-planet-myth"]
 sources = [
+	"https://en.wikipedia.org/wiki/Phosphate_mining_in_Nauru",
 	"https://en.wikipedia.org/wiki/Phosphorus",
+	"https://en.wikipedia.org/wiki/Superphosphate",
 	"https://en.wikipedia.org/wiki/The_Alchemist_Discovering_Phosphorus",
 ]
 
@@ -36,3 +38,21 @@ caption = "Painting, 1771: an alchemist kneels before his flask of the newly mad
 source = "https://commons.wikimedia.org/wiki/File:Joseph_Wright_of_Derby_The_Alchemist.jpg"
 author = "Joseph Wright of Derby"
 license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Banks Peninsula, New Zealand, 1938: spreading by hand a fertiliser first made by dissolving bones in sulfuric acid, this element's main use"
+source = "https://commons.wikimedia.org/wiki/File:7252_Hand_top-dressing_of_super_phosphate_on_Banks_Peninsula.jpg"
+author = "M. M. Burns"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Nauru, Pacific: pinnacles left where the island's fertiliser rock was strip-mined, virtually exhausted by 2000"
+source = "https://commons.wikimedia.org/wiki/File:Pinnacles_after_secondary_mining.jpg"
+author = "Sean Kelleher"
+license = "CC BY-SA 2.0"

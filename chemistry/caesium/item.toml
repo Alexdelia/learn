@@ -1,0 +1,38 @@
+id = "caesium"
+kind = "element"
+name = "Caesium"
+symbol = "Cs"
+number = 55
+hook = "Atomic clocks keep time by its atoms: since 1967 the second has been 9,192,631,770 cycles of their radiation. A soft silvery-golden metal that melts at 28.5 °C and explodes in water."
+name_origin = "Latin caesius, bluish grey, for the bright blue lines of its spectrum"
+found_in = "Pollucite; the Tanco mine at Bernic Lake, Manitoba, Canada, holds over two thirds of world reserves"
+uses = "Dense salt brines for oil-well drilling (largest use), atomic clocks timing phone networks and the Internet, photoelectric cells"
+known_for = "Its radioactive isotope 137, a fission product, builds up in forest mushrooms and, after Chernobyl, in lakes"
+tags = ["story-bunsen-kirchhoff", "origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Caesium",
+	"https://en.wikipedia.org/wiki/NIST-F1",
+]
+
+[discovery]
+who = "Robert Bunsen and Gustav Kirchhoff, first element found with the spectroscope"
+when = "1860"
+where = "Mineral water from Dürkheim, Germany: 44,000 litres gave 7.3 grams of its chloride"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Silvery-golden metal sealed in a glass ampoule: it melts at 28.5 °C and ignites in air"
+source = "https://commons.wikimedia.org/wiki/File:Cesium.jpg"
+author = "Dnn87"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "NIST-F1, the US atomic fountain clock of 1999 that kept the national standard of time with this metal's atoms"
+source = "https://commons.wikimedia.org/wiki/File:Nist-f1.jpg"
+author = "National Institute of Standards and Technology - Physics Laboratory: Time and Frequency Division"
+license = "Public domain"

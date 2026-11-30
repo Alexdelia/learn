@@ -1,0 +1,41 @@
+id = "radium"
+kind = "element"
+name = "Radium"
+symbol = "Ra"
+number = 88
+hook = "Glow-in-the-dark paint made with it lit watch and instrument dials until the 1960s; the dial painters, told to lick their brushes to a fine point, suffered anaemia and bone cancer."
+name_origin = "Latin radius, ray, for the rays it gives off"
+found_in = "Uranium ores, about a seventh of a gram per tonne of uraninite; the Curies' pitchblende came from Jáchymov, Bohemia, today in the Czech Republic: the first and long the only place it was mined"
+uses = "Once luminous paint and quack cures (radium water, cosmetics); now nuclear medicine and making actinium"
+known_for = "The old unit of radioactivity, the curie, was the activity of one gram of its isotope 226"
+radioactive = true
+tags = ["story-curie", "origin-property"]
+sources = [
+	"https://commons.wikimedia.org/wiki/File:Curie_and_radium_by_Castaigne.jpg",
+	"https://commons.wikimedia.org/wiki/File:WWI_German_altimeter_radium_painted.jpg",
+	"https://en.wikipedia.org/wiki/J%C3%A1chymov",
+	"https://en.wikipedia.org/wiki/Radium",
+]
+
+[discovery]
+who = "Marie and Pierre Curie; metal isolated by Marie Curie and André-Louis Debierne (1910)"
+when = "21 December 1898"
+where = "Pitchblende from Jáchymov, Bohemia"
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "World War I zeppelin altimeter whose dial was painted to glow in the dark with paint made from this metal; the paint has since yellowed"
+source = "https://commons.wikimedia.org/wiki/File:WWI_German_altimeter_radium_painted.jpg"
+author = "Smithsonian National Air and Space Museum"
+license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Illustration, 1903: the couple who discovered it in December 1898, with the glowing salt of their second new element"
+source = "https://commons.wikimedia.org/wiki/File:Curie_and_radium_by_Castaigne.jpg"
+author = "André Castaigne"
+license = "Public domain"

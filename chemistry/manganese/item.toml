@@ -1,0 +1,41 @@
+id = "manganese"
+kind = "element"
+name = "Manganese"
+symbol = "Mn"
+number = 25
+hook = "Steel has no satisfactory substitute for it: steelmaking takes 85 to 90% of demand. Nodules rich in it lie on the ocean floor, about 500 billion tonnes by a 1978 estimate."
+name_origin = "Magnesia, a region in Greece or its namesake Magnesia ad Sipylum in Anatolia: its black ore was magnesia nigra, the glassmakers' decolouriser, as opposed to the white magnesia alba that later named magnesium"
+found_in = "Pyrolusite and other oxides; about 80% of known land resources lie in South Africa, mostly the Kalahari field near Hotazel; sea-floor nodules are about 29% this metal"
+uses = "Steel (85 to 90%), aluminium alloy of drink cans, dioxide in dry-cell and alkaline batteries, fertiliser and animal feed"
+known_for = "Its oxide drew the cave paintings of Gargas, 24,000 to 30,000 years old; in 1972 the CIA's Glomar Explorer posed as a nodule-mining ship to raise a sunken Soviet submarine"
+tags = ["origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Manganese",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Raspberry-red crystal of this metal's carbonate, Sweet Home Mine, Colorado"
+source = "https://commons.wikimedia.org/wiki/File:The_Searchlight_Rhodochrosite_Crystal.jpg"
+author = "Eric Hunt"
+license = "CC BY-SA 2.5"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Nodules from the South Pacific sea floor, about 29% this metal"
+source = "https://commons.wikimedia.org/wiki/File:Manganese-nodule00_hg.jpg"
+author = "Hannes Grobe/AWI"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "pure"
+file = "picture-3.jpg"
+caption = "Electrolytically refined chips of the metal steel has no substitute for, oxidised blue by air, beside a 1 cm cube"
+source = "https://commons.wikimedia.org/wiki/File:Manganese_electrolytic_and_1cm3_cube.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"

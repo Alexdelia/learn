@@ -1,0 +1,36 @@
+id = "calcium"
+kind = "element"
+name = "Calcium"
+symbol = "Ca"
+number = 20
+hook = "Most abundant metal in the human body, building bone and needed for the contraction of every type of muscle; chalk, marble, corals and sea shells are its carbonate."
+name_origin = "Latin calx, lime, made by heating limestone"
+found_in = "Limestone, chalk, marble, gypsum, fluorite, apatite; fifth most abundant element in Earth's crust"
+uses = "Metal: steelmaking, lead-calcium car batteries; compounds: cement and lime mortar, plaster, food supplements"
+tags = ["story-davy"]
+sources = [
+	"https://en.wikipedia.org/wiki/Calcium",
+	"https://en.wikipedia.org/wiki/Pamukkale",
+]
+
+[discovery]
+who = "Humphry Davy, by electrolysis"
+when = "1808"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Distilled crystals of the most abundant metal in the human body, kept under mineral oil"
+source = "https://commons.wikimedia.org/wiki/File:Calcium_crystals.jpg"
+author = "2x910"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Travertine terraces of Pamukkale, Turkey, laid down by hot springs as this metal's carbonate"
+source = "https://commons.wikimedia.org/wiki/File:Pamukkale_Hierapolis_Travertine_pools.JPG"
+author = "Pvasiliadis"
+license = "CC BY-SA 3.0"

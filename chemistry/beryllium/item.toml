@@ -1,0 +1,40 @@
+id = "beryllium"
+kind = "element"
+name = "Beryllium"
+symbol = "Be"
+number = 4
+hook = "The James Webb Space Telescope's 18 hexagonal mirror segments are made of it, plated with gold: light, stiff and steady in deep cold. Emerald and aquamarine are gems of its mineral."
+name_origin = "The mineral beryl, from which it was isolated; also called glucinium until 1949, for the sweet taste of its compounds"
+found_in = "Beryl and bertrandite; the United States produced 170 of the world's 230 tonnes in 2018"
+uses = "X-ray windows and particle-detector beam pipes, aerospace and satellite parts, copper alloy for non-sparking tools"
+known_for = "Inhaled dust causes berylliosis, a chronic lung disease; Chadwick discovered the neutron in 1932 by bombarding it with alpha rays"
+sources = [
+	"https://en.wikipedia.org/wiki/Beryllium",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Emerald from the Muzo mine, Colombia: a gem form of the mineral that gave this metal its name"
+source = "https://commons.wikimedia.org/wiki/File:Beryl-130023.jpg"
+author = "Robert M. Lavinsky"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Crystalline fragment, over 140 g, of the light, stiff metal"
+source = "https://commons.wikimedia.org/wiki/File:Be-140g.jpg"
+author = "Alchemist-hp = Alchemist-hp (pse-mendelejew.de)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Six of the James Webb Space Telescope's 18 mirror segments, made of this light metal, readied for shipment"
+source = "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirror38.jpg"
+author = "NASA/MSFC/David Higginbotham/Emmett Given"
+license = "Public domain"

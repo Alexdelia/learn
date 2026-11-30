@@ -1,0 +1,41 @@
+id = "tantalum"
+kind = "element"
+name = "Tantalum"
+symbol = "Ta"
+number = 73
+hook = "Its powder makes the capacitors of phones and laptops; smuggled from the Congo as coltan, it helped fuel the deadliest conflict since the Second World War."
+name_origin = "Tantalus of Greek myth, condemned to stand in water he could never drink: its discoverer saw the metal sit in acid without absorbing any. Niobium, always found with it, is named after his daughter Niobe"
+found_in = "Tantalite and coltan, always with niobium; about 40% of mine output came from DR Congo and 18% from Rwanda and Burundi (USGS data, 2021)"
+uses = "Capacitors (main use), superalloys for jet engines, surgical implants and sutures, acid-proof chemical equipment"
+known_for = "Melting point exceeded only by tungsten, rhenium, osmium and carbon"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Tantalum",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Refined single crystal, fragments and a 1 cm cube of the capacitor metal"
+source = "https://commons.wikimedia.org/wiki/File:Tantalum_single_crystal_and_1cm3_cube.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"
+
+[[picture]]
+slot = 2
+kind = "namesake"
+file = "picture-2.jpg"
+caption = "Painting by Gioacchino Assereto, about 1640s: the mythical king punished with water and fruit forever just out of reach"
+source = "https://commons.wikimedia.org/wiki/File:Tantalus_Gioacchino_Assereto_circa1640s.jpg"
+author = "Gioacchino Assereto"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Coltan mine at Luwowo near Rubaya, North Kivu, DR Congo, 2014: ore of the capacitor metal in phones and laptops"
+source = "https://commons.wikimedia.org/wiki/File:SRSG_visits_coltan_mine_in_Rubaya_(13406579753).jpg"
+author = "MONUSCO Photos"
+license = "CC BY-SA 2.0"

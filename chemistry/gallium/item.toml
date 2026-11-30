@@ -1,0 +1,36 @@
+id = "gallium"
+kind = "element"
+name = "Gallium"
+symbol = "Ga"
+number = 31
+hook = "A metal that melts in the hand; chemists prank guests with spoons of it that vanish in hot tea. Mendeleev predicted it, down to its density, four years before it was found."
+name_origin = "Latin Gallia, Gaul, the discoverer's native France; later claimed to pun on his name too (Lecoq; Latin gallus, rooster), which he denied"
+found_in = "No ore of its own: a by-product of bauxite and zinc ores; China produced 98% of the low-purity metal in 2024 (USGS)"
+uses = "Semiconductors (98%): arsenide chips in mobile phones, nitride blue and white LEDs (Nobel Prize 2014), solar cells of Mars rovers; liquid alloys in thermometers"
+tags = ["origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Gallium",
+]
+
+[discovery]
+who = "Paul-Émile Lecoq de Boisbaudran, by its two violet spectral lines"
+when = "1875"
+where = "Paris, in a sample of sphalerite"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Crystals of 99.999% pure metal that would melt in the hand"
+source = "https://commons.wikimedia.org/wiki/File:Gallium_crystals.jpg"
+author = "en:user:foobar"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.png"
+caption = "Liquid puddle of the pure metal in a palm: it melts at 29.8 °C, below body temperature"
+source = "https://commons.wikimedia.org/wiki/File:Liquid_gallium.png"
+author = "AndrewDaGamer"
+license = "CC BY-SA 4.0"

@@ -1,0 +1,31 @@
+id = "molybdenum"
+kind = "element"
+name = "Molybdenum"
+symbol = "Mo"
+number = 42
+hook = "Sixth-highest melting point of any element. In World War I steel made with it gave British tanks lighter armour plates and the German super-heavy howitzer Big Bertha a steel that withstood its propellant's heat."
+name_origin = "Greek molybdos, lead: its ore was long confused with lead ore and with graphite"
+found_in = "Molybdenite, mined for itself or as a by-product of copper mines"
+uses = "Metallurgy (about 86%): structural, stainless and tool steels, superalloys; disulfide lubricant in high-pressure greases, catalysts that strip sulfur from petroleum, X-ray anodes for mammography"
+known_for = "Most nitrogenases, the enzymes that let bacteria fix nitrogen from the air, contain it"
+sources = [
+	"https://en.wikipedia.org/wiki/Molybdenum",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Hexagonal crystal, 15 mm across, of the main ore of element 42, on quartz, Quebec, Canada"
+source = "https://commons.wikimedia.org/wiki/File:Molly_Hill_molybdenite.JPG"
+author = "John Chapman (Pyrope)"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Refined crystalline fragment of the metal with the sixth-highest melting point, beside a 1 cm cube"
+source = "https://commons.wikimedia.org/wiki/File:Molybdenum_crystaline_fragment_and_1cm3_cube.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"

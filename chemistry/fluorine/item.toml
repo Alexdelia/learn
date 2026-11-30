@@ -1,0 +1,35 @@
+id = "fluorine"
+kind = "element"
+name = "Fluorine"
+symbol = "F"
+number = 9
+hook = "Reacts with every element but the lightest noble gases; under a jet of it even wood and water burst into flame. Chemists tried for 74 years, some dying in the attempt, before Henri Moissan isolated it in 1886."
+name_origin = "The mineral fluorite, from Latin fluo, to flow: added to metal ores to lower their melting point in smelting (Agricola, 1529)"
+found_in = "Fluorite (fluorspar), fluorapatite, cryolite"
+uses = "Uranium hexafluoride for enrichment (largest use of the gas), Teflon non-stick and insulation, refrigerants, toothpaste and drinking water against tooth decay"
+known_for = "Moissan's Nobel Prize citation, 1906: 'that savage beast among the elements'"
+sources = [
+	"https://en.wikipedia.org/wiki/Fluorine",
+]
+
+[discovery]
+who = "Henri Moissan, by low-temperature electrolysis"
+when = "1886"
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Pink octahedral crystals of its main mineral, Navidad Mine, Durango, Mexico"
+source = "https://commons.wikimedia.org/wiki/File:Fluorite-270246.jpg"
+author = "Robert M. Lavinsky"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Pale yellow liquid at -196 °C of the halogen that reacts with nearly every element"
+source = "https://commons.wikimedia.org/wiki/File:Fluoro_liquido_a_-196%C2%B0C_1.jpg"
+author = "Fulvio314"
+license = "CC BY-SA 3.0"

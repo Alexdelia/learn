@@ -1,0 +1,30 @@
+id = "polonium"
+kind = "element"
+name = "Polonium"
+symbol = "Po"
+number = 84
+hook = "The poison that killed Alexander Litvinenko, a former Russian agent who had defected to Britain, in 2006. In 1898 it was the first element ever found by its radioactivity alone."
+name_origin = "Poland (Latin Polonia), Marie Curie's homeland, then partitioned between Russia, Germany and Austria-Hungary: perhaps the first element named to highlight a political controversy"
+found_in = "Uranium ore, about 0.1 mg per tonne; made by irradiating bismuth, about 100 grams a year, practically all in Russia"
+uses = "Heat source of the Soviet Moon rovers Lunokhod 1 and 2; antistatic brushes; with beryllium, the neutron trigger of early atomic bombs"
+known_for = "A milligram is as radioactive as 5 grams of radium; tobacco smoke carries traces of it, adding to lung cancer"
+radioactive = true
+tags = ["story-curie", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Lunokhod_1",
+	"https://en.wikipedia.org/wiki/Polonium",
+]
+
+[discovery]
+who = "Marie and Pierre Curie"
+when = "July 1898"
+where = "Pitchblende ore"
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Mock-up of the Soviet Moon rover Lunokhod 1 (1970), kept warm through lunar nights by a heater of this radioactive metal"
+source = "https://commons.wikimedia.org/wiki/File:Soviet_moonrover.JPG"
+author = "Petar Milošević"
+license = "CC BY-SA 3.0"

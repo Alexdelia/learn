@@ -1,0 +1,29 @@
+id = "astatine"
+kind = "element"
+name = "Astatine"
+symbol = "At"
+number = 85
+hook = "Rarest naturally occurring element, perhaps under a gram in Earth's crust at any time; a visible piece would vaporise itself from the heat of its own radioactivity."
+name_origin = "Greek astatos, unstable, with the ending of the four halogens above it: fluorine, chlorine, bromine, iodine"
+uses = "Its isotope 211 is studied for targeted alpha therapy of cancer"
+known_for = "Falsely claimed and named several times: alabamine, dakin, dor, helvetium"
+radioactive = true
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Astatine",
+	"https://commons.wikimedia.org/wiki/File:Glow_from_a_sample_of_astatine_(cropped).jpg",
+]
+
+[discovery]
+who = "Dale Corson, Kenneth MacKenzie and Emilio Segrè"
+when = "1940"
+where = "University of California, Berkeley, by bombarding bismuth with alpha particles in a cyclotron"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "About 40 nanograms of element 85 made at Jülich, Germany: the right vial glows blue from its own radiation"
+source = "https://commons.wikimedia.org/wiki/File:Glow_from_a_sample_of_astatine_(cropped).jpg"
+author = "NuclearAlex"
+license = "CC BY 4.0"
