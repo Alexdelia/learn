@@ -1,0 +1,32 @@
+id = "arsenic"
+kind = "element"
+name = "Arsenic"
+symbol = "As"
+number = 33
+hook = "Called the 'king of poisons' and 'inheritance powder', it was a favourite murder weapon until the Marsh test of the 1830s could detect it."
+name_origin = "Persian zarnikh, golden, via Arabic al-zarnikh, the yellow mineral orpiment; recast in Greek as arsenikon, 'virile'"
+found_in = "Sulfide minerals such as realgar, orpiment and arsenopyrite, rarely native crystals; contaminated groundwater, as in the Bengal basin"
+uses = "Hardening lead in car batteries and ammunition; semiconductor dopant and gallium arsenide; formerly pesticides, wood preservative and green pigments"
+known_for = "Green pigments that poisoned Victorian homes and sweets; one account blames Napoleon's death (1821) on such wallpaper"
+sources = [
+	"https://en.wikipedia.org/wiki/Arsenic",
+	"https://en.wikipedia.org/wiki/Orpiment",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Golden-yellow sulfide crystals, a painters' pigment whose Persian name passed to the poison"
+source = "https://commons.wikimedia.org/wiki/File:Orpiment-91012.jpg"
+author = "Christian Rewitzer"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Brittle grey metallic form of the notorious poison, sealed in a glass tube"
+source = "https://commons.wikimedia.org/wiki/File:Arsen_1a.jpg"
+author = "Arsen_1.jpg: Original uploader was Tomihahndorf at de.wikipedia derivative work: Materialscientist (talk)"
+license = "CC BY-SA 3.0"

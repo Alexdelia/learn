@@ -1,0 +1,35 @@
+id = "xenon"
+kind = "element"
+name = "Xenon"
+symbol = "Xe"
+number = 54
+hook = "Rare noble gas, 1 part in 11.5 million of air, that broke the rule that noble gases never react: in 1962 it formed the first noble-gas compound."
+name_origin = "Greek xenos, foreign or stranger"
+uses = "Camera flashes and strobes, arc lamps for cinema projectors, ion thrusters of spacecraft (Deep Space 1, Dawn), general anaesthetic"
+tags = ["story-ramsay"]
+sources = [
+	"https://en.wikipedia.org/wiki/Xenon",
+]
+
+[discovery]
+who = "William Ramsay and Morris Travers, shortly after krypton and neon"
+when = "12 July 1898"
+where = "England, in the residue left after evaporating liquid air"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Lavender-blue glow of element 54 in a discharge tube"
+source = "https://commons.wikimedia.org/wiki/File:Xenon_discharge_tube.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "NASA ion thruster on test at JPL, running on ions of element 54, the propellant of the Dawn probe"
+source = "https://commons.wikimedia.org/wiki/File:The_Engine_Burns_Blue.jpeg"
+author = "NASA/JPL-Caltech"
+license = "Public domain"

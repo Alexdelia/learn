@@ -1,0 +1,32 @@
+id = "bismuth"
+kind = "element"
+name = "Bismuth"
+symbol = "Bi"
+number = 83
+hook = "Grows iridescent, stair-stepped crystals; long held to be the heaviest stable element, until in 2003 it was found to decay, with a half-life over a billion times the age of the universe."
+name_origin = "Uncertain; perhaps German Wismut, 'white mass', Latinised as bisemutum by Agricola"
+found_in = "Native metal, and its sulfide and oxide ores"
+uses = "Stomach remedies (bismuth subsalicylate), cosmetics and pigments, low-melting alloys for fire sprinklers, replacements for lead"
+known_for = "The most diamagnetic element; it expands as it solidifies, once used for casting printing type"
+tags = ["story-ancient"]
+sources = [
+	"https://en.wikipedia.org/wiki/Bismuth",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Stair-stepped hopper crystal of the heavy metal, its thin oxide film shining in rainbow colours"
+source = "https://commons.wikimedia.org/wiki/File:Bismuth_crystal_macro.jpg"
+author = "Dschwen"
+license = "CC BY 2.5"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Pink remedy for upset stomach and diarrhoea: its active ingredient is a salicylate of this heavy metal"
+source = "https://commons.wikimedia.org/wiki/File:Bismuth_subsalicylate.JPG"
+author = "Chemicalinterest"
+license = "Public domain"

@@ -1,0 +1,41 @@
+id = "titanium"
+kind = "element"
+name = "Titanium"
+symbol = "Ti"
+number = 22
+hook = "Highest tensile-strength-to-density ratio of any metallic element, and unharmed by seawater: it framed the SR-71 Blackbird, yet 95% of the refined output ends up as its white oxide, a pigment."
+name_origin = "The Titans of Greek mythology, chosen by Martin Heinrich Klaproth (1795)"
+found_in = "Rutile and ilmenite, widely spread in the Earth's crust"
+uses = "Aerospace (jet engines, airframes), hip and dental implants, sports gear and spectacle frames; its oxide as white pigment in paint, plastics and paper"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Titanium",
+	"https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Crystal bar of the pure metal, 99.995%, grown by the iodide process"
+source = "https://commons.wikimedia.org/wiki/File:Titan-crystal_bar.JPG"
+author = "Alchemist-hp (pse-mendelejew.de)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Bilbao Guggenheim Museum, the first building in Europe sheathed in panels of this metal"
+source = "https://commons.wikimedia.org/wiki/File:El_Guggenheim_vizca%C3%ADno._(1454058701).jpg"
+author = "losmininos"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Mach 3 spy plane whose structure was 85% this light, strong metal"
+source = "https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg"
+author = "USAF / Judson Brohmer"
+license = "Public domain"

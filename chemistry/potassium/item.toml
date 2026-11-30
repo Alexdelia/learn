@@ -1,0 +1,32 @@
+id = "potassium"
+kind = "element"
+name = "Potassium"
+symbol = "K"
+number = 19
+hook = "First metal ever isolated by electrolysis, by Davy in 1807: soft enough to cut with a knife, it ignites the hydrogen it frees from water and colours flames lilac."
+name_origin = "Potash, the ash of burnt plants soaked in a pot; symbol K from Neo-Latin kalium, from alkali, Arabic al-qalyah, plant ashes"
+found_in = "Seawater (0.04%) and evaporite deposits of old seas and lakes: sylvite, carnallite; mined as potash in Canada, Russia, Belarus and elsewhere"
+uses = "Fertiliser (95% of its chemical production), the K of NPK; saltpetre in gunpowder"
+known_for = "Its isotope 40 is the most common radioactive isotope in the human body; bananas are a rich dietary source"
+tags = ["story-davy", "latin-symbol"]
+sources = [
+	"https://en.wikipedia.org/wiki/Potassium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Soft, knife-cut chunks of the alkali metal that colours flames lilac"
+source = "https://commons.wikimedia.org/wiki/File:Potassium.JPG"
+author = "Dnn87"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Red evaporite crystals from Carlsbad, New Mexico: fertiliser ore of the lilac-flame alkali metal, mined from the beds of dried-up seas"
+source = "https://commons.wikimedia.org/wiki/File:Museo_de_La_Plata_-_Silvita.jpg"
+author = "Beatrice Murch from Buenos Aires, Argentina"
+license = "CC BY 2.0"

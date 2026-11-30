@@ -1,0 +1,31 @@
+id = "sodium"
+kind = "element"
+name = "Sodium"
+symbol = "Na"
+number = 11
+hook = "Soft metal that explodes in water; joined with chlorine it makes table salt, and its vapour gives street lamps their yellow-orange glow."
+name_origin = "Soda, its compounds, perhaps from Arabic suda, headache; symbol Na from Neo-Latin natrium, after natron, an Egyptian mineral salt"
+found_in = "Seawater, where with chlorine it is the most common dissolved element; rock salt (halite), feldspars"
+uses = "Mostly as compounds: table and de-icing salt, soda ash for glass, caustic soda for soap; liquid metal coolant in fast reactors; street lamps"
+tags = ["story-davy", "latin-symbol"]
+sources = [
+	"https://en.wikipedia.org/wiki/Sodium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Knife-cut chunks of the soft alkali metal that, joined with chlorine, forms table salt"
+source = "https://commons.wikimedia.org/wiki/File:Na_(Sodium).jpg"
+author = "The original uploader was Dnn87 at English Wikipedia."
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Tyre tracks in snow turned orange in a Swedish car park, lit by a lamp glowing with the vapour of the table-salt metal"
+source = "https://commons.wikimedia.org/wiki/File:Car_tire_tracks_in_snow_under_sodium_light.jpg"
+author = "W.carter"
+license = "CC0"

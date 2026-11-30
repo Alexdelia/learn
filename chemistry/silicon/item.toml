@@ -1,0 +1,30 @@
+id = "silicon"
+kind = "element"
+name = "Silicon"
+symbol = "Si"
+number = 14
+hook = "Second most abundant element in Earth's crust after oxygen, in sand, quartz and most rocks; purified to 99.9999999%, it carries the chips of the digital age."
+name_origin = "Latin silex, flint: Davy proposed silicium (1808), Thomas Thomson changed the ending in 1817 to match carbon and boron"
+found_in = "Silicate minerals, over 90% of Earth's crust; quartz and sand (silica)"
+uses = "Concrete, glass and ceramics (as silica and silicates), aluminium alloys, silicones; chips and solar cells from single crystals"
+sources = [
+	"https://en.wikipedia.org/wiki/Silicon",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Single crystal of the crust's second most abundant element, grown by the Czochralski process to be sliced into chip wafers, Deutsches Museum"
+source = "https://commons.wikimedia.org/wiki/File:Silicon_single_crystal.jpg"
+author = "Massimiliano Lincetto"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Wafer of the semiconductor of the digital age, printed with Intel 486 processor chips"
+source = "https://commons.wikimedia.org/wiki/File:486_Wafer.jpg"
+author = "Bill Smith"
+license = "CC BY 2.0"

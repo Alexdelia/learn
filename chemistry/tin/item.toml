@@ -1,0 +1,32 @@
+id = "tin"
+kind = "element"
+name = "Tin"
+symbol = "Sn"
+number = 50
+hook = "Soft metal that crackles, 'crying', when a bar of it is bent; one part of it to seven of copper made bronze, and just under half of it went into solder in 2018."
+name_origin = "Proto-Germanic *tin-om; symbol Sn from Latin stannum"
+found_in = "Cassiterite, its oxide, mostly from placer deposits washed downstream from granite"
+uses = "Solder (just under half, 2018), plating of steel food cans, bronze and pewter"
+known_for = "Tin pest: below 13.2 °C the shiny metal can slowly turn into brittle grey tin"
+tags = ["story-ancient", "latin-symbol"]
+sources = [
+	"https://en.wikipedia.org/wiki/Tin",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Purest metal as shiny white beads (left) and as brittle grey beads (right), the form it slowly takes in the cold"
+source = "https://commons.wikimedia.org/wiki/File:Sn-Alpha-Beta.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Dark crystals of its oxide, the only commercially important ore of the soft metal that hardens copper into bronze"
+source = "https://commons.wikimedia.org/wiki/File:Cassiterite09.jpg"
+author = "Reno Chris at English Wikipedia"
+license = "Public domain"

@@ -1,0 +1,32 @@
+id = "lithium"
+kind = "element"
+name = "Lithium"
+symbol = "Li"
+number = 3
+hook = "Element 3, the lightest metal: it floats on oil, and more than three quarters of it goes into batteries, above all the rechargeable kind in phones and electric cars."
+name_origin = "Greek lithos, stone: Berzelius chose it because it was found in a mineral, while potassium came from plant ashes"
+found_in = "Brines, and pegmatite minerals such as spodumene, petalite and lepidolite"
+uses = "Lithium-ion batteries (over three quarters of output), heat-resistant glass and ceramics, lubricating grease"
+known_for = "Mood stabiliser for bipolar disorder; lithium carbonate is on the WHO List of Essential Medicines"
+sources = [
+	"https://en.wikipedia.org/wiki/Lithium",
+	"https://en.wikipedia.org/wiki/Lepidolite",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Lightest of all metals, floating in the oil that keeps it from air"
+source = "https://commons.wikimedia.org/wiki/File:Lithium_element.jpg"
+author = "W. Oelen"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Lilac mica from Brazil, the most abundant mineral of the lightest metal"
+source = "https://commons.wikimedia.org/wiki/File:Lepidolite_from_Brazil.jpg"
+author = "Ra'ike"
+license = "CC BY-SA 3.0"

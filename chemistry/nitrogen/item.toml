@@ -1,0 +1,21 @@
+id = "nitrogen"
+kind = "element"
+name = "Nitrogen"
+symbol = "N"
+number = 7
+hook = "Colourless gas making up 78% of the air; fixed into synthetic fertiliser, it now underpins half of the world's food production."
+name_origin = "French nitrogène, nitre-producer, coined by Chaptal in 1790; Lavoisier's rival name azote, 'no life', is still used in French and in words like azide"
+uses = "Fertilisers (ammonia, nitrates), explosives; as a gas, oxygen-free food packaging; as a liquid at -196 °C, cooling and cryopreservation"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Nitrogen",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Liquid boiling at -196 °C poured from a flask: the main gas of air, condensed"
+source = "https://commons.wikimedia.org/wiki/File:Fluessiger_Stickstoff.jpg"
+author = "Robin Müller"
+license = "CC BY-SA 3.0"

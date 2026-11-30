@@ -1,0 +1,31 @@
+id = "pewter"
+kind = "alloy"
+name = "Pewter"
+composition = "Mostly tin (85-99%) with antimony, copper and bismuth; traditionally up to 40% lead"
+hook = "Soft, dull grey tin alloy of tankards, plates and figurines, used for tableware since the Bronze Age; old pieces held up to 40% lead."
+name_origin = "Uncertain; perhaps a variation of spelter, an old term for zinc alloys"
+uses = "Tankards, plates, flatware, figurines, costume jewellery imitating platinum"
+known_for = "Melts at only 170-230 °C; a bell made of it does not ring clearly unless chilled in liquid nitrogen"
+sources = [
+	"https://en.wikipedia.org/wiki/Pewter",
+	"https://en.wikipedia.org/wiki/Tin",
+	"https://en.wikipedia.org/wiki/Royal_Selangor",
+]
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Lidded tankard of the soft grey tin alloy, made in Sheffield, England"
+source = "https://commons.wikimedia.org/wiki/File:Sheffield_pewter_tankard_(cropped).jpg"
+author = "Blockhaj"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Tankard 2 m tall weighing 1,557 kg, made of the soft tin alloy in 1985 by Royal Selangor, Kuala Lumpur"
+source = "https://commons.wikimedia.org/wiki/File:World%27s_Largest_Pewter_Tankard_at_the_Royal_Selangor_Visitor_Centre.jpg"
+author = "Chlod"
+license = "CC BY-SA 4.0"

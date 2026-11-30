@@ -1,0 +1,37 @@
+id = "plutonium"
+kind = "element"
+name = "Plutonium"
+symbol = "Pu"
+number = 94
+hook = "Element 94, made at Berkeley in 1940: the core of the bomb dropped on Nagasaki, and the heat source that powers deep-space probes."
+name_origin = "Pluto, then counted as the planet after Neptune (neptunium); Seaborg chose the symbol Pu as a joke, for the 'P U' of a bad smell"
+uses = "Nuclear weapons (Trinity test, Nagasaki), reactor fuel; isotope 238 in the radioisotope generators of Voyager, Cassini, New Horizons and the Curiosity and Perseverance rovers"
+radioactive = true
+known_for = "The highest atomic number found in nature, in traces in uranium ores"
+tags = ["story-seaborg", "story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Plutonium",
+]
+
+[discovery]
+who = "Glenn T. Seaborg, Edwin McMillan, Emilio Segrè, Joseph W. Kennedy, Arthur Wahl"
+when = "December 1940 to February 1941; kept secret until 1948"
+where = "60-inch cyclotron, University of California, Berkeley"
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Pellet of isotope 238 of element 94 glowing red-hot from its own decay heat; such pellets power deep-space probes"
+source = "https://commons.wikimedia.org/wiki/File:Plutonium_pellet.jpg"
+author = "Department of Energy"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Mushroom cloud over Nagasaki, August 1945, from a bomb with a core of element 94"
+source = "https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg"
+author = "Charles Levy"
+license = "Public domain"

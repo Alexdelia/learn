@@ -1,0 +1,33 @@
+id = "cobalt"
+kind = "element"
+name = "Cobalt"
+symbol = "Co"
+number = 27
+hook = "Deep blue of glass since antiquity and of Chinese blue-and-white porcelain since the 14th century, and the metal at the heart of vitamin B12; today a battery metal, over 80% of it from Congo (2024)."
+name_origin = "German kobelt, 16th-century silver miners' name for a nuisance ore, blamed on goblins (kobolds)"
+found_in = "By-product of copper and nickel mining, mostly in the Copperbelt of the Democratic Republic of the Congo and Zambia"
+uses = "Lithium-ion battery electrodes, wear-resistant and magnetic alloys, blue pigment for glass and ceramics; isotope 60 as a gamma-ray source"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Cobalt",
+	"https://en.wikipedia.org/wiki/Erythrite",
+	"https://en.wikipedia.org/wiki/Blue_and_white_pottery",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Crimson crystals of its arsenate, the 'bloom' that guides prospectors to the blue-glass metal, Bou Azzer, Morocco"
+source = "https://commons.wikimedia.org/wiki/File:Erythritemaroc1.jpg"
+author = "Didier Descouens"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Chinese porcelain ewer, Jingdezhen, about 1335, painted under the glaze with the blue oxide of this metal"
+source = "https://commons.wikimedia.org/wiki/File:Early_blue_and_white_ware_circa_1335_Jingdezhen.jpg"
+author = "World Imaging"
+license = "CC BY-SA 3.0"
