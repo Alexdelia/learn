@@ -1,0 +1,32 @@
+id = "zinc"
+kind = "element"
+name = "Zinc"
+symbol = "Zn"
+number = 30
+hook = "Coats steel and corrodes in its place, so the steel does not rust: galvanising took 55% of it in the US in 2009. With copper it makes brass."
+name_origin = "Probably German Zinke, prong or tooth, for its jagged crystals; first recorded by Paracelsus in the 16th century"
+found_in = "Sphalerite, a sulfide ore with 60-62% of the metal; largest deposits in China, Peru and Australia"
+uses = "Galvanising (55%), brass and bronze (16%), other alloys (21%) (US); batteries; US one-cent coins, mostly made of it since 1982"
+known_for = "Second most abundant trace metal in the human body after iron; its deficiency affects about two billion people"
+tags = ["story-ancient"]
+sources = [
+	"https://en.wikipedia.org/wiki/Zinc",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Black crystals of the most mined ore of the galvanising metal, Creede, Colorado"
+source = "https://commons.wikimedia.org/wiki/File:Sphalerite_-_Creede,_Mineral_County,_Colorado,_USA.jpg"
+author = "Ivar Leidus"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Hot-dipped steel plate under a spangled coat of the metal that corrodes in the steel's place"
+source = "https://commons.wikimedia.org/wiki/File:Galvanized_surface.jpg"
+author = "The original uploader was Splarka at English Wikipedia."
+license = "Public domain"

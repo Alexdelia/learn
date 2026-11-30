@@ -1,0 +1,38 @@
+id = "phosphorus"
+kind = "element"
+name = "Phosphorus"
+symbol = "P"
+number = 15
+hook = "First element discovered since antiquity: in 1669 a Hamburg alchemist hunting the philosopher's stone boiled it out of urine. Its white form catches fire by itself in air."
+name_origin = "Greek phosphoros, light-bearer, the morning star Venus, for the glow of its white form; it also gave the word phosphorescence"
+found_in = "Phosphate rock (apatite); Morocco holds about two thirds of the world's exploitable reserves"
+uses = "Phosphate fertiliser (most of production), red form on the striker strip of safety matches, incendiary and smoke munitions"
+known_for = "Essential to all known life: DNA, RNA, ATP, and the mineral of bones and teeth"
+tags = ["origin-property", "story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Phosphorus",
+	"https://en.wikipedia.org/wiki/The_Alchemist_Discovering_Phosphorus",
+]
+
+[discovery]
+who = "Hennig Brand"
+when = "1669"
+where = "Hamburg, from urine"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Waxy white form (left), red (centre) and violet (right) of element 15"
+source = "https://commons.wikimedia.org/wiki/File:PhosphComby.jpg"
+author = "Weißer_Phosphor.JPG: BXXXD at German Wikipedia Phosphor_rot.jpg: Tomihahndorf at German Wikipedia Phosphor-rot-violett.jpg: Maksim derivative work: Materialscientist (talk)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Painting, 1771: an alchemist kneels before his flask of the newly made element, boiled down from urine"
+source = "https://commons.wikimedia.org/wiki/File:Joseph_Wright_of_Derby_The_Alchemist.jpg"
+author = "Joseph Wright of Derby"
+license = "Public domain"

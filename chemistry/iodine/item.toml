@@ -1,0 +1,32 @@
+id = "iodine"
+kind = "element"
+name = "Iodine"
+symbol = "I"
+number = 53
+hook = "Heaviest element life commonly needs, for the thyroid's hormones; its lack, the leading preventable cause of intellectual disability, affects about two billion people."
+name_origin = "Greek iodes, violet, for the colour of its vapour; named by Gay-Lussac (1813)"
+found_in = "Caliche of Chile and natural-gas brines of Japan, the two largest producers; first found in 1811 in the ash of seaweed"
+uses = "X-ray contrast agents (top use), antiseptics, iodised salt and animal feed, polarising films of LCD screens, catalyst for acetic acid"
+known_for = "Its radioactive isotopes treat thyroid cancer, since the thyroid takes it up"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Iodine",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Dark crystals of the heaviest element life commonly needs, giving off coloured vapour"
+source = "https://commons.wikimedia.org/wiki/File:Iodine-evaporating.jpg"
+author = "Jurii"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Brown antiseptic tincture in a watch glass, used since 1908 to sterilise skin before surgery"
+source = "https://commons.wikimedia.org/wiki/File:Iodtinktur_in_einem_Uhrglas.jpg"
+author = "Elrond"
+license = "CC BY-SA 4.0"

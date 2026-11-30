@@ -1,0 +1,42 @@
+id = "chromium"
+kind = "element"
+name = "Chromium"
+symbol = "Cr"
+number = 24
+hook = "Hard metal that takes a mirror polish and makes steel stainless; a trace of it turns corundum into red ruby, the crystal of the first laser (1960)."
+name_origin = "Greek chroma, colour, for its intensely coloured compounds"
+found_in = "Chromite ore, two fifths of it mined in South Africa and a third in Kazakhstan; discovered in 1797 in crocoite, a red lead mineral from Siberia"
+uses = "Stainless steel and plating (85% together), pigments such as the chrome yellow of US school buses, leather tanning, refractories"
+known_for = "Third hardest element, after carbon (diamond) and boron"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Chromium",
+	"https://en.wikipedia.org/wiki/Crocoite",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Orange-red crystals of a lead mineral from Dundas, Tasmania: element 24 was discovered in it, in 1797"
+source = "https://commons.wikimedia.org/wiki/File:Crocoite_from_the_Dundas_extended_mine,_Dundas,_Tasmania,_Australia.jpg"
+author = "JJ Harrison (https://www.jjharrison.com.au/)"
+license = "CC BY-SA 2.5"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Crystals of the hard, mirror-bright metal, 99.999% pure, beside a 1 cm cube"
+source = "https://commons.wikimedia.org/wiki/File:Chromium_crystals_and_1cm3_cube.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Mirror-bright plating on the bumper of a 1954 car"
+source = "https://commons.wikimedia.org/wiki/File:1954_Ford_Chrome_Bumper_Detail_(2638081050).jpg"
+author = "Jill Clardy"
+license = "CC BY-SA 2.0"

@@ -1,0 +1,33 @@
+id = "palladium"
+kind = "element"
+name = "Palladium"
+symbol = "Pd"
+number = 46
+hook = "Precious white metal that soaks up about 900 times its own volume of hydrogen; most of it goes into car exhaust catalysts, a target for thieves."
+name_origin = "The asteroid 2 Pallas, discovered two months earlier and named after an epithet of the goddess Athena"
+found_in = "Nickel-copper ores of Norilsk, Russia (top producer in 2022) and Sudbury, Canada, and South Africa's Bushveld complex"
+uses = "Catalytic converters (largest use), electronics, dentistry, jewellery, hydrogen purification; catalysts for the coupling reactions of the 2010 Nobel Prize in Chemistry"
+known_for = "Wollaston sold it anonymously in a Soho shop in 1803 and only owned up to its discovery in 1805"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Palladium",
+	"https://en.wikipedia.org/wiki/2_Pallas",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Bright crystal, about 1 gram, of the precious metal that soaks up hydrogen"
+source = "https://commons.wikimedia.org/wiki/File:Palladium_crystal,_about_1_gram._Original_size_in_cm_-_0.5_x_1.jpg"
+author = "Hi-Res Images of Chemical Elements"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "namesake"
+file = "picture-2.jpg"
+caption = "Two views of the second asteroid ever found (1802), named after a title of the goddess Athena"
+source = "https://commons.wikimedia.org/wiki/File:Pallas_-_Potw2008a.jpg"
+author = "Credit: ESO/M. Marsset et al./MISTRAL algorithm (ONERA/CNRS)"
+license = "CC BY-SA 4.0"

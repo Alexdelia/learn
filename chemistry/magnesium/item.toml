@@ -1,0 +1,32 @@
+id = "magnesium"
+kind = "element"
+name = "Magnesium"
+symbol = "Mg"
+number = 12
+hook = "Light metal that burns with a blinding white flame and keeps burning even in water or carbon dioxide; its powder was the flash of early photography."
+name_origin = "Magnesia, a district of Thessaly, Greece, or Magnesia ad Sipylum, now in Turkey, lands of the Magnetes tribe"
+found_in = "Seawater, where it is the third most common dissolved element; dolomite and magnesite; eighth most abundant element in Earth's crust"
+uses = "Light alloys with aluminium, die-casting with zinc, removing sulfur from iron and steel, making titanium; fireworks and flares"
+known_for = "At the centre of chlorophyll; its sulfate is Epsom salts, from a bitter well at Epsom, England (1618)"
+tags = ["story-davy", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Magnesium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Crystals of the light metal deposited from vapour at a Chinese refinery, about 24 cm long"
+source = "https://commons.wikimedia.org/wiki/File:Magnesium_crystals.jpg"
+author = "Warut Roonguthai"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Ribbon of the light metal burning with a blinding white flame"
+source = "https://commons.wikimedia.org/wiki/File:Magnesium_ribbon_burning.jpg"
+author = "Capt. John Yossarian"
+license = "CC BY-SA 3.0"

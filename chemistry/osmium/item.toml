@@ -1,0 +1,23 @@
+id = "osmium"
+kind = "element"
+name = "Osmium"
+symbol = "Os"
+number = 76
+hook = "The densest stable element, about twice as dense as lead; only X-ray measurements in the 1990s proved it edges out its platinum-group neighbour."
+name_origin = "Greek osme, smell, for the chlorine-like, garlicky smell of its volatile oxide"
+found_in = "Natural alloys with iridium; by-product of nickel and copper refining; about 50 parts per trillion of the continental crust"
+uses = "Hard alloys for fountain-pen nib tips, instrument pivots and electrical contacts; its oxide in electron microscopy"
+known_for = "Early catalyst of the Haber process for ammonia: BASF bought most of the world's supply, until cheaper iron catalysts came in 1908"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Osmium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Blue-grey crystals of the densest stable element, 2.2 g"
+source = "https://commons.wikimedia.org/wiki/File:Osmium_crystals.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"

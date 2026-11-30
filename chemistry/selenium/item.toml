@@ -1,0 +1,32 @@
+id = "selenium"
+kind = "element"
+name = "Selenium"
+symbol = "Se"
+number = 34
+hook = "Conducts electricity better in light: it made early light sensors and, in 1876, the first solid-state solar cell. Brazil nuts are its richest food source."
+name_origin = "Greek selene, Moon: Berzelius (1817) paired it with tellurium, named after the Earth"
+found_in = "In place of sulfur in copper sulfide ores; recovered from the anode mud of copper refineries"
+uses = "Glass (about 50%: its red tint cancels the green of iron impurities), metallurgy, agriculture, pigments, electronics"
+known_for = "Essential trace nutrient, toxic in excess"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Selenium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Black, grey and red forms of element 34 in glass tubes"
+source = "https://commons.wikimedia.org/wiki/File:Selen_1.jpg"
+author = "de:User:Tomihahndorf"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "namesake"
+file = "picture-2.jpg"
+caption = "Earth's only natural satellite, seen full"
+source = "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"
+author = "Gregory H. Revera"
+license = "CC BY-SA 3.0"

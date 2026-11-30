@@ -1,0 +1,32 @@
+id = "iridium"
+kind = "element"
+name = "Iridium"
+symbol = "Ir"
+number = 77
+hook = "Most corrosion-resistant metal known; a thin clay layer enriched in it, 66 million years old, revealed the asteroid impact that wiped out the dinosaurs."
+name_origin = "Iris, Greek goddess of the rainbow, for the strong colours of its salts"
+found_in = "One of the rarest elements in Earth's crust (6,800 kg produced in 2023), far more abundant in meteorites"
+uses = "Spark plugs, crucibles for growing semiconductor crystals, electrodes for making chlorine; its alloy with platinum made the 1889 metre and kilogram prototypes"
+known_for = "Second densest naturally occurring metal, a hair behind osmium"
+tags = ["origin-property", "story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Iridium",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Thin pale clay band enriched in this rare metal by the asteroid impact that ended the dinosaurs"
+source = "https://commons.wikimedia.org/wiki/File:Thin_white_line_%3D_KT_(now_K-Pg)_boundary_(5090097984).jpg"
+author = "Mike Beauregard from Nunavut, Canada"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Small pieces of the most corrosion-resistant metal known"
+source = "https://commons.wikimedia.org/wiki/File:Pieces_of_pure_iridium,_1_gram._Original_size_-_0.1_-_0.3_cm_each..jpg"
+author = "Hi-Res Images of Chemical Elements"
+license = "CC BY 3.0"

@@ -1,5 +1,9 @@
 [default.extend-words]
 Ba = "Ba"
+BASF = "BASF"
 Nd = "Nd"
 Nealy = "Nealy"
 tung = "tung"
+
+[default.extend-identifiers]
+CPY001 = "CPY001"

@@ -1,0 +1,33 @@
+id = "chlorine"
+kind = "element"
+name = "Chlorine"
+symbol = "Cl"
+number = 17
+hook = "Poison gas first used as a weapon at Ypres in 1915; today it disinfects drinking water and swimming pools, and joined with sodium it is table salt."
+name_origin = "Greek chloros, pale green, for the colour of the gas; named by Humphry Davy, who showed it was an element (1810)"
+found_in = "Only bound, as chloride: rock salt, and above all the chloride dissolved in seawater"
+uses = "Organic chemicals (about 63%), above all for PVC; inorganic chemicals (18%), bleach and disinfectants (19%)"
+known_for = "Semmelweis had doctors wash their hands in its solution in 1847, stopping childbed fever in a Vienna maternity ward"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Chlorine",
+	"https://commons.wikimedia.org/wiki/File:James_Hyatt_Inhaling_Chlorine_Gas_MET_DP332531_(cropped).jpg",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Stoppered bottle of the poison gas first used as a weapon at Ypres in 1915"
+source = "https://commons.wikimedia.org/wiki/File:Chlorine_in_bottle.jpg"
+author = "W. Oelen"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "New York, 1850s: a chemistry textbook author breathes, from a very weak water solution, the gas later used at Ypres, then advised for lung disease"
+source = "https://commons.wikimedia.org/wiki/File:James_Hyatt_Inhaling_Chlorine_Gas_MET_DP332531_(cropped).jpg"
+author = "Peter Welling"
+license = "CC0"

@@ -1,0 +1,33 @@
+id = "nickel"
+kind = "element"
+name = "Nickel"
+symbol = "Ni"
+number = 28
+hook = "Magnetic metal found with iron in meteorites and, it is thought, in Earth's core; about 68% of it goes into stainless steel."
+name_origin = "Nickel, a mischievous sprite of German miners' folklore, blamed for a copper-like ore (Kupfernickel) that gave no copper; Cronstedt named the metal in 1751"
+found_in = "Laterites and sulfide ores such as pentlandite; Indonesia mined 2.6 of the world's 3.9 million tonnes in 2025"
+uses = "Stainless steel (68%), nickel and copper alloys (10%), plating (9%), alloy steels (7%); rechargeable batteries; coins"
+known_for = "The US five-cent coin is called a nickel, though it is 75% copper"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Nickel",
+	"https://en.wikipedia.org/wiki/Nickeline",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Copper-coloured arsenide ore that gave miners no copper; they blamed a mischievous sprite. Ontario, Canada"
+source = "https://commons.wikimedia.org/wiki/File:Nickeline.jpg"
+author = "Didier Descouens"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Canadian coin of 1922: 99.9% this metal, so it sticks to a magnet"
+source = "https://commons.wikimedia.org/wiki/File:CANADA_GEORGE_V,_5_CENT_NICKEL_1922,_FIRST_ISSUE_FULLSIZED_a_-_Flickr_-_woody1778a.jpg"
+author = 'Jerry "Woody" from Edmonton, Canada'
+license = "CC BY-SA 2.0"

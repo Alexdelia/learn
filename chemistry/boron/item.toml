@@ -1,0 +1,33 @@
+id = "boron"
+kind = "element"
+name = "Boron"
+symbol = "B"
+number = 5
+hook = "Element 5, rare because stars do not make it as they burn: it comes from cosmic rays and supernovas. About half of it goes into fibreglass."
+name_origin = "Borax, the mineral it was isolated from, with the ending of carbon, which it resembles chemically"
+found_in = "Borate minerals mined from evaporite deposits; Turkey holds 72% of known deposits, and one mine near Boron, California, gives 23% of world output"
+uses = "Fibreglass (about 46%), ceramics (15%), agriculture (11%), heat-resistant borosilicate glassware (10%), bleaches and detergents; neodymium magnets; neutron absorber in nuclear reactors"
+known_for = "Its green flame, used in pyrotechnic flares"
+tags = ["story-davy"]
+sources = [
+	"https://en.wikipedia.org/wiki/Boron",
+	"https://en.wikipedia.org/wiki/Ulexite",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Hard, dark chunks of the pure metalloid, element 5"
+source = "https://commons.wikimedia.org/wiki/File:Boron_R105.jpg"
+author = "James L Marshall"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "'TV rock', a mineral of element 5: its natural fibres carry the picture beneath it up to its top face"
+source = "https://commons.wikimedia.org/wiki/File:Pietra_di_Ulexite.jpg"
+author = "Albarubescens"
+license = "CC BY-SA 4.0"
