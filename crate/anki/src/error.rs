@@ -1,7 +1,10 @@
 use core::fmt;
 
+use crate::bridge_command::BRIDGE_COMMAND;
+
 const FULL_SYNC_PREFIX: &str = "Sync status";
 const NO_LOGIN_PREFIX: &str = "sync: auth not configured";
+const LINE_PREVIEW_LENGTH: usize = 200;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Error {
@@ -15,6 +18,11 @@ pub enum Error {
 impl Error {
 	pub(crate) fn decode(message: &impl fmt::Display) -> Self {
 		Self::Decode(message.to_string())
+	}
+
+	pub(crate) fn decode_line(message: &impl fmt::Display, line: &str) -> Self {
+		let start: String = line.chars().take(LINE_PREVIEW_LENGTH).collect();
+		Self::Decode(format!("{message}: {start}"))
 	}
 
 	pub(crate) fn of_sync(self) -> Self {
@@ -32,7 +40,7 @@ impl fmt::Display for Error {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self.clone() {
 			Self::Anki(message) => write!(f, "Anki: {message}"),
-			Self::Bridge(message) => write!(f, "Anki bridge (python -m anki_bridge): {message}"),
+			Self::Bridge(message) => write!(f, "Anki bridge ({BRIDGE_COMMAND}): {message}"),
 			Self::Decode(message) => write!(f, "Anki reply: {message}"),
 			Self::FullSyncNeeded(message) => write!(
 				f,

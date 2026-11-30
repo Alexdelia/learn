@@ -30,7 +30,26 @@ def explode(_collection: Collection, _params: dict[str, object]) -> object:
 	raise ValueError(message)
 
 
-HANDLER_MAP: dict[str, Handler] = {"echo": echo, "explode": explode}
+def lose_key(_collection: Collection, _params: dict[str, object]) -> object:
+	return {}["note"]
+
+
+def fail_silently(_collection: Collection, _params: dict[str, object]) -> object:
+	raise AssertionError
+
+
+def refuse_sync(_collection: Collection, _params: dict[str, object]) -> object:
+	message = "Sync status: full"
+	raise RuntimeError(message)
+
+
+HANDLER_MAP: dict[str, Handler] = {
+	"echo": echo,
+	"explode": explode,
+	"fail_silently": fail_silently,
+	"lose_key": lose_key,
+	"refuse_sync": refuse_sync,
+}
 
 
 def request(action: str, params: dict[str, object]) -> str:
@@ -86,3 +105,23 @@ def test_serve_returns_at_eof(collection: Collection) -> None:
 	writer = StringIO()
 	serve(StringIO(""), writer, HANDLER_MAP, collection)
 	assert writer.getvalue() == ""
+
+
+def error_of(action: str, collection: Collection) -> object:
+	writer = StringIO()
+	serve(StringIO(request(action, {})), writer, HANDLER_MAP, collection)
+	[reply] = reply_list(writer)
+	assert isinstance(reply, dict)
+	return reply["error"]
+
+
+def test_serve_names_type_of_foreign_exception(collection: Collection) -> None:
+	assert error_of("lose_key", collection) == "KeyError: 'note'"
+
+
+def test_serve_names_type_of_exception_without_text(collection: Collection) -> None:
+	assert error_of("fail_silently", collection) == "AssertionError"
+
+
+def test_serve_keeps_bridge_message_prefix(collection: Collection) -> None:
+	assert error_of("refuse_sync", collection) == "Sync status: full"

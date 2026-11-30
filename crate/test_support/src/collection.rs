@@ -22,6 +22,10 @@ impl Default for FakeCollection {
 impl FakeCollection {
 	pub const BRIDGE_DOWN: &str = "fake collection: bridge down";
 
+	pub fn bridge_down_after(&self, action: &str, skip: u32) {
+		self.state.borrow_mut().bridge_down_after = Some((action.to_owned(), skip));
+	}
+
 	#[must_use]
 	pub fn css_of(&self, model: &str) -> Option<String> {
 		self.state
@@ -48,11 +52,11 @@ impl FakeCollection {
 
 	fn open(&self, action: &str) -> Result<RefMut<'_, State>, Error> {
 		let mut state = self.state.borrow_mut();
-		if state.unreachable {
+		if state.bridge_down {
 			return Err(Error::Bridge(Self::BRIDGE_DOWN.to_owned()));
 		}
 		state.check_failure(action)?;
-		state.count_toward_unreachable(action);
+		state.count_toward_bridge_down(action);
 		Ok(state)
 	}
 
@@ -68,20 +72,20 @@ impl FakeCollection {
 			.extend([(card, review_list)]);
 	}
 
+	pub fn set_bridge_down(&self) {
+		self.state.borrow_mut().bridge_down = true;
+	}
+
+	pub fn set_bridge_up(&self) {
+		self.state.borrow_mut().bridge_down = false;
+	}
+
 	pub fn set_card_state(&self, card: u64, new: bool, interval: i64, lapses: u32) {
 		if let Some(info) = self.state.borrow_mut().card_map.get_mut(&card) {
 			info.new = new;
 			info.interval = interval;
 			info.lapses = lapses;
 		}
-	}
-
-	pub fn set_reachable(&self) {
-		self.state.borrow_mut().unreachable = false;
-	}
-
-	pub fn set_unreachable(&self) {
-		self.state.borrow_mut().unreachable = true;
 	}
 
 	#[must_use]
@@ -98,10 +102,6 @@ impl FakeCollection {
 			.iter()
 			.find(|template| template.name == name)
 			.map(|template| (template.front.clone(), template.back.clone()))
-	}
-
-	pub fn unreachable_after(&self, action: &str, skip: u32) {
-		self.state.borrow_mut().unreachable_after = Some((action.to_owned(), skip));
 	}
 
 	#[must_use]

@@ -1,4 +1,7 @@
 mod account;
+mod bridge_command;
+#[cfg(test)]
+mod bridge_command_test;
 mod card;
 mod channel;
 mod client;
@@ -19,6 +22,7 @@ mod test_support;
 mod wire;
 
 pub use account::Account;
+pub use bridge_command::{BRIDGE_COMMAND, BridgeCommand};
 pub use card::{CardInfo, Review};
 pub use channel::Channel;
 pub use client::Client;

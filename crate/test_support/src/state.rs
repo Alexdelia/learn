@@ -10,6 +10,8 @@ const DEFAULT_DECK: &str = "Default";
 
 #[derive(Debug)]
 pub(crate) struct State {
+	pub bridge_down: bool,
+	pub bridge_down_after: Option<(String, u32)>,
 	pub card_map: BTreeMap<u64, CardInfo>,
 	pub clock: i64,
 	pub deck_of: BTreeMap<u64, String>,
@@ -22,8 +24,6 @@ pub(crate) struct State {
 	pub position_map: BTreeMap<u64, u32>,
 	pub review_map: BTreeMap<u64, Vec<Review>>,
 	pub sync_count: u32,
-	pub unreachable: bool,
-	pub unreachable_after: Option<(String, u32)>,
 	pub update_model_count: u32,
 }
 
@@ -93,13 +93,13 @@ impl State {
 		Ok(())
 	}
 
-	pub(crate) fn count_toward_unreachable(&mut self, action: &str) {
-		if let Some(trigger) = self.unreachable_after.as_mut()
+	pub(crate) fn count_toward_bridge_down(&mut self, action: &str) {
+		if let Some(trigger) = self.bridge_down_after.as_mut()
 			&& trigger.0 == action
 		{
 			if trigger.1 == 0 {
-				self.unreachable = true;
-				self.unreachable_after = None;
+				self.bridge_down = true;
+				self.bridge_down_after = None;
 			} else {
 				trigger.1 = trigger.1.saturating_sub(1);
 			}
@@ -145,6 +145,8 @@ impl State {
 
 	pub(crate) fn new() -> Self {
 		Self {
+			bridge_down: false,
+			bridge_down_after: None,
 			card_map: BTreeMap::new(),
 			clock: 0,
 			deck_of: BTreeMap::new(),
@@ -157,8 +159,6 @@ impl State {
 			position_map: BTreeMap::new(),
 			review_map: BTreeMap::new(),
 			sync_count: 0,
-			unreachable: false,
-			unreachable_after: None,
 			update_model_count: 0,
 		}
 	}

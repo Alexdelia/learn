@@ -90,9 +90,9 @@ fn field_mismatch_is_error() {
 }
 
 #[test]
-fn unreachable_anki_is_error() {
+fn bridge_down_is_error() {
 	let collection = FakeCollection::new();
-	collection.set_unreachable();
+	collection.set_bridge_down();
 
 	let error = ensure_model(&collection, &committed_model()).unwrap_err();
 

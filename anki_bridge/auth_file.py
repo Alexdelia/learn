@@ -26,6 +26,9 @@ def load(directory: Path) -> SyncAuth | None:
 
 def save(directory: Path, auth: SyncAuth) -> None:
 	descriptor, temporary = tempfile.mkstemp(dir=directory, suffix=".tmp")
-	with os.fdopen(descriptor, "w") as file:
-		json.dump({"hkey": auth.hkey, "endpoint": auth.endpoint}, file)
-	Path(temporary).replace(directory / AUTH_FILE)
+	try:
+		with os.fdopen(descriptor, "w") as file:
+			json.dump({"hkey": auth.hkey, "endpoint": auth.endpoint}, file)
+		Path(temporary).replace(directory / AUTH_FILE)
+	finally:
+		Path(temporary).unlink(missing_ok=True)

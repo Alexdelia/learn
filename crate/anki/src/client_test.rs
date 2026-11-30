@@ -408,6 +408,27 @@ fn malformed_reply_is_decode_error() {
 }
 
 #[test]
+fn malformed_reply_error_shows_start_of_line() {
+	let start = format!("stray {}", "x".repeat(194));
+	let fake = FakeChannel::new();
+	fake.reply(Ok(format!("{start}Z{}", "x".repeat(100))));
+
+	let message = Client::new(&fake).sync().unwrap_err().to_string();
+
+	assert!(message.ends_with(&format!(": {start}")), "{message}");
+	assert!(!message.contains('Z'), "{message}");
+}
+
+#[test]
+fn result_decode_error_omits_reply_line() {
+	let fake = fake_reply(&parse(r#"{"card": "secret"}"#));
+
+	let message = Client::new(&fake).model_names().unwrap_err().to_string();
+
+	assert!(!message.contains("result"), "{message}");
+}
+
+#[test]
 fn unexpected_result_shape_is_decode_error() {
 	let fake = fake_reply(&parse("5"));
 	assert!(matches!(

@@ -9,6 +9,8 @@ if TYPE_CHECKING:
 
 	from anki_bridge.handler_map import Handler
 
+BRIDGE_EXCEPTION_SET = frozenset({RuntimeError, ValueError})
+
 
 def serve(
 	reader: TextIO,
@@ -31,4 +33,12 @@ def _reply(
 			return failure(f"unsupported action: {action}")
 		return success(handler(collection, params))
 	except Exception as exception:
-		return failure(str(exception))
+		return failure(_message(exception))
+
+
+def _message(exception: Exception) -> str:
+	text = str(exception)
+	if text and type(exception) in BRIDGE_EXCEPTION_SET:
+		return text
+	name = type(exception).__name__
+	return f"{name}: {text}" if text else name

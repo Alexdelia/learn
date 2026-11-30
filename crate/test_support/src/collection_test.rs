@@ -345,9 +345,9 @@ fn new_position_sets_card_due() {
 }
 
 #[test]
-fn unreachable_fails_every_call() {
+fn bridge_down_fails_every_call() {
 	let fake = ready();
-	fake.set_unreachable();
+	fake.set_bridge_down();
 	let empty = BTreeMap::new();
 	assert_eq!(fake.add_note(&new_note("a", "b")), Err(bridge_down()));
 	assert_eq!(fake.add_tags(&[1], "t"), Err(bridge_down()));
@@ -407,16 +407,16 @@ fn fail_call_fails_the_named_action_after_skipped_calls() {
 }
 
 #[test]
-fn unreachable_after_fails_every_later_call_until_reachable() {
+fn bridge_down_after_fails_every_later_call_until_up() {
 	let fake = ready();
-	fake.unreachable_after("sync", 1);
+	fake.bridge_down_after("sync", 1);
 
 	assert_eq!(fake.sync(), Ok(()));
 	assert_eq!(fake.model_names().unwrap(), ["Chem"]);
 	assert_eq!(fake.sync(), Ok(()));
 	assert_eq!(fake.model_names(), Err(bridge_down()));
 	assert_eq!(fake.sync(), Err(bridge_down()));
-	fake.set_reachable();
+	fake.set_bridge_up();
 	assert_eq!(fake.sync(), Ok(()));
 	assert_eq!(fake.sync_count(), 3);
 }

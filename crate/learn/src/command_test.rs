@@ -387,12 +387,12 @@ fn sync_command_prints_report() {
 }
 
 #[test]
-fn anki_closed_writes_nothing() {
+fn bridge_down_writes_nothing() {
 	let directory = sync_repo();
 	let fake = FakeTransport::new();
 	let clock = clock();
 	let collection = FakeCollection::new();
-	collection.set_unreachable();
+	collection.set_bridge_down();
 	let runner = clean_runner();
 	let login = Login::idle();
 	let world = world(&directory, &fake, &clock, &collection, &runner, &login);

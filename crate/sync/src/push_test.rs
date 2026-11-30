@@ -65,7 +65,7 @@ fn item_without_picture_pushes_nothing() {
 	let directory = tempfile::tempdir().unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 	let collection = FakeCollection::new();
-	collection.set_unreachable();
+	collection.set_bridge_down();
 
 	assert_eq!(
 		push_media(&collection, &store, &parse_item(HEAD).unwrap()),
@@ -122,10 +122,10 @@ fn missing_picture_file_fails() {
 }
 
 #[test]
-fn unreachable_anki_fails() {
+fn bridge_down_fails() {
 	let (_directory, store) = store_with_picture();
 	let collection = FakeCollection::new();
-	collection.set_unreachable();
+	collection.set_bridge_down();
 
 	assert!(matches!(
 		push_media(&collection, &store, &item()),

@@ -432,10 +432,10 @@ fn invalid_state_file_fails() {
 }
 
 #[test]
-fn unreachable_anki_fails() {
+fn bridge_down_fails() {
 	let repo = repo();
 	let collection = FakeCollection::new();
-	collection.set_unreachable();
+	collection.set_bridge_down();
 
 	assert_eq!(
 		run_on(&repo, &collection),
@@ -1315,13 +1315,13 @@ fn state_row(repo: &Repo, id: &str) -> String {
 }
 
 #[test]
-fn unreachable_after_push_keeps_recorded_mod() {
+fn bridge_down_after_push_keeps_recorded_mod() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
 	let first_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "First");
 	fs::write(repo.root.join("iron/item.toml"), first_edit).unwrap();
-	collection.unreachable_after("notes_info", 1);
+	collection.bridge_down_after("notes_info", 1);
 
 	assert_eq!(
 		run_on(&repo, &collection),
@@ -1329,7 +1329,7 @@ fn unreachable_after_push_keeps_recorded_mod() {
 			FakeCollection::BRIDGE_DOWN.to_owned()
 		)))
 	);
-	collection.set_reachable();
+	collection.set_bridge_up();
 	let second_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "Second");
 	fs::write(repo.root.join("iron/item.toml"), &second_edit).unwrap();
 

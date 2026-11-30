@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 import pytest
 from anki.sync import SyncAuth
 
+from anki_bridge import auth_file
 from anki_bridge.auth_file import AUTH_FILE, UnreadableAuthError, load, save
 
 if TYPE_CHECKING:
@@ -51,6 +52,20 @@ def test_save_leaves_no_temporary_file(tmp_path: Path) -> None:
 	save(tmp_path, SyncAuth(hkey="key"))
 	save(tmp_path, SyncAuth(hkey="other"))
 	assert [path.name for path in tmp_path.iterdir()] == [AUTH_FILE]
+
+
+def fail_dump(_value: object, _file: object) -> None:
+	message = "disk full"
+	raise OSError(message)
+
+
+def test_save_failure_removes_temporary_file(
+	tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+	monkeypatch.setattr(auth_file.json, "dump", fail_dump)
+	with pytest.raises(OSError, match="disk full"):
+		save(tmp_path, SyncAuth(hkey="key"))
+	assert list(tmp_path.iterdir()) == []
 
 
 @pytest.mark.parametrize("content", ["", '{"hkey": "key"', "{}", "[]", '{"hkey": 1}'])

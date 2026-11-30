@@ -21,7 +21,8 @@ where
 {
 	let request = json!({"action": action, "version": VERSION, "params": params});
 	let line = channel.exchange(&request.to_string())?;
-	let reply: Reply = serde_json::from_str(&line).map_err(|error| Error::decode(&error))?;
+	let reply: Reply =
+		serde_json::from_str(&line).map_err(|error| Error::decode_line(&error, &line))?;
 	if let Some(message) = reply.error {
 		return Err(Error::Anki(message));
 	}

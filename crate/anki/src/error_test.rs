@@ -1,3 +1,4 @@
+use crate::bridge_command::BRIDGE_COMMAND;
 use crate::error::Error;
 
 #[test]
@@ -6,7 +7,7 @@ fn display_names_source_of_plain_variants() {
 	assert_eq!(Error::Decode("m".to_owned()).to_string(), "Anki reply: m");
 	assert_eq!(
 		Error::Bridge("boom".to_owned()).to_string(),
-		"Anki bridge (python -m anki_bridge): boom"
+		format!("Anki bridge ({BRIDGE_COMMAND}): boom")
 	);
 }
 
