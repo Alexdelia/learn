@@ -31,7 +31,10 @@ impl fmt::Display for Problem {
 			Self::BadTag(tag) => write!(f, "tag \"{tag}\" is empty or contains whitespace"),
 			Self::DuplicateSlot(slot) => write!(f, "picture slot {slot} is used twice"),
 			Self::FileNotSlot(slot) => {
-				write!(f, "picture {slot} file must be named picture-{slot}.<ext>")
+				write!(
+					f,
+					"picture {slot} file must be named picture-{slot}.<ext>, ext lowercase, jpg for JPEG"
+				)
 			}
 			Self::IdNotDir => f.write_str("id differs from its directory name"),
 			Self::IndexMismatch(field) => write!(f, "{field} differs from index.tsv"),

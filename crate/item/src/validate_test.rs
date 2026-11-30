@@ -202,6 +202,30 @@ fn file_without_extension_is_not_named_by_slot() {
 }
 
 #[test]
+fn jpeg_file_is_not_named_by_slot() {
+	let mut misnamed = item();
+	let file = "picture-1.jpeg";
+	misnamed.picture_list[0].file = file.to_owned();
+
+	assert_eq!(
+		validate(&misnamed, "iron", &[entry()], &file_set(&[file])),
+		[Problem::FileNotSlot(1)]
+	);
+}
+
+#[test]
+fn uppercase_extension_is_not_named_by_slot() {
+	let mut misnamed = item();
+	let file = "picture-1.JPG";
+	misnamed.picture_list[0].file = file.to_owned();
+
+	assert_eq!(
+		validate(&misnamed, "iron", &[entry()], &file_set(&[file])),
+		[Problem::FileNotSlot(1)]
+	);
+}
+
+#[test]
 fn picture_file_missing() {
 	let mut third = item();
 	third.picture_list.push(picture(3));
@@ -311,7 +335,7 @@ fn problem_display_names_the_problem() {
 	);
 	assert_eq!(
 		Problem::FileNotSlot(2).to_string(),
-		"picture 2 file must be named picture-2.<ext>"
+		"picture 2 file must be named picture-2.<ext>, ext lowercase, jpg for JPEG"
 	);
 	assert_eq!(
 		Problem::NameGiven("picture 2 caption".to_owned()).to_string(),

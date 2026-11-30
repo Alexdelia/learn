@@ -104,6 +104,18 @@ fn thumbnail_query_then_fragment_is_ignored() {
 	assert_eq!(fetch(&fake, "X.jpg").unwrap().extension, "jpg");
 }
 
+#[test]
+fn jpeg_extension_becomes_jpg() {
+	for thumb in [
+		"https://upload.wikimedia.org/thumb/X.jpeg/500px-X.jpeg",
+		"https://upload.wikimedia.org/thumb/X.JPEG/500px-X.JPEG",
+	] {
+		let fake = fake_for("X.jpeg", thumb);
+
+		assert_eq!(fetch(&fake, "X.jpeg").unwrap().extension, "jpg", "{thumb}");
+	}
+}
+
 fn fake_for(title: &str, thumb: &str) -> FakeTransport {
 	let fake = FakeTransport::new();
 	fake.respond(&info_url(title), Ok(info_body(thumb, &artist("A"))));

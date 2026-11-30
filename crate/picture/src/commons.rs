@@ -6,6 +6,8 @@ use crate::error::Error;
 
 const API_URL: &str = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=500&titles=";
 const FILE_PREFIX: &str = "File:";
+const JPEG: &str = "jpeg";
+const JPG: &str = "jpg";
 const UNRESERVED: &[u8] = b"-_.~";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -107,5 +109,14 @@ fn extension(thumburl: &str) -> Result<String, Error> {
 			!extension.is_empty() && extension.bytes().all(|byte| byte.is_ascii_alphanumeric())
 		})
 		.map(str::to_ascii_lowercase)
+		.map(standard_extension)
 		.ok_or_else(|| Error::Decode(format!("{thumburl}: bad file extension")))
+}
+
+fn standard_extension(extension: String) -> String {
+	if extension == JPEG {
+		JPG.to_owned()
+	} else {
+		extension
+	}
 }

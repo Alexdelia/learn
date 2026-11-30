@@ -6,6 +6,8 @@ use crate::item::Item;
 use crate::picture::{Picture, SLOT_LIST};
 use crate::validate::Problem;
 
+const JPEG: &str = "jpeg";
+
 pub(crate) fn picture_problem_list(item: &Item, file_set: &BTreeSet<String>) -> Vec<Problem> {
 	let mut seen = BTreeSet::new();
 	let mut problem_list = Vec::new();
@@ -32,12 +34,15 @@ fn is_named_by_slot(picture: &Picture) -> bool {
 	picture
 		.file
 		.strip_prefix(&format!("picture-{}.", picture.slot))
-		.is_some_and(|extension| {
-			!extension.is_empty()
-				&& extension
-					.chars()
-					.all(|letter| letter.is_ascii_alphanumeric())
-		})
+		.is_some_and(is_standard_extension)
+}
+
+fn is_standard_extension(extension: &str) -> bool {
+	!extension.is_empty()
+		&& extension != JPEG
+		&& extension
+			.chars()
+			.all(|letter| letter.is_ascii_lowercase() || letter.is_ascii_digit())
 }
 
 fn missing_field_list(picture: &Picture) -> Vec<Problem> {
