@@ -1,7 +1,13 @@
 import time
 from typing import TYPE_CHECKING
 
+from anki_bridge.action.card import (
+	cards_info,
+	reviews_of_cards,
+	set_specific_value_of_card,
+)
 from anki_bridge.action.deck import create_deck
+from anki_bridge.action.media import retrieve_media_file, store_media_file
 from anki_bridge.action.model import (
 	create_model,
 	model_field_names,
@@ -24,7 +30,7 @@ if TYPE_CHECKING:
 	from pathlib import Path
 
 
-def test_handler_map_holds_note_tag_deck_and_model_actions(tmp_path: Path) -> None:
+def test_handler_map_holds_every_action(tmp_path: Path) -> None:
 	assert dict(handler_map(tmp_path, time.sleep)) == {
 		"addNote": add_note,
 		"findNotes": find_notes,
@@ -40,4 +46,9 @@ def test_handler_map_holds_note_tag_deck_and_model_actions(tmp_path: Path) -> No
 		"createModel": create_model,
 		"updateModelTemplates": update_model_templates,
 		"updateModelStyling": update_model_styling,
+		"cardsInfo": cards_info,
+		"getReviewsOfCards": reviews_of_cards,
+		"setSpecificValueOfCard": set_specific_value_of_card,
+		"storeMediaFile": store_media_file,
+		"retrieveMediaFile": retrieve_media_file,
 	}

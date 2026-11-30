@@ -1,7 +1,13 @@
 from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING
 
+from anki_bridge.action.card import (
+	cards_info,
+	reviews_of_cards,
+	set_specific_value_of_card,
+)
 from anki_bridge.action.deck import create_deck
+from anki_bridge.action.media import retrieve_media_file, store_media_file
 from anki_bridge.action.model import (
 	create_model,
 	model_field_names,
@@ -45,4 +51,9 @@ def handler_map(
 		"createModel": create_model,
 		"updateModelTemplates": update_model_templates,
 		"updateModelStyling": update_model_styling,
+		"cardsInfo": cards_info,
+		"getReviewsOfCards": reviews_of_cards,
+		"setSpecificValueOfCard": set_specific_value_of_card,
+		"storeMediaFile": store_media_file,
+		"retrieveMediaFile": retrieve_media_file,
 	}
