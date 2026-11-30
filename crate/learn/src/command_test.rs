@@ -524,6 +524,24 @@ fn final_sync_failure_still_prints_report() {
 }
 
 #[test]
+fn sync_long_about_has_login_and_no_open_anki() {
+	assert!(SYNC_LONG_ABOUT.contains("`learn login`"));
+	assert!(!SYNC_LONG_ABOUT.contains("Anki must be open"));
+}
+
+#[test]
+fn sync_help_keeps_edits_around_manual_steps() {
+	for needle in [
+		"Before changing the note type, run `learn sync` once, so Anki edits",
+		"2. Sync Anki desktop (or open it: it syncs on open), then",
+		"same day; then sync Anki desktop.",
+		"The first `learn sync` gets the collection from AnkiWeb",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+}
+
+#[test]
 fn sync_help_names_review_step() {
 	assert!(SYNC_LONG_ABOUT.contains("commit `sync.tsv`"));
 	assert!(SYNC_LONG_ABOUT.contains("revert that hunk"));
@@ -560,6 +578,8 @@ fn sync_help_lists_note_type_steps() {
 		"Empty Cards",
 		"temporary",
 		"Basic",
+		"Delete only $XDG_DATA_HOME/learn/collection.anki2",
+		"never collection.media or collection.media.db2",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}

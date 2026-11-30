@@ -89,7 +89,7 @@
           pkgs.ruff
           pkgs.ty
           (import ./dx/python/coverage { inherit pkgs python; })
-          (pkgs.anki.withAddons [ pkgs.ankiAddons.anki-connect ])
+          pkgs.anki
         ]
         ++ import ./dx/rust/wrapper { inherit pkgs; };
         shellHook = ''export COVERAGE_RCFILE="$DX_DIR/python/coverage.toml"'';

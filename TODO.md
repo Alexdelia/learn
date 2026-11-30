@@ -2,5 +2,3 @@
 - animals
 - food
   - fruit
-- anki-connect deprecation warnings in the Anki log (`stripIllegal`, `writeData`, `requireReset`): upstream add-on code, fix by a newer anki-connect if one drops them
-- `learn sync` "Anki not reachable" drops the real ureq error (`crate/transport/src/ureq.rs` `checked`): keep its text in the message; seen twice on 2026-11-30, not reproduced
