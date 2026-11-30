@@ -1,5 +1,5 @@
 use std::ffi::OsString;
-use std::io::Write;
+use std::io::{self, Write};
 
 use clap::{Parser, Subcommand};
 use item::{Kind, PictureKind, Store};
@@ -9,6 +9,8 @@ use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
 const CHEMISTRY_DIR: &str = "chemistry";
+const USERNAME_LABEL: &str = "AnkiWeb username: ";
+const PASSWORD_LABEL: &str = "AnkiWeb password: ";
 
 #[derive(Parser)]
 #[command(name = "learn", about = "Personal learning material and its tools")]
@@ -27,6 +29,10 @@ enum Command {
 		kind: PictureKind,
 		file: String,
 	},
+	#[command(
+		about = "Log in to AnkiWeb once, for `learn sync` (keeps the sync key, never the password)"
+	)]
+	Login,
 	#[command(about = "Refresh the fame rank from Wikipedia pageviews")]
 	Rank,
 	#[command(about = SYNC_ABOUT, long_about = SYNC_LONG_ABOUT)]
@@ -45,12 +51,25 @@ where
 				kind,
 				file,
 			} => image_command(&id, slot, kind, &file, world, out),
+			Command::Login => login_command(world, out),
 			Command::Rank => rank_command(world, out),
 			Command::Sync => sync_command(world, out),
 		},
 		Err(error) if error.use_stderr() => Err(Error::Command(error.to_string())),
 		Err(error) => write!(out, "{error}").map_err(Error::from),
 	}
+}
+
+fn login_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
+	let username = prompt_answer(world.prompt.ask(USERNAME_LABEL))?;
+	let password = prompt_answer(world.prompt.ask_secret(PASSWORD_LABEL))?;
+	world.account.login(&username, &password)?;
+	writeln!(out, "logged in to AnkiWeb")?;
+	Ok(())
+}
+
+fn prompt_answer(answer: io::Result<String>) -> Result<String, Error> {
+	answer.map_err(|error| Error::LoginPrompt(error.to_string()))
 }
 
 fn rank_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {

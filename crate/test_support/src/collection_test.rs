@@ -6,6 +6,10 @@ use anki::{Collection as _, Error, Model, NewNote, Review, Template};
 
 use crate::collection::FakeCollection;
 
+fn bridge_down() -> Error {
+	Error::Bridge(FakeCollection::BRIDGE_DOWN.to_owned())
+}
+
 fn template(name: &str) -> Template {
 	Template {
 		name: name.to_owned(),
@@ -345,25 +349,25 @@ fn unreachable_fails_every_call() {
 	let fake = ready();
 	fake.set_unreachable();
 	let empty = BTreeMap::new();
-	assert_eq!(fake.add_note(&new_note("a", "b")), Err(Error::Unreachable));
-	assert_eq!(fake.add_tags(&[1], "t"), Err(Error::Unreachable));
-	assert_eq!(fake.cards_info(&[1]), Err(Error::Unreachable));
-	assert_eq!(fake.create_deck("d"), Err(Error::Unreachable));
-	assert_eq!(fake.create_model(&model()), Err(Error::Unreachable));
-	assert_eq!(fake.model_styling("m"), Err(Error::Unreachable));
-	assert_eq!(fake.model_templates("m"), Err(Error::Unreachable));
-	assert_eq!(fake.find_notes(""), Err(Error::Unreachable));
-	assert_eq!(fake.model_field_names("m"), Err(Error::Unreachable));
-	assert_eq!(fake.model_names(), Err(Error::Unreachable));
-	assert_eq!(fake.notes_info(&[1]), Err(Error::Unreachable));
-	assert_eq!(fake.remove_tags(&[1], "t"), Err(Error::Unreachable));
-	assert_eq!(fake.retrieve_media_file("m"), Err(Error::Unreachable));
-	assert_eq!(fake.reviews_of_cards(&[1]), Err(Error::Unreachable));
-	assert_eq!(fake.set_new_position(1, 1), Err(Error::Unreachable));
-	assert_eq!(fake.store_media_file("m", b""), Err(Error::Unreachable));
-	assert_eq!(fake.sync(), Err(Error::Unreachable));
-	assert_eq!(fake.update_model(&model()), Err(Error::Unreachable));
-	assert_eq!(fake.update_note_fields(1, &empty), Err(Error::Unreachable));
+	assert_eq!(fake.add_note(&new_note("a", "b")), Err(bridge_down()));
+	assert_eq!(fake.add_tags(&[1], "t"), Err(bridge_down()));
+	assert_eq!(fake.cards_info(&[1]), Err(bridge_down()));
+	assert_eq!(fake.create_deck("d"), Err(bridge_down()));
+	assert_eq!(fake.create_model(&model()), Err(bridge_down()));
+	assert_eq!(fake.model_styling("m"), Err(bridge_down()));
+	assert_eq!(fake.model_templates("m"), Err(bridge_down()));
+	assert_eq!(fake.find_notes(""), Err(bridge_down()));
+	assert_eq!(fake.model_field_names("m"), Err(bridge_down()));
+	assert_eq!(fake.model_names(), Err(bridge_down()));
+	assert_eq!(fake.notes_info(&[1]), Err(bridge_down()));
+	assert_eq!(fake.remove_tags(&[1], "t"), Err(bridge_down()));
+	assert_eq!(fake.retrieve_media_file("m"), Err(bridge_down()));
+	assert_eq!(fake.reviews_of_cards(&[1]), Err(bridge_down()));
+	assert_eq!(fake.set_new_position(1, 1), Err(bridge_down()));
+	assert_eq!(fake.store_media_file("m", b""), Err(bridge_down()));
+	assert_eq!(fake.sync(), Err(bridge_down()));
+	assert_eq!(fake.update_model(&model()), Err(bridge_down()));
+	assert_eq!(fake.update_note_fields(1, &empty), Err(bridge_down()));
 }
 
 #[test]
@@ -410,8 +414,8 @@ fn unreachable_after_fails_every_later_call_until_reachable() {
 	assert_eq!(fake.sync(), Ok(()));
 	assert_eq!(fake.model_names().unwrap(), ["Chem"]);
 	assert_eq!(fake.sync(), Ok(()));
-	assert_eq!(fake.model_names(), Err(Error::Unreachable));
-	assert_eq!(fake.sync(), Err(Error::Unreachable));
+	assert_eq!(fake.model_names(), Err(bridge_down()));
+	assert_eq!(fake.sync(), Err(bridge_down()));
 	fake.set_reachable();
 	assert_eq!(fake.sync(), Ok(()));
 	assert_eq!(fake.sync_count(), 3);

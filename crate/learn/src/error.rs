@@ -3,7 +3,9 @@ use std::io;
 
 #[derive(Clone)]
 pub(crate) enum Error {
+	Anki(anki::Error),
 	Command(String),
+	LoginPrompt(String),
 	Picture(picture::Error),
 	Rank(rank::Error),
 	Sync(sync::Error),
@@ -19,11 +21,19 @@ impl fmt::Debug for Error {
 impl fmt::Display for Error {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self.clone() {
+			Self::Anki(source) => write!(f, "{source}"),
 			Self::Command(message) | Self::Write(message) => f.write_str(&message),
+			Self::LoginPrompt(message) => write!(f, "AnkiWeb login prompt: {message}"),
 			Self::Picture(source) => write!(f, "{source}"),
 			Self::Rank(source) => write!(f, "{source}"),
 			Self::Sync(source) => write!(f, "{source}"),
 		}
+	}
+}
+
+impl From<anki::Error> for Error {
+	fn from(error: anki::Error) -> Self {
+		Self::Anki(error)
 	}
 }
 

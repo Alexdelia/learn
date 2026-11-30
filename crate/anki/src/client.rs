@@ -6,9 +6,10 @@ use core::fmt;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use serde_json::{Value, json};
-use transport::Transport;
 
+use crate::account::Account;
 use crate::card::{CardInfo, Review};
+use crate::channel::Channel;
 use crate::collection::Collection;
 use crate::envelope::{call, call_unit};
 use crate::error::Error;
@@ -17,20 +18,27 @@ use crate::note::{NewNote, NoteInfo};
 use crate::wire::{WireCard, WireNote, WireReview, WireStyling, WireTemplate};
 
 #[derive(Clone, Copy)]
-pub struct Client<'transport> {
-	transport: &'transport dyn Transport,
+pub struct Client<'channel> {
+	channel: &'channel dyn Channel,
 }
 
-impl<'transport> Client<'transport> {
+impl<'channel> Client<'channel> {
 	#[must_use]
-	pub fn new(transport: &'transport dyn Transport) -> Self {
-		Self { transport }
+	pub fn new(channel: &'channel dyn Channel) -> Self {
+		Self { channel }
 	}
 }
 
 impl fmt::Debug for Client<'_> {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		f.debug_struct("Client").finish_non_exhaustive()
+	}
+}
+
+impl Account for Client<'_> {
+	fn login(&self, username: &str, password: &str) -> Result<(), Error> {
+		let params = json!({"username": username, "password": password});
+		call_unit(self.channel, "login", &params)
 	}
 }
 
@@ -42,23 +50,23 @@ impl Collection for Client<'_> {
 			"fields": note.field,
 			"tags": note.tag_list,
 		}});
-		call(self.transport, "addNote", &params)
+		call(self.channel, "addNote", &params)
 	}
 
 	fn add_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error> {
 		reject_bad_tag(tag)?;
 		let params = json!({"notes": note_list, "tags": tag});
-		call_unit(self.transport, "addTags", &params)
+		call_unit(self.channel, "addTags", &params)
 	}
 
 	fn cards_info(&self, card_list: &[u64]) -> Result<Vec<CardInfo>, Error> {
 		let params = json!({"cards": card_list});
-		let wire_list: Vec<WireCard> = call(self.transport, "cardsInfo", &params)?;
+		let wire_list: Vec<WireCard> = call(self.channel, "cardsInfo", &params)?;
 		Ok(wire_list.into_iter().map(CardInfo::from).collect())
 	}
 
 	fn create_deck(&self, name: &str) -> Result<(), Error> {
-		call_unit(self.transport, "createDeck", &json!({"deck": name}))
+		call_unit(self.channel, "createDeck", &json!({"deck": name}))
 	}
 
 	fn create_model(&self, model: &Model) -> Result<(), Error> {
@@ -69,37 +77,34 @@ impl Collection for Client<'_> {
 			"isCloze": false,
 			"cardTemplates": template_list(model),
 		});
-		call_unit(self.transport, "createModel", &params)
+		call_unit(self.channel, "createModel", &params)
 	}
 
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error> {
-		call(self.transport, "findNotes", &json!({"query": query}))
+		call(self.channel, "findNotes", &json!({"query": query}))
 	}
 
 	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error> {
 		call(
-			self.transport,
+			self.channel,
 			"modelFieldNames",
 			&json!({"modelName": model}),
 		)
 	}
 
 	fn model_names(&self) -> Result<Vec<String>, Error> {
-		call(self.transport, "modelNames", &json!({}))
+		call(self.channel, "modelNames", &json!({}))
 	}
 
 	fn model_styling(&self, model: &str) -> Result<String, Error> {
 		let styling: WireStyling =
-			call(self.transport, "modelStyling", &json!({"modelName": model}))?;
+			call(self.channel, "modelStyling", &json!({"modelName": model}))?;
 		Ok(styling.css)
 	}
 
 	fn model_templates(&self, model: &str) -> Result<Vec<Template>, Error> {
-		let wire_map: BTreeMap<String, WireTemplate> = call(
-			self.transport,
-			"modelTemplates",
-			&json!({"modelName": model}),
-		)?;
+		let wire_map: BTreeMap<String, WireTemplate> =
+			call(self.channel, "modelTemplates", &json!({"modelName": model}))?;
 		Ok(wire_map
 			.into_iter()
 			.map(|(name, wire)| wire.into_template(name))
@@ -108,19 +113,19 @@ impl Collection for Client<'_> {
 
 	fn notes_info(&self, note_list: &[u64]) -> Result<Vec<NoteInfo>, Error> {
 		let params = json!({"notes": note_list});
-		let wire_list: Vec<WireNote> = call(self.transport, "notesInfo", &params)?;
+		let wire_list: Vec<WireNote> = call(self.channel, "notesInfo", &params)?;
 		Ok(wire_list.into_iter().map(NoteInfo::from).collect())
 	}
 
 	fn remove_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error> {
 		reject_bad_tag(tag)?;
 		let params = json!({"notes": note_list, "tags": tag});
-		call_unit(self.transport, "removeTags", &params)
+		call_unit(self.channel, "removeTags", &params)
 	}
 
 	fn retrieve_media_file(&self, name: &str) -> Result<Option<Vec<u8>>, Error> {
 		let params = json!({"filename": name});
-		let reply: Value = call(self.transport, "retrieveMediaFile", &params)?;
+		let reply: Value = call(self.channel, "retrieveMediaFile", &params)?;
 		match reply {
 			Value::String(encoded) => STANDARD
 				.decode(encoded)
@@ -138,7 +143,7 @@ impl Collection for Client<'_> {
 	fn reviews_of_cards(&self, card_list: &[u64]) -> Result<BTreeMap<u64, Vec<Review>>, Error> {
 		let params = json!({"cards": card_list});
 		let wire_map: BTreeMap<String, Vec<WireReview>> =
-			call(self.transport, "getReviewsOfCards", &params)?;
+			call(self.channel, "getReviewsOfCards", &params)?;
 		wire_map
 			.into_iter()
 			.map(|(key, wire_list)| {
@@ -155,7 +160,7 @@ impl Collection for Client<'_> {
 			"newValues": [position],
 			"warning_check": true,
 		});
-		let reply: Value = call(self.transport, "setSpecificValueOfCard", &params)?;
+		let reply: Value = call(self.channel, "setSpecificValueOfCard", &params)?;
 		if is_all_true(&reply) {
 			Ok(())
 		} else {
@@ -165,23 +170,23 @@ impl Collection for Client<'_> {
 
 	fn store_media_file(&self, name: &str, bytes: &[u8]) -> Result<(), Error> {
 		let params = json!({"filename": name, "data": STANDARD.encode(bytes)});
-		call_unit(self.transport, "storeMediaFile", &params)
+		call_unit(self.channel, "storeMediaFile", &params)
 	}
 
 	fn sync(&self) -> Result<(), Error> {
-		call_unit(self.transport, "sync", &json!({})).map_err(Error::of_sync)
+		call_unit(self.channel, "sync", &json!({})).map_err(Error::of_sync)
 	}
 
 	fn update_model(&self, model: &Model) -> Result<(), Error> {
 		let templates = json!({"model": {"name": model.name, "templates": template_map(model)}});
-		call_unit(self.transport, "updateModelTemplates", &templates)?;
+		call_unit(self.channel, "updateModelTemplates", &templates)?;
 		let styling = json!({"model": {"name": model.name, "css": model.css}});
-		call_unit(self.transport, "updateModelStyling", &styling)
+		call_unit(self.channel, "updateModelStyling", &styling)
 	}
 
 	fn update_note_fields(&self, note: u64, field: &BTreeMap<String, String>) -> Result<(), Error> {
 		let params = json!({"note": {"id": note, "fields": field}});
-		call_unit(self.transport, "updateNoteFields", &params)
+		call_unit(self.channel, "updateNoteFields", &params)
 	}
 }
 

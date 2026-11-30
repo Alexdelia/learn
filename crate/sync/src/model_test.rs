@@ -96,7 +96,10 @@ fn unreachable_anki_is_error() {
 
 	let error = ensure_model(&collection, &committed_model()).unwrap_err();
 
-	assert_eq!(error, Error::Anki(anki::Error::Unreachable));
+	assert_eq!(
+		error,
+		Error::Anki(anki::Error::Bridge(FakeCollection::BRIDGE_DOWN.to_owned()))
+	);
 }
 
 #[test]

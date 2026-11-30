@@ -37,3 +37,17 @@ fn sync_error_converts() {
 
 	assert_eq!(error.to_string(), "git: boom");
 }
+
+#[test]
+fn anki_error_converts() {
+	let error = Error::from(anki::Error::Anki("refused".to_owned()));
+
+	assert_eq!(error.to_string(), "Anki: refused");
+}
+
+#[test]
+fn prompt_error_names_login() {
+	let error = Error::LoginPrompt("eof".to_owned());
+
+	assert_eq!(error.to_string(), "AnkiWeb login prompt: eof");
+}

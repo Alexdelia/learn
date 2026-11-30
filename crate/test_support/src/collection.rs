@@ -20,6 +20,8 @@ impl Default for FakeCollection {
 }
 
 impl FakeCollection {
+	pub const BRIDGE_DOWN: &str = "fake collection: bridge down";
+
 	#[must_use]
 	pub fn css_of(&self, model: &str) -> Option<String> {
 		self.state
@@ -47,7 +49,7 @@ impl FakeCollection {
 	fn open(&self, action: &str) -> Result<RefMut<'_, State>, Error> {
 		let mut state = self.state.borrow_mut();
 		if state.unreachable {
-			return Err(Error::Unreachable);
+			return Err(Error::Bridge(Self::BRIDGE_DOWN.to_owned()));
 		}
 		state.check_failure(action)?;
 		state.count_toward_unreachable(action);

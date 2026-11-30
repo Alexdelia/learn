@@ -3,32 +3,36 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use serde_json::Value;
-use test_support::FakeTransport;
-use transport::Error as TransportError;
 
+use crate::account::Account as _;
 use crate::client::Client;
 use crate::collection::Collection as _;
-use crate::endpoint::URL;
 use crate::error::Error;
 use crate::model::{Model, Template};
 use crate::note::NewNote;
+use crate::test_support::FakeChannel;
 
 fn parse(text: &str) -> Value {
 	serde_json::from_str(text).unwrap()
 }
 
-fn fake_reply(result: &Value) -> FakeTransport {
-	let fake = FakeTransport::new();
-	let body = format!(r#"{{"result":{result},"error":null}}"#);
-	fake.respond(URL, Ok(body.into_bytes()));
+fn fake_reply(result: &Value) -> FakeChannel {
+	let fake = FakeChannel::new();
+	fake.reply(Ok(format!(r#"{{"result":{result},"error":null}}"#)));
 	fake
 }
 
-fn sent(fake: &FakeTransport) -> Value {
+fn sent(fake: &FakeChannel) -> Value {
 	let request_list = fake.request_list();
 	assert_eq!(request_list.len(), 1);
-	assert_eq!(request_list[0].0, URL);
-	serde_json::from_str(request_list[0].1.as_deref().unwrap()).unwrap()
+	serde_json::from_str(&request_list[0]).unwrap()
+}
+
+fn fake_error(message: &str) -> FakeChannel {
+	let fake = FakeChannel::new();
+	let body = serde_json::json!({"result": null, "error": message}).to_string();
+	fake.reply(Ok(body));
+	fake
 }
 
 fn field_map() -> BTreeMap<String, String> {
@@ -137,13 +141,13 @@ fn create_model_sends_fields_css_and_templates() {
 
 #[test]
 fn update_model_sends_templates_then_styling() {
-	let fake = FakeTransport::new();
-	fake.respond(URL, Ok(br#"{"result":null,"error":null}"#.to_vec()));
+	let fake = fake_reply(&Value::Null);
+	fake.reply(Ok(r#"{"result":null,"error":null}"#.to_owned()));
 	Client::new(&fake).update_model(&model()).unwrap();
 	let body_list: Vec<Value> = fake
 		.request_list()
 		.iter()
-		.map(|request| serde_json::from_str(request.1.as_deref().unwrap()).unwrap())
+		.map(|request| serde_json::from_str(request).unwrap())
 		.collect();
 	assert_eq!(
 		body_list,
@@ -369,58 +373,34 @@ fn set_new_position_sets_due() {
 
 #[test]
 fn anki_error_is_reported() {
-	let fake = FakeTransport::new();
-	fake.respond(
-		URL,
-		Ok(br#"{"result":null,"error":"model was not found"}"#.to_vec()),
-	);
+	let fake = fake_error("model was not found");
 	let error = Client::new(&fake).model_field_names("x").unwrap_err();
 	assert_eq!(error, Error::Anki("model was not found".to_owned()));
 }
 
 #[test]
-fn unreachable_transport_maps_to_unreachable() {
-	let fake = FakeTransport::new();
-	assert_eq!(Client::new(&fake).sync().unwrap_err(), Error::Unreachable);
-}
-
-#[test]
-fn other_transport_error_is_wrapped() {
-	let fake = FakeTransport::new();
-	let source = TransportError::Status {
-		url: URL.to_owned(),
-		code: 500,
-	};
-	fake.respond(URL, Err(source.clone()));
+fn bridge_error_is_bridge() {
+	let fake = FakeChannel::new();
+	fake.reply(Err(Error::Bridge("boom".to_owned())));
 	assert_eq!(
 		Client::new(&fake).sync().unwrap_err(),
-		Error::Transport(source)
+		Error::Bridge("boom".to_owned())
 	);
 }
 
 #[test]
-fn unreachable_message_names_url_and_dev_shell() {
-	assert_eq!(
-		Error::Unreachable.to_string(),
-		"Anki not reachable at http://127.0.0.1:8765: start Anki from the dev shell"
-	);
-}
-
-#[test]
-fn error_display_covers_every_variant() {
-	assert_eq!(Error::Anki("m".to_owned()).to_string(), "Anki: m");
-	assert_eq!(Error::Decode("m".to_owned()).to_string(), "Anki reply: m");
-	let source = TransportError::Status {
-		url: "u".to_owned(),
-		code: 500,
-	};
-	assert_eq!(Error::Transport(source).to_string(), "u: status 500");
+fn fake_channel_without_queued_reply_is_bridge_error() {
+	let fake = FakeChannel::new();
+	assert!(matches!(
+		Client::new(&fake).model_names().unwrap_err(),
+		Error::Bridge(_)
+	));
 }
 
 #[test]
 fn malformed_reply_is_decode_error() {
-	let fake = FakeTransport::new();
-	fake.respond(URL, Ok(b"nope".to_vec()));
+	let fake = FakeChannel::new();
+	fake.reply(Ok("nope".to_owned()));
 	assert!(matches!(
 		Client::new(&fake).sync().unwrap_err(),
 		Error::Decode(_)
@@ -438,19 +418,21 @@ fn unexpected_result_shape_is_decode_error() {
 
 #[test]
 fn client_debug_names_type() {
-	let fake = FakeTransport::new();
+	let fake = FakeChannel::new();
 	assert_eq!(format!("{:?}", Client::new(&fake)), "Client { .. }");
 }
 
-fn fake_failure() -> FakeTransport {
-	let fake = FakeTransport::new();
-	fake.respond(URL, Ok(br#"{"result":null,"error":"boom"}"#.to_vec()));
+fn fake_failure(count: usize) -> FakeChannel {
+	let fake = FakeChannel::new();
+	for _ in 0..count {
+		fake.reply(Ok(r#"{"result":null,"error":"boom"}"#.to_owned()));
+	}
 	fake
 }
 
 #[test]
 fn anki_error_propagates_from_every_action() {
-	let fake = fake_failure();
+	let fake = fake_failure(8);
 	let client = Client::new(&fake);
 	let boom = Error::Anki("boom".to_owned());
 	assert_eq!(client.cards_info(&[1]).unwrap_err(), boom);
@@ -488,13 +470,13 @@ fn retrieve_media_file_other_results_are_decode_errors() {
 
 #[test]
 fn bad_tag_is_rejected_before_any_request() {
-	let fake = FakeTransport::new();
+	let fake = FakeChannel::new();
 	let client = Client::new(&fake);
 	for tag in ["", "a b", "a\tb"] {
 		assert!(matches!(client.add_tags(&[1], tag), Err(Error::Anki(_))));
 		assert!(matches!(client.remove_tags(&[1], tag), Err(Error::Anki(_))));
 	}
-	assert_eq!(fake.request_list(), Vec::new());
+	assert_eq!(fake.request_list(), Vec::<String>::new());
 }
 
 #[test]
@@ -514,38 +496,25 @@ fn cards_info_keeps_suspended_new_and_learning_values() {
 	assert_eq!((result[2].interval, result[2].lapses), (0, 1));
 }
 
-fn fake_error(message: &str) -> FakeTransport {
-	let fake = FakeTransport::new();
-	let body = serde_json::json!({"result": null, "error": message}).to_string();
-	fake.respond(URL, Ok(body.into_bytes()));
-	fake
+#[test]
+fn sync_status_is_full_sync_needed() {
+	let text = "Sync status: AnkiWeb asks a one-way full sync";
+	let fake = fake_error(text);
+
+	assert_eq!(
+		Client::new(&fake).sync().unwrap_err(),
+		Error::FullSyncNeeded(text.to_owned())
+	);
 }
 
 #[test]
-fn sync_status_4_is_full_sync_needed() {
-	let fake = fake_error("Sync status 4 not one of [0, 1] - see the Anki desktop app");
+fn sync_without_login_is_not_logged_in() {
+	let text = "sync: auth not configured: no saved login: run learn login";
+	let fake = fake_error(text);
 
-	let error = Client::new(&fake).sync().unwrap_err();
-
-	assert_eq!(error, Error::FullSyncNeeded);
-	let message = error.to_string();
-	assert!(message.starts_with("Anki needs a one-way full sync: "));
-	assert!(message.contains("Upload keeps desktop"));
-	assert!(message.contains("Download keeps AnkiWeb"));
-	assert!(message.contains("only on a new or empty AnkiWeb account"));
-}
-
-#[test]
-fn sync_without_login_names_login() {
-	let fake = fake_error("sync: auth not configured");
-
-	let error = Client::new(&fake).sync().unwrap_err();
-
-	assert_eq!(error, Error::NotLoggedIn);
-	assert!(
-		error
-			.to_string()
-			.contains("log in to AnkiWeb in Anki desktop")
+	assert_eq!(
+		Client::new(&fake).sync().unwrap_err(),
+		Error::NotLoggedIn(text.to_owned())
 	);
 }
 
@@ -566,5 +535,32 @@ fn sync_status_text_from_other_action_stays_anki_error() {
 	assert_eq!(
 		Client::new(&fake).find_notes("x").unwrap_err(),
 		Error::Anki("Sync status 4".to_owned())
+	);
+}
+
+#[test]
+fn login_sends_login() {
+	let fake = fake_reply(&Value::Null);
+
+	Client::new(&fake).login("user", "pass").unwrap();
+
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "login", "version": 6, "params": {
+			"username": "user",
+			"password": "pass"
+		}}"#
+		)
+	);
+}
+
+#[test]
+fn login_refused_is_anki_error() {
+	let fake = fake_error("AnkiWeb ID or password was incorrect");
+
+	assert_eq!(
+		Client::new(&fake).login("user", "bad").unwrap_err(),
+		Error::Anki("AnkiWeb ID or password was incorrect".to_owned())
 	);
 }

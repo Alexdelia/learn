@@ -1,3 +1,6 @@
+mod account;
+#[cfg(test)]
+mod account_test;
 mod card_fixture;
 #[cfg(test)]
 mod card_fixture_test;
@@ -10,6 +13,9 @@ mod clock_test;
 mod collection;
 #[cfg(test)]
 mod collection_test;
+mod prompt;
+#[cfg(test)]
+mod prompt_test;
 mod query;
 mod runner;
 #[cfg(test)]
@@ -19,8 +25,10 @@ mod transport;
 #[cfg(test)]
 mod transport_test;
 
+pub use self::account::FakeAccount;
 pub use self::card_fixture::write_card_fixture;
 pub use self::clock::FakeClock;
 pub use self::collection::FakeCollection;
+pub use self::prompt::FakePrompt;
 pub use self::runner::FakeRunner;
 pub use self::transport::FakeTransport;

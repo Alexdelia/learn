@@ -439,7 +439,9 @@ fn unreachable_anki_fails() {
 
 	assert_eq!(
 		run_on(&repo, &collection),
-		Err(Error::Anki(AnkiError::Unreachable))
+		Err(Error::Anki(AnkiError::Bridge(
+			FakeCollection::BRIDGE_DOWN.to_owned()
+		)))
 	);
 }
 
@@ -1323,7 +1325,9 @@ fn unreachable_after_push_keeps_recorded_mod() {
 
 	assert_eq!(
 		run_on(&repo, &collection),
-		Err(Error::Anki(AnkiError::Unreachable))
+		Err(Error::Anki(AnkiError::Bridge(
+			FakeCollection::BRIDGE_DOWN.to_owned()
+		)))
 	);
 	collection.set_reachable();
 	let second_edit = item_text("iron", "Iron", "Fe", 26).replace("hook of Fe", "Second");

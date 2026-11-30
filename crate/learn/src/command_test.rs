@@ -9,7 +9,10 @@ use std::path::{Path, PathBuf};
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
-use test_support::{FakeClock, FakeCollection, FakeRunner, FakeTransport, write_card_fixture};
+use test_support::{
+	FakeAccount, FakeClock, FakeCollection, FakePrompt, FakeRunner, FakeTransport,
+	write_card_fixture,
+};
 
 use crate::command::run;
 use crate::error::Error;
@@ -24,6 +27,20 @@ const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	iron\telement\tIron\tFe\t26\tIron\n\
 	gold\telement\tGold\tAu\t79\tGold\n\
 	bronze\talloy\tBronze\t\t\tBronze\n";
+
+struct Login {
+	account: FakeAccount,
+	prompt: FakePrompt,
+}
+
+impl Login {
+	fn idle() -> Self {
+		Self {
+			account: FakeAccount::new(),
+			prompt: FakePrompt::new(&[], &[]),
+		}
+	}
+}
 
 struct ClosedWriter;
 
@@ -64,8 +81,11 @@ fn world<'world>(
 	clock: &'world FakeClock,
 	collection: &'world FakeCollection,
 	runner: &'world FakeRunner,
+	login: &'world Login,
 ) -> World<'world> {
 	World {
+		account: &login.account,
+		prompt: &login.prompt,
 		transport,
 		clock,
 		collection,
@@ -93,7 +113,8 @@ fn rank_command_prints_summary() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 	let mut out = Vec::new();
 
 	run(argument_list(&["learn", "rank"]), &world, &mut out).unwrap();
@@ -112,7 +133,8 @@ fn unknown_command_is_error() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let result = run(argument_list(&["learn", "fly"]), &world, &mut Vec::new());
 
@@ -126,7 +148,8 @@ fn help_lists_commands() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 	let mut out = Vec::new();
 
 	run(argument_list(&["learn", "--help"]), &world, &mut out).unwrap();
@@ -141,7 +164,8 @@ fn rank_failure_is_error() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let result = run(argument_list(&["learn", "rank"]), &world, &mut Vec::new());
 
@@ -155,7 +179,8 @@ fn write_failure_is_error() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let result = run(argument_list(&["learn", "rank"]), &world, &mut ClosedWriter);
 
@@ -203,7 +228,8 @@ fn image_takes_slot_and_kind() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 	let mut out = Vec::new();
 
 	run(image_arguments(), &world, &mut out).unwrap();
@@ -225,7 +251,8 @@ fn image_usage_error(argument: &[&str]) -> String {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let error = run(argument_list(argument), &world, &mut Vec::new()).unwrap_err();
 
@@ -256,7 +283,8 @@ fn image_fetch_failure_is_error() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let result = run(image_arguments(), &world, &mut Vec::new());
 
@@ -270,7 +298,8 @@ fn image_for_missing_item_is_error() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let result = run(image_arguments(), &world, &mut Vec::new());
 
@@ -285,7 +314,8 @@ fn image_write_failure_is_error() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let result = run(image_arguments(), &world, &mut ClosedWriter);
 
@@ -345,7 +375,8 @@ fn sync_command_prints_report() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = clean_runner();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 	let mut out = Vec::new();
 
 	run(argument_list(&["learn", "sync"]), &world, &mut out).unwrap();
@@ -363,14 +394,15 @@ fn anki_closed_writes_nothing() {
 	let collection = FakeCollection::new();
 	collection.set_unreachable();
 	let runner = clean_runner();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 	let before = tree(directory.path());
 
 	let result = run(argument_list(&["learn", "sync"]), &world, &mut Vec::new());
 
 	let message = result.unwrap_err().to_string();
-	assert!(message.contains("http://127.0.0.1:8765"));
-	assert!(message.contains("start Anki from the dev shell"));
+	assert!(message.contains("Anki bridge (python -m anki_bridge)"));
+	assert!(message.contains(FakeCollection::BRIDGE_DOWN));
 	assert_eq!(tree(directory.path()), before);
 }
 
@@ -389,7 +421,8 @@ fn dirty_chemistry_stops_the_command() {
 			stderr: String::new(),
 		},
 	);
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let result = run(argument_list(&["learn", "sync"]), &world, &mut Vec::new());
 
@@ -409,7 +442,8 @@ fn sync_help_names_setup() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 	let mut out = Vec::new();
 
 	run(
@@ -442,7 +476,8 @@ fn sync_write_failure_is_error() {
 	let clock = clock();
 	let collection = FakeCollection::new();
 	let runner = clean_runner();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 
 	let result = run(argument_list(&["learn", "sync"]), &world, &mut ClosedWriter);
 
@@ -473,7 +508,8 @@ fn final_sync_failure_still_prints_report() {
 	let collection = FakeCollection::new();
 	collection.fail_call("sync", 1);
 	let runner = clean_runner();
-	let world = world(&directory, &fake, &clock, &collection, &runner);
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
 	let mut out = Vec::new();
 
 	let result = run(argument_list(&["learn", "sync"]), &world, &mut out);
@@ -527,4 +563,108 @@ fn sync_help_lists_note_type_steps() {
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}
+}
+
+fn run_login(login: &Login, out: &mut dyn Write) -> Result<(), Error> {
+	let directory = repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let world = world(&directory, &fake, &clock, &collection, &runner, login);
+
+	run(argument_list(&["learn", "login"]), &world, out)
+}
+
+#[test]
+fn login_asks_and_logs_in() {
+	let login = Login {
+		account: FakeAccount::new(),
+		prompt: FakePrompt::new(&["user"], &["pass"]),
+	};
+	let mut out = Vec::new();
+
+	run_login(&login, &mut out).unwrap();
+
+	assert_eq!(String::from_utf8(out).unwrap(), "logged in to AnkiWeb\n");
+	assert_eq!(
+		login.prompt.label_list(),
+		["AnkiWeb username: ", "AnkiWeb password: "]
+	);
+	assert_eq!(
+		login.account.login_list(),
+		[("user".to_owned(), "pass".to_owned())]
+	);
+}
+
+#[test]
+fn login_failure_is_error() {
+	let refused = anki::Error::Anki("AnkiWeb ID or password was incorrect".to_owned());
+	let login = Login {
+		account: FakeAccount::failing(refused),
+		prompt: FakePrompt::new(&["user"], &["bad"]),
+	};
+	let mut out = Vec::new();
+
+	let message = run_login(&login, &mut out).unwrap_err().to_string();
+
+	assert_eq!(message, "Anki: AnkiWeb ID or password was incorrect");
+	assert_eq!(out, b"");
+}
+
+#[test]
+fn login_prompt_failure_is_error() {
+	let login = Login::idle();
+
+	let message = run_login(&login, &mut Vec::new()).unwrap_err().to_string();
+
+	assert!(message.starts_with("AnkiWeb login prompt: "), "{message}");
+	assert_eq!(login.account.login_list(), Vec::new());
+}
+
+#[test]
+fn login_password_prompt_failure_is_error() {
+	let login = Login {
+		account: FakeAccount::new(),
+		prompt: FakePrompt::new(&["user"], &[]),
+	};
+
+	let message = run_login(&login, &mut Vec::new()).unwrap_err().to_string();
+
+	assert!(message.starts_with("AnkiWeb login prompt: "), "{message}");
+	assert_eq!(login.account.login_list(), Vec::new());
+}
+
+#[test]
+fn login_write_failure_is_error() {
+	let login = Login {
+		account: FakeAccount::new(),
+		prompt: FakePrompt::new(&["user"], &["pass"]),
+	};
+
+	let message = run_login(&login, &mut ClosedWriter)
+		.unwrap_err()
+		.to_string();
+
+	assert_eq!(message, "closed");
+}
+
+#[test]
+fn sync_help_and_flow_unchanged() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = clean_runner();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+	let mut out = Vec::new();
+
+	run(argument_list(&["learn", "sync"]), &world, &mut out).unwrap();
+
+	assert_eq!(String::from_utf8(out).unwrap(), "created iron\n");
+	assert_eq!(collection.sync_count(), 2);
+	assert_eq!(login.prompt.label_list(), Vec::<String>::new());
+	assert_eq!(login.account.login_list(), Vec::new());
+	assert!(SYNC_LONG_ABOUT.contains("AnkiWeb"));
 }
