@@ -5,6 +5,7 @@ symbol = "Au"
 number = 79
 hook = "Element 79, so unreactive it is found as the bare metal, in nuggets and grains in rock and stream beds."
 name_origin = "Proto-Germanic gulþą, from a root meaning to shine or to be yellow; symbol Au from Latin aurum"
+found_in = "South Africa mined 79% of world output in 1970, and about 22% of all the gold known today comes from it; Johannesburg was founded on the Witwatersrand gold rush of 1886"
 uses = "Jewellery, investment bullion, corrosion-free electrical connectors"
 known_for = "All gold above ground, about 201,000 tonnes in 2020, would fit in a cube 21.7 m on a side"
 tags = ["story-ancient", "latin-symbol"]
@@ -12,6 +13,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Gold",
 	"https://en.wikipedia.org/wiki/Mask_of_Tutankhamun",
 	"https://periodic-table.rsc.org/element/79/gold",
+	"https://en.wikipedia.org/wiki/Witwatersrand_Gold_Rush",
 ]
 
 [[picture]]

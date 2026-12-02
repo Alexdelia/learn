@@ -7,9 +7,11 @@ hook = "Element 47: of all metals the best conductor of electricity and heat, an
 name_origin = "Proto-Germanic *silubrą; symbol Ag from Latin argentum, from a root meaning white or shining; Argentina took its name from the metal"
 found_in = "Native metal, but mostly a byproduct of lead-zinc, copper and gold mining"
 uses = "Jewellery, coins and bullion, electrical contacts, solar panels, mirrors; photographic film, now declining"
+known_for = "Cerro Rico above Potosí, Bolivia, gave 80% of the world's supply from the 16th to the 18th century, most of it shipped to Spain"
 tags = ["story-ancient", "latin-symbol"]
 sources = [
 	"https://en.wikipedia.org/wiki/Silver",
+	"https://en.wikipedia.org/wiki/Cerro_Rico",
 ]
 
 [[picture]]
@@ -29,3 +31,12 @@ caption = "Electrolytic crystal, 11 g, of the most reflective metal"
 source = "https://commons.wikimedia.org/wiki/File:Silver_crystal.jpg"
 author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
 license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Cerro Rico above Potosí, Bolivia: from the 16th to the 18th century this mountain gave 80% of the world's supply of the most reflective metal"
+source = "https://commons.wikimedia.org/wiki/File:Cerro_Rico_over_Potos%C3%AD,_Bolivia.jpg"
+author = "Jbmurray"
+license = "CC BY-SA 4.0"

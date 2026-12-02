@@ -5,6 +5,7 @@ symbol = "Fe"
 number = 26
 hook = "By mass the most common element on Earth, forming much of its core, and over 90% of all metal produced."
 name_origin = "Symbol Fe from Latin ferrum"
+found_in = "Hematite and magnetite ores, largely from banded iron formations; Australia mines the most, chiefly in the Pilbara, Western Australia"
 uses = "Steel, about 1.9 billion tonnes of it made in 2024"
 tags = ["story-ancient", "latin-symbol"]
 sources = [
@@ -14,6 +15,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Ironsand",
 	"https://periodic-table.rsc.org/element/26/iron",
 	"https://worldsteel.org/media/press-releases/2025/december-2024-crude-steel-production-and-2024-global-totals/",
+	"https://en.wikipedia.org/wiki/Iron_ore",
 ]
 
 [[picture]]

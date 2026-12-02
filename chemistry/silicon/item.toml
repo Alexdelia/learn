@@ -7,6 +7,7 @@ hook = "Second most abundant element in Earth's crust after oxygen, in sand, qua
 name_origin = "Latin silex, flint: Davy proposed silicium (1808), Thomas Thomson changed the ending in 1817 to match carbon and boron"
 found_in = "Silicate minerals, over 90% of Earth's crust; quartz and sand (silica)"
 uses = "Concrete, glass and ceramics (as silica and silicates), aluminium alloys, silicones; chips and solar cells from single crystals"
+known_for = "Gave its name to Silicon Valley, California, United States, base of the semiconductor industry"
 sources = [
 	"https://en.wikipedia.org/wiki/Silicon",
 ]

@@ -6,9 +6,12 @@ number = 7
 hook = "Colourless gas making up 78% of the air; fixed into synthetic fertiliser, it now underpins half of the world's food production."
 name_origin = "French nitrogène, nitre-producer, coined by Chaptal in 1790; Lavoisier's rival name azote, 'no life', is still used in French and in words like azide"
 uses = "Fertilisers (ammonia, nitrates), explosives; as a gas, oxygen-free food packaging; as a liquid at -196 °C, cooling and cryopreservation"
+known_for = "For over a century, until ammonia was made from air in the early 1900s, the world's supply of Chile saltpetre, a nitrate for fertiliser and gunpowder, was mined almost exclusively in the Atacama desert"
 tags = ["origin-property"]
 sources = [
 	"https://en.wikipedia.org/wiki/Nitrogen",
+	"https://en.wikipedia.org/wiki/Humberstone_and_Santa_Laura_Saltpeter_Works",
+	"https://en.wikipedia.org/wiki/Sodium_nitrate",
 ]
 
 [[picture]]
@@ -18,4 +21,13 @@ file = "picture-1.jpg"
 caption = "Liquid boiling at -196 °C poured from a flask: the main gas of air, condensed"
 source = "https://commons.wikimedia.org/wiki/File:Fluessiger_Stickstoff.jpg"
 author = "Robin Müller"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Santa Laura saltpetre works, Atacama desert, Chile: its saltpetre fed fields and gunpowder until the main gas of air could be made into ammonia"
+source = "https://commons.wikimedia.org/wiki/File:Salitrera_Santa_Laura.jpg"
+author = "Claudiorodriguez"
 license = "CC BY-SA 3.0"

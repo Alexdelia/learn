@@ -4,6 +4,7 @@ name = "Stainless steel"
 composition = "Iron with at least 10.5% chromium, often with nickel; the most common grade, type 304 (18/8), has 18% chromium"
 hook = "Iron with at least 10.5% chromium, which forms an invisible surface film that heals itself in air."
 uses = "Cutlery, cookware, surgical instruments, buildings"
+known_for = "Discovered in 1913 by Harry Brearley in Sheffield, England, while seeking a corrosion-resistant alloy for gun barrels"
 sources = [
 	"https://en.wikipedia.org/wiki/Stainless_steel",
 	"https://en.wikipedia.org/wiki/Gateway_Arch",

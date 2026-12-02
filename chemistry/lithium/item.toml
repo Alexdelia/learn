@@ -5,12 +5,13 @@ symbol = "Li"
 number = 3
 hook = "Element 3, the lightest metal: it floats on oil, and more than three quarters of it goes into batteries, above all the rechargeable kind in phones and electric cars."
 name_origin = "Greek lithos, stone: Berzelius chose it because it was found in a mineral, while potassium came from plant ashes"
-found_in = "Brines, and pegmatite minerals such as spodumene, petalite and lepidolite"
+found_in = "Brines of the Andean salt flats of Chile, Bolivia and Argentina, about 54% of world reserves (2017); pegmatite minerals such as spodumene, petalite and lepidolite"
 uses = "Lithium-ion batteries (over three quarters of output), heat-resistant glass and ceramics, lubricating grease"
 known_for = "Mood stabiliser for bipolar disorder; lithium carbonate is on the WHO List of Essential Medicines"
 sources = [
 	"https://en.wikipedia.org/wiki/Lithium",
 	"https://en.wikipedia.org/wiki/Lepidolite",
+	"https://en.wikipedia.org/wiki/Lithium_triangle",
 ]
 
 [[picture]]
@@ -30,3 +31,12 @@ caption = "Lilac mica from Brazil, the most abundant mineral of the lightest met
 source = "https://commons.wikimedia.org/wiki/File:Lepidolite_from_Brazil.jpg"
 author = "Ra'ike"
 license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Salar de Atacama, Chile, from space: ponds where the sun evaporates salt-flat brine to concentrate the lightest metal, for batteries"
+source = "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama_Lithium_salt_ponds_2018.jpg"
+author = "NASA Earth Observatory, Operational Land Imager (OLI) by Landsat 8"
+license = "Public domain"

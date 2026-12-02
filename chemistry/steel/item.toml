@@ -4,6 +4,7 @@ name = "Steel"
 composition = "Iron with 0.02% to 2.14% carbon, often with manganese, nickel, chromium or other elements"
 hook = "Iron hardened with up to about 2% carbon, made cheaply in bulk since Bessemer's process of the 1850s; about 1.9 billion tonnes made in 2024."
 uses = "Buildings (beams, reinforcing bars), bridges, ships, trains, cars, tools, machines"
+known_for = "China made 53% of the world's steel in 2024"
 sources = [
 	"https://en.wikipedia.org/wiki/Steel",
 	"https://en.wikipedia.org/wiki/Bessemer_process",

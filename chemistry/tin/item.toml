@@ -5,12 +5,14 @@ symbol = "Sn"
 number = 50
 hook = "Soft metal that crackles, 'crying', when a bar of it is bent; one part of it to seven of copper made bronze, and just under half of it went into solder in 2018."
 name_origin = "Proto-Germanic *tin-om; symbol Sn from Latin stannum"
-found_in = "Cassiterite, its oxide, mostly from placer deposits washed downstream from granite"
+found_in = "Cassiterite, its oxide, mostly from placer deposits washed downstream from granite; Cornwall, England, mined it, it is thought, from the Bronze Age until its last mine, South Crofty, closed in 1998"
 uses = "Solder (just under half, 2018), plating of steel food cans, bronze and pewter"
 known_for = "Tin pest: below 13.2 °C the shiny metal can slowly turn into brittle grey tin"
 tags = ["story-ancient", "latin-symbol"]
 sources = [
 	"https://en.wikipedia.org/wiki/Tin",
+	"https://en.wikipedia.org/wiki/Mining_in_Cornwall_and_Devon",
+	"https://en.wikipedia.org/wiki/Wheal_Coates",
 ]
 
 [[picture]]
@@ -30,3 +32,12 @@ caption = "Dark crystals of its oxide, the only commercially important ore of th
 source = "https://commons.wikimedia.org/wiki/File:Cassiterite09.jpg"
 author = "Reno Chris at English Wikipedia"
 license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Wheal Coates, Cornwall, England: engine houses of a cliff-top mine worked until 1914 for the soft metal that hardens copper into bronze"
+source = "https://commons.wikimedia.org/wiki/File:Wheal_Coates,_Cornwall_-_geograph.org.uk_-_1265777.jpg"
+author = "Richard Rogerson"
+license = "CC BY-SA 2.0"
