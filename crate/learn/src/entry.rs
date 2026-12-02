@@ -10,7 +10,8 @@ use crate::command::run;
 use crate::error::Error;
 use crate::world::World;
 
-const USER_AGENT: &str = "learn/0.1 (personal flashcard tool)";
+pub(crate) const USER_AGENT: &str =
+	"learn/0.1 (personal flashcard tool; https://github.com/Alexdelia/learn)";
 
 pub(crate) fn main() -> Result<(), Error> {
 	let root = current_dir().unwrap_or_default();
