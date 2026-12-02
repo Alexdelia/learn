@@ -1,9 +1,11 @@
 id	modified	mastered
 aluminium	1796031755	false
+americium	1796244039	false
 antimony	1796031755	false
 argon	1795986627	false
 arsenic	1796034731	false
 astatine	1796053252	false
+barium	1796244039	false
 beryllium	1796053252	false
 bismuth	1796034731	false
 boron	1796053252	false
@@ -13,12 +15,14 @@ bronze	1795986627	false
 cadmium	1796241142	false
 caesium	1796053252	false
 calcium	1796053252	false
+californium	1796244039	false
 carbon	1796034732	false
 cast-iron	1796053252	false
 chlorine	1796053252	false
 chromium	1796053252	false
 cobalt	1796034732	false
 copper	1796241142	false
+cupronickel	1796244039	false
 electrum	1796034733	false
 fluorine	1796053252	false
 francium	1796241142	false
@@ -27,6 +31,7 @@ germanium	1795986628	false
 gold	1796241142	false
 helium	1796241142	false
 hydrogen	1796034733	false
+indium	1796244039	false
 iodine	1796053253	false
 iridium	1796053253	false
 iron	1796241142	false
@@ -38,8 +43,10 @@ manganese	1796053253	false
 mercury	1796034734	false
 molybdenum	1796053253	false
 moscovium	1796241143	false
+neodymium	1796244039	false
 neon	1795986628	false
 nickel	1796053253	false
+niobium	1796244039	false
 nitrogen	1796241143	false
 oganesson	1795986628	false
 osmium	1796053253	false
@@ -54,8 +61,11 @@ potassium	1796034735	false
 protactinium	1796241143	false
 radium	1796053253	false
 radon	1796053253	false
+rhenium	1796244039	false
 rhodium	1796241143	false
 rose-gold	1796053253	false
+ruthenium	1796244039	false
+scandium	1796244039	false
 selenium	1796053253	false
 silicon	1796241143	false
 silver	1796241143	false
@@ -63,9 +73,11 @@ sodium	1796034735	false
 solder	1796241143	false
 stainless-steel	1796241143	false
 steel	1796241143	false
+strontium	1796244039	false
 sulfur	1796034736	false
 tantalum	1796053253	false
 technetium	1796241143	false
+tellurium	1796244039	false
 tennessine	1796241143	false
 thallium	1796241143	false
 thorium	1796241143	false
@@ -76,5 +88,6 @@ uranium	1796241143	false
 vanadium	1796241143	false
 xenon	1796034736	false
 ytterbium	1795986629	false
+yttrium	1796244039	false
 zinc	1796053253	false
 zirconium	1796241144	false
