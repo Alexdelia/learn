@@ -1,0 +1,35 @@
+id = "yttrium"
+kind = "element"
+name = "Yttrium"
+symbol = "Y"
+number = 39
+hook = "Element 39, the first of four elements named after the same Swedish village. Old colour televisions got their red from phosphors built on its compounds."
+name_origin = "Ytterby, a village near Stockholm, Sweden, where the black mineral ytterbite (now gadolinite) was found; terbium, erbium and ytterbium are named after it too"
+found_in = "Rare-earth minerals, above all xenotime (up to 60% yttrium, as phosphate); China produced most of the world's supply in 2024, from clay ores of its southern provinces (USGS)"
+uses = "Red phosphors of old colour television tubes, white LEDs, YAG laser crystals, heat- and shock-resistant camera-lens glass, strengthening aluminium and magnesium alloys; the radioactive isotope yttrium-90 treats some liver cancers"
+known_for = "Its compound with barium and copper oxide, found in 1987, was the first material to superconduct above the boiling point of nitrogen"
+tags = ["story-ytterby", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Yttrium",
+	"https://en.wikipedia.org/wiki/Ytterby",
+	"https://periodic-table.rsc.org/element/39/yttrium",
+	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-yttrium.pdf",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Twisted dendritic crystals, purified by sublimation and set on a 1 cm grid, of the metal whose compounds gave old colour televisions their red"
+source = "https://commons.wikimedia.org/wiki/File:Yttrium_sublimed_dendritic.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Colourless synthetic garnet-like oxide of aluminium and this metal, 8 mm across; it passes for diamond"
+source = "https://commons.wikimedia.org/wiki/File:Yttrium-aluminum_garnet_(synthetic_gemstone)_1.jpg"
+author = "James St. John"
+license = "CC BY 2.0"

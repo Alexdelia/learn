@@ -1,0 +1,39 @@
+id = "scandium"
+kind = "element"
+name = "Scandium"
+symbol = "Sc"
+number = 21
+hook = "Mendeleev predicted it ten years before it was found, in minerals from northern Europe. A few tenths of a percent of it strengthens aluminium for MiG fighters, bicycle frames and baseball bats."
+name_origin = "Latin Scandia, Scandinavia, where the minerals it was found in come from"
+found_in = "Thortveitite, a rare silicate from Scandinavia and Madagascar (up to 45% scandium oxide), but mostly recovered as a by-product of other metals; China was the leading producer in 2024 (USGS)"
+uses = "Aluminium alloys with 0.1 to 0.5% (MiG-21 and MiG-29 parts, sports gear), metal-halide lamps close to sunlight (scandium iodide), the isotope scandium-46 as an oil-refinery tracer"
+tags = ["story-ytterby", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Scandium",
+	"https://en.wikipedia.org/wiki/Ytterby",
+	"https://periodic-table.rsc.org/element/21/scandium",
+	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-scandium.pdf",
+]
+
+[discovery]
+who = "Lars Fredrik Nilson"
+when = "1879"
+where = "Uppsala, Sweden, in euxenite and gadolinite from Scandinavia"
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Pale crystal, 4 cm tall, of a rare Norwegian silicate that can hold up to 45% of the metal's oxide"
+source = "https://commons.wikimedia.org/wiki/File:Thortveitite-ea14a.jpg"
+author = "Robert M. Lavinsky"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Dendritic crystals beside a 1 cm cube of the metal that strengthens aluminium in MiG fighter parts"
+source = "https://commons.wikimedia.org/wiki/File:Scandium_sublimed_dendritic_and_1cm3_cube.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"

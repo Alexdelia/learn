@@ -1,0 +1,29 @@
+id = "californium"
+kind = "element"
+name = "Californium"
+symbol = "Cf"
+number = 98
+hook = "Element 98, a synthetic metal and strong neutron emitter: a microgram of its most-used isotope gives off 139 million neutrons a minute, enough to start nuclear reactors and to find gold and oil in the field."
+name_origin = "The US state and the university where it was made; its makers noted that searchers a century earlier had found it hard to get to California"
+found_in = "Not found in nature: made in reactors and accelerators; its main isotope is made at only two sites, in the United States and in Russia (as of 2003)"
+uses = "Neutron source for starting nuclear reactors, neutron radiography of aircraft parts, finding water and oil layers in wells, gold and silver prospecting, treating some cancers; target for making oganesson"
+radioactive = true
+tags = ["story-seaborg", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Californium",
+	"https://periodic-table.rsc.org/element/98/californium",
+]
+
+[discovery]
+who = "Stanley Thompson, Kenneth Street Jr., Albert Ghiorso, Glenn Seaborg"
+when = "February 1950; announced 17 March 1950"
+where = "University of California Radiation Laboratory, Berkeley, by bombarding curium-242 with alpha particles; about 5,000 atoms"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.png"
+caption = "Map of the United States with the state the element is named after in red"
+source = "https://commons.wikimedia.org/wiki/File:Map_of_USA_CA.svg"
+author = "Huebi"
+license = "CC BY 2.0"

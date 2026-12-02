@@ -1,0 +1,28 @@
+id = "ruthenium"
+kind = "element"
+name = "Ruthenium"
+symbol = "Ru"
+number = 44
+hook = "Isolated in 1844 from the leftovers of platinum refined for ruble coins; its alloy later tipped the nib of the Parker 51 fountain pen."
+name_origin = "Ruthenia, the Latin name of Russia: its discoverer named it \"in honour of my Motherland\""
+found_in = "Rare, with the other platinum metals in the Ural Mountains and the Americas, in Sudbury, Canada, and in South Africa; obtained as a by-product of nickel refining"
+uses = "Chip resistors and electrical contacts (about half of use), hardening platinum and palladium, anodes for chlorine production, catalysts, pen-nib tips"
+tags = ["origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Ruthenium",
+	"https://periodic-table.rsc.org/element/44/ruthenium",
+]
+
+[discovery]
+who = "Karl Ernst Claus"
+when = "1844"
+where = "Kazan University, Russia, from platinum residues of ruble-coin production; the platinum came from the Ural Mountains"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Shiny crystals grown from the gas phase, on squared paper, of the platinum-group metal that has tipped fountain-pen nibs"
+source = "https://commons.wikimedia.org/wiki/File:Ruthenium_crystals.jpg"
+author = "Periodictableru"
+license = "CC BY 3.0"

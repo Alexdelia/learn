@@ -1,0 +1,43 @@
+id = "strontium"
+kind = "element"
+name = "Strontium"
+symbol = "Sr"
+number = 38
+hook = "The deep red of fireworks and signal flares. Its radioactive isotope in nuclear fallout is taken up by bones in place of calcium."
+name_origin = "Strontian, a village in Scotland, where the first ore was found in lead mines"
+found_in = "Celestine, a sulfate, and strontianite, a carbonate; Iran and Spain each mined about 200,000 tons of celestite in 2024, more than any other country (USGS estimate)"
+uses = "Red in fireworks and flares, glow-in-the-dark strontium aluminate, ferrite magnets, toothpaste for sensitive teeth; in the 19th century beet-sugar refining, later glass of colour television tubes (as much as 75% of use in the United States at the peak)"
+known_for = "A strontium atomic clock was recognised in 2024 as the most accurate timepiece to date (USGS)"
+tags = ["story-davy", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Strontium",
+	"https://periodic-table.rsc.org/element/38/strontium",
+	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-strontium.pdf",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Pale blue crystals of one of the two main ore minerals, a sulfate, from Madagascar"
+source = "https://commons.wikimedia.org/wiki/File:Celestine_-_Sakoany_deposit,_Katsepy,_Mitsinjo,_Boeny,_Madagascar.jpg"
+author = "Ivar Leidus"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "namesake"
+file = "picture-2.jpg"
+caption = "Low tide by a village in the Scottish Highlands, near the lead mines where the ore was first found"
+source = "https://commons.wikimedia.org/wiki/File:Low_Water_at_Strontian_-_geograph.org.uk_-_5907538.jpg"
+author = "Andrew Wood"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 3
+kind = "pure"
+file = "picture-3.jpg"
+caption = "Golden-tinged crystals sealed under argon in a glass ampoule, of the metal whose salts burn red in fireworks"
+source = "https://commons.wikimedia.org/wiki/File:Strontium_destilled_crystals.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"

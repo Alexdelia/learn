@@ -1,0 +1,29 @@
+id = "americium"
+kind = "element"
+name = "Americium"
+symbol = "Am"
+number = 95
+hook = "Its discoverer revealed it to the public on a children's radio quiz show in 1945, five days before the official announcement. A speck of it sits in the most common household smoke detector."
+name_origin = "The Americas, by analogy with europium, the element above it in the periodic table"
+found_in = "Only traces in uranium minerals; made by neutron bombardment of plutonium in reactors, one tonne of spent nuclear fuel holding about 100 grams"
+uses = "Ionization smoke detectors (about 0.29 microgram in a new one), neutron sources with beryllium, industrial gauges; proposed for spacecraft power"
+radioactive = true
+tags = ["story-seaborg", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Americium",
+	"https://periodic-table.rsc.org/element/95/americium",
+]
+
+[discovery]
+who = "Glenn Seaborg, Leon Morgan, Ralph James, Albert Ghiorso"
+when = "Late 1944; made public November 1945"
+where = "Made with the Berkeley cyclotron, identified at the Metallurgical Laboratory of the University of Chicago (Manhattan Project), United States"
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Button from a household smoke detector; inside it sits a speck of the radioactive metal's oxide"
+source = "https://commons.wikimedia.org/wiki/File:Americium_button_hd.jpg"
+author = "Andrew Magill"
+license = "CC BY 2.0"

@@ -1,0 +1,33 @@
+id = "barium"
+kind = "element"
+name = "Barium"
+symbol = "Ba"
+number = 56
+hook = "Its insoluble sulfate is swallowed as a milky \"meal\" so doctors can X-ray the gut, while its soluble compounds are poisons."
+name_origin = "Greek barys, heavy, through baryta, the name of its oxide; Davy added the metal ending -ium"
+found_in = "Baryte, the sulfate, and witherite, the carbonate; never found as a free metal"
+uses = "Baryte as a weighting agent in oil and gas drilling fluid (most use), white pigment, green in fireworks, X-ray contrast meals; once a getter in vacuum tubes"
+known_for = "Bologna stone: in the early 1600s an Italian found pebbles of its sulfate near Bologna that, heated red, glowed through the night"
+tags = ["story-davy", "origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Barium",
+	"https://periodic-table.rsc.org/element/56/barium",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Pale blue-grey blades of the sulfate mineral that is the main ore"
+source = "https://commons.wikimedia.org/wiki/File:Blue_baryte_bladed_crystals,_Cavnic_Mine,_Maramures,_Romania.jpg"
+author = "Adam Kelliher / Rubble Rock and Gem"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "X-ray of a large intestine coated with a milky suspension of this metal's sulfate and inflated with air"
+source = "https://commons.wikimedia.org/wiki/File:Human_intestinal_tract,_as_imaged_via_double-contrast_barium_enema.jpg"
+author = "Glitzy queen00"
+license = "Public domain"

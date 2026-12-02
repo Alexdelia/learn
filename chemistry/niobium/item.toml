@@ -1,0 +1,33 @@
+id = "niobium"
+kind = "element"
+name = "Niobium"
+symbol = "Nb"
+number = 41
+hook = "Known under two names for about a century, one American and one European, until a 1949 compromise. Under 0.1% of it strengthens the steel of gas pipelines."
+name_origin = "Niobe, daughter of Tantalus in Greek myth, for its close likeness to tantalum; the first name, columbium, honoured Columbia, a poetic name for the United States"
+found_in = "Pyrochlore and columbite; Brazil made about 92% of world output in 2024 and Canada about 7% (USGS); the largest deposit is at Araxá, Minas Gerais"
+uses = "Microalloying of high-strength steel for gas pipelines (at most 0.1%), jet-engine superalloys, superconducting magnets of MRI scanners and particle accelerators, hypoallergenic jewellery"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Niobium",
+	"https://periodic-table.rsc.org/element/41/niobium",
+	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-niobium.pdf",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Silvery crystals, the central one about 7 mm across, of the metal that at under 0.1% of steel strengthens gas pipelines"
+source = "https://commons.wikimedia.org/wiki/File:Niobium_crystals_1.jpg"
+author = "Artem Topchiy"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Nine-cell superconducting cavity of a particle accelerator, made of the pure metal"
+source = "https://commons.wikimedia.org/wiki/File:A_1.3_GHz_nine-cell_superconducting_radio_frequency.JPG"
+author = "Z22"
+license = "CC BY-SA 4.0"

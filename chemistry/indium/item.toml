@@ -1,0 +1,30 @@
+id = "indium"
+kind = "element"
+name = "Indium"
+symbol = "In"
+number = 49
+hook = "Found in 1863 by a colour-blind chemist who needed his assistant's eyes to see the new line in the spectrum. Its tin oxide is the transparent conductor in touch screens and flat displays."
+name_origin = "Latin indicum, indigo, for the bright line of that colour in its spectrum (the RSC calls it violet)"
+found_in = "Never mined for itself: a by-product of zinc refining from sphalerite; China refined 760 of the world's 1,080 tonnes in 2024 (USGS)"
+uses = "Indium tin oxide coatings of touch screens, flat displays and solar panels, semiconductors and blue LEDs, soft solder and vacuum seals, low-melting alloys for fire sprinklers"
+known_for = "So soft it can be cut with a knife, bitten, or drawn on paper like a pencil"
+tags = ["story-bunsen-kirchhoff", "origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Indium",
+	"https://periodic-table.rsc.org/element/49/indium",
+	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-indium.pdf",
+]
+
+[discovery]
+who = "Ferdinand Reich and Hieronymus Theodor Richter"
+when = "1863; Richter isolated the metal in 1864"
+where = "Freiberg, Saxony, Germany, in ores from the local mines, using a spectroscope"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Soft silvery metal, a by-product of zinc refining, that wets glass: it clings to the inside of a test tube like a mirror film"
+source = "https://commons.wikimedia.org/wiki/File:Indium_wetting_glass.jpg"
+author = "Schtone"
+license = "Public domain"

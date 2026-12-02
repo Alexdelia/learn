@@ -1,0 +1,47 @@
+id = "rhenium"
+kind = "element"
+name = "Rhenium"
+symbol = "Re"
+number = 75
+hook = "Element 75, the last stable element to be discovered (1925): a Japanese chemist had found it earlier but mistook it for another element. Jet-engine turbine blades are its largest use."
+name_origin = "Latin Rhenus, the Rhine, from which the earliest samples came"
+found_in = "Up to 0.2% in molybdenite, recovered as a by-product of molybdenum and copper ores; about 1 part per billion of the Earth's crust; Chile mined 29,000 of the world's 62,000 kg in 2024 (USGS)"
+uses = "Nickel superalloys for jet-engine turbine blades (up to 6%, about 70% of output), platinum-rhenium catalysts for lead-free high-octane petrol, tungsten-rhenium alloys for X-ray sources and furnace filaments"
+tags = ["origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Rhenium",
+	"https://periodic-table.rsc.org/element/75/rhenium",
+	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rhenium.pdf",
+]
+
+[discovery]
+who = "Walter Noddack, Ida Tacke, Otto Berg"
+when = "1925; an earlier claim by Masataka Ogawa was taken for element 43"
+where = "Berlin, Germany; the first gram, in 1928, came from 660 kg of molybdenite"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "3.33 g bead, melted in an electric arc and set beside a centimetre ruler, of the metal that goes mostly into jet-engine turbine alloys"
+source = "https://commons.wikimedia.org/wiki/File:Rhenium_Schmelzperle.JPG"
+author = "Alchemist-hp"
+license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Dark crust of a rare sulfide mineral that condenses from the gases of a volcano in the Kuril Islands, Russia"
+source = "https://commons.wikimedia.org/wiki/File:Rheniite-34295.jpg"
+author = "Robert M. Lavinsky"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "namesake"
+file = "picture-3.jpg"
+caption = "Wide river winding between wooded hills in western Germany, seen from the Loreley cliff"
+source = "https://commons.wikimedia.org/wiki/File:Rhine_River_Germany.jpg"
+author = "Dupont66"
+license = "CC BY 4.0"
