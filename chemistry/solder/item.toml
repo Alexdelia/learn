@@ -1,0 +1,28 @@
+id = "solder"
+kind = "alloy"
+name = "Solder"
+composition = "Soft kind: tin and lead, 60/40 or the 63/37 eutectic; lead-free kinds: tin with silver and copper"
+hook = "The 63/37 tin-lead mix is a eutectic: it flips from solid to liquid at one exact temperature, 183 °C, which made it the electronics standard until the EU restricted lead in most consumer electronics in 2006."
+name_origin = "Middle English soudur, via Old French, from Latin solidare, to make solid"
+uses = "Joining electronic parts, water pipes and sheet metal; lead banned from drinking-water plumbing in the United States since 1974"
+sources = [
+	"https://en.wikipedia.org/wiki/Solder",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Spool of 60% tin, 40% lead wire that melts at about 188 °C"
+source = "https://commons.wikimedia.org/wiki/File:60-40_Solder_wire_(3).jpg"
+author = "Suyash Dwivedi"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Hot iron melting a thin wire of low-melting alloy to fix a part onto a board"
+source = "https://commons.wikimedia.org/wiki/File:Precision_in_Repair,_The_Art_of_Electronics_Restoration.jpg"
+author = "Jameswasswa"
+license = "CC BY-SA 4.0"

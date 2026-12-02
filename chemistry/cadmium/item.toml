@@ -1,0 +1,48 @@
+id = "cadmium"
+kind = "element"
+name = "Cadmium"
+symbol = "Cd"
+number = 48
+hook = "Waste from a Japanese zinc mine poisoned rice paddies, and villagers named the bone pain \"it hurts, it hurts\" disease. Its sulfide makes brilliant yellow, orange and red paints."
+name_origin = "Latin cadmia, calamine, the zinc ore it was found in; that name goes back to Cadmus, mythical founder of Thebes"
+found_in = "Greenockite (cadmium sulfide), the only mineral of importance, nearly always with zinc ore; no ore of its own: a by-product of zinc refining"
+uses = "Nickel-cadmium rechargeable batteries (86% of use in 2009, largely replaced by other chemistries because of its toxicity), corrosion-proof plating of aircraft steel, yellow, orange and red pigments, nuclear reactor control rods"
+known_for = "Itai-itai (\"ouch-ouch\") disease: mass cadmium poisoning in Toyama, Japan, from about 1912, traced in 1961 to the Kamioka mine upstream; its owner lost the 1971 trial"
+sources = [
+	"https://en.wikipedia.org/wiki/Cadmium",
+	"https://en.wikipedia.org/wiki/Cadmium_pigments",
+	"https://en.wikipedia.org/wiki/Itai-itai_disease",
+	"https://periodic-table.rsc.org/element/48/cadmium",
+]
+
+[discovery]
+who = "Friedrich Stromeyer; simultaneously Karl Hermann"
+when = "1817"
+where = "Germany, as an impurity in zinc carbonate sold by pharmacies"
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Yellow-orange crusts of the sulfide, this metal's only mineral of importance, found with zinc ore"
+source = "https://commons.wikimedia.org/wiki/File:Greenockite_(Arkansas,_USA)_1.jpg"
+author = "James St. John"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Soft bluish-silvery lump of the pure metal, a by-product of zinc refining"
+source = "https://commons.wikimedia.org/wiki/File:Cadmium_(48_Cd).jpg"
+author = "Hi-Res Images of Chemical Elements"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Brilliant yellow artists' pigment, the sulfide of this metal, which also gives orange and red"
+source = "https://commons.wikimedia.org/wiki/File:Cadmiumgelb-_Pigment.JPG"
+author = "Marco Almbauer"
+license = "Public domain"

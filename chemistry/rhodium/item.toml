@@ -1,0 +1,38 @@
+id = "rhodium"
+kind = "element"
+name = "Rhodium"
+symbol = "Rh"
+number = 45
+hook = "One of the rarest precious metals, mostly spent cleaning car exhaust. In 1979 Guinness gave Paul McCartney a disc plated with it as history's best-selling songwriter."
+name_origin = "Greek rhodon, rose, for the rose-red colour of one of its chloride salts"
+found_in = "Uncombined with the other platinum metals, in platinum and copper-nickel ores; under 1 part per billion of the Earth's crust. Principal production is in South Africa; in 2024 it was also the world's leading producer of platinum-group metals (USGS)"
+uses = "Catalytic converters of cars (about 80% of use), glass fibre industry, acetic acid and hydroformylation catalysts; thin plating that gives white gold jewellery its bright white shine"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Rhodium",
+	"https://periodic-table.rsc.org/element/45/rhodium",
+	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-platinum-group.pdf",
+]
+
+[discovery]
+who = "William Hyde Wollaston"
+when = "1803"
+where = "In a crude platinum ore, presumably from South America"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "One gram each as powder, pressed cylinder and remelted bead of the rare silvery-white metal"
+source = "https://commons.wikimedia.org/wiki/File:Rhodium_powder_pressed_melted.jpg"
+author = "Alchemist-hp (talk) www.pse-mendelejew.de derivative work: Purpy Pupple (talk)"
+license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "White gold ring with a thin bright-white plating of this metal, which wears away with use"
+source = "https://commons.wikimedia.org/wiki/File:White-gold--rhodium-plated.jpg"
+author = "Schtone"
+license = "CC BY-SA 3.0"

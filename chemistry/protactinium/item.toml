@@ -1,0 +1,29 @@
+id = "protactinium"
+kind = "element"
+name = "Protactinium"
+symbol = "Pa"
+number = 91
+hook = "No use outside research: for years the only significant supply was about 125 grams, made in 1961 by Britain's atomic energy authority from 60 tonnes of waste."
+name_origin = "Greek protos, first, plus the element it decays into, of which it is the parent; first called brevium (Latin brevis, brief) for the 1.2 minute life of the isotope then known"
+found_in = "Traces in uranium ores, 0.3 to 3 parts per million; one of the rarest and most expensive natural elements"
+uses = "Only research: tracer in geology and oceanography, dating sediments up to 175,000 years old"
+radioactive = true
+known_for = "Mendeleev predicted an element between thorium and uranium in 1871; its discovery filled one of the last gaps of early periodic tables"
+sources = [
+	"https://en.wikipedia.org/wiki/Protactinium",
+	"https://periodic-table.rsc.org/element/91/protactinium",
+]
+
+[discovery]
+who = "Kazimierz Fajans and Oswald Göhring (1913, short-lived isotope); Lise Meitner and Otto Hahn (1917-18, long-lived isotope), independently Frederick Soddy and John Cranston"
+when = "1913; 1917-18"
+where = "Kaiser Wilhelm Institute, Berlin, for the long-lived isotope (Meitner and Hahn), from the uranium ore pitchblende"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Sample of its 27-day isotope photographed by the light of its own radioactivity, Idaho, United States"
+source = "https://commons.wikimedia.org/wiki/File:Protactinium-233.jpg"
+author = "ENERGY.GOV"
+license = "Public domain"

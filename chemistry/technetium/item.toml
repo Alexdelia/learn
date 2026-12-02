@@ -1,0 +1,41 @@
+id = "technetium"
+kind = "element"
+name = "Technetium"
+symbol = "Tc"
+number = 43
+hook = "Found in 1937 in a scrap of molybdenum foil that a Californian cyclotron had made radioactive and mailed to Italy. One of its isotopes serves in tens of millions of medical diagnostic procedures a year."
+name_origin = "Greek technetos, artificial: the first element to be produced artificially"
+found_in = "Only traces in uranium ore, from spontaneous fission; produced in bulk from the fission products of uranium fuel rods"
+uses = "Metastable technetium-99m, the most used medical radioisotope: bone scans and other diagnostic imaging; corrosion inhibitor for steel in closed systems"
+radioactive = true
+known_for = "Mendeleev predicted it as eka-manganese; its detection in red giant stars in 1952 helped prove that stars make heavier elements"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Technetium",
+	"https://en.wikipedia.org/wiki/Technetium-99m",
+	"https://en.wikipedia.org/wiki/Bone_scintigraphy",
+	"https://periodic-table.rsc.org/element/43/technetium",
+]
+
+[discovery]
+who = "Carlo Perrier and Emilio Segrè"
+when = "1937"
+where = "University of Palermo, Italy, in molybdenum foil from the Berkeley cyclotron"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Radioactive metal powder electroplated onto a 6 mm gold foil, sealed in a glass ampoule under argon"
+source = "https://commons.wikimedia.org/wiki/File:Technetium-sample.jpg"
+author = "MARCO CARDIN"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.png"
+caption = "Whole-body bone scan, normally imaged with a tracer made from this element's short-lived medical isotope"
+source = "https://commons.wikimedia.org/wiki/File:NormalBoneScan.png"
+author = "James Heilman, MD"
+license = "CC BY-SA 4.0"

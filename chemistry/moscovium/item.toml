@@ -1,0 +1,27 @@
+id = "moscovium"
+kind = "element"
+name = "Moscovium"
+symbol = "Mc"
+number = 115
+hook = "Element 115: four atoms were first made in 2003 by firing calcium-48 ions at americium-243; its longest-lived known isotope has a half-life of 0.65 seconds."
+name_origin = "Moscow Oblast, Russia, the region where the laboratory that made it stands; named in 2016, after langevinium (for Paul Langevin) had been suggested"
+radioactive = true
+tags = ["story-transfermium", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Moscovium",
+	"https://periodic-table.rsc.org/element/115/moscovium",
+]
+
+[discovery]
+who = "Joint Russian and American team led by Yuri Oganessian (JINR and Lawrence Livermore National Laboratory)"
+when = "2003, published 2004; recognised 2015"
+where = "Dubna, Russia"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.png"
+caption = "Flag of the Russian region that hosts the laboratory that first made it"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Moscow_oblast.svg"
+author = "SkyBon"
+license = "Public domain"

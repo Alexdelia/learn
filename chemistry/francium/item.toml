@@ -1,0 +1,29 @@
+id = "francium"
+kind = "element"
+name = "Francium"
+symbol = "Fr"
+number = 87
+hook = "The last element first found in nature rather than made in a lab, yet only about 28 grams of it exist in the whole Earth's crust at any moment: its longest-lived isotope lasts 22 minutes."
+name_origin = "France, the discoverer's country; she had proposed catium"
+found_in = "Traces in uranium ores, formed by the decay of actinium-227: about one atom per 10^18 uranium atoms"
+radioactive = true
+known_for = "Never seen in bulk or made in a weighable amount: atom traps held over 300,000 atoms at a time; the second rarest natural element, after astatine"
+tags = ["origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Francium",
+	"https://periodic-table.rsc.org/element/87/francium",
+]
+
+[discovery]
+who = "Marguerite Perey"
+when = "7 January 1939; name francium adopted 1949"
+where = "Curie Institute, Paris, from purified actinium-227"
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "A rock that probably holds only a few atoms of this metal at any moment, made by the decay of its uranium and thorium"
+source = "https://commons.wikimedia.org/wiki/File:Francium-87.jpg"
+author = "Theodore Gray"
+license = "CC BY-SA 4.0"

@@ -1,0 +1,27 @@
+id = "tennessine"
+kind = "element"
+name = "Tennessine"
+symbol = "Ts"
+number = 117
+hook = "Element 117, the most recently discovered: the berkelium it was made from crossed the Atlantic five times in a few days after Russian customs twice refused it over paperwork."
+name_origin = "The US state of Tennessee, home of Oak Ridge National Laboratory, Vanderbilt University and the University of Tennessee, which took part in the discovery; named in 2016"
+radioactive = true
+tags = ["story-transfermium", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Tennessine",
+	"https://periodic-table.rsc.org/element/117/tennessine",
+]
+
+[discovery]
+who = "Russian and American team led by Yuri Oganessian (JINR, Oak Ridge National Laboratory, Vanderbilt University, Lawrence Livermore National Laboratory)"
+when = "Announced 2010; recognised 2015"
+where = "Dubna, Russia, with berkelium from Oak Ridge, United States"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.png"
+caption = "Flag of the US state home to the national laboratory and universities that took part in its discovery"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tennessee.svg"
+author = "-xfi-"
+license = "Public domain"

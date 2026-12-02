@@ -1,0 +1,47 @@
+id = "vanadium"
+kind = "element"
+name = "Vanadium"
+symbol = "V"
+number = 23
+hook = "Found in Mexico in 1801, then dismissed as impure chromium and forgotten for about 30 years. Its compounds show so many colours that its first finder called it \"all colours\"."
+name_origin = "Old Norse Vanadis, another name of the goddess Freyja, for the many beautiful colours of its compounds"
+found_in = "About 65 minerals, among them the lead ore in which it was first found; mostly a by-product of steelmaking: China supplied 70% of the world's vanadium in 2022, and with South Africa and Russia over 96%"
+uses = "Steel additive, about 80% of output: tough alloys for armour plate, axles, tools and crankshafts; the chassis of the Ford Model T (c. 1905), first large-scale use; catalyst for sulfuric acid"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Vanadium",
+	"https://en.wikipedia.org/wiki/Vanadinite",
+	"https://periodic-table.rsc.org/element/23/vanadium",
+]
+
+[discovery]
+who = "Andrés Manuel del Río (1801, retracted); Nils Gabriel Sefström (1831)"
+when = "1801; rediscovered 1831"
+where = "Mexico, in a lead ore; Sefström from Swedish iron ore"
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Red-brown crystals of the lead ore in which a Spanish mineralogist first found this metal in Mexico, 1801"
+source = "https://commons.wikimedia.org/wiki/File:Vanadinite_-_ACF_mine,_Mibladen,_Morocco.jpg"
+author = "Ivar Leidus"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Rainbow-tinted crystal of the pure metal, its thin oxide film showing the colours"
+source = "https://commons.wikimedia.org/wiki/File:Vanadium_crystal_will_oxide_layer.jpg"
+author = "范皓程"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "1909 car whose lightweight steel chassis was the first large-scale use of this metal as an alloy"
+source = "https://commons.wikimedia.org/wiki/File:1909_Ford_Model_T_T1_Touring_model_(12703369904).jpg"
+author = "Sicnag"
+license = "CC BY 2.0"

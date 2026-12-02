@@ -1,0 +1,45 @@
+id = "zirconium"
+kind = "element"
+name = "Zirconium"
+symbol = "Zr"
+number = 40
+hook = "A metal that hardly absorbs neutrons, so nuclear fuel rods are clad in it. Its oxide, grown as synthetic crystals and cut, passes for diamond."
+name_origin = "The gem mineral zircon, in which it was found, from Persian zargun, gold-like"
+found_in = "Zircon, a silicate mineral, recovered as a by-product of titanium and tin mining; as of 2023 Australia and South Africa together made about half of the world's zircon"
+uses = "Alloys cladding nuclear fuel rods (low neutron capture, corrosion resistance), white opaque ceramic glazes, ceramic knives, cubic zirconia gemstones"
+sources = [
+	"https://en.wikipedia.org/wiki/Zirconium",
+	"https://periodic-table.rsc.org/element/40/zirconium",
+]
+
+[discovery]
+who = "Martin Klaproth (the oxide, 1789); Jöns Jacob Berzelius (impure metal, 1824)"
+when = "1789; metal 1824"
+where = "Germany, from a zircon of Ceylon (now Sri Lanka)"
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Red-brown crystal on matrix of the silicate mineral that is this metal's main source, Gilgit, Pakistan"
+source = "https://commons.wikimedia.org/wiki/File:Zircon-dtn1a.jpg"
+author = "Robert M. Lavinsky"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Crystal bar of 99.97% pure metal grown by the iodide process, with a ruler for scale"
+source = "https://commons.wikimedia.org/wiki/File:Zr-crystal-bar.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Brilliant-cut synthetic gemstone, the oxide of this metal, that passes for diamond"
+source = "https://commons.wikimedia.org/wiki/File:Cubic_zirconia_(synthetic_zirconium_dioxide)_3.jpg"
+author = "James St. John"
+license = "CC BY 2.0"

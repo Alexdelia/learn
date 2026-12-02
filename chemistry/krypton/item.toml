@@ -1,0 +1,37 @@
+id = "krypton"
+kind = "element"
+name = "Krypton"
+symbol = "Kr"
+number = 36
+hook = "From 1960 to 1983 the metre was defined by the light of one of its isotopes: exactly 1,650,763.73 wavelengths, replacing the metal bar kept near Paris."
+name_origin = "Greek kryptos, the hidden one"
+found_in = "Air, about 1 part per million, extracted by distilling liquid air"
+uses = "Energy-saving fluorescent lamps, photographic flash lamps, red laser light shows, krypton fluoride lasers for fusion research, propellant of Starlink satellites"
+tags = ["story-ramsay"]
+sources = [
+	"https://en.wikipedia.org/wiki/Krypton",
+	"https://periodic-table.rsc.org/element/36/krypton",
+]
+
+[discovery]
+who = "William Ramsay and Morris Travers"
+when = "1898"
+where = "London, in the residue left by evaporating liquid air"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Vial of the noble gas that makes up 1 part per million of air, glowing in an electric discharge"
+source = "https://commons.wikimedia.org/wiki/File:Krypton-glow.jpg"
+author = "Jurii"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Lamp of one isotope of this gas, whose light defined the metre from 1960 to 1983, NIST museum, United States"
+source = "https://commons.wikimedia.org/wiki/File:Krypton-86-lamp_NIST_49.jpg"
+author = "NIST Museum"
+license = "Public domain"
