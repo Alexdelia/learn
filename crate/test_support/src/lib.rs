@@ -21,6 +21,7 @@ mod runner;
 #[cfg(test)]
 mod runner_test;
 mod state;
+mod sync_gate;
 mod transport;
 #[cfg(test)]
 mod transport_test;

@@ -637,3 +637,28 @@ fn login_refused_is_anki_error() {
 		Error::Anki("AnkiWeb ID or password was incorrect".to_owned())
 	);
 }
+
+#[test]
+fn client_has_unsynced_schema_change_sends_schema_changed() {
+	let fake = fake_reply(&Value::Bool(true));
+	assert!(Client::new(&fake).has_unsynced_schema_change().unwrap());
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "schemaChanged", "version": 6, "params": {}}"#)
+	);
+}
+
+#[test]
+fn client_has_unsynced_schema_change_false() {
+	let fake = fake_reply(&Value::Bool(false));
+	assert!(!Client::new(&fake).has_unsynced_schema_change().unwrap());
+}
+
+#[test]
+fn client_has_unsynced_schema_change_non_bool_is_decode_error() {
+	let fake = fake_reply(&Value::Null);
+	assert!(matches!(
+		Client::new(&fake).has_unsynced_schema_change(),
+		Err(Error::Decode(_))
+	));
+}

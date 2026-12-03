@@ -65,6 +65,10 @@ impl FakeCollection {
 		self.state.borrow().position_map.get(&card).copied()
 	}
 
+	pub fn require_full_sync(&self) {
+		self.state.borrow_mut().sync_gate.full_sync_required = true;
+	}
+
 	pub fn seed_reviews(&self, card: u64, review_list: Vec<Review>) {
 		self.state
 			.borrow_mut()
@@ -180,6 +184,13 @@ impl Collection for FakeCollection {
 			.collect())
 	}
 
+	fn has_unsynced_schema_change(&self) -> Result<bool, Error> {
+		Ok(self
+			.open("has_unsynced_schema_change")?
+			.sync_gate
+			.schema_changed)
+	}
+
 	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error> {
 		Ok(self
 			.open("model_field_names")?
@@ -267,12 +278,14 @@ impl Collection for FakeCollection {
 
 	fn sync(&self) -> Result<(), Error> {
 		let mut state = self.open("sync")?;
+		state.sync_gate.check()?;
 		state.sync_count = state.sync_count.saturating_add(1);
 		Ok(())
 	}
 
 	fn sync_with_upload(&self) -> Result<(), Error> {
 		let mut state = self.open("sync_with_upload")?;
+		state.sync_gate.upload_done();
 		state.upload_count = state.upload_count.saturating_add(1);
 		Ok(())
 	}

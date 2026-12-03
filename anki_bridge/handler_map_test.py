@@ -27,7 +27,7 @@ from anki_bridge.action.note import (
 	notes_info,
 	update_note_fields,
 )
-from anki_bridge.action.sync import sync
+from anki_bridge.action.sync import schema_changed, sync
 from anki_bridge.action.tag import add_tags, remove_tags
 from anki_bridge.handler_map import handler_map
 
@@ -66,4 +66,5 @@ def test_handler_map_holds_every_action(tmp_path: Path) -> None:
 		"setSpecificValueOfCard": set_specific_value_of_card,
 		"storeMediaFile": store_media_file,
 		"retrieveMediaFile": retrieve_media_file,
+		"schemaChanged": schema_changed,
 	}

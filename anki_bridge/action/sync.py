@@ -37,6 +37,10 @@ def sync(
 		raise RuntimeError(message) from error
 
 
+def schema_changed(collection: Collection, _params: dict[str, object]) -> bool:
+	return bool(collection.schema_changed())
+
+
 def _saved_auth(directory: Path) -> SyncAuth:
 	try:
 		auth = auth_file.load(directory)

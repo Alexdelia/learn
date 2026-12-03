@@ -20,30 +20,84 @@ pub(crate) const CARD_LIST: [&str; 9] = [
 const CSS_LIST: [&str; 3] = ["style.css", "head.css", "table.css"];
 const PICTURE_SOURCE: &str = "picture";
 
-pub(crate) fn ensure_model(collection: &dyn Collection, model: &Model) -> Result<(), Error> {
-	match existing_field_list(collection, &model.name)? {
-		None => Ok(collection.create_model(model)?),
-		Some(found) if found != model.field_list => Err(Error::FieldMismatch {
-			expected: model.field_list.clone(),
-			found,
-		}),
-		Some(_) => update_if_changed(collection, model),
-	}
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum ModelChange {
+	Appended,
+	Created,
+	Same,
+	Updated,
 }
 
-fn update_if_changed(collection: &dyn Collection, model: &Model) -> Result<(), Error> {
-	let found = by_name(collection.model_templates(&model.name)?);
-	let expected = by_name(model.template_list.clone());
-	if name_list(&found) != name_list(&expected) {
-		return Err(Error::TemplateMismatch {
-			expected: name_list(&model.template_list),
-			found: name_list(&found),
-		});
+pub(crate) fn ensure_model(
+	collection: &dyn Collection,
+	model: &Model,
+) -> Result<ModelChange, Error> {
+	let Some(field_found) = existing_field_list(collection, &model.name)? else {
+		collection.create_model(model)?;
+		return Ok(ModelChange::Created);
+	};
+	let template_found = collection.model_templates(&model.name)?;
+	let field_tail = field_tail(&field_found, model)?;
+	let template_tail = template_tail(&template_found, model)?;
+	if field_tail.is_empty() && template_tail.is_empty() {
+		return update_if_changed(collection, model, template_found);
 	}
-	if found != expected || collection.model_styling(&model.name)? != model.css {
+	for field in field_tail {
+		collection.add_model_field(&model.name, field)?;
+	}
+	for template in template_tail {
+		collection.add_model_template(&model.name, template)?;
+	}
+	collection.update_model(model)?;
+	Ok(ModelChange::Appended)
+}
+
+fn field_tail<'model>(found: &[String], model: &'model Model) -> Result<&'model [String], Error> {
+	model
+		.field_list
+		.strip_prefix(found)
+		.ok_or_else(|| Error::FieldMismatch {
+			expected: model.field_list.clone(),
+			found: found.to_vec(),
+		})
+}
+
+fn template_tail<'model>(
+	found: &[Template],
+	model: &'model Model,
+) -> Result<&'model [Template], Error> {
+	let found_name = name_list(found);
+	let expected_name = name_list(&model.template_list);
+	if expected_name.starts_with(&found_name) {
+		return Ok(model.template_list.get(found.len()..).unwrap_or_default());
+	}
+	if sorted(&found_name) == sorted(&expected_name) {
+		return Ok(&[]);
+	}
+	Err(Error::TemplateMismatch {
+		expected: expected_name,
+		found: found_name,
+	})
+}
+
+fn sorted(name_list: &[String]) -> Vec<String> {
+	let mut list = name_list.to_vec();
+	list.sort();
+	list
+}
+
+fn update_if_changed(
+	collection: &dyn Collection,
+	model: &Model,
+	found: Vec<Template>,
+) -> Result<ModelChange, Error> {
+	if by_name(found) != by_name(model.template_list.clone())
+		|| collection.model_styling(&model.name)? != model.css
+	{
 		collection.update_model(model)?;
+		return Ok(ModelChange::Updated);
 	}
-	Ok(())
+	Ok(ModelChange::Same)
 }
 
 fn by_name(mut template_list: Vec<Template>) -> Vec<Template> {

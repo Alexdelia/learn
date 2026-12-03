@@ -13,6 +13,7 @@ fn renders_each_group() {
 		recreated: id_list(&["tin"]),
 		unknown: id_list(&["mystery"]),
 		emptied: Vec::new(),
+		note_type_uploaded: false,
 	};
 
 	assert_eq!(
@@ -39,5 +40,32 @@ fn emptied_picture_line() {
 		"unknown mystery\n\
 		iron picture 2 removed: in Anki desktop run Tools > Empty Cards before giving slot 2 a new subject\n\
 		gold picture 6 removed: in Anki desktop run Tools > Empty Cards before giving slot 6 a new subject\n"
+	);
+}
+
+#[test]
+fn render_report_names_upload() {
+	let report = Report {
+		created: id_list(&["iron"]),
+		note_type_uploaded: true,
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\ncreated iron\n"
+	);
+}
+
+#[test]
+fn upload_alone_is_not_nothing_to_do() {
+	let report = Report {
+		note_type_uploaded: true,
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\n"
 	);
 }

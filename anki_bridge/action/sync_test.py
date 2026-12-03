@@ -11,7 +11,7 @@ from anki.sync import SyncAuth, SyncOutput
 from anki_bridge.action.login import login
 from anki_bridge.action.model import model_field_add, model_field_names
 from anki_bridge.action.note import add_note
-from anki_bridge.action.sync import MEDIA_POLL_SECONDS, sync
+from anki_bridge.action.sync import MEDIA_POLL_SECONDS, schema_changed, sync
 from anki_bridge.auth_file import AUTH_FILE, load, save
 from anki_bridge.collection_file import COLLECTION_FILE
 from anki_bridge.test_support.sync_server import PASSCODE, USERNAME
@@ -380,3 +380,45 @@ def test_sync_upload_still_downloads_for_empty_local_collection(
 
 def field_name_list(collection: Collection) -> list[str]:
 	return model_field_names(collection, {"modelName": "Basic"})
+
+
+def test_schema_changed_false_after_fresh_download(
+	tmp_path: Path,
+	collection: Collection,
+	second_collection: Collection,
+	sync_server: str,
+) -> None:
+	add_gold_note(second_collection)
+	upload(second_collection, sync_server)
+	log_in(tmp_path, collection, sync_server)
+	sync(tmp_path, time.sleep, collection, {})
+	assert schema_changed(collection, {}) is False
+
+
+def test_schema_changed_true_after_model_field_add(
+	tmp_path: Path,
+	collection: Collection,
+	second_collection: Collection,
+	sync_server: str,
+) -> None:
+	add_gold_note(second_collection)
+	upload(second_collection, sync_server)
+	log_in(tmp_path, collection, sync_server)
+	sync(tmp_path, time.sleep, collection, {})
+	model_field_add(collection, {"modelName": "Basic", "fieldName": "Variant"})
+	assert schema_changed(collection, {}) is True
+
+
+def test_schema_changed_false_after_upload(
+	tmp_path: Path,
+	collection: Collection,
+	second_collection: Collection,
+	sync_server: str,
+) -> None:
+	add_gold_note(second_collection)
+	upload(second_collection, sync_server)
+	log_in(tmp_path, collection, sync_server)
+	sync(tmp_path, time.sleep, collection, {})
+	model_field_add(collection, {"modelName": "Basic", "fieldName": "Variant"})
+	sync(tmp_path, time.sleep, collection, {"upload": True})
+	assert schema_changed(collection, {}) is False

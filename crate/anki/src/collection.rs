@@ -16,6 +16,7 @@ pub trait Collection {
 	fn create_deck(&self, name: &str) -> Result<(), Error>;
 	fn create_model(&self, model: &Model) -> Result<(), Error>;
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error>;
+	fn has_unsynced_schema_change(&self) -> Result<bool, Error>;
 	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error>;
 	fn model_names(&self) -> Result<Vec<String>, Error>;
 	fn model_styling(&self, model: &str) -> Result<String, Error>;

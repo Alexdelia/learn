@@ -97,6 +97,10 @@ impl Collection for Client<'_> {
 		call(self.channel, "findNotes", &json!({"query": query}))
 	}
 
+	fn has_unsynced_schema_change(&self) -> Result<bool, Error> {
+		call(self.channel, "schemaChanged", &json!({}))
+	}
+
 	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error> {
 		call(
 			self.channel,

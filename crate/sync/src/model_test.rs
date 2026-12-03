@@ -1,12 +1,15 @@
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use anki::{Collection as _, Model};
+use anki::{Collection as _, Model, NewNote};
 use item::{SLOT_LIST, Store};
 use test_support::FakeCollection;
 
 use crate::error::Error;
-use crate::model::{CARD_LIST, MODEL_NAME, ensure_model, load_model};
+use crate::model::{CARD_LIST, MODEL_NAME, ModelChange, ensure_model, load_model};
 use crate::note::FIELD_LIST;
 
 fn committed() -> Store {
@@ -38,12 +41,16 @@ fn committed_model() -> Model {
 	load_model(&committed()).unwrap()
 }
 
+fn ensure_ok(collection: &FakeCollection, model: &Model) {
+	assert_eq!(ensure_model(collection, model).map(|_change| ()), Ok(()));
+}
+
 #[test]
 fn creates_missing_model() {
 	let collection = FakeCollection::new();
 	let model = committed_model();
 
-	ensure_model(&collection, &model).unwrap();
+	ensure_ok(&collection, &model);
 
 	assert_eq!(collection.model_names().unwrap(), [MODEL_NAME]);
 	assert_eq!(
@@ -57,9 +64,9 @@ fn updates_existing_model() {
 	let collection = FakeCollection::new();
 	let (_directory, store) = temp_store();
 	let old = committed_model();
-	ensure_model(&collection, &old).unwrap();
+	ensure_ok(&collection, &old);
 
-	ensure_model(&collection, &load_model(&store).unwrap()).unwrap();
+	ensure_ok(&collection, &load_model(&store).unwrap());
 
 	assert_eq!(collection.css_of(MODEL_NAME).unwrap(), "css\nhead\ntable");
 	assert_eq!(
@@ -75,7 +82,7 @@ fn updates_existing_model() {
 fn field_mismatch_is_error() {
 	let collection = FakeCollection::new();
 	let mut stale = committed_model();
-	stale.field_list.truncate(1);
+	stale.field_list.swap(0, 1);
 	collection.create_model(&stale).unwrap();
 
 	let error = ensure_model(&collection, &committed_model()).unwrap_err();
@@ -84,7 +91,7 @@ fn field_mismatch_is_error() {
 		error,
 		Error::FieldMismatch {
 			expected: committed_model().field_list,
-			found: vec!["id".to_owned()],
+			found: stale.field_list,
 		}
 	);
 }
@@ -151,6 +158,7 @@ fn template_name_mismatch_is_error() {
 	let collection = FakeCollection::new();
 	let mut stale = committed_model();
 	stale.template_list.truncate(1);
+	stale.template_list[0].name = "other".to_owned();
 	collection.create_model(&stale).unwrap();
 
 	let error = ensure_model(&collection, &committed_model()).unwrap_err();
@@ -159,7 +167,7 @@ fn template_name_mismatch_is_error() {
 		error,
 		Error::TemplateMismatch {
 			expected: CARD_LIST.iter().map(|name| (*name).to_owned()).collect(),
-			found: vec!["fact".to_owned()],
+			found: vec!["other".to_owned()],
 		}
 	);
 	assert_eq!(collection.update_model_count(), 0);
@@ -168,9 +176,9 @@ fn template_name_mismatch_is_error() {
 #[test]
 fn same_model_is_not_updated() {
 	let collection = FakeCollection::new();
-	ensure_model(&collection, &committed_model()).unwrap();
+	ensure_ok(&collection, &committed_model());
 
-	ensure_model(&collection, &committed_model()).unwrap();
+	ensure_ok(&collection, &committed_model());
 
 	assert_eq!(collection.update_model_count(), 0);
 }
@@ -178,7 +186,7 @@ fn same_model_is_not_updated() {
 #[test]
 fn changed_template_updates_model() {
 	let collection = FakeCollection::new();
-	ensure_model(&collection, &committed_model()).unwrap();
+	ensure_ok(&collection, &committed_model());
 	let mut changed = committed_model();
 	changed
 		.template_list
@@ -187,7 +195,7 @@ fn changed_template_updates_model() {
 		.back
 		.push_str("<hr>");
 
-	ensure_model(&collection, &changed).unwrap();
+	ensure_ok(&collection, &changed);
 
 	assert_eq!(collection.update_model_count(), 1);
 	assert!(
@@ -203,7 +211,7 @@ fn changed_template_updates_model() {
 fn template_or_styling_read_failure_is_error() {
 	for action in ["model_templates", "model_styling"] {
 		let collection = FakeCollection::new();
-		ensure_model(&collection, &committed_model()).unwrap();
+		ensure_ok(&collection, &committed_model());
 		collection.fail_call(action, 0);
 
 		let error = ensure_model(&collection, &committed_model()).unwrap_err();
@@ -215,7 +223,7 @@ fn template_or_styling_read_failure_is_error() {
 #[test]
 fn update_failure_is_error() {
 	let collection = FakeCollection::new();
-	ensure_model(&collection, &committed_model()).unwrap();
+	ensure_ok(&collection, &committed_model());
 	collection.fail_call("update_model", 0);
 	let mut changed = committed_model();
 	changed.css.push_str(".x {}");
@@ -429,4 +437,207 @@ fn real_templates_hold_no_marker() {
 #[test]
 fn views_icon_is_inline_svg() {
 	assert!(committed_model().css.contains("data:image/svg+xml"));
+}
+
+fn seed_note(collection: &FakeCollection, id: &str) -> u64 {
+	collection.create_deck("learn::chemistry").unwrap();
+	collection
+		.add_note(&NewNote {
+			deck: "learn::chemistry".to_owned(),
+			field: BTreeMap::from([("id".to_owned(), id.to_owned())]),
+			model: MODEL_NAME.to_owned(),
+			tag_list: Vec::new(),
+		})
+		.unwrap()
+}
+
+#[test]
+fn appended_field_added_in_place() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	drop(stale.field_list.pop());
+	collection.create_model(&stale).unwrap();
+	let note = seed_note(&collection, "iron");
+
+	let change = ensure_model(&collection, &model).unwrap();
+
+	assert_eq!(change, ModelChange::Appended);
+	assert_eq!(
+		collection.model_field_names(MODEL_NAME).unwrap(),
+		model.field_list
+	);
+	let found = collection.notes_info(&[note]).unwrap();
+	assert_eq!(found.len(), 1);
+	assert_eq!(found[0].field["id"], "iron");
+}
+
+#[test]
+fn appended_template_added_in_place() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	drop(stale.template_list.pop());
+	collection.create_model(&stale).unwrap();
+
+	let change = ensure_model(&collection, &model).unwrap();
+
+	assert_eq!(change, ModelChange::Appended);
+	assert_eq!(
+		collection.model_templates(MODEL_NAME).unwrap(),
+		model.template_list
+	);
+}
+
+#[test]
+fn appended_tail_of_several_keeps_order() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	stale.field_list.truncate(30);
+	stale.template_list.truncate(3);
+	collection.create_model(&stale).unwrap();
+
+	ensure_ok(&collection, &model);
+
+	assert_eq!(
+		collection.model_field_names(MODEL_NAME).unwrap(),
+		model.field_list
+	);
+	assert_eq!(
+		collection.model_templates(MODEL_NAME).unwrap(),
+		model.template_list
+	);
+}
+
+#[test]
+fn append_also_updates_styling_and_old_templates() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	drop(stale.template_list.pop());
+	stale.css = "old css".to_owned();
+	stale.template_list[0].front = "old front".to_owned();
+	collection.create_model(&stale).unwrap();
+
+	ensure_ok(&collection, &model);
+
+	assert_eq!(collection.css_of(MODEL_NAME).unwrap(), model.css);
+	assert_eq!(
+		collection.model_templates(MODEL_NAME).unwrap(),
+		model.template_list
+	);
+}
+
+#[test]
+fn reordered_field_still_mismatch() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	drop(stale.field_list.pop());
+	stale.field_list.swap(0, 1);
+	collection.create_model(&stale).unwrap();
+
+	let error = ensure_model(&collection, &model).unwrap_err();
+
+	assert!(error.to_string().starts_with("note type fields differ"));
+	assert_eq!(collection.model_field_names(MODEL_NAME).unwrap().len(), 33);
+}
+
+#[test]
+fn removed_template_still_mismatch() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	drop(stale.template_list.remove(0));
+	collection.create_model(&stale).unwrap();
+
+	let error = ensure_model(&collection, &model).unwrap_err();
+
+	assert!(
+		error
+			.to_string()
+			.starts_with("note type card templates differ")
+	);
+	assert_eq!(collection.model_templates(MODEL_NAME).unwrap().len(), 8);
+}
+
+#[test]
+fn field_append_with_template_mismatch_changes_nothing() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	drop(stale.field_list.pop());
+	drop(stale.template_list.remove(0));
+	collection.create_model(&stale).unwrap();
+
+	let error = ensure_model(&collection, &model).unwrap_err();
+
+	assert!(
+		error
+			.to_string()
+			.starts_with("note type card templates differ")
+	);
+	assert_eq!(collection.model_field_names(MODEL_NAME).unwrap().len(), 33);
+}
+
+#[test]
+fn append_failure_is_error() {
+	for action in ["add_model_field", "add_model_template", "update_model"] {
+		let collection = FakeCollection::new();
+		let model = committed_model();
+		let mut stale = model.clone();
+		drop(stale.field_list.pop());
+		drop(stale.template_list.pop());
+		stale.css = "old".to_owned();
+		collection.create_model(&stale).unwrap();
+		collection.fail_call(action, 0);
+
+		let error = ensure_model(&collection, &model).unwrap_err();
+
+		assert!(matches!(error, Error::Anki(_)), "{action}");
+	}
+}
+
+#[test]
+fn change_kind_follows_what_was_done() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+
+	assert_eq!(
+		ensure_model(&collection, &model).unwrap(),
+		ModelChange::Created
+	);
+	assert_eq!(
+		ensure_model(&collection, &model).unwrap(),
+		ModelChange::Same
+	);
+	let mut changed = model;
+	changed.css.push_str(".x {}");
+	assert_eq!(
+		ensure_model(&collection, &changed).unwrap(),
+		ModelChange::Updated
+	);
+}
+
+#[test]
+fn reordered_templates_stay_same() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	stale.template_list.reverse();
+	collection.create_model(&stale).unwrap();
+
+	assert_eq!(ensure_model(&collection, &model), Ok(ModelChange::Same));
+	assert_eq!(collection.update_model_count(), 0);
+}
+
+#[test]
+fn fresh_model_is_created() {
+	let collection = FakeCollection::new();
+
+	assert_eq!(
+		ensure_model(&collection, &committed_model()),
+		Ok(ModelChange::Created)
+	);
 }

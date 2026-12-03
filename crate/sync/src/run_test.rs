@@ -1290,20 +1290,141 @@ fn changed_css_updates_model() {
 }
 
 #[test]
-fn added_template_fails_naming_it() {
+fn removed_template_fails_naming_it() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let mut old_model = load_model(&repo.store).unwrap();
-	old_model.template_list.truncate(2);
+	drop(old_model.template_list.remove(0));
 	collection.create_model(&old_model).unwrap();
 
 	let error = run_on(&repo, &collection).unwrap_err();
 
 	assert_eq!(
 		error.to_string(),
-		"note type card templates differ: expected [fact, picture_1, picture_2, picture_3, picture_4, picture_5, picture_6, table, symbol], found [fact, picture_1]; see learn sync --help, \"Note type changed\""
+		"note type card templates differ: expected [fact, picture_1, picture_2, picture_3, picture_4, picture_5, picture_6, table, symbol], found [picture_1, picture_2, picture_3, picture_4, picture_5, picture_6, table, symbol]; see learn sync --help, \"Note type changed\""
 	);
 	assert_eq!(collection.update_model_count(), 0);
+}
+
+fn stale_collection(repo: &Repo) -> FakeCollection {
+	let collection = FakeCollection::new();
+	let mut old_model = load_model(&repo.store).unwrap();
+	drop(old_model.template_list.pop());
+	drop(old_model.field_list.pop());
+	collection.create_model(&old_model).unwrap();
+	collection
+}
+
+#[test]
+fn run_uploads_after_append() {
+	let repo = repo();
+	let collection = stale_collection(&repo);
+
+	let synced = synced_on(&repo, &collection).unwrap();
+
+	assert_eq!(synced.final_sync, Ok(()));
+	assert!(synced.report.note_type_uploaded);
+	assert_eq!(collection.upload_count(), 1);
+	assert_eq!(collection.sync_count(), 1);
+	assert_eq!(synced.report.created, id_list(&["gold", "iron"]));
+}
+
+#[test]
+fn pending_schema_change_uploads_on_next_run() {
+	let repo = repo();
+	let collection = stale_collection(&repo);
+	collection.fail_call("sync_with_upload", 0);
+	let first = synced_on(&repo, &collection).unwrap();
+	assert!(matches!(first.final_sync, Err(Error::Anki(_))));
+	assert!(!first.report.note_type_uploaded);
+	collection.fail_call("never_called", 0);
+
+	let second = synced_on(&repo, &collection).unwrap();
+
+	assert_eq!(second.final_sync, Ok(()));
+	assert!(second.report.note_type_uploaded);
+	assert_eq!(collection.upload_count(), 1);
+	assert_eq!(collection.sync_count(), 2);
+	assert_eq!(collection.has_unsynced_schema_change(), Ok(false));
+}
+
+#[test]
+fn full_sync_needed_without_local_schema_change_still_fails() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	collection.require_full_sync();
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert!(matches!(error, Error::Anki(AnkiError::FullSyncNeeded(_))));
+	assert_eq!(collection.upload_count(), 0);
+}
+
+#[test]
+fn schema_check_failure_after_full_sync_needed_is_reported() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	collection.require_full_sync();
+	collection.fail_call("has_unsynced_schema_change", 0);
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert_eq!(
+		error,
+		Error::Anki(AnkiError::Anki(
+			"fake collection: forced failure of has_unsynced_schema_change".to_owned()
+		))
+	);
+}
+
+#[test]
+fn pending_upload_failure_stops_the_run() {
+	let repo = repo();
+	let collection = stale_collection(&repo);
+	collection.fail_call("sync_with_upload", 0);
+	let _first = synced_on(&repo, &collection).unwrap();
+
+	let error = synced_on(&repo, &collection).unwrap_err();
+
+	assert!(matches!(error, Error::Anki(_)));
+	assert_eq!(collection.upload_count(), 0);
+}
+
+#[test]
+fn run_without_change_never_uploads() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+
+	let second = synced_on(&repo, &collection).unwrap();
+
+	assert!(!second.report.note_type_uploaded);
+	assert_eq!(collection.upload_count(), 0);
+}
+
+#[test]
+fn run_after_append_is_quiet() {
+	let repo = repo();
+	let collection = stale_collection(&repo);
+	let _first = run_on(&repo, &collection).unwrap();
+
+	let second = synced_on(&repo, &collection).unwrap();
+
+	assert!(!second.report.note_type_uploaded);
+	assert_eq!(collection.upload_count(), 1);
+}
+
+#[test]
+fn failed_upload_is_final_sync_error_and_not_reported_done() {
+	let repo = repo();
+	let collection = stale_collection(&repo);
+	collection.fail_call("sync_with_upload", 0);
+
+	let synced = synced_on(&repo, &collection).unwrap();
+
+	assert!(matches!(synced.final_sync, Err(Error::Anki(_))));
+	assert!(!synced.report.note_type_uploaded);
+	assert_eq!(collection.upload_count(), 0);
 }
 
 fn state_row(repo: &Repo, id: &str) -> String {

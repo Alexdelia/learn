@@ -27,7 +27,7 @@ from anki_bridge.action.note import (
 	notes_info,
 	update_note_fields,
 )
-from anki_bridge.action.sync import sync
+from anki_bridge.action.sync import schema_changed, sync
 from anki_bridge.action.tag import add_tags, remove_tags
 
 if TYPE_CHECKING:
@@ -64,5 +64,6 @@ def handler_map(
 		"storeMediaFile": store_media_file,
 		"retrieveMediaFile": retrieve_media_file,
 		"login": partial(login, directory),
+		"schemaChanged": schema_changed,
 		"sync": partial(sync, directory, sleep),
 	}

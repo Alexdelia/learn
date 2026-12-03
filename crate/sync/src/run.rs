@@ -13,7 +13,7 @@ use crate::emptied_slot::emptied_slot_list;
 use crate::error::Error;
 use crate::gate::ensure_clean;
 use crate::load::{Loaded, load_all};
-use crate::model::{ensure_model, load_model};
+use crate::model::{ModelChange, ensure_model, load_model};
 use crate::next_state::next_state;
 use crate::note_by_id::note_by_id;
 use crate::order_step::order_new_card;
@@ -49,9 +49,9 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let previous = load_state(world.store)?;
 	let model = load_model(world.store)?;
 	let collection = world.collection;
-	collection.sync()?;
+	let uploaded_early = first_sync(collection)?;
 	let note_map = note_by_id(collection)?;
-	ensure_model(collection, &model)?;
+	let appended = ensure_model(collection, &model)? == ModelChange::Appended;
 	collection.create_deck(DECK)?;
 	let context = Context {
 		collection,
@@ -79,10 +79,33 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let state = next_state(&loaded_list, &applied, outcome_map, &previous);
 	save_state(world.store, &state)?;
 	finished.map(drop)?;
+	let outcome = final_sync(collection, appended);
+	report.note_type_uploaded = uploaded_early || (appended && outcome.is_ok());
 	Ok(Synced {
-		final_sync: collection.sync().map_err(Error::from),
+		final_sync: outcome,
 		report,
 	})
+}
+
+fn first_sync(collection: &dyn Collection) -> Result<bool, Error> {
+	let error = match collection.sync() {
+		Ok(()) => return Ok(false),
+		Err(error) => error,
+	};
+	if matches!(error, anki::Error::FullSyncNeeded(_)) && collection.has_unsynced_schema_change()? {
+		collection.sync_with_upload()?;
+		return Ok(true);
+	}
+	Err(error.into())
+}
+
+fn final_sync(collection: &dyn Collection, appended: bool) -> Result<(), Error> {
+	if appended {
+		collection.sync_with_upload()
+	} else {
+		collection.sync()
+	}
+	.map_err(Error::from)
 }
 
 fn apply_all(

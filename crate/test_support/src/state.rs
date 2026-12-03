@@ -5,6 +5,7 @@ use alloc::collections::{BTreeMap, BTreeSet};
 use anki::{CardInfo, Error, Model, NewNote, NoteInfo, Review, Template};
 
 use crate::card_rule::makes_card;
+use crate::sync_gate::SyncGate;
 
 const DEFAULT_DECK: &str = "Default";
 
@@ -24,6 +25,7 @@ pub(crate) struct State {
 	pub position_map: BTreeMap<u64, u32>,
 	pub review_map: BTreeMap<u64, Vec<Review>>,
 	pub sync_count: u32,
+	pub sync_gate: SyncGate,
 	pub update_model_count: u32,
 	pub upload_count: u32,
 }
@@ -35,6 +37,7 @@ impl State {
 			return Err(Error::Anki(format!("field already exists: {field}")));
 		}
 		stored.field_list.push(field.to_owned());
+		self.sync_gate.schema_changed = true;
 		for info in self
 			.note_map
 			.values_mut()
@@ -81,6 +84,7 @@ impl State {
 			)));
 		}
 		stored.template_list.push(template.clone());
+		self.sync_gate.schema_changed = true;
 		let mut note_list: Vec<NoteInfo> = self
 			.note_map
 			.values()
@@ -203,6 +207,7 @@ impl State {
 			position_map: BTreeMap::new(),
 			review_map: BTreeMap::new(),
 			sync_count: 0,
+			sync_gate: SyncGate::default(),
 			update_model_count: 0,
 			upload_count: 0,
 		}
