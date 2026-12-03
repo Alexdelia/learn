@@ -1,0 +1,29 @@
+[fact]
+mature = false
+reviews = 0
+lapses = 0
+
+[picture_1]
+mature = false
+reviews = 0
+lapses = 0
+
+[picture_2]
+mature = false
+reviews = 0
+lapses = 0
+
+[picture_3]
+mature = false
+reviews = 0
+lapses = 0
+
+[symbol]
+mature = false
+reviews = 0
+lapses = 0
+
+[table]
+mature = false
+reviews = 0
+lapses = 0
