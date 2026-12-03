@@ -1,0 +1,41 @@
+id = "samarium"
+kind = "element"
+name = "Samarium"
+symbol = "Sm"
+number = 62
+hook = "The first element named after a person, though only indirectly, through a mineral that honoured a Russian mining official. A single F-35 fighter jet contains about 23 kg of its heat-resistant magnets."
+name_origin = "The mineral samarskite, from which it was isolated; the mineral honours Vassili Samarsky-Bykhovets, a Russian mine official"
+found_in = "Monazite and bastnäsite, with up to 2.8% in monazite, and cerite, gadolinite and samarskite; always with other rare earths"
+uses = "Samarium-cobalt magnets, stable above 700 °C, in small motors, headphones, guitar pickups, aircraft and missiles; control rods of nuclear reactors; infrared-absorbing glass; carbon arc lighting"
+tags = ["origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Samarium",
+	"https://periodic-table.rsc.org/element/62/samarium",
+]
+
+[[picture]]
+slot = 1
+kind = "nature"
+file = "picture-1.jpg"
+caption = "Dark, metallic-looking mineral with a bright cleavage face, named after a Russian mine official; the element was first isolated from it"
+source = "https://commons.wikimedia.org/wiki/File:Samarskite-fresh.jpg"
+author = "Photograph by Andrew Silver."
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "pure"
+file = "picture-2.jpg"
+caption = "Dull grey shards of a silvery metal whose cobalt magnets stay magnetic above 700 °C"
+source = "https://commons.wikimedia.org/wiki/File:Samarium_shards.jpg"
+author = "brainandforce"
+license = "CC0"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Fighter jet that holds about 23 kg of this metal's heat-resistant magnets"
+source = "https://commons.wikimedia.org/wiki/File:F-35A_flight_(cropped).jpg"
+author = "U.S. Air Force photo by Master Sgt. Donald R. Allen"
+license = "Public domain"

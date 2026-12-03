@@ -1,0 +1,47 @@
+id = "hafnium"
+kind = "element"
+name = "Hafnium"
+symbol = "Hf"
+number = 72
+hook = "One of the last two stable elements to be discovered (1923): it hid for decades in the ores of its near-identical chemical twin. It absorbs neutrons so well that it makes control rods for nuclear submarines."
+name_origin = "Hafnia, the Latin name of Copenhagen, where it was discovered"
+found_in = "Never alone: inside zircon, where 1 to 4% of the zirconium is replaced by it; mostly a by-product of making hafnium-free zirconium for nuclear reactors"
+uses = "Control rods in nuclear submarines and power plants, heat-resistant nickel superalloys, plasma welding torches, insulating layer (oxide) in microchips"
+known_for = "Mendeleev predicted it in 1869; the 1911 claim of \"celtium\" by Georges Urbain was rejected after a long controversy"
+tags = ["origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Hafnium",
+	"https://periodic-table.rsc.org/element/72/hafnium",
+]
+
+[discovery]
+who = "Dirk Coster and George de Hevesy"
+when = "1923"
+where = "University of Copenhagen, Denmark, in a Norwegian zircon, by X-ray spectroscopy"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Lump of bright crystals of a silvery metal found only inside zirconium ores, which it mimics chemically"
+source = "https://commons.wikimedia.org/wiki/File:Hf-Hafnium.JPG"
+author = "Dnn87"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "namesake"
+file = "picture-2.png"
+caption = "Denmark with the region of its capital city in red; the element is named after that city"
+source = "https://commons.wikimedia.org/wiki/File:Hovedstaden_in_Denmark.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "pure"
+file = "picture-3.jpg"
+caption = "Melted tip of an electrode (left) and an ingot with rainbow oxide film (right) of the metal found in 1923, one of the last two stable elements discovered"
+source = "https://commons.wikimedia.org/wiki/File:Hafnium_ebeam_remelted.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"

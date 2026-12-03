@@ -1,0 +1,30 @@
+id = "promethium"
+kind = "element"
+name = "Promethium"
+symbol = "Pm"
+number = 61
+hook = "Every isotope of element 61 is radioactive, so only about 500 to 600 grams of it exist naturally in Earth's crust at any time. Its radiation makes paint glow and powers small atomic batteries."
+name_origin = "Prometheus, the Titan of Greek mythology who stole fire from the gods and gave it to humans; proposed by the wife of one of the discoverers, replacing the first idea, clintonium, after the laboratory"
+found_in = "Only traces in uranium ore, from spontaneous fission, and from rare decay of europium-151; made from uranium fission products; also seen in the spectrum of a star in Andromeda"
+uses = "Promethium-147: luminous paint for signal lights, atomic batteries (first one built in 1964, pacemakers), thickness gauges"
+radioactive = true
+known_for = "Predicted in 1902; two groups claimed it in 1926, as \"florentium\" and \"illinium\", both claims proved false"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Promethium",
+	"https://periodic-table.rsc.org/element/61/promethium",
+]
+
+[discovery]
+who = "Jacob A. Marinsky, Lawrence E. Glendenin and Charles D. Coryell"
+when = "1945; announced in 1947"
+where = "Oak Ridge National Laboratory, Tennessee, in fission products of uranium fuel from a graphite reactor"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Titan chained to a rock while an eagle eats his liver, painted by Rubens and Snyders; he stole fire for humans"
+source = "https://commons.wikimedia.org/wiki/File:Rubens_-_Prometheus_Bound.jpg"
+author = "Frans Snyders / Peter Paul Rubens"
+license = "Public domain"

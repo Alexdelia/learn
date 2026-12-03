@@ -1,0 +1,30 @@
+id = "einsteinium"
+kind = "element"
+name = "Einsteinium"
+symbol = "Es"
+number = 99
+hook = "Element 99, found in the fallout of the first thermonuclear explosion in 1952; its discovery stayed secret until 1955."
+name_origin = "The renowned physicist Albert Einstein"
+found_in = "Not found in nature: made in milligram quantities from plutonium or californium in a few high-flux reactors, in Tennessee (United States) and Dimitrovgrad (Russia)"
+uses = "Only research; used to make the first 17 atoms of mendelevium in 1955"
+radioactive = true
+known_for = "By 1961 enough had been collected to be seen and weighed, about 10 millionths of a gram"
+tags = ["story-ivy-mike", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Einsteinium",
+	"https://periodic-table.rsc.org/element/99/einsteinium",
+]
+
+[discovery]
+who = "Albert Ghiorso and colleagues (Gregory Choppin, Stanley Thompson, Bernard Harvey)"
+when = "December 1952; kept secret until 1955"
+where = "University of California, Berkeley, in fallout collected after the Ivy Mike test on Enewetak Atoll, Pacific Ocean"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Portrait of the renowned physicist the element honours"
+source = "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head.jpg"
+author = "Photograph by Orren Jack Turner, Princeton, N.J. Modified with Photoshop by PM_Poon and later by Dantadd."
+license = "Public domain"

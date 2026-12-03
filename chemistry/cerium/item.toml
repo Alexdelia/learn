@@ -1,0 +1,52 @@
+id = "cerium"
+kind = "element"
+name = "Cerium"
+symbol = "Ce"
+number = 58
+hook = "Element 58, the most abundant of the rare earths: as common in Earth's crust as copper, and the first of its series to be discovered. Struck, mischmetal, an alloy that is about half of it, throws sparks, as in lighter flints."
+name_origin = "The asteroid Ceres, discovered two years earlier and then considered a planet; Ceres was named after the Roman goddess of agriculture"
+found_in = "Bastnäsite and monazite, always with other rare earths, but easy to extract; discovered at Bastnäs, Sweden"
+uses = "Ceria (the oxide) for polishing, including chip making, decolourising glass, and cleaning exhaust gas and oven walls; mischmetal flints for lighters; flat screens and low-energy bulbs"
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Cerium",
+	"https://en.wikipedia.org/wiki/Ferrocerium",
+	"https://en.wikipedia.org/wiki/Cerite",
+	"https://periodic-table.rsc.org/element/58/cerium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Chunk of soft silvery-white metal in a glass tube, as common in Earth's crust as copper"
+source = "https://commons.wikimedia.org/wiki/File:Cerium.jpg"
+author = "Jurii"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Sparks from a lighter flint, an alloy of which a modern version is about 42% this metal"
+source = "https://commons.wikimedia.org/wiki/File:Z%C3%BCndstein_Funken_(Auermetall).jpg"
+author = "Cowli33"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "namesake"
+file = "picture-3.jpg"
+caption = "True-colour Dawn image of the asteroid, taken for a planet in its day, that gave the element its name"
+source = "https://commons.wikimedia.org/wiki/File:Ceres_Headshot.jpg"
+author = "Justin Cowart"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Dark brown, almost black mineral from Bastnäs, Sweden, in which this metal was discovered in 1803"
+source = "https://commons.wikimedia.org/wiki/File:Cerite.jpg"
+author = "Didier Descouens"
+license = "CC BY-SA 3.0"

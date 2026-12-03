@@ -1,0 +1,43 @@
+id = "gadolinium"
+kind = "element"
+name = "Gadolinium"
+symbol = "Gd"
+number = 64
+hook = "Its isotope 157 absorbs thermal neutrons better than any other stable nuclide, so some nuclear reactors keep it as an emergency shut-down, while chelated compounds of it brighten MRI scans."
+name_origin = "The mineral gadolinite, itself named for the Finnish chemist Johan Gadolin, though that mineral holds only traces of the element; named by Paul-Émile Lecoq de Boisbaudran in 1886"
+found_in = "Monazite and bastnäsite, always with other rare earths; first discovered at Ytterby, Sweden, like several other rare earths"
+uses = "Contrast agent for MRI scans; neutron absorber in nuclear reactors; 1% improves the heat resistance of iron and chromium alloys; phosphor in X-ray detectors; magnetic refrigeration research"
+tags = ["story-ytterby", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Gadolinium",
+	"https://en.wikipedia.org/wiki/Gadolinite",
+	"https://en.wikipedia.org/wiki/Ytterby",
+	"https://periodic-table.rsc.org/element/64/gadolinium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Rough lump of silvery metal that becomes ferromagnetic when cooled below 20 °C"
+source = "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg"
+author = "Jurii"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Brain MRI after injection of a contrast agent made from this element: the bright patch is a presumed tumour"
+source = "https://commons.wikimedia.org/wiki/File:T1-weighted_coronal_MRI_image_post_contrast_tectal_plate_glioma.jpg"
+author = "Jto410"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Black mineral from Ytterby, Sweden, that gave the element its name, though it holds only traces of it"
+source = "https://commons.wikimedia.org/wiki/File:Gadolinite-(Y)-244305.jpg"
+author = "Robert M. Lavinsky"
+license = "CC BY-SA 3.0"

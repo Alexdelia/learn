@@ -1,0 +1,38 @@
+id = "rubidium"
+kind = "element"
+name = "Rubidium"
+symbol = "Rb"
+number = 37
+hook = "Element 37: in 1995 laser-cooled atoms of its isotope 87 were turned into a Bose-Einstein condensate, work that won the 2001 Nobel Prize in Physics. That isotope is slightly radioactive, with a half-life of 48.8 billion years, more than three times the age of the universe."
+name_origin = "Latin rubidus, deep red, for the two intense red lines in its spectrum"
+found_in = "Lepidolite, pollucite, carnallite and leucite; recovered commercially as a by-product of lithium extraction from lepidolite and of caesium from pollucite"
+uses = "Mostly research: laser cooling and Bose-Einstein condensates, rubidium atomic clocks in mobile-phone masts, rubidium-82 heart and brain imaging; fireworks (purple colour), special glass"
+tags = ["story-bunsen-kirchhoff", "origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Rubidium",
+	"https://periodic-table.rsc.org/element/37/rubidium",
+	"https://www.nist.gov/news-events/news/2019/05/nist-team-demonstrates-heart-next-generation-chip-scale-atomic-clock",
+]
+
+[discovery]
+who = "Robert Bunsen and Gustav Kirchhoff"
+when = "1861"
+where = "University of Heidelberg, Germany, in the mineral lepidolite, by flame spectroscopy"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Crystalline silvery metal sealed in a glass ampoule: it melts at 39 °C and ignites in air"
+source = "https://commons.wikimedia.org/wiki/File:Rubidium_crystal.jpg"
+author = "范皓程"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Vapour cell of an experimental chip-scale atomic clock (NIST, 2019) beside a coffee bean: the atoms that tick in it are of this metal"
+source = "https://commons.wikimedia.org/wiki/File:18pml015_clock-chip-with-coffee-bean_2mb.jpg"
+author = "Hummon/NIST"
+license = "Public domain"

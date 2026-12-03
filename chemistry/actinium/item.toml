@@ -1,0 +1,30 @@
+id = "actinium"
+kind = "element"
+name = "Actinium"
+symbol = "Ac"
+number = 89
+hook = "Element 89 glows blue in the dark: its intense radioactivity excites the air around it. One of its isotopes, with a half-life of 10 days, is being studied for targeted alpha therapy against cancer."
+name_origin = "Greek aktis, aktinos, beam or ray"
+found_in = "Only traces in uranium and thorium ores, such as pitchblende; the isotope for research and medicine is made from radium"
+uses = "Rarely used outside research; actinium-225 studied for targeted alpha therapy and as source of bismuth-213 for radiation therapy"
+radioactive = true
+known_for = "Found twice: by Debierne in 1899 in pitchblende residues left by the Curies, and by Giesel in 1902, who called it emanium"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Actinium",
+	"https://periodic-table.rsc.org/element/89/actinium",
+]
+
+[discovery]
+who = "André-Louis Debierne; independently Friedrich Oskar Giesel"
+when = "1899 (Debierne); 1902 (Giesel)"
+where = "Debierne in Paris, France, from residues of pitchblende; Giesel in Germany"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Vial of a medical isotope of the metal that gives its name to a 15-element series, glowing blue in the dark as its alpha particles ionise the air"
+source = "https://commons.wikimedia.org/wiki/File:17_mCi_Ac-225(NO3)3_at_ORNL_by_Dr_Andrew_R_Burgoyne.jpg"
+author = "Dr Andrew R. Burgoyne"
+license = "CC BY-SA 4.0"

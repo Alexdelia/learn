@@ -1,0 +1,30 @@
+id = "curium"
+kind = "element"
+name = "Curium"
+symbol = "Cm"
+number = 96
+hook = "Element 96: its discoverer let its existence slip on a children's radio show in 1945, five days before the official announcement. Its alpha particles help Mars rovers analyse rocks."
+name_origin = "Marie and Pierre Curie, known for discovering radium and for their work on radioactivity; it followed the example of gadolinium, named after a scientist"
+found_in = "Not found in nature in useful amounts (perhaps minute traces in uranium deposits); made in tiny amounts by neutron bombardment of plutonium in reactors"
+uses = "Alpha-particle source in the X-ray spectrometers of Mars rovers and the Philae comet lander; precursor of plutonium-238 for pacemaker and spacecraft power"
+radioactive = true
+known_for = "The first substantial sample, 30 micrograms, was made in 1947"
+tags = ["story-seaborg", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Curium",
+	"https://periodic-table.rsc.org/element/96/curium",
+]
+
+[discovery]
+who = "Glenn Seaborg, Ralph James and Albert Ghiorso"
+when = "1944; announced in November 1945"
+where = "University of California, Berkeley, by bombarding plutonium-239 with alpha particles in the 60-inch cyclotron; identified at the Metallurgical Laboratory, University of Chicago"
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Mars rover Sojourner beside the rock Yogi, which its spectrometer analysed with alpha particles from a source of this synthetic metal"
+source = "https://commons.wikimedia.org/wiki/File:PIA00766.jpg"
+author = "NASA/JPL"
+license = "Public domain"

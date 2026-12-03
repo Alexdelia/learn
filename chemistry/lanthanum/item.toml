@@ -1,0 +1,23 @@
+id = "lanthanum"
+kind = "element"
+name = "Lanthanum"
+symbol = "La"
+number = 57
+hook = "Element 57 is classed with the rare earths yet is almost three times as common in Earth's crust as lead. Its alloys sit in the batteries of hybrid cars and its oxide in camera-lens glass."
+name_origin = "Greek lanthanein, to lie hidden: found in 1839 as an impurity in cerium nitrate, its properties differing only slightly from cerium's"
+found_in = "Monazite and bastnäsite, always with cerium and the other rare earths; 28th most abundant element in the Earth's crust"
+uses = "Nickel-metal hydride batteries (hybrid cars), hydrogen-storage alloys, camera and telescope lens glass, petroleum cracking catalysts, mischmetal lighter flints, carbon arc lamps for studio lights and projectors"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Lanthanum",
+	"https://periodic-table.rsc.org/element/57/lanthanum",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "One-centimetre piece of silvery metal, almost three times as common in Earth's crust as lead"
+source = "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg"
+author = "Jurii"
+license = "CC BY 3.0"

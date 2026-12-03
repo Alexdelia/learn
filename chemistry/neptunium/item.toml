@@ -1,0 +1,29 @@
+id = "neptunium"
+kind = "element"
+name = "Neptunium"
+symbol = "Np"
+number = 93
+hook = "Element 93, the first beyond uranium: Fermi claimed to have made it in 1934, but what he had made were fission products. McMillan and Abelson made it for real in 1940."
+name_origin = "The planet Neptune, next beyond Uranus, as uranium is named after Uranus"
+found_in = "Only traces in uranium ores; made as a by-product of nuclear power reactors, and spread in the environment by atmospheric nuclear explosions between 1945 and 1963"
+uses = "No commercial use; the precursor of plutonium-238, which powers spacecraft; neptunium-237 in neutron detectors"
+radioactive = true
+tags = ["story-planet-myth"]
+sources = [
+	"https://en.wikipedia.org/wiki/Neptunium",
+	"https://periodic-table.rsc.org/element/93/neptunium",
+]
+
+[discovery]
+who = "Edwin McMillan and Philip H. Abelson"
+when = "1940; published 27 May 1940"
+where = "Berkeley Radiation Laboratory, University of California, from uranium bombarded with neutrons"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Enhanced-colour Voyager 2 image of the planet beyond Uranus, which gave the element its name"
+source = "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg"
+author = "NASA"
+license = "Public domain"

@@ -1,0 +1,33 @@
+id = "holmium"
+kind = "element"
+name = "Holmium"
+symbol = "Ho"
+number = 67
+hook = "Of all elements it has the highest magnetic permeability and saturation, so it sits in the pole pieces of the strongest artificially generated magnetic fields. In 2017 IBM stored one bit of data on a single atom of it."
+name_origin = "Holmia, the Latin name of Stockholm, the home town of its co-discoverer Per Teodor Cleve"
+found_in = "Monazite, gadolinite and other rare-earth minerals, always mixed with other rare earths; no mineral dominated by it has been found; first discovered at Ytterby, Sweden"
+uses = "Pole pieces of the strongest magnets, surgical lasers for kidney stones and prostate, burnable poison in nuclear reactors, colouring cubic zirconia pink, calibrating spectrophotometers (oxide glass)"
+tags = ["story-ytterby", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Holmium",
+	"https://en.wikipedia.org/wiki/Ytterby",
+	"https://periodic-table.rsc.org/element/67/holmium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Twisted, branching crystal of silvery metal, the element with the highest magnetic saturation of all"
+source = "https://commons.wikimedia.org/wiki/File:Holmium_dendrite,_2.5_cm_long.jpg"
+author = "Hi-Res Images of Chemical Elements"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "namesake"
+file = "picture-2.png"
+caption = "Sweden with the county of its capital city in red; the element is named after that city"
+source = "https://commons.wikimedia.org/wiki/File:Stockholms_l%C3%A4n_in_Sweden.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
