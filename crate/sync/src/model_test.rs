@@ -21,7 +21,7 @@ fn temp_store() -> (tempfile::TempDir, Store) {
 	let directory = tempfile::tempdir().unwrap();
 	let card = directory.path().join("card");
 	fs::create_dir_all(&card).unwrap();
-	for name in ["fact", "picture", "table", "symbol"] {
+	for name in ["fact", "picture", "table", "symbol", "name"] {
 		for side in ["front", "back"] {
 			fs::write(
 				card.join(format!("{name}_{side}.html")),
@@ -33,6 +33,7 @@ fn temp_store() -> (tempfile::TempDir, Store) {
 	fs::write(card.join("style.css"), "css").unwrap();
 	fs::write(card.join("head.css"), "head").unwrap();
 	fs::write(card.join("table.css"), "table").unwrap();
+	fs::write(card.join("type.css"), "type").unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 	(directory, store)
 }
@@ -68,7 +69,10 @@ fn updates_existing_model() {
 
 	ensure_ok(&collection, &load_model(&store).unwrap());
 
-	assert_eq!(collection.css_of(MODEL_NAME).unwrap(), "css\nhead\ntable");
+	assert_eq!(
+		collection.css_of(MODEL_NAME).unwrap(),
+		"css\nhead\ntable\ntype"
+	);
 	assert_eq!(
 		collection.template_of(MODEL_NAME, "fact").unwrap(),
 		(
@@ -200,7 +204,7 @@ fn changed_template_updates_model() {
 	assert_eq!(collection.update_model_count(), 1);
 	assert!(
 		collection
-			.template_of(MODEL_NAME, "symbol")
+			.template_of(MODEL_NAME, "name")
 			.unwrap()
 			.1
 			.ends_with("<hr>")
@@ -259,11 +263,17 @@ fn invalid_utf8_card_file_is_error() {
 	);
 }
 
+fn field_of_token(token: &str) -> String {
+	let trimmed = token.trim_start_matches(['#', '^', '/']);
+	let untyped = trimmed.strip_prefix("type:").unwrap_or(trimmed);
+	untyped.strip_prefix("nc:").unwrap_or(untyped).to_owned()
+}
+
 fn token_name_list(text: &str) -> Vec<String> {
 	text.split("{{")
 		.skip(1)
 		.filter_map(|part| part.split_once("}}"))
-		.map(|(token, _)| token.trim_start_matches(['#', '^', '/']).to_owned())
+		.map(|(token, _)| field_of_token(token))
 		.collect()
 }
 
@@ -297,7 +307,8 @@ fn card_list_order() {
 			"picture_5",
 			"picture_6",
 			"table",
-			"symbol"
+			"symbol",
+			"name"
 		]
 	);
 	let (_directory, store) = temp_store();
@@ -327,7 +338,7 @@ fn picture_templates_from_one_file() {
 fn css_joins_files() {
 	let (_directory, store) = temp_store();
 
-	assert_eq!(load_model(&store).unwrap().css, "css\nhead\ntable");
+	assert_eq!(load_model(&store).unwrap().css, "css\nhead\ntable\ntype");
 }
 
 #[test]
@@ -541,7 +552,7 @@ fn reordered_field_still_mismatch() {
 	let error = ensure_model(&collection, &model).unwrap_err();
 
 	assert!(error.to_string().starts_with("note type fields differ"));
-	assert_eq!(collection.model_field_names(MODEL_NAME).unwrap().len(), 33);
+	assert_eq!(collection.model_field_names(MODEL_NAME).unwrap().len(), 34);
 }
 
 #[test]
@@ -559,7 +570,7 @@ fn removed_template_still_mismatch() {
 			.to_string()
 			.starts_with("note type card templates differ")
 	);
-	assert_eq!(collection.model_templates(MODEL_NAME).unwrap().len(), 8);
+	assert_eq!(collection.model_templates(MODEL_NAME).unwrap().len(), 9);
 }
 
 #[test]
@@ -578,7 +589,7 @@ fn field_append_with_template_mismatch_changes_nothing() {
 			.to_string()
 			.starts_with("note type card templates differ")
 	);
-	assert_eq!(collection.model_field_names(MODEL_NAME).unwrap().len(), 33);
+	assert_eq!(collection.model_field_names(MODEL_NAME).unwrap().len(), 34);
 }
 
 #[test]
@@ -640,4 +651,126 @@ fn fresh_model_is_created() {
 		ensure_model(&collection, &committed_model()),
 		Ok(ModelChange::Created)
 	);
+}
+
+fn template_without(name: &str) -> Vec<anki::Template> {
+	committed_model()
+		.template_list
+		.into_iter()
+		.filter(|template| template.name != name)
+		.collect()
+}
+
+#[test]
+fn every_name_cue_card_types_the_name() {
+	let cue_list: Vec<anki::Template> = template_without("name");
+
+	assert_eq!(cue_list.len(), 9);
+	for template in cue_list {
+		assert!(
+			template.front.contains("{{type:nc:name}}"),
+			"{} front",
+			template.name
+		);
+		assert!(
+			template.back.contains("{{type:nc:name}}"),
+			"{} back",
+			template.name
+		);
+		assert!(
+			!template.front.contains("{{type:symbol}}"),
+			"{} front",
+			template.name
+		);
+	}
+}
+
+#[test]
+fn name_card_types_the_symbol_only_for_symbols() {
+	let template = real_template("name");
+	let front = template.front.trim();
+
+	assert!(front.starts_with("{{#symbol}}"));
+	assert!(front.ends_with("{{/symbol}}"));
+	assert!(front.contains("{{name}}"));
+	assert!(front.contains("{{type:symbol}}"));
+	assert!(!front.contains("{{type:nc:name}}"));
+	assert!(template.back.contains("{{type:symbol}}"));
+	assert!(template.back.contains("{{FrontSide}}"));
+	assert!(!template.back.contains("{{type:nc:name}}"));
+}
+
+#[test]
+fn back_shows_variant() {
+	for template in template_without("name") {
+		let comparison = template.back.find("{{type:nc:name}}").unwrap();
+		let variant = template.back.find("{{name_variant}}").unwrap();
+		let sheet = template.back.find("class=\"sheet").unwrap();
+
+		assert!(comparison < variant && variant < sheet, "{}", template.name);
+		assert!(
+			template.back.contains("{{#name_variant}}")
+				&& template.back.contains("{{/name_variant}}"),
+			"{}",
+			template.name
+		);
+	}
+}
+
+#[test]
+fn field_list_ends_with_name_variant() {
+	assert_eq!(FIELD_LIST.len(), 35);
+	assert_eq!(FIELD_LIST.last(), Some(&"name_variant"));
+	assert_eq!(FIELD_LIST[33], "caption_6");
+}
+
+#[test]
+fn card_list_ends_with_name() {
+	assert_eq!(CARD_LIST.len(), 10);
+	assert_eq!(CARD_LIST.last(), Some(&"name"));
+	assert_eq!(CARD_LIST[8], "symbol");
+}
+
+#[test]
+fn real_type_answer_is_never_case_insensitive() {
+	for template in committed_model().template_list {
+		assert!(!template.front.contains(":ci:"), "{}", template.name);
+		assert!(!template.back.contains(":ci:"), "{}", template.name);
+	}
+}
+
+#[test]
+fn real_typed_box_is_styled() {
+	let css = committed_model().css;
+
+	for needle in [
+		"#typeans",
+		".typeGood",
+		".typeBad",
+		".typeMissed",
+		".nightMode",
+		".variant",
+		".cue-name",
+	] {
+		assert!(css.contains(needle), "{needle}");
+	}
+	assert!(css.contains("@media"));
+}
+
+#[test]
+fn every_template_side_has_one_type_field() {
+	for template in committed_model().template_list {
+		assert_eq!(
+			template.front.matches("{{type:").count(),
+			1,
+			"{} front",
+			template.name
+		);
+		assert_eq!(
+			template.back.matches("{{type:").count(),
+			1,
+			"{} back",
+			template.name
+		);
+	}
 }

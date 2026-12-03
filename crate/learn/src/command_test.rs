@@ -688,3 +688,29 @@ fn sync_help_and_flow_unchanged() {
 	assert_eq!(login.account.login_list(), Vec::new());
 	assert!(SYNC_LONG_ABOUT.contains("AnkiWeb"));
 }
+
+#[test]
+fn sync_help_names_typed_answer_and_upload() {
+	for needle in [
+		"Typed answers",
+		"leave the box empty",
+		"Show Answer",
+		"accepted variant",
+		"Good or Hard",
+		"case slip: Good",
+		"misspelling",
+		"Again",
+		"never wrong",
+		"name_variant",
+		"Note type extended",
+		"one-way upload",
+		"choose Download",
+		"A review not on AnkiWeb before the run is lost",
+		"retried upload",
+		"reviews synced to AnkiWeb between",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+	assert!(SYNC_LONG_ABOUT.contains("Note type changed:"));
+	assert!(SYNC_LONG_ABOUT.contains("removed, renamed or reordered"));
+}

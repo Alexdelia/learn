@@ -170,6 +170,7 @@ fn field_list_order() {
 			"picture_6",
 			"picture_kind_6",
 			"caption_6",
+			"name_variant",
 		]
 	);
 }
@@ -203,14 +204,12 @@ fn item_symbol_and_number_win_over_index_entry() {
 }
 
 #[test]
-fn fields_only_carry_note_type_fields() {
+fn name_variant_field_is_pushed() {
 	let text = FULL.replace(
 		"name = \"Mercury\"",
 		"name = \"Mercury\"\nname_variant = \"Quicksilver\"",
 	);
-	let item = parse_item(&text).unwrap();
 
-	let map = fields(&item, &entry(Kind::Element, None, None), "r");
-
-	assert!(map.keys().all(|key| FIELD_LIST.contains(&key.as_str())));
+	assert_eq!(field_of(&text, "name_variant"), "Quicksilver");
+	assert_eq!(field_of(FULL, "name_variant"), "");
 }

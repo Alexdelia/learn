@@ -37,6 +37,22 @@ After a run:
     written: the next run pushes the kept text.
   - Sync AnkiDroid and Anki desktop to get the run's changes.
 
+Typed answers:
+  - Every card asks the answer typed: the name on every card but `name`,
+    the symbol on the `name` card. The name ignores accents, not case; the
+    symbol is case-sensitive, so \"FE\" is wrong.
+  - Show Answer compares each letter: green is right, red is wrong, grey
+    is missing. Then grade yourself:
+    - accepted variant (\"Aluminum\" for \"Aluminium\"):
+      correct, Good or Hard by effort
+    - case slip: Good
+    - misspelling (\"yterbium\"): Again
+    - Hard means correct with effort, never wrong
+  - To skip typing on any card, leave the box empty and press Show Answer:
+    the usual 4 buttons follow.
+  - Accepted spellings are name_variant in chemistry/<id>/item.toml, shown
+    on the back as \"also accepted: ...\".
+
 Mastered:
   - In the repo, add `mastered = 2026-11-29` (a bare date, above the first
     [table]) to chemistry/<id>/progress.toml; sync tags the note `mastered`.
@@ -44,12 +60,26 @@ Mastered:
   - To unmaster, delete the date in progress.toml; sync removes the tag.
     Removing the tag only on the phone does not unmaster: sync adds it back.
 
+Note type extended:
+  When the repo appends a field or a card to the note type, `learn sync`
+  adds it in place: the review history of the cards stays. In that run sync
+  then does a one-way upload of its collection to AnkiWeb and reports
+  \"note type changed: one-way upload done\".
+  1. Before the run, sync AnkiDroid and Anki desktop first.
+     A review not on AnkiWeb before the run is lost.
+  2. After the run, sync Anki desktop and AnkiDroid and choose Download,
+     never Upload.
+  3. A run that fails after the change retries the upload on the next run;
+     that retried upload also loses the reviews synced to AnkiWeb between
+     the failed run and the retry.
+
 Note type changed:
   Before changing the note type, run `learn sync` once, so Anki edits
   reach the repo: the rebuild below deletes the notes in Anki.
   When sync stops with \"note type fields differ\" or \"note type card
-  templates differ\", the repo changed the learn-chemistry note type. Rebuild
-  it once; the review history of its cards is lost:
+  templates differ\", the repo changed the learn-chemistry note type by
+  more than appending (a field or card removed, renamed or reordered).
+  Rebuild it once; the review history of its cards is lost:
   1. Sync AnkiDroid, then leave it unused until step 6.
   2. Sync Anki desktop (or open it: it syncs on open), then
      Tools > Manage Note Types: delete learn-chemistry. Its notes and

@@ -20,6 +20,8 @@ fn writes_every_card_file() {
 			"fact_back.html",
 			"fact_front.html",
 			"head.css",
+			"name_back.html",
+			"name_front.html",
 			"picture_back.html",
 			"picture_front.html",
 			"style.css",
@@ -28,6 +30,7 @@ fn writes_every_card_file() {
 			"table.css",
 			"table_back.html",
 			"table_front.html",
+			"type.css",
 		]
 	);
 	assert_eq!(

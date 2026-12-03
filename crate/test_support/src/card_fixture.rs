@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::{fs, io};
 
-const CARD_FILE_LIST: [(&str, &str); 11] = [
+const CARD_FILE_LIST: [(&str, &str); 14] = [
 	("fact_front.html", "{{hook}}"),
 	("fact_back.html", "fact"),
 	(
@@ -13,9 +13,12 @@ const CARD_FILE_LIST: [(&str, &str); 11] = [
 	("table_back.html", "table"),
 	("symbol_front.html", "{{#symbol}}{{symbol}}{{/symbol}}"),
 	("symbol_back.html", "symbol"),
+	("name_front.html", "{{#symbol}}{{name}}{{/symbol}}"),
+	("name_back.html", "name"),
 	("style.css", "css"),
 	("head.css", "head"),
 	("table.css", "table"),
+	("type.css", "type"),
 ];
 
 pub fn write_card_fixture(card_dir: &Path) -> io::Result<()> {

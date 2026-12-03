@@ -9,7 +9,7 @@ use item::{Entry, Item, Picture, SLOT_LIST, TextField};
 
 use crate::model::MODEL_NAME;
 
-pub(crate) const FIELD_LIST: [&str; 34] = [
+pub(crate) const FIELD_LIST: [&str; 35] = [
 	"id",
 	"kind",
 	"name",
@@ -44,6 +44,7 @@ pub(crate) const FIELD_LIST: [&str; 34] = [
 	"picture_6",
 	"picture_kind_6",
 	"caption_6",
+	"name_variant",
 ];
 
 #[must_use]
@@ -74,10 +75,7 @@ pub(crate) fn fields(item: &Item, entry: &Entry, rank_label: &str) -> BTreeMap<S
 				.unwrap_or_default(),
 		),
 	]);
-	for field in TextField::ALL
-		.into_iter()
-		.filter(|field| FIELD_LIST.contains(&field.note_name().as_str()))
-	{
+	for field in TextField::ALL {
 		map.extend([(
 			field.note_name(),
 			html_from_text(item.text(field).unwrap_or_default()),
