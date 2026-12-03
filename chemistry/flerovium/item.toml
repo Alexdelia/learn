@@ -1,0 +1,29 @@
+id = "flerovium"
+kind = "element"
+name = "Flerovium"
+symbol = "Fl"
+number = 114
+hook = "Element 114, predicted near the centre of the 'island of stability'. A physicist involved in superheavy-element work called seeing such a magic element one of his most cherished dreams; a colleague told him of its 1999 synthesis at his bedside, after a stroke."
+name_origin = "The Flerov Laboratory of Nuclear Reactions in Dubna, Russia, named after the Soviet physicist Georgy Flyorov, who in 1942 wrote to Joseph Stalin that the silence of Western journals on nuclear fission meant the research had gone secret; his urging led to the Soviet atomic bomb project. IUPAC named the element after the laboratory, not after him"
+found_in = "Not found in nature: it can only be made one atom at a time"
+radioactive = true
+known_for = "Its most stable confirmed isotope, flerovium-289, has a half-life of about 2.1 seconds"
+tags = ["story-transfermium", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Flerovium",
+	"https://periodic-table.rsc.org/element/114/flerovium",
+]
+
+[discovery]
+who = "Team led by Yuri Oganessian at the Joint Institute for Nuclear Research (JINR)"
+when = "First sign December 1998, one atom, published January 1999; confirmed June 1999; recognised 2011 on the 2004-2007 results"
+where = "Flerov Laboratory of Nuclear Reactions, Dubna, Russia, by bombarding plutonium-244 with calcium-48"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Soviet physicist on a 2013 Russian stamp, whose name the laboratory that discovered the element bears"
+source = "https://commons.wikimedia.org/wiki/File:RUSMARKA-1660_(cropped).jpg"
+author = "Stamp issuing authority - MARKA Publishing & Trading Centre. Printer - Association GOZNAK of the Ministry of Finance of the Russian Federation"
+license = "Public domain"

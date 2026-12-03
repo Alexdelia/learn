@@ -1,0 +1,19 @@
+id = "nichrome"
+kind = "alloy"
+name = "Nichrome"
+composition = "Nickel and chromium, sometimes with iron; the A grade is 80% nickel and 20% chromium by mass"
+hook = "The oldest documented alloy for resistance heating, patented in 1906. Red-hot in a toaster, it grows a thin oxide skin that keeps the wire from burning away."
+uses = "Heating elements in toasters, kettles, hair dryers and space heaters; bridgewires of electric matches and model-rocket igniters; hot-wire foam cutters; internal supports for clay sculptures fired in kilns; flame-test wire in place of platinum"
+known_for = "The C grade has a resistivity about 66 times that of copper and a melting point of about 1,400 °C"
+sources = [
+	"https://en.wikipedia.org/wiki/Nichrome",
+]
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Thin bare wires zigzagging across a frame: the heating element of a home-built heat press"
+source = "https://commons.wikimedia.org/wiki/File:Nichrome_wire_heating_element.jpg"
+author = "Stepan Drunks"
+license = "CC BY-SA 4.0"

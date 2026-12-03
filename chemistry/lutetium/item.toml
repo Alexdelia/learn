@@ -1,0 +1,38 @@
+id = "lutetium"
+kind = "element"
+name = "Lutetium"
+symbol = "Lu"
+number = 71
+hook = "Element 71, the last of the lanthanides and the hardest, densest and highest-melting of them. In 1907 three chemists found it separately, each as an impurity in ytterbium, and quarrelled over who was first."
+name_origin = "Lutetia, the Roman name for Paris; Georges Urbain chose lutecium, respelled lutetium in 1949. Welsbach's rival name, cassiopeium, was used by many German scientists until the 1950s"
+found_in = "Never by itself: a trace in monazite, its main commercial source, which holds only about 0.0001% of it; no mineral dominated by it is known"
+uses = "Cerium-doped lutetium oxyorthosilicate detectors in PET scanners; lutetium-177 in targeted therapy of neuroendocrine tumours and prostate cancer (FDA-approved in 2022); lutetium-hafnium dating of meteorites; phosphors in LED bulbs; catalysts in petroleum cracking"
+known_for = "Lutetium tantalate is the densest known stable white material (9.81 g/cm3)"
+tags = ["origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Lutetium",
+	"https://periodic-table.rsc.org/element/71/lutetium",
+]
+
+[discovery]
+who = "Georges Urbain, Carl Auer von Welsbach and Charles James, independently; the naming honour went to Urbain, who had published first"
+when = "1907; priority granted to Urbain in 1909"
+where = "Paris, France (Urbain) and New Hampshire, United States (James)"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Cube and sublimed crystals of the hardest, densest and highest-melting of the lanthanides"
+source = "https://commons.wikimedia.org/wiki/File:Lutetium_sublimed_dendritic_and_1cm3_cube.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Reddish-brown phosphate crystal from Norway that is the main commercial source of this metal, though it holds only about 0.0001% of it"
+source = "https://commons.wikimedia.org/wiki/File:Monazite_-_Rostadheia,_Iveland,_Norvegia_01.jpg"
+author = "Aangelo"
+license = "CC BY-SA 3.0"

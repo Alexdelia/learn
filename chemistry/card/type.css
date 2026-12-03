@@ -1,0 +1,85 @@
+.card {
+  --typed-bad: #fecaca;
+  --typed-bad-text: #450a0a;
+  --typed-edge: #94a3b8;
+  --typed-good: #bbf7d0;
+  --typed-good-text: #052e16;
+  --typed-missed: #e2e8f0;
+  --typed-missed-text: #1e293b;
+}
+.card.nightMode,
+.card.night_mode,
+.nightMode .card,
+.night_mode .card {
+  --typed-bad: #7f1d1d;
+  --typed-bad-text: #fee2e2;
+  --typed-edge: #64748b;
+  --typed-good: #14532d;
+  --typed-good-text: #dcfce7;
+  --typed-missed: #334155;
+  --typed-missed-text: #e2e8f0;
+}
+.cue-name {
+  font-size: 40px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+.typed {
+  margin: 0.8em auto 0.4em;
+  max-width: 20em;
+}
+.typed:empty {
+  display: none;
+}
+input#typeans {
+  background: transparent;
+  border: 2px solid var(--typed-edge);
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: inherit;
+  padding: 0.3em 0.5em;
+  text-align: center;
+  width: 100%;
+}
+code#typeans {
+  display: block;
+  font-family: monospace;
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+#typearrow {
+  color: var(--soft);
+  font-size: 18px;
+}
+.typeGood,
+.typeBad,
+.typeMissed {
+  border-radius: 3px;
+  padding: 0 0.05em;
+}
+.typeGood {
+  background: var(--typed-good);
+  color: var(--typed-good-text);
+}
+.typeBad {
+  background: var(--typed-bad);
+  color: var(--typed-bad-text);
+}
+.typeMissed {
+  background: var(--typed-missed);
+  color: var(--typed-missed-text);
+}
+.variant {
+  color: var(--soft);
+  font-size: 15px;
+  font-style: italic;
+  margin: 0 auto 0.8em;
+}
+@media (max-width: 480px) {
+  .cue-name {
+    font-size: 32px;
+  }
+  code#typeans {
+    font-size: 22px;
+  }
+}

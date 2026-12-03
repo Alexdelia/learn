@@ -1,0 +1,42 @@
+id = "europium"
+kind = "element"
+name = "Europium"
+symbol = "Eu"
+number = 63
+hook = "Element 63: the sudden demand for its red-glowing phosphor, made for colour television in the 1960s, helped drive the expansion of California's Mountain Pass rare-earth mine."
+name_origin = "Europe; named by Eugène-Anatole Demarçay in 1901, after he reported evidence of a new element in samarium in 1896"
+found_in = "Only as a minor constituent of rare-earth minerals such as bastnäsite, monazite and xenotime, about 2 ppm of the Earth's crust; traces of it cause the blue glow of some natural fluorite"
+uses = "Red phosphors for colour television, lighting and LEDs; persistent glow-in-the-dark pigments; security features on banknotes, where euro notes show its emission pattern; time-resolved biochemical assays"
+known_for = "The most chemically reactive lanthanide: it tarnishes rapidly in air and the metal is pyrophoric"
+tags = ["origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Europium",
+	"https://periodic-table.rsc.org/element/63/europium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Iridescent dome of crystals, coloured by an oxide layer, made by distilling the most reactive lanthanide"
+source = "https://commons.wikimedia.org/wiki/File:Europium_dome.jpg"
+author = "范皓程"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 2
+kind = "nature"
+file = "picture-2.jpg"
+caption = "Mineral crystal glowing blue under ultraviolet light; in some crystals of it the glow comes from a trace of this metal"
+source = "https://commons.wikimedia.org/wiki/File:Fluorite_fluorescing_(England)_4.jpg"
+author = "James St. John"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 3
+kind = "namesake"
+file = "picture-3.png"
+caption = "Green on a globe: the continent after which the element is named"
+source = "https://commons.wikimedia.org/wiki/File:Europe_orthographic_Caucasus_Urals_boundary.svg"
+author = "derivative work by Dbachmann"
+license = "Public domain"

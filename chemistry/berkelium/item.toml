@@ -1,0 +1,30 @@
+id = "berkelium"
+kind = "element"
+name = "Berkelium"
+symbol = "Bk"
+number = 97
+hook = "Element 97: just over one gram of it has been made in the United States since 1967, yet a 22-milligram batch purified in 2009 was the target for the first six atoms of element 117."
+name_origin = "The city of Berkeley, California, home of the laboratory where it was made, in the way terbium was named after the Swedish town of Ytterby; the last time the Californian group named an actinide after the lanthanide above it"
+found_in = "Not found in nature: any primordial berkelium has decayed; made in minute quantities in high-flux reactors at Oak Ridge, Tennessee (United States) and Dimitrovgrad (Russia)"
+uses = "Only basic research: a target for making heavier elements such as tennessine, lawrencium, rutherfordium and bohrium"
+radioactive = true
+known_for = "The first macroscopic amount, 0.6 micrograms, took a six-year reactor irradiation and was made in 1958; berkelium-249 turns into californium-249 with a half-life of 330 days"
+tags = ["story-seaborg", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Berkelium",
+	"https://periodic-table.rsc.org/element/97/berkelium",
+]
+
+[discovery]
+who = "Glenn Seaborg, Albert Ghiorso, Stanley Thompson and Kenneth Street Jr."
+when = "December 1949"
+where = "University of California, Berkeley, by bombarding americium-241 with alpha particles in the 60-inch cyclotron"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.png"
+caption = "County in California with, in red, the university city on its bay shore that the element is named after"
+source = "https://commons.wikimedia.org/wiki/File:Berkeley_in_Alameda_County.png"
+author = "Hottentot at English Wikipedia"
+license = "Public domain"

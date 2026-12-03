@@ -1,0 +1,20 @@
+id = "livermorium"
+kind = "element"
+name = "Livermorium"
+symbol = "Lv"
+number = 116
+hook = "Element 116: a 1999 claim of its discovery by an American laboratory was retracted when the data proved fabricated. The first real atom came from Russia, on 19 July 2000."
+name_origin = "The Lawrence Livermore National Laboratory, which collaborated with the Dubna team that found it; the laboratory is named for its city, Livermore, California, itself named after the rancher Robert Livermore. According to JINR's vice-director, the Dubna team first wanted to name element 116 for the Moscow region, then used that name for element 115"
+found_in = "Not found in nature: about 35 atoms had been made as of 2020"
+radioactive = true
+known_for = "Its longest-lived known isotope, livermorium-293, has a half-life of about 80 milliseconds"
+tags = ["story-transfermium", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Livermorium",
+	"https://periodic-table.rsc.org/element/116/livermorium",
+]
+
+[discovery]
+who = "Scientists at the Joint Institute for Nuclear Research (JINR), Dubna, in collaboration with Lawrence Livermore National Laboratory"
+when = "19 July 2000, one atom, published December 2000; recognised 2011"
+where = "Dubna, Russia, by bombarding curium-248 with calcium-48"

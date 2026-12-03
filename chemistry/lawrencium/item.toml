@@ -1,0 +1,29 @@
+id = "lawrencium"
+kind = "element"
+name = "Lawrencium"
+symbol = "Lr"
+number = 103
+hook = "Element 103, the last of the actinides. Soviet and American laboratories both claimed it, and IUPAC named both as co-discoverers only in 1992."
+name_origin = "Ernest Lawrence, inventor of the cyclotron, a device used to discover many artificial radioactive elements; its symbol was Lw until IUPAC ratified Lr in August 1997"
+found_in = "Not found in nature: made only in particle accelerators, by bombarding lighter elements with charged particles"
+radioactive = true
+known_for = "Its most stable known isotope, lawrencium-266, has a half-life of 11 hours"
+tags = ["story-transfermium", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Lawrencium",
+	"https://periodic-table.rsc.org/element/103/lawrencium",
+]
+
+[discovery]
+who = "Albert Ghiorso, Torbjørn Sikkeland, Almon Larsh, Robert Latimer and colleagues at Berkeley; the Dubna team also claimed it from 1965"
+when = "14 February 1961, first atoms reported at Berkeley; confirmed by the Berkeley experiments of 1971; IUPAC recognised both teams in 1992"
+where = "Lawrence Berkeley Laboratory, California, United States, and the Joint Institute for Nuclear Research, Dubna, Soviet Union"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Nobel Prize portrait, 1939, of the physicist who invented the cyclotron, honoured by the element"
+source = "https://commons.wikimedia.org/wiki/File:Ernest_Lawrence.jpg"
+author = "Nobel foundation"
+license = "Public domain"

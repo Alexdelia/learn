@@ -1,0 +1,28 @@
+id = "dysprosium"
+kind = "element"
+name = "Dysprosium"
+symbol = "Dy"
+number = 66
+hook = "Element 66: the neodymium magnets of an electric car can carry up to 100 grams of it. Its discoverer needed more than 30 attempts in 1886 to separate it from holmium oxide."
+name_origin = "Greek dysprositos, 'hard to get'"
+found_in = "Never as a free element: in xenotime, monazite, bastnäsite, gadolinite and others, always with other rare earths; no mineral dominated by it has been found"
+uses = "Raising the coercivity of neodymium-iron-boron magnets for electric-car motors and wind-turbine generators; neutron-absorbing control rods; Terfenol-D, the material with the highest room-temperature magnetostriction; radiation dosimeters; metal-halide lamps"
+tags = ["origin-property"]
+sources = [
+	"https://en.wikipedia.org/wiki/Dysprosium",
+	"https://periodic-table.rsc.org/element/66/dysprosium",
+]
+
+[discovery]
+who = "Paul Émile Lecoq de Boisbaudran"
+when = "1886; not isolated in fairly pure form until the early 1950s, by ion exchange"
+where = "Paris, France"
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Streaked dark crystal of a rare earth that took its discoverer more than 30 attempts to separate in 1886"
+source = "https://commons.wikimedia.org/wiki/File:Dysprosium-2.jpg"
+author = "Jurii"
+license = "CC BY 3.0"

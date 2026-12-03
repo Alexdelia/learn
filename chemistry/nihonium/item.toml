@@ -1,0 +1,29 @@
+id = "nihonium"
+kind = "element"
+name = "Nihonium"
+symbol = "Nh"
+number = 113
+hook = "Element 113, the first element named by a team of Asian physicists. Atoms seen in 2004, 2005 and 2012 won them the credit from IUPAC in 2015."
+name_origin = "Nihon (日本), one of the two Japanese pronunciations of the name of Japan; the discoverers also meant it to recover trust in science among people affected by the Fukushima disaster and to honour Masataka Ogawa's 1908 claim of a new element, 'nipponium', never accepted"
+found_in = "Not found in nature: made only in very small amounts, which decay within seconds"
+radioactive = true
+known_for = "Its most stable known isotope, nihonium-286, has a half-life of about 10 seconds"
+tags = ["story-transfermium", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Nihonium",
+	"https://periodic-table.rsc.org/element/113/nihonium",
+]
+
+[discovery]
+who = "Team led by Kōsuke Morita at Riken; the IUPAC/IUPAP Joint Working Party assigned it priority over a Russian-American team at Dubna"
+when = "First atom July 2004, second April 2005, third August 2012; recognised December 2015"
+where = "Riken Nishina Center, Wakō, Japan, by bombarding bismuth-209 with zinc-70"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.png"
+caption = "National flag of the East Asian country that gave the element its name"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg"
+author = "Various"
+license = "Public domain"

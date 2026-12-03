@@ -1,0 +1,30 @@
+id = "fermium"
+kind = "element"
+name = "Fermium"
+symbol = "Fm"
+number = 100
+hook = "Element 100, the last that nuclear reactors can make: its 100-day isotope absorbs one more neutron and becomes one that splits apart in 370 microseconds."
+name_origin = "Enrico Fermi, developer of the first artificial self-sustained nuclear reactor; he was alive when the name was proposed and dead when it became official"
+found_in = "Not found in nature: any primordial fermium has decayed; made in picogram amounts in the High Flux Isotope Reactor at Oak Ridge, Tennessee (United States), and in nuclear explosions"
+uses = "Only basic scientific research"
+radioactive = true
+known_for = "Last element before the transfermium ones"
+tags = ["story-ivy-mike", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Fermium",
+	"https://periodic-table.rsc.org/element/100/fermium",
+]
+
+[discovery]
+who = "Albert Ghiorso and colleagues"
+when = "Identified about two months after the 1 November 1952 test; kept secret until 1955"
+where = "University of California Radiation Laboratory, Berkeley, in coral from Enewetak Atoll contaminated by the Ivy Mike test"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Physicist who built the first artificial self-sustained nuclear reactor, honoured by the element; photographed between 1943 and 1949"
+source = "https://commons.wikimedia.org/wiki/File:Enrico_Fermi_1943-49.jpg"
+author = "Department of Energy-Office of Public Affairs, restored by Yann"
+license = "Public domain"
