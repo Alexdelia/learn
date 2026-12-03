@@ -74,7 +74,10 @@ pub(crate) fn fields(item: &Item, entry: &Entry, rank_label: &str) -> BTreeMap<S
 				.unwrap_or_default(),
 		),
 	]);
-	for field in TextField::ALL {
+	for field in TextField::ALL
+		.into_iter()
+		.filter(|field| FIELD_LIST.contains(&field.note_name().as_str()))
+	{
 		map.extend([(
 			field.note_name(),
 			html_from_text(item.text(field).unwrap_or_default()),

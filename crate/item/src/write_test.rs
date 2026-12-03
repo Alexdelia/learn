@@ -74,6 +74,19 @@ fn write_text_adds_missing_key() {
 }
 
 #[test]
+fn write_text_sets_name_variant() {
+	let written = write_text(SAMPLE, TextField::NameVariant, "Wolfram").unwrap();
+
+	assert_eq!(
+		parse_item(&written).unwrap().name_variant.as_deref(),
+		Some("Wolfram")
+	);
+	assert!(written.starts_with("# kept\nid = \"tungsten\""));
+	assert!(written.contains("name = \"Tungsten\"   # trailing\n"));
+	assert!(written.contains("[discovery]\nwho = \"Elhuyar\"\n"));
+}
+
+#[test]
 fn write_text_adds_missing_table() {
 	let text = SAMPLE.replace("[discovery]\nwho = \"Elhuyar\"\n", "");
 

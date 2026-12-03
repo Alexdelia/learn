@@ -26,6 +26,7 @@ pub struct Item {
 	pub known_for: Option<String>,
 	pub name: String,
 	pub name_origin: Option<String>,
+	pub name_variant: Option<String>,
 	pub number: Option<u16>,
 	#[serde(default, rename = "picture")]
 	pub picture_list: Vec<Picture>,
@@ -63,6 +64,7 @@ impl Item {
 			TextField::KnownFor => self.known_for.as_deref(),
 			TextField::Name => Some(&self.name),
 			TextField::NameOrigin => self.name_origin.as_deref(),
+			TextField::NameVariant => self.name_variant.as_deref(),
 			TextField::Uses => self.uses.as_deref(),
 		}
 	}

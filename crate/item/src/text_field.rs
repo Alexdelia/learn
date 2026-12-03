@@ -10,6 +10,7 @@ pub enum TextField {
 	KnownFor,
 	Name,
 	NameOrigin,
+	NameVariant,
 	Uses,
 }
 
@@ -21,8 +22,9 @@ pub(crate) enum Location {
 }
 
 impl TextField {
-	pub const ALL: [Self; 16] = [
+	pub const ALL: [Self; 17] = [
 		Self::Name,
+		Self::NameVariant,
 		Self::Hook,
 		Self::Composition,
 		Self::NameOrigin,
@@ -52,6 +54,7 @@ impl TextField {
 			Self::KnownFor => Location::Top("known_for"),
 			Self::Name => Location::Top("name"),
 			Self::NameOrigin => Location::Top("name_origin"),
+			Self::NameVariant => Location::Top("name_variant"),
 			Self::Uses => Location::Top("uses"),
 		}
 	}

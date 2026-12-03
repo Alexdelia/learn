@@ -152,3 +152,17 @@ fn unknown_key_is_error() {
 		assert!(error.to_string().contains("unknown field"), "{text}");
 	}
 }
+
+#[test]
+fn item_reads_name_variant() {
+	let text = FULL.replace(
+		"name = \"Tungsten\"\n",
+		"name = \"Tungsten\"\nname_variant = \"Wolfram\"\n",
+	);
+
+	let item = parse_item(&text).unwrap();
+
+	assert_eq!(item.name_variant.as_deref(), Some("Wolfram"));
+	assert_eq!(item.text(TextField::NameVariant), Some("Wolfram"));
+	assert_eq!(parse_item(MINIMAL).unwrap().name_variant, None);
+}

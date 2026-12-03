@@ -48,6 +48,7 @@ fn item() -> Item {
 		number: Some(26),
 		composition: None,
 		name_origin: None,
+		name_variant: None,
 		discovery: None,
 		found_in: None,
 		uses: None,

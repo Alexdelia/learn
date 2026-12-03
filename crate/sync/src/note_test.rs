@@ -201,3 +201,16 @@ fn item_symbol_and_number_win_over_index_entry() {
 	assert_eq!(&map["symbol"], "Hg");
 	assert_eq!(&map["number"], "80");
 }
+
+#[test]
+fn fields_only_carry_note_type_fields() {
+	let text = FULL.replace(
+		"name = \"Mercury\"",
+		"name = \"Mercury\"\nname_variant = \"Quicksilver\"",
+	);
+	let item = parse_item(&text).unwrap();
+
+	let map = fields(&item, &entry(Kind::Element, None, None), "r");
+
+	assert!(map.keys().all(|key| FIELD_LIST.contains(&key.as_str())));
+}

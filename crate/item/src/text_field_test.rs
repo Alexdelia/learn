@@ -12,7 +12,7 @@ fn all_holds_every_field_once() {
 		.map(|field| field.note_name())
 		.collect();
 
-	assert_eq!(name_set.len(), 16);
+	assert_eq!(name_set.len(), 17);
 }
 
 #[test]
@@ -44,7 +44,7 @@ fn caption_note_name() {
 #[test]
 fn all_ends_with_caption_of_every_slot() {
 	assert_eq!(
-		TextField::ALL[10..],
+		TextField::ALL[11..],
 		[
 			TextField::Caption(1),
 			TextField::Caption(2),
@@ -89,4 +89,11 @@ fn required_fields_are_name_hook_caption() {
 			TextField::Caption(6),
 		]
 	);
+}
+
+#[test]
+fn name_variant_is_optional_text_field() {
+	assert_eq!(TextField::NameVariant.note_name(), "name_variant");
+	assert!(!TextField::NameVariant.required());
+	assert_eq!(TextField::ALL[1], TextField::NameVariant);
 }
