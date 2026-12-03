@@ -63,6 +63,58 @@ fn sync_sends_sync() {
 }
 
 #[test]
+fn client_sync_with_upload_sends_upload_true() {
+	let fake = fake_reply(&Value::Null);
+	Client::new(&fake).sync_with_upload().unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "sync", "version": 6, "params": {"upload": true}}"#)
+	);
+}
+
+#[test]
+fn client_sync_with_upload_full_sync_status_is_full_sync_needed() {
+	let text = "Sync status: AnkiWeb asks a one-way full sync";
+	let fake = fake_error(text);
+	assert_eq!(
+		Client::new(&fake).sync_with_upload().unwrap_err(),
+		Error::FullSyncNeeded(text.to_owned())
+	);
+}
+
+#[test]
+fn client_add_model_field_sends_model_field_add() {
+	let fake = fake_reply(&Value::Null);
+	Client::new(&fake)
+		.add_model_field("Chem", "name_variant")
+		.unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "modelFieldAdd", "version": 6,
+				"params": {"modelName": "Chem", "fieldName": "name_variant"}}"#
+		)
+	);
+}
+
+#[test]
+fn client_add_model_template_sends_template() {
+	let fake = fake_reply(&Value::Null);
+	let template = model().template_list.remove(0);
+	Client::new(&fake)
+		.add_model_template("Chem", &template)
+		.unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "modelTemplateAdd", "version": 6,
+				"params": {"modelName": "Chem",
+					"template": {"Name": "image", "Front": "{{name}}", "Back": "{{FrontSide}}"}}}"#
+		)
+	);
+}
+
+#[test]
 fn model_templates_reads_templates_by_name() {
 	let fake = fake_reply(&parse(
 		r#"{"image": {"Front": "{{name}}", "Back": "{{FrontSide}}"}}"#,

@@ -43,6 +43,19 @@ impl Account for Client<'_> {
 }
 
 impl Collection for Client<'_> {
+	fn add_model_field(&self, model: &str, field: &str) -> Result<(), Error> {
+		let params = json!({"modelName": model, "fieldName": field});
+		call_unit(self.channel, "modelFieldAdd", &params)
+	}
+
+	fn add_model_template(&self, model: &str, template: &Template) -> Result<(), Error> {
+		let params = json!({
+			"modelName": model,
+			"template": {"Name": template.name, "Front": template.front, "Back": template.back},
+		});
+		call_unit(self.channel, "modelTemplateAdd", &params)
+	}
+
 	fn add_note(&self, note: &NewNote) -> Result<u64, Error> {
 		let params = json!({"note": {
 			"deckName": note.deck,
@@ -175,6 +188,10 @@ impl Collection for Client<'_> {
 
 	fn sync(&self) -> Result<(), Error> {
 		call_unit(self.channel, "sync", &json!({})).map_err(Error::of_sync)
+	}
+
+	fn sync_with_upload(&self) -> Result<(), Error> {
+		call_unit(self.channel, "sync", &json!({"upload": true})).map_err(Error::of_sync)
 	}
 
 	fn update_model(&self, model: &Model) -> Result<(), Error> {

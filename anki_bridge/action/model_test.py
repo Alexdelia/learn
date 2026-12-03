@@ -2,16 +2,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 from anki.consts import MODEL_CLOZE, MODEL_STD
+from anki.notes import NoteId
 
 from anki_bridge.action.model import (
 	create_model,
+	model_field_add,
 	model_field_names,
 	model_names,
 	model_styling,
+	model_template_add,
 	model_templates,
 	update_model_styling,
 	update_model_templates,
 )
+from anki_bridge.action.note import add_note
 
 if TYPE_CHECKING:
 	from anki.collection import Collection
@@ -28,6 +32,20 @@ def chem_model(name: str) -> dict[str, object]:
 			{"Name": "First", "Front": "{{Symbol}}", "Back": "{{Name}}"},
 		],
 	}
+
+
+def add_chem_note(collection: Collection) -> int:
+	note = {
+		"deckName": "Default",
+		"modelName": "Chem",
+		"fields": {"Symbol": "Au", "Name": "Gold"},
+	}
+	return add_note(collection, {"note": note})
+
+
+def ordinal_list(collection: Collection, note_id: int) -> list[int]:
+	note = collection.get_note(NoteId(note_id))
+	return sorted(card.ord for card in note.cards())
 
 
 def test_model_names_lists_stock_models(collection: Collection) -> None:
@@ -120,3 +138,57 @@ def test_update_model_styling_sets_css(collection: Collection) -> None:
 	create_model(collection, chem_model("Chem"))
 	update_model_styling(collection, {"model": {"name": "Chem", "css": "b {}"}})
 	assert model_styling(collection, {"modelName": "Chem"}) == {"css": "b {}"}
+
+
+def test_model_field_add_appends_field(collection: Collection) -> None:
+	create_model(collection, chem_model("Chem"))
+	model_field_add(collection, {"modelName": "Chem", "fieldName": "Variant"})
+	assert model_field_names(collection, {"modelName": "Chem"}) == [
+		"Symbol",
+		"Name",
+		"Variant",
+	]
+
+
+def test_model_field_add_keeps_notes_and_gives_new_field_empty(
+	collection: Collection,
+) -> None:
+	create_model(collection, chem_model("Chem"))
+	note_id = add_chem_note(collection)
+	model_field_add(collection, {"modelName": "Chem", "fieldName": "Variant"})
+	note = collection.get_note(NoteId(note_id))
+	assert note["Symbol"] == "Au"
+	assert note["Variant"] == ""
+
+
+def test_model_template_add_appends_template_keeping_card_ordinals(
+	collection: Collection,
+) -> None:
+	create_model(collection, chem_model("Chem"))
+	note_id = add_chem_note(collection)
+	ordinal_before = ordinal_list(collection, note_id)
+	model_template_add(
+		collection,
+		{
+			"modelName": "Chem",
+			"template": {
+				"Name": "Third",
+				"Front": "{{Name}} third",
+				"Back": "{{Symbol}}",
+			},
+		},
+	)
+	templates = model_templates(collection, {"modelName": "Chem"})
+	assert list(templates) == ["Second", "First", "Third"]
+	assert templates["Third"] == {"Front": "{{Name}} third", "Back": "{{Symbol}}"}
+	assert ordinal_list(collection, note_id)[: len(ordinal_before)] == ordinal_before
+	assert ordinal_list(collection, note_id) == [0, 1, 2]
+
+
+def test_model_template_add_of_unknown_model_fails(collection: Collection) -> None:
+	params: dict[str, object] = {
+		"modelName": "Nope",
+		"template": {"Name": "T", "Front": "f", "Back": "b"},
+	}
+	with pytest.raises(ValueError, match="model was not found: Nope"):
+		model_template_add(collection, params)

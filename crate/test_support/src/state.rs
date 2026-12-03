@@ -2,7 +2,7 @@ extern crate alloc;
 
 use alloc::collections::{BTreeMap, BTreeSet};
 
-use anki::{CardInfo, Error, Model, NewNote, NoteInfo, Review};
+use anki::{CardInfo, Error, Model, NewNote, NoteInfo, Review, Template};
 
 use crate::card_rule::makes_card;
 
@@ -25,9 +25,26 @@ pub(crate) struct State {
 	pub review_map: BTreeMap<u64, Vec<Review>>,
 	pub sync_count: u32,
 	pub update_model_count: u32,
+	pub upload_count: u32,
 }
 
 impl State {
+	pub(crate) fn add_field(&mut self, model: &str, field: &str) -> Result<(), Error> {
+		let stored = self.model_map.get_mut(model).ok_or_else(model_not_found)?;
+		if stored.field_list.iter().any(|existing| existing == field) {
+			return Err(Error::Anki(format!("field already exists: {field}")));
+		}
+		stored.field_list.push(field.to_owned());
+		for info in self
+			.note_map
+			.values_mut()
+			.filter(|info| info.model_name == model)
+		{
+			info.field.extend([(field.to_owned(), String::new())]);
+		}
+		Ok(())
+	}
+
 	pub(crate) fn add_note(&mut self, new: &NewNote) -> Result<u64, Error> {
 		if !self.deck_set.contains(&new.deck) {
 			return Err(Error::Anki(format!("deck was not found: {}", new.deck)));
@@ -49,6 +66,33 @@ impl State {
 		self.note_map.extend([(id, info)]);
 		self.deck_of.extend([(id, new.deck.clone())]);
 		Ok(id)
+	}
+
+	pub(crate) fn add_template(&mut self, model: &str, template: &Template) -> Result<(), Error> {
+		let stored = self.model_map.get_mut(model).ok_or_else(model_not_found)?;
+		if stored
+			.template_list
+			.iter()
+			.any(|existing| existing.name == template.name)
+		{
+			return Err(Error::Anki(format!(
+				"template already exists: {}",
+				template.name
+			)));
+		}
+		stored.template_list.push(template.clone());
+		let mut note_list: Vec<NoteInfo> = self
+			.note_map
+			.values()
+			.filter(|info| info.model_name == model)
+			.cloned()
+			.collect();
+		for info in &mut note_list {
+			self.attach_cards(info);
+		}
+		self.note_map
+			.extend(note_list.into_iter().map(|info| (info.note_id, info)));
+		Ok(())
 	}
 
 	fn attach_cards(&mut self, info: &mut NoteInfo) {
@@ -160,6 +204,7 @@ impl State {
 			review_map: BTreeMap::new(),
 			sync_count: 0,
 			update_model_count: 0,
+			upload_count: 0,
 		}
 	}
 

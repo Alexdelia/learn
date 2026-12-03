@@ -108,9 +108,23 @@ impl FakeCollection {
 	pub fn update_model_count(&self) -> u32 {
 		self.state.borrow().update_model_count
 	}
+
+	#[must_use]
+	pub fn upload_count(&self) -> u32 {
+		self.state.borrow().upload_count
+	}
 }
 
 impl Collection for FakeCollection {
+	fn add_model_field(&self, model: &str, field: &str) -> Result<(), Error> {
+		self.open("add_model_field")?.add_field(model, field)
+	}
+
+	fn add_model_template(&self, model: &str, template: &Template) -> Result<(), Error> {
+		self.open("add_model_template")?
+			.add_template(model, template)
+	}
+
 	fn add_note(&self, note: &NewNote) -> Result<u64, Error> {
 		self.open("add_note")?.add_note(note)
 	}
@@ -254,6 +268,12 @@ impl Collection for FakeCollection {
 	fn sync(&self) -> Result<(), Error> {
 		let mut state = self.open("sync")?;
 		state.sync_count = state.sync_count.saturating_add(1);
+		Ok(())
+	}
+
+	fn sync_with_upload(&self) -> Result<(), Error> {
+		let mut state = self.open("sync_with_upload")?;
+		state.upload_count = state.upload_count.saturating_add(1);
 		Ok(())
 	}
 

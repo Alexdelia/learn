@@ -8,6 +8,8 @@ use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
 
 pub trait Collection {
+	fn add_model_field(&self, model: &str, field: &str) -> Result<(), Error>;
+	fn add_model_template(&self, model: &str, template: &Template) -> Result<(), Error>;
 	fn add_note(&self, note: &NewNote) -> Result<u64, Error>;
 	fn add_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error>;
 	fn cards_info(&self, card_list: &[u64]) -> Result<Vec<CardInfo>, Error>;
@@ -25,6 +27,7 @@ pub trait Collection {
 	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error>;
 	fn store_media_file(&self, name: &str, bytes: &[u8]) -> Result<(), Error>;
 	fn sync(&self) -> Result<(), Error>;
+	fn sync_with_upload(&self) -> Result<(), Error>;
 	fn update_model(&self, model: &Model) -> Result<(), Error>;
 	fn update_note_fields(&self, note: u64, field: &BTreeMap<String, String>) -> Result<(), Error>;
 }

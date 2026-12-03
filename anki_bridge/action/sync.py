@@ -16,17 +16,20 @@ MEDIA_POLL_SECONDS = 0.1
 NO_LOGIN_PREFIX = "sync: auth not configured"
 LOGIN_HINT = "run learn login"
 ACCEPTED_SET = frozenset({SyncOutput.NO_CHANGES, SyncOutput.NORMAL_SYNC})
+UPLOADABLE_SET = frozenset({SyncOutput.FULL_SYNC, SyncOutput.FULL_UPLOAD})
 
 
 def sync(
 	directory: Path,
 	sleep: Callable[[float], None],
 	collection: Collection,
-	_params: dict[str, object],
+	params: dict[str, object],
 ) -> None:
 	auth = _saved_auth(directory)
 	try:
-		_sync_with(directory, sleep, collection, auth)
+		_sync_with(
+			directory, sleep, collection, auth, upload=params.get("upload") is True
+		)
 	except SyncError as error:
 		if error.kind is not SyncErrorKind.AUTH:
 			raise
@@ -51,10 +54,15 @@ def _sync_with(
 	sleep: Callable[[float], None],
 	collection: Collection,
 	auth: SyncAuth,
+	*,
+	upload: bool,
 ) -> None:
 	output, auth = _synced(directory, collection, auth)
 	if output.required == SyncOutput.FULL_DOWNLOAD:
-		_download(collection, auth, output.server_media_usn)
+		_full_sync(collection, auth, output.server_media_usn, upload=False)
+		output, auth = _synced(directory, collection, auth)
+	if upload and output.required in UPLOADABLE_SET:
+		_full_sync(collection, auth, output.server_media_usn, upload=True)
 		output, auth = _synced(directory, collection, auth)
 	if output.required not in ACCEPTED_SET:
 		raise RuntimeError(_full_sync_message(directory))
@@ -71,11 +79,13 @@ def _synced(
 	return output, auth
 
 
-def _download(collection: Collection, auth: SyncAuth, server_usn: int) -> None:
+def _full_sync(
+	collection: Collection, auth: SyncAuth, server_usn: int, *, upload: bool
+) -> None:
 	collection.close_for_full_sync()
 	try:
 		collection.full_upload_or_download(
-			auth=auth, server_usn=server_usn, upload=False
+			auth=auth, server_usn=server_usn, upload=upload
 		)
 	finally:
 		collection.reopen(after_full_sync=True)

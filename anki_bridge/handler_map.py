@@ -12,9 +12,11 @@ from anki_bridge.action.login import login
 from anki_bridge.action.media import retrieve_media_file, store_media_file
 from anki_bridge.action.model import (
 	create_model,
+	model_field_add,
 	model_field_names,
 	model_names,
 	model_styling,
+	model_template_add,
 	model_templates,
 	update_model_styling,
 	update_model_templates,
@@ -52,6 +54,8 @@ def handler_map(
 		"modelStyling": model_styling,
 		"modelTemplates": model_templates,
 		"createModel": create_model,
+		"modelFieldAdd": model_field_add,
+		"modelTemplateAdd": model_template_add,
 		"updateModelTemplates": update_model_templates,
 		"updateModelStyling": update_model_styling,
 		"cardsInfo": cards_info,

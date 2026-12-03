@@ -9,6 +9,7 @@ from anki.errors import SyncError, SyncErrorKind
 from anki.sync import SyncAuth, SyncOutput
 
 from anki_bridge.action.login import login
+from anki_bridge.action.model import model_field_add, model_field_names
 from anki_bridge.action.note import add_note
 from anki_bridge.action.sync import MEDIA_POLL_SECONDS, sync
 from anki_bridge.auth_file import AUTH_FILE, load, save
@@ -299,3 +300,83 @@ def test_sync_saves_new_endpoint(
 	fake_sync(monkeypatch, tmp_path, collection, output)
 	sync(tmp_path, time.sleep, collection, {})
 	assert load(tmp_path) == SyncAuth(hkey="key", endpoint=MOVED_ENDPOINT)
+
+
+def test_sync_upload_uploads_when_full_sync_required(
+	tmp_path: Path,
+	collection: Collection,
+	second_collection: Collection,
+	sync_server: str,
+) -> None:
+	add_gold_note(second_collection)
+	upload(second_collection, sync_server)
+	log_in(tmp_path, collection, sync_server)
+	sync(tmp_path, time.sleep, collection, {})
+	model_field_add(collection, {"modelName": "Basic", "fieldName": "Variant"})
+	assert sync(tmp_path, time.sleep, collection, {"upload": True}) is None
+	with downloaded_collection(tmp_path / "fresh", sync_server) as fresh:
+		assert field_name_list(fresh) == ["Front", "Back", "Variant"]
+		assert front_list(fresh) == [GOLD_FRONT]
+		assert gold_media(fresh).read_bytes() == GOLD_DATA
+
+
+def test_sync_without_upload_still_refuses_full_sync(
+	tmp_path: Path,
+	collection: Collection,
+	second_collection: Collection,
+	sync_server: str,
+) -> None:
+	add_gold_note(second_collection)
+	upload(second_collection, sync_server)
+	log_in(tmp_path, collection, sync_server)
+	sync(tmp_path, time.sleep, collection, {})
+	model_field_add(collection, {"modelName": "Basic", "fieldName": "Variant"})
+	refusal_message(tmp_path, collection)
+	with downloaded_collection(tmp_path / "fresh", sync_server) as fresh:
+		assert field_name_list(fresh) == ["Front", "Back"]
+
+
+def test_sync_upload_string_false_does_not_upload(
+	tmp_path: Path,
+	collection: Collection,
+	second_collection: Collection,
+	sync_server: str,
+) -> None:
+	add_gold_note(second_collection)
+	upload(second_collection, sync_server)
+	log_in(tmp_path, collection, sync_server)
+	sync(tmp_path, time.sleep, collection, {})
+	model_field_add(collection, {"modelName": "Basic", "fieldName": "Variant"})
+	with pytest.raises(RuntimeError, match=r"^Sync status"):
+		sync(tmp_path, time.sleep, collection, {"upload": "false"})
+	with downloaded_collection(tmp_path / "fresh", sync_server) as fresh:
+		assert field_name_list(fresh) == ["Front", "Back"]
+
+
+def test_sync_upload_without_full_sync_required_uploads_nothing(
+	monkeypatch: pytest.MonkeyPatch, tmp_path: Path, collection: Collection
+) -> None:
+	fake_sync(monkeypatch, tmp_path, collection, output_of(SyncOutput.NO_CHANGES))
+	closed: list[bool] = []
+	monkeypatch.setattr(collection, "close_for_full_sync", lambda: closed.append(True))
+	assert sync(tmp_path, time.sleep, collection, {"upload": True}) is None
+	assert closed == []
+
+
+def test_sync_upload_still_downloads_for_empty_local_collection(
+	tmp_path: Path,
+	collection: Collection,
+	second_collection: Collection,
+	sync_server: str,
+) -> None:
+	add_gold_note(second_collection)
+	upload(second_collection, sync_server)
+	log_in(tmp_path, collection, sync_server)
+	sync(tmp_path, time.sleep, collection, {"upload": True})
+	assert front_list(collection) == [GOLD_FRONT]
+	with downloaded_collection(tmp_path / "fresh", sync_server) as fresh:
+		assert front_list(fresh) == [GOLD_FRONT]
+
+
+def field_name_list(collection: Collection) -> list[str]:
+	return model_field_names(collection, {"modelName": "Basic"})

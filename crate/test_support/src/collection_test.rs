@@ -70,6 +70,79 @@ fn sync_is_counted() {
 }
 
 #[test]
+fn sync_with_upload_is_counted_apart_from_sync() {
+	let fake = FakeCollection::new();
+	assert_eq!(fake.upload_count(), 0);
+
+	fake.sync_with_upload().unwrap();
+
+	assert_eq!(fake.upload_count(), 1);
+	assert_eq!(fake.sync_count(), 0);
+}
+
+#[test]
+fn add_model_field_appends_field_and_fills_existing_notes_empty() {
+	let fake = ready();
+	let id = fake.add_note(&new_note("Water", "H2O")).unwrap();
+
+	fake.add_model_field("Chem", "name_variant").unwrap();
+
+	assert_eq!(
+		fake.model_field_names("Chem").unwrap(),
+		["name", "symbol", "name_variant"]
+	);
+	let info = &fake.notes_info(&[id]).unwrap()[0];
+	assert_eq!(info.field["name_variant"], "");
+	assert_eq!(info.field["name"], "Water");
+}
+
+#[test]
+fn add_model_field_duplicate_or_unknown_model_is_error() {
+	let fake = ready();
+	assert!(matches!(
+		fake.add_model_field("Chem", "name"),
+		Err(Error::Anki(_))
+	));
+	assert!(matches!(
+		fake.add_model_field("Nope", "name_variant"),
+		Err(Error::Anki(_))
+	));
+	assert_eq!(fake.model_field_names("Chem").unwrap(), ["name", "symbol"]);
+}
+
+#[test]
+fn add_model_template_appends_template_and_gives_existing_notes_a_card() {
+	let fake = ready();
+	let id = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	assert_eq!(ord_list(&fake, id), [0, 1, 2]);
+
+	fake.add_model_template("Chem", &template("typed")).unwrap();
+
+	let name_list: Vec<String> = fake
+		.model_templates("Chem")
+		.unwrap()
+		.into_iter()
+		.map(|found| found.name)
+		.collect();
+	assert_eq!(name_list, ["image", "name", "symbol", "typed"]);
+	assert_eq!(ord_list(&fake, id), [0, 1, 2, 3]);
+}
+
+#[test]
+fn add_model_template_duplicate_or_unknown_model_is_error() {
+	let fake = ready();
+	assert!(matches!(
+		fake.add_model_template("Chem", &template("name")),
+		Err(Error::Anki(_))
+	));
+	assert!(matches!(
+		fake.add_model_template("Nope", &template("typed")),
+		Err(Error::Anki(_))
+	));
+	assert_eq!(fake.model_templates("Chem").unwrap().len(), 3);
+}
+
+#[test]
 fn created_deck_takes_notes_and_create_is_idempotent() {
 	let fake = FakeCollection::new();
 	fake.create_model(&model()).unwrap();
@@ -349,6 +422,11 @@ fn bridge_down_fails_every_call() {
 	let fake = ready();
 	fake.set_bridge_down();
 	let empty = BTreeMap::new();
+	assert_eq!(fake.add_model_field("m", "f"), Err(bridge_down()));
+	assert_eq!(
+		fake.add_model_template("m", &template("t")),
+		Err(bridge_down())
+	);
 	assert_eq!(fake.add_note(&new_note("a", "b")), Err(bridge_down()));
 	assert_eq!(fake.add_tags(&[1], "t"), Err(bridge_down()));
 	assert_eq!(fake.cards_info(&[1]), Err(bridge_down()));
@@ -366,6 +444,7 @@ fn bridge_down_fails_every_call() {
 	assert_eq!(fake.set_new_position(1, 1), Err(bridge_down()));
 	assert_eq!(fake.store_media_file("m", b""), Err(bridge_down()));
 	assert_eq!(fake.sync(), Err(bridge_down()));
+	assert_eq!(fake.sync_with_upload(), Err(bridge_down()));
 	assert_eq!(fake.update_model(&model()), Err(bridge_down()));
 	assert_eq!(fake.update_note_fields(1, &empty), Err(bridge_down()));
 }

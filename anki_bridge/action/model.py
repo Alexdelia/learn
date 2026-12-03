@@ -52,6 +52,24 @@ def create_model(collection: Collection, params: dict[str, object]) -> NotetypeD
 	return model_by_name(collection, name)
 
 
+def model_field_add(collection: Collection, params: dict[str, object]) -> None:
+	model = model_by_name(collection, str(params["modelName"]))
+	models = collection.models
+	models.add_field(model, models.new_field(str(params["fieldName"])))
+	models.update_dict(model)
+
+
+def model_template_add(collection: Collection, params: dict[str, object]) -> None:
+	model = model_by_name(collection, str(params["modelName"]))
+	side_map = cast("dict[str, str]", params["template"])
+	models = collection.models
+	template = models.new_template(side_map["Name"])
+	template["qfmt"] = side_map["Front"]
+	template["afmt"] = side_map["Back"]
+	models.add_template(model, template)
+	models.update_dict(model)
+
+
 def update_model_templates(collection: Collection, params: dict[str, object]) -> None:
 	given = cast("dict[str, object]", params["model"])
 	model = model_by_name(collection, str(given["name"]))
