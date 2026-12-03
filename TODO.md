@@ -2,3 +2,4 @@
 - animals
 - food
   - fruit
+- add the chemistory alt name
