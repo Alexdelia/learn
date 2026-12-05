@@ -2,7 +2,7 @@ extern crate alloc;
 
 use alloc::collections::{BTreeMap, BTreeSet};
 
-use anki::{CardInfo, Model, NoteInfo, Review};
+use anki::{CardInfo, Model, NoteInfo, Review, SettingMap};
 
 use crate::sync_gate::SyncGate;
 
@@ -23,6 +23,7 @@ pub(crate) struct State {
 	pub note_map: BTreeMap<u64, NoteInfo>,
 	pub position_map: BTreeMap<u64, u32>,
 	pub review_map: BTreeMap<u64, Vec<Review>>,
+	pub setting_map: SettingMap,
 	pub sync_count: u32,
 	pub sync_gate: SyncGate,
 	pub update_model_count: u32,
@@ -45,6 +46,7 @@ impl State {
 			note_map: BTreeMap::new(),
 			position_map: BTreeMap::new(),
 			review_map: BTreeMap::new(),
+			setting_map: BTreeMap::new(),
 			sync_count: 0,
 			sync_gate: SyncGate::default(),
 			update_model_count: 0,

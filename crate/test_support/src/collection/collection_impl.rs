@@ -2,10 +2,10 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
-use anki::{CardInfo, Collection, Error, Model, NewNote, NoteInfo, Review, Template};
+use anki::{CardInfo, Collection, Error, Model, NewNote, NoteInfo, Review, SettingMap, Template};
 
 use crate::collection::FakeCollection;
-use crate::state::{card, model, note};
+use crate::state::{card, model, note, setting};
 
 impl Collection for FakeCollection {
 	fn add_model_field(&self, model: &str, field: &str) -> Result<(), Error> {
@@ -114,6 +114,14 @@ impl Collection for FakeCollection {
 	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error> {
 		card::set_new_position(&mut *self.open("set_new_position")?, card, position);
 		Ok(())
+	}
+
+	fn set_settings(&self, deck_list: &[&str], setting: &SettingMap) -> Result<(), Error> {
+		setting::merge(&mut *self.open("set_settings")?, deck_list, setting)
+	}
+
+	fn settings(&self, deck_list: &[&str]) -> Result<SettingMap, Error> {
+		Ok(setting::of_decks(&*self.open("settings")?, deck_list))
 	}
 
 	fn store_media_file(&self, name: &str, bytes: &[u8]) -> Result<(), Error> {

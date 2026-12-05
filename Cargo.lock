@@ -781,6 +781,7 @@ dependencies = [
  "clock",
  "jiff",
  "process",
+ "serde_json",
  "tempfile",
  "terminal",
  "transport",

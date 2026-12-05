@@ -17,6 +17,7 @@ mod note;
 mod pipe_channel;
 #[cfg(test)]
 mod pipe_channel_test;
+mod setting;
 #[cfg(test)]
 mod test_support;
 mod wire;
@@ -30,3 +31,4 @@ pub use collection::Collection;
 pub use error::Error;
 pub use model::{Model, Template};
 pub use note::{NewNote, NoteInfo};
+pub use setting::SettingMap;

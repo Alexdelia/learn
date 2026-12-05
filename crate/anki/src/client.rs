@@ -15,6 +15,7 @@ use crate::envelope::{call, call_unit};
 use crate::error::Error;
 use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
+use crate::setting::SettingMap;
 use crate::wire::{WireCard, WireNote, WireReview, WireStyling, WireTemplateList};
 
 #[derive(Clone, Copy)]
@@ -184,6 +185,15 @@ impl Collection for Client<'_> {
 		} else {
 			Err(Error::Anki(format!("card {card}: position was not set")))
 		}
+	}
+
+	fn set_settings(&self, deck_list: &[&str], setting: &SettingMap) -> Result<(), Error> {
+		let params = json!({"deckList": deck_list, "settings": setting});
+		call_unit(self.channel, "setSettings", &params)
+	}
+
+	fn settings(&self, deck_list: &[&str]) -> Result<SettingMap, Error> {
+		call(self.channel, "getSettings", &json!({"deckList": deck_list}))
 	}
 
 	fn store_media_file(&self, name: &str, bytes: &[u8]) -> Result<(), Error> {

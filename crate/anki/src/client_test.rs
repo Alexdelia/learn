@@ -10,6 +10,7 @@ use crate::collection::Collection as _;
 use crate::error::Error;
 use crate::model::{Model, Template};
 use crate::note::NewNote;
+use crate::setting::SettingMap;
 use crate::test_support::FakeChannel;
 
 fn parse(text: &str) -> Value {
@@ -694,4 +695,68 @@ fn client_has_unsynced_schema_change_non_bool_is_decode_error() {
 		Client::new(&fake).has_unsynced_schema_change(),
 		Err(Error::Decode(_))
 	));
+}
+
+fn setting_map(text: &str) -> SettingMap {
+	serde_json::from_str(text).unwrap()
+}
+
+#[test]
+fn client_settings_sends_get_settings() {
+	let fake = fake_reply(&parse(
+		r#"{"collection/review": {"learn_ahead_secs": 1200},
+			"deck/chemistry/daily_limit": {"new_per_day": 20}}"#,
+	));
+
+	let result = Client::new(&fake).settings(&["learn::chemistry"]).unwrap();
+
+	assert_eq!(
+		result,
+		setting_map(
+			r#"{"collection/review": {"learn_ahead_secs": 1200},
+				"deck/chemistry/daily_limit": {"new_per_day": 20}}"#
+		)
+	);
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "getSettings", "version": 6,
+				"params": {"deckList": ["learn::chemistry"]}}"#
+		)
+	);
+}
+
+#[test]
+fn client_set_settings_sends_subset() {
+	let fake = fake_reply(&Value::Null);
+	let subset =
+		setting_map(r#"{"deck/chemistry/daily_limit": {"new_per_day": 25, "review_limit": null}}"#);
+
+	Client::new(&fake)
+		.set_settings(&["learn::chemistry"], &subset)
+		.unwrap();
+
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "setSettings", "version": 6,
+				"params": {"deckList": ["learn::chemistry"],
+					"settings": {"deck/chemistry/daily_limit":
+						{"new_per_day": 25, "review_limit": null}}}}"#
+		)
+	);
+}
+
+#[test]
+fn client_set_settings_refusal_is_anki_error() {
+	let fake = fake_error("setting is not nullable: new_per_day");
+
+	let error = Client::new(&fake)
+		.set_settings(&[], &SettingMap::new())
+		.unwrap_err();
+
+	assert_eq!(
+		error,
+		Error::Anki("setting is not nullable: new_per_day".to_owned())
+	);
 }

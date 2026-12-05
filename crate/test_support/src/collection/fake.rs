@@ -1,6 +1,6 @@
 use core::cell::{RefCell, RefMut};
 
-use anki::{Error, Review};
+use anki::{Error, Review, SettingMap};
 
 use crate::state::State;
 use crate::state::card::empty_cards;
@@ -72,6 +72,10 @@ impl FakeCollection {
 			.borrow_mut()
 			.review_map
 			.extend([(card, review_list)]);
+	}
+
+	pub fn seed_settings(&self, setting: SettingMap) {
+		self.state.borrow_mut().setting_map = setting;
 	}
 
 	pub fn set_bridge_down(&self) {

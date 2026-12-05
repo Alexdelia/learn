@@ -15,6 +15,8 @@ mod note_test;
 #[cfg(test)]
 mod review_test;
 #[cfg(test)]
+mod setting_test;
+#[cfg(test)]
 mod sync_test;
 #[cfg(test)]
 mod test_support;

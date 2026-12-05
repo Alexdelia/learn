@@ -2,7 +2,7 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
-use anki::{Collection as _, Error};
+use anki::{Collection as _, Error, SettingMap};
 
 use crate::collection::test_support::{bridge_down, model, new_note, ready, template};
 
@@ -31,6 +31,11 @@ fn bridge_down_fails_every_call() {
 	assert_eq!(fake.retrieve_media_file("m"), Err(bridge_down()));
 	assert_eq!(fake.reviews_of_cards(&[1]), Err(bridge_down()));
 	assert_eq!(fake.set_new_position(1, 1), Err(bridge_down()));
+	assert_eq!(
+		fake.set_settings(&[], &SettingMap::new()),
+		Err(bridge_down())
+	);
+	assert_eq!(fake.settings(&[]), Err(bridge_down()));
 	assert_eq!(fake.store_media_file("m", b""), Err(bridge_down()));
 	assert_eq!(fake.sync(), Err(bridge_down()));
 	assert_eq!(fake.sync_with_upload(), Err(bridge_down()));
