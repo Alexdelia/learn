@@ -1,5 +1,6 @@
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
+use serde_json::value::RawValue;
 use serde_json::{Value, json};
 
 use crate::channel::Channel;
@@ -12,7 +13,7 @@ struct Reply {
 	#[serde(default)]
 	error: Option<String>,
 	#[serde(default)]
-	result: Value,
+	result: Option<Box<RawValue>>,
 }
 
 pub(crate) fn call<T>(channel: &dyn Channel, action: &str, params: &Value) -> Result<T, Error>
@@ -26,7 +27,8 @@ where
 	if let Some(message) = reply.error {
 		return Err(Error::Anki(message));
 	}
-	serde_json::from_value(reply.result).map_err(|error| Error::decode(&error))
+	let text = reply.result.as_deref().map_or("null", RawValue::get);
+	serde_json::from_str(text).map_err(|error| Error::decode(&error))
 }
 
 pub(crate) fn call_unit(channel: &dyn Channel, action: &str, params: &Value) -> Result<(), Error> {

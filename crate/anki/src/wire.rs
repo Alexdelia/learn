@@ -1,8 +1,10 @@
 extern crate alloc;
 
 use alloc::collections::BTreeMap;
+use core::fmt;
 
 use serde::Deserialize;
+use serde::de::{Deserializer, MapAccess, Visitor};
 
 use crate::card::{CardInfo, Review};
 use crate::model::Template;
@@ -59,6 +61,38 @@ pub(crate) struct WireTemplate {
 	back: String,
 	#[serde(rename = "Front")]
 	front: String,
+}
+
+pub(crate) struct WireTemplateList(pub Vec<(String, WireTemplate)>);
+
+struct WireTemplateListVisitor;
+
+impl<'de> Visitor<'de> for WireTemplateListVisitor {
+	type Value = WireTemplateList;
+
+	fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+		formatter.write_str("an object of card templates")
+	}
+
+	fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
+	where
+		A: MapAccess<'de>,
+	{
+		let mut list = Vec::new();
+		while let Some(entry) = map.next_entry::<String, WireTemplate>()? {
+			list.push(entry);
+		}
+		Ok(WireTemplateList(list))
+	}
+}
+
+impl<'de> Deserialize<'de> for WireTemplateList {
+	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+	where
+		D: Deserializer<'de>,
+	{
+		deserializer.deserialize_map(WireTemplateListVisitor)
+	}
 }
 
 impl WireTemplate {

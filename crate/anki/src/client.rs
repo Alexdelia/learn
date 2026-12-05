@@ -15,7 +15,7 @@ use crate::envelope::{call, call_unit};
 use crate::error::Error;
 use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
-use crate::wire::{WireCard, WireNote, WireReview, WireStyling, WireTemplate};
+use crate::wire::{WireCard, WireNote, WireReview, WireStyling, WireTemplateList};
 
 #[derive(Clone, Copy)]
 pub struct Client<'channel> {
@@ -120,9 +120,10 @@ impl Collection for Client<'_> {
 	}
 
 	fn model_templates(&self, model: &str) -> Result<Vec<Template>, Error> {
-		let wire_map: BTreeMap<String, WireTemplate> =
+		let wire_list: WireTemplateList =
 			call(self.channel, "modelTemplates", &json!({"modelName": model}))?;
-		Ok(wire_map
+		Ok(wire_list
+			.0
 			.into_iter()
 			.map(|(name, wire)| wire.into_template(name))
 			.collect())

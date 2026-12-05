@@ -130,6 +130,39 @@ fn model_templates_reads_templates_by_name() {
 }
 
 #[test]
+fn model_templates_keep_reply_order() {
+	let fake = FakeChannel::new();
+	fake.reply(Ok(
+		r#"{"result":{"fact":{"Front":"f","Back":"b"},"table":{"Front":"t","Back":"b"},"symbol":{"Front":"s","Back":"b"}},"error":null}"#
+			.to_owned(),
+	));
+
+	let result = Client::new(&fake).model_templates("Chem").unwrap();
+
+	let name_list: Vec<&str> = result
+		.iter()
+		.map(|template| template.name.as_str())
+		.collect();
+	assert_eq!(name_list, ["fact", "table", "symbol"]);
+}
+
+#[test]
+fn model_templates_non_object_is_decode_error() {
+	let fake = fake_reply(&parse("[1]"));
+	let error = Client::new(&fake).model_templates("Chem").unwrap_err();
+	assert!(
+		matches!(&error, Error::Decode(message) if message.contains("object of card templates"))
+	);
+}
+
+#[test]
+fn model_templates_entry_without_side_is_decode_error() {
+	let fake = fake_reply(&parse(r#"{"fact": {"Front": "f"}}"#));
+	let error = Client::new(&fake).model_templates("Chem").unwrap_err();
+	assert!(matches!(error, Error::Decode(_)));
+}
+
+#[test]
 fn model_styling_reads_css() {
 	let fake = fake_reply(&parse(r#"{"css": ".card {}"}"#));
 
