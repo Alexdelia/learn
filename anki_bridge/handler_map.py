@@ -27,6 +27,7 @@ from anki_bridge.action.note import (
 	notes_info,
 	update_note_fields,
 )
+from anki_bridge.action.setting import get_settings, set_settings
 from anki_bridge.action.sync import schema_changed, sync
 from anki_bridge.action.tag import add_tags, remove_tags
 
@@ -65,5 +66,7 @@ def handler_map(
 		"retrieveMediaFile": retrieve_media_file,
 		"login": partial(login, directory),
 		"schemaChanged": schema_changed,
+		"getSettings": get_settings,
+		"setSettings": set_settings,
 		"sync": partial(sync, directory, sleep),
 	}
