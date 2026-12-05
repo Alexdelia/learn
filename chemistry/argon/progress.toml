@@ -1,13 +1,13 @@
 [fact]
 first_seen = 2026-11-29
 mature = false
-reviews = 4
+reviews = 5
 lapses = 0
 
 [picture_1]
 first_seen = 2026-11-29
 mature = false
-reviews = 4
+reviews = 5
 lapses = 0
 
 [symbol]
@@ -19,5 +19,10 @@ lapses = 0
 [table]
 first_seen = 2026-11-29
 mature = false
-reviews = 4
+reviews = 5
+lapses = 0
+
+[name]
+mature = false
+reviews = 0
 lapses = 0
