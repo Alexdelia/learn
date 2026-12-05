@@ -1,0 +1,29 @@
+id = "nobelium"
+kind = "element"
+name = "Nobelium"
+symbol = "No"
+number = 102
+hook = "Element 102: a 1957 Swedish claim gave it a name that stayed even though the claim was retracted and IUPAC credited a Soviet team in 1992. Unlike the other actinides, its +2 state is the stable one in water."
+name_origin = "Alfred Nobel, inventor of dynamite and founder of the prize that bears his name; IUPAC approved the name at once in 1957, a decision the Dubna team called hasty, and kept it after 1992 for its long use"
+found_in = "Not found in nature: made only in particle accelerators, by bombarding lighter elements with charged particles"
+radioactive = true
+known_for = "Its most stable known isotope, nobelium-259, has a half-life of 58 minutes; the +2 state is much more stable than the +3 state in water, and it is hard to keep the element in +3"
+tags = ["story-transfermium", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Nobelium",
+	"https://periodic-table.rsc.org/element/102/nobelium",
+]
+
+[discovery]
+who = "A team at the Joint Institute for Nuclear Research, credited by IUPAC in 1992 after claims from Sweden, the United Kingdom, the United States and the Soviet Union; the Swedish claim was retracted"
+when = "1966, the first complete and incontrovertible report; the first announcement was in 1957"
+where = "Dubna, Soviet Union; the 1957 claim came from Argonne, Harwell and the Nobel Institute for Physics in Sweden"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Portrait of the inventor of dynamite, founder of a famous annual prize, honoured by the element"
+source = "https://commons.wikimedia.org/wiki/File:AlfredNobel_adjusted.jpg"
+author = "Gösta Florman (1831–1900) / The Royal Library"
+license = "Public domain"

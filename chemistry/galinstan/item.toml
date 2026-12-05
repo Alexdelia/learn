@@ -1,0 +1,29 @@
+id = "galinstan"
+kind = "alloy"
+name = "Galinstan"
+composition = "Gallium, indium and tin; the eutectic mixture is 68.5% gallium, 21.5% indium and 10.0% tin by mass"
+hook = "A metal that is liquid at room temperature: the commercial product melts at -19 °C. Low in toxicity, it has replaced mercury in many bulb thermometers, yet unlike mercury it wets glass."
+name_origin = "A portmanteau of its three metals, the last from Latin stannum, tin; a registered trademark of the German company Geratherm, whose researchers invented and patented the alloy in 1992"
+uses = "Mercury-free bulb thermometers; thermal interface between processor and heat sink for overclockers, and in a thermal solution Sony patented in 2020 for the PlayStation 5; liquid anode of high-intensity X-ray sources; stretchable wiring in soft robotics"
+known_for = "It is electrically conductive and causes liquid metal embrittlement in many metals, including the aluminium of heat sinks"
+sources = [
+	"https://en.wikipedia.org/wiki/Galinstan",
+]
+
+[[picture]]
+slot = 1
+kind = "use"
+file = "picture-1.jpg"
+caption = "Drop of silvery liquid from a broken mercury-free thermometer, spread with a cotton swab into a rough mirror on a glass disc at room temperature"
+source = "https://commons.wikimedia.org/wiki/File:Galinstan_on_glass.jpg"
+author = "Splarka at English Wikipedia"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Clinical thermometers filled with a mercury-free liquid alloy, in cases that double as shakers for resetting them"
+source = "https://commons.wikimedia.org/wiki/File:Termometri_al_galinstan.jpg"
+author = "A7N8X"
+license = "CC BY-SA 4.0"

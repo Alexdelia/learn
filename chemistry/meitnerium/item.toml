@@ -1,0 +1,29 @@
+id = "meitnerium"
+kind = "element"
+name = "Meitnerium"
+symbol = "Mt"
+number = 109
+hook = "Element 109, the only element named solely after a non-mythical woman. A single atom of it, seen on 29 August 1982, was its whole discovery."
+name_origin = "Lise Meitner, the Austrian-Swedish physicist who was one of the discoverers of nuclear fission and, with Otto Hahn, co-discoverer of protactinium; suggested by the GSI team in 1992, adopted in 1997; curium honours both Pierre and Marie Curie"
+found_in = "Not found in nature: made only in a laboratory"
+radioactive = true
+known_for = "Fewer than ten atoms have ever been made; its most stable known isotope, meitnerium-278, has a half-life of 4.5 seconds"
+tags = ["story-transfermium", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Meitnerium",
+	"https://periodic-table.rsc.org/element/109/meitnerium",
+]
+
+[discovery]
+who = "Peter Armbruster, Gottfried Münzenberg and colleagues"
+when = "29 August 1982, a single atom of meitnerium-266; confirmed three years later at Dubna"
+where = "GSI Helmholtz Centre for Heavy Ion Research, Darmstadt, Germany, by bombarding bismuth-209 with iron-58"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Portrait of the Austrian physicist, one of the discoverers of nuclear fission, honoured by the element"
+source = "https://commons.wikimedia.org/wiki/File:Lise_Meitner_NatGeo.jpg"
+author = "Harris & Ewing"
+license = "Public domain"

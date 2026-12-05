@@ -1,0 +1,29 @@
+id = "rutherfordium"
+kind = "element"
+name = "Rutherfordium"
+symbol = "Rf"
+number = 104
+hook = "Element 104, the first transactinide. Soviet scientists claimed it in 1964 and wanted to name it after the head of their nuclear programme; the name from the American team won only in 1997."
+name_origin = "Ernest Rutherford, the New Zealand physicist known as the father of nuclear physics; proposed by the Berkeley team, adopted by IUPAC in 1997"
+found_in = "Not found in nature: made only in a particle accelerator"
+radioactive = true
+known_for = "Its most stable known isotope, rutherfordium-267, has a half-life of about 48 minutes; chemistry experiments show it behaves as the heavier homologue of hafnium"
+tags = ["story-transfermium", "origin-person"]
+sources = [
+	"https://en.wikipedia.org/wiki/Rutherfordium",
+	"https://periodic-table.rsc.org/element/104/rutherfordium",
+]
+
+[discovery]
+who = "A team led by Georgy Flerov at Dubna and a team led by Albert Ghiorso at Berkeley; IUPAC shared the credit in 1992"
+when = "Reported at Dubna in 1964; made conclusively at Berkeley in 1969; both claims recognised in 1992"
+where = "Joint Institute for Nuclear Research, Dubna, Soviet Union (plutonium-242 with neon-22), and Lawrence Berkeley Laboratory, California (californium-249 with carbon-12)"
+
+[[picture]]
+slot = 1
+kind = "namesake"
+file = "picture-1.jpg"
+caption = "Portrait of the New Zealand-born physicist known as the father of nuclear physics, honoured by the element"
+source = "https://commons.wikimedia.org/wiki/File:Ernest_Rutherford_1908.jpg"
+author = "Bain News Service, publisher"
+license = "Public domain"

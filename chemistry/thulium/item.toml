@@ -1,0 +1,34 @@
+id = "thulium"
+kind = "element"
+name = "Thulium"
+symbol = "Tm"
+number = 69
+hook = "Element 69: irradiated in a nuclear reactor, a small button of it becomes the radiation source of a lightweight, portable X-ray machine for medical use. Its oxide was first obtained fairly pure only in 1911."
+name_origin = "Thule, an Ancient Greek place name associated with Scandinavia or Iceland; its first symbol was Tu, changed to Tm to avoid confusion with tungsten, which was commonly written Tu at the time"
+found_in = "Never as a free element: in small amounts in monazite (about 20 parts per million), gadolinite, xenotime and euxenite; no mineral dominated by it has been found"
+uses = "Portable X-ray sources (thulium-170, half-life 128.6 days, a useful life of about one year); surgical lasers (Tm:YAG at 2010 nm); blue-fluorescing dosimeters for radiation (Tm-doped calcium sulfate)"
+known_for = "The second-least abundant lanthanide in the Earth's crust, after radioactive promethium"
+tags = ["story-ytterby", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Thulium",
+	"https://en.wikipedia.org/wiki/Ytterby",
+	"https://periodic-table.rsc.org/element/69/thulium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Sublimed crystals beside a 1 cm cube of a rare earth scarcer in the Earth's crust than every other lanthanide but one radioactive one"
+source = "https://commons.wikimedia.org/wiki/File:Thulium_sublimed_dendritic_and_1cm3_cube.jpg"
+author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
+license = "FAL"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Small pellet resting on a fingernail: once irradiated in a reactor, it becomes the X-ray source of a portable camera (circa 1961)"
+source = "https://commons.wikimedia.org/wiki/File:HD.17.060_(12661753294).jpg"
+author = "ENERGY.GOV"
+license = "Public domain"

@@ -1,0 +1,34 @@
+id = "erbium"
+kind = "element"
+name = "Erbium"
+symbol = "Er"
+number = 68
+hook = "Element 68: added to the glass of optical fibres, its pink ions amplify the infrared signals of optical communications. Its oxide tints glass pink."
+name_origin = "Ytterby, a village in Sweden, like yttrium, terbium and ytterbium; in the 1860s and 1870s the names of this element and terbium were switched by mistake, and they have stayed switched since"
+found_in = "Never as a free element: in monazite and bastnäsite, always with other rare earths; commercial sources are xenotime, euxenite and the ion-adsorption clays of southern China"
+uses = "Erbium-doped fibre amplifiers and fibre lasers for optical communications; Er:YAG lasers for dentistry and skin surgery; pink colour for glass, sunglasses, cubic zirconia and porcelain; infrared-absorbing glass such as welders' safety glasses; neutron-absorbing control rods"
+known_for = "Its pink Er3+ ions emit at 1550 nm, the wavelength at which standard single-mode optical fibre loses the least light"
+tags = ["story-ytterby", "origin-place"]
+sources = [
+	"https://en.wikipedia.org/wiki/Erbium",
+	"https://en.wikipedia.org/wiki/Ytterby",
+	"https://periodic-table.rsc.org/element/68/erbium",
+]
+
+[[picture]]
+slot = 1
+kind = "pure"
+file = "picture-1.jpg"
+caption = "Shiny rough-cut piece of the rare earth whose ions amplify the light signals travelling through optical fibres"
+source = "https://commons.wikimedia.org/wiki/File:Erbium_(68_Er).jpg"
+author = "Hi-Res Images of Chemical Elements"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 2
+kind = "use"
+file = "picture-2.jpg"
+caption = "Pink laser rod of doped garnet crystal, used in dental lasers that remove enamel by turning its water to steam"
+source = "https://commons.wikimedia.org/wiki/File:ErYAG_laser_rod.jpg"
+author = "Artem.G"
+license = "CC BY-SA 4.0"
