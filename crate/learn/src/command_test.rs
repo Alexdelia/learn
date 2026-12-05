@@ -504,6 +504,20 @@ fn sync_help_explains_phone_unmaster() {
 }
 
 #[test]
+fn sync_help_explains_notes_added_in_anki() {
+	for needle in [
+		"Notes added in Anki:",
+		"\"<id> added from Anki\"",
+		"\"<id> not added: <reason>\"",
+		"kebab-case",
+		"`learn image`",
+		"`learn rank`",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+}
+
+#[test]
 fn final_sync_failure_still_prints_report() {
 	let directory = sync_repo();
 	let fake = FakeTransport::new();

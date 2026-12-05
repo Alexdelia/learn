@@ -9,6 +9,7 @@ use clock::Clock;
 use item::Store;
 use process::Runner;
 
+use crate::adopt_step::adopt_all;
 use crate::emptied_slot::emptied_slot_list;
 use crate::error::Error;
 use crate::gate::ensure_clean;
@@ -23,7 +24,7 @@ use crate::order_step::order_new_card;
 use crate::progress_step::{Outcome, review_all};
 use crate::report::Report;
 use crate::setting_step::{SettingLoad, load_setting, sync_setting};
-use crate::state::{State, load_state, save_state};
+use crate::state::{Seen, State, load_state, save_state};
 use crate::step::{Context, DECK, apply};
 
 pub struct World<'world> {
@@ -65,10 +66,8 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 		rank: rank.as_ref(),
 		store: world.store,
 	};
-	let mut report = Report {
-		unknown: unknown_list(&note_map, &loaded_list),
-		..Report::default()
-	};
+	let mut report = Report::default();
+	let adopted = adopt_unknown(world, &note_map, &loaded_list, &previous, &mut report)?;
 	settle_setting(world, &setting, every_days, &mut report)?;
 	let mut applied = BTreeMap::new();
 	let finished = apply_all(
@@ -84,7 +83,8 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	});
 	let unreviewed = BTreeMap::new();
 	let outcome_map = finished.as_ref().unwrap_or(&unreviewed);
-	let state = next_state(&loaded_list, &applied, outcome_map, &previous);
+	let mut state = next_state(&loaded_list, &applied, outcome_map, &previous);
+	state.note.extend(adopted);
 	save_state(world.store, &state)?;
 	finished.map(drop)?;
 	report.leech = leech_list(collection)?;
@@ -175,10 +175,29 @@ fn review_order_and_flag_emptied(
 	Ok(outcome_map)
 }
 
-fn unknown_list(note_map: &BTreeMap<String, NoteInfo>, loaded_list: &[Loaded]) -> Vec<String> {
+fn adopt_unknown(
+	world: &World<'_>,
+	note_map: &BTreeMap<String, NoteInfo>,
+	loaded_list: &[Loaded],
+	previous: &State,
+	report: &mut Report,
+) -> Result<BTreeMap<String, Seen>, Error> {
+	adopt_all(
+		world.collection,
+		world.store,
+		&unknown_note_list(note_map, loaded_list),
+		previous,
+		report,
+	)
+}
+
+fn unknown_note_list<'note>(
+	note_map: &'note BTreeMap<String, NoteInfo>,
+	loaded_list: &[Loaded],
+) -> Vec<&'note NoteInfo> {
 	note_map
-		.keys()
-		.filter(|id| !loaded_list.iter().any(|loaded| loaded.item.id == **id))
-		.cloned()
+		.iter()
+		.filter(|&(id, _)| !loaded_list.iter().any(|loaded| loaded.item.id == *id))
+		.map(|(_, note)| note)
 		.collect()
 }

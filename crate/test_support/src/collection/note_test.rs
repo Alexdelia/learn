@@ -111,3 +111,16 @@ fn find_notes_accepts_quoted_deck() {
 	let in_chem = fake.add_note(&new_note("Water", "H2O")).unwrap();
 	assert_eq!(fake.find_notes("deck:\"Chem\" tag:a").unwrap(), [in_chem]);
 }
+
+#[test]
+fn delete_note_removes_note_and_its_cards() {
+	let fake = ready();
+	let id = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	let card_list = fake.notes_info(&[id]).unwrap()[0].card_list.clone();
+
+	fake.delete_note(id);
+
+	assert_eq!(fake.notes_info(&[id]).unwrap(), Vec::new());
+	assert_eq!(fake.cards_info(&card_list).unwrap(), Vec::new());
+	assert_eq!(fake.find_notes("deck:Chem").unwrap(), Vec::<u64>::new());
+}

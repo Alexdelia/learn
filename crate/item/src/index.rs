@@ -13,7 +13,7 @@ const NAME: &str = "name";
 const NUMBER: &str = "number";
 const SYMBOL: &str = "symbol";
 const WIKIPEDIA: &str = "wikipedia";
-const HEADER: [&str; 6] = [ID, KIND, NAME, SYMBOL, NUMBER, WIKIPEDIA];
+pub(crate) const HEADER: [&str; 6] = [ID, KIND, NAME, SYMBOL, NUMBER, WIKIPEDIA];
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Entry {

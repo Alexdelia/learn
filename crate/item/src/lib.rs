@@ -1,9 +1,15 @@
 mod error;
 #[cfg(test)]
 mod error_test;
+mod from_note;
+#[cfg(test)]
+mod from_note_test;
 mod index;
 #[cfg(test)]
 mod index_test;
+mod index_write;
+#[cfg(test)]
+mod index_write_test;
 mod item;
 #[cfg(test)]
 mod item_test;
@@ -13,6 +19,9 @@ mod kind_test;
 mod name_in_text;
 #[cfg(test)]
 mod name_in_text_test;
+mod note_picture;
+#[cfg(test)]
+mod note_picture_test;
 mod picture;
 mod picture_form;
 #[cfg(test)]
@@ -24,6 +33,7 @@ mod picture_problem;
 mod picture_table;
 #[cfg(test)]
 mod picture_test;
+mod root_entry;
 mod set_value;
 mod store;
 #[cfg(test)]
@@ -39,12 +49,16 @@ mod write;
 mod write_test;
 
 pub use error::Error;
+pub use from_note::{NoteItem, item_from_note};
 pub use index::{Entry, parse_index};
+pub use index_write::append_index_entry;
 pub use item::{Discovery, Item, parse_item};
 pub use kind::Kind;
+pub use note_picture::NotePicture;
 pub use picture::{Picture, SLOT_LIST, picture_file_prefix, slot_range};
 pub use picture_form::picture_form_problem;
 pub use picture_kind::PictureKind;
+pub use root_entry::{RootEntry, RootEntryKind};
 pub use store::Store;
 pub use text_field::TextField;
 pub use validate::{Problem, validate};

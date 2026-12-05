@@ -1,4 +1,4 @@
-use crate::report::{Report, SettingKey, render_report};
+use crate::report::{NotAdded, Report, SettingKey, render_report};
 
 fn id_list(list: &[&str]) -> Vec<String> {
 	list.iter().map(|name| (*name).to_owned()).collect()
@@ -15,7 +15,11 @@ fn renders_each_group() {
 		setting_pulled: Vec::new(),
 		setting_pushed: Vec::new(),
 		setting_written: false,
-		unknown: id_list(&["mystery"]),
+		adopted: id_list(&["zinc"]),
+		not_added: vec![NotAdded {
+			id: "Tin".to_owned(),
+			reason: "no id".to_owned(),
+		}],
 		emptied: Vec::new(),
 		fsrs: None,
 		leech: Vec::new(),
@@ -24,7 +28,9 @@ fn renders_each_group() {
 
 	assert_eq!(
 		render_report(&report),
-		"created iron\npushed argon\npulled gold\npulled neon\nrecreated tin\nunknown mystery\n"
+		"created iron\npushed argon\npulled gold\npulled neon\nrecreated tin\n\
+		zinc added from Anki: add sources and its wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank\n\
+		Tin not added: no id\n"
 	);
 }
 
@@ -36,15 +42,13 @@ fn empty_report_says_nothing_to_do() {
 #[test]
 fn emptied_picture_line() {
 	let report = Report {
-		unknown: id_list(&["mystery"]),
 		emptied: vec![("iron".to_owned(), 2), ("gold".to_owned(), 6)],
 		..Report::default()
 	};
 
 	assert_eq!(
 		render_report(&report),
-		"unknown mystery\n\
-		iron picture 2 removed: in Anki desktop run Tools > Empty Cards before giving slot 2 a new subject\n\
+		"iron picture 2 removed: in Anki desktop run Tools > Empty Cards before giving slot 2 a new subject\n\
 		gold picture 6 removed: in Anki desktop run Tools > Empty Cards before giving slot 6 a new subject\n"
 	);
 }

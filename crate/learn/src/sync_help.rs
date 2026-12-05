@@ -99,6 +99,26 @@ Mastered:
   - To unmaster, delete the date in progress.toml; sync removes the tag.
     Removing the tag only on the phone does not unmaster: sync adds it back.
 
+Notes added in Anki:
+  - A learn-chemistry note added in Anki or AnkiDroid with an id not in
+    the repo becomes an item: sync writes chemistry/<id>/item.toml from its
+    fields, each picture as picture-<slot>.<ext>, a row in index.tsv and
+    one in sync.tsv, and reports \"<id> added from Anki\".
+  - The id must be kebab-case (zinc, stainless-steel) and no folder of
+    that name, in any case, may exist; otherwise the note is left alone and
+    reported as \"<id> not added: <reason>\".
+  - Anki knows no sources, picture license, source or author, nor the
+    wikipedia title: sync writes them empty, so the next run stops on that
+    item until you add sources and the wikipedia title in index.tsv, and
+    fill every empty picture field (caption, license, source, author) or
+    replace the picture with `learn image`. Then run `learn rank`, commit.
+  - A note whose item was removed or renamed in the repo (its row still in
+    sync.tsv) is never added back: delete the note in Anki or restore the
+    item.
+  - A failed run can leave chemistry/<id>/ without item.toml: delete that
+    folder, then sync again.
+  - From then on it is an ordinary item.
+
 Note type extended:
   When the repo appends a field or a card to the note type, `learn sync`
   adds it in place: the review history of the cards stays. In that run sync

@@ -16,7 +16,7 @@ use test_support::{FakeClock, FakeCollection, FakeRunner, write_card_fixture};
 
 use crate::error::Error;
 use crate::model::load_model;
-use crate::report::{FsrsOutcome, Report, SettingKey};
+use crate::report::{FsrsOutcome, NotAdded, Report, SettingKey};
 use crate::run::{Synced, World, run};
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
@@ -306,26 +306,48 @@ fn recorded_note_missing_is_recreated() {
 	);
 }
 
-#[test]
-fn unknown_note_is_reported_and_left_alone() {
-	let repo = repo();
-	let collection = FakeCollection::new();
-	let _first = run_on(&repo, &collection).unwrap();
-	let id = collection
+fn add_zinc_note(collection: &FakeCollection) -> u64 {
+	collection.store_media_file("roof.png", b"roof").unwrap();
+	let field = [
+		("id", "zinc"),
+		("kind", "element"),
+		("name", "Zinc"),
+		("symbol", "Zn"),
+		("number", "30"),
+		("hook", "Galvanised steel"),
+		("picture_1", "<img src=\"roof.png\">"),
+		("picture_kind_1", "use"),
+		("caption_1", "Roof"),
+	]
+	.into_iter()
+	.map(|(key, value)| (key.to_owned(), value.to_owned()))
+	.collect();
+	collection
 		.add_note(&NewNote {
 			deck: "learn::chemistry".to_owned(),
-			field: BTreeMap::from([("id".to_owned(), "mystery".to_owned())]),
+			field,
 			model: "learn-chemistry".to_owned(),
 			tag_list: Vec::new(),
 		})
-		.unwrap();
+		.unwrap()
+}
+
+#[test]
+fn unknown_note_without_kind_is_reported_and_left_alone() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let id = add_note_with_id(&collection, "mystery");
 
 	let report = run_on(&repo, &collection).unwrap();
 
 	assert_eq!(
 		report,
 		Report {
-			unknown: id_list(&["mystery"]),
+			not_added: vec![NotAdded {
+				id: "mystery".to_owned(),
+				reason: "kind: unknown kind ".to_owned(),
+			}],
 			..Report::default()
 		}
 	);
@@ -333,6 +355,94 @@ fn unknown_note_is_reported_and_left_alone() {
 		collection.notes_info(&[id]).unwrap()[0].field["id"],
 		"mystery"
 	);
+	assert!(!repo.root.join("mystery").exists());
+}
+
+#[test]
+fn run_reports_added_from_anki() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let note = add_zinc_note(&collection);
+	let modified = collection.notes_info(&[note]).unwrap()[0].modified;
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			adopted: id_list(&["zinc"]),
+			..Report::default()
+		}
+	);
+	assert!(read(&repo, "zinc/item.toml").starts_with("id = \"zinc\"\n"));
+	assert_eq!(
+		fs::read(repo.root.join("zinc/picture-1.png")).unwrap(),
+		b"roof"
+	);
+	assert!(read(&repo, "index.tsv").ends_with("zinc\telement\tZinc\tZn\t30\t\n"));
+	assert!(read(&repo, "sync.tsv").contains(&format!("zinc\t{modified}\tfalse\n")));
+	let message = run_on(&repo, &collection).unwrap_err().to_string();
+	assert!(message.starts_with("zinc: "), "{message}");
+	for needle in ["picture 1 license is missing", "no source"] {
+		assert!(message.contains(needle), "{message}");
+	}
+}
+
+#[test]
+fn adopt_failure_stops_the_run() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let _note = add_zinc_note(&collection);
+
+	assert!(with_mode(&repo.root.join("index.tsv"), 0o444, || matches!(
+		run_on(&repo, &collection),
+		Err(Error::Store(_))
+	)));
+	assert!(!repo.root.join("zinc/item.toml").exists());
+}
+
+#[test]
+fn note_removed_from_repo_is_not_adopted_back() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	fs::remove_dir_all(repo.root.join("iron")).unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report.not_added,
+		[NotAdded {
+			id: "iron".to_owned(),
+			reason: "removed from repo; delete the note in Anki or restore the item".to_owned(),
+		}]
+	);
+	assert!(!repo.root.join("iron").exists());
+	assert!(read(&repo, "sync.tsv").contains("\niron\t"));
+
+	let third = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(third.not_added, report.not_added);
+	assert_eq!(third.adopted, Vec::<String>::new());
+	assert!(!repo.root.join("iron").exists());
+	assert!(read(&repo, "sync.tsv").contains("\niron\t"));
+}
+
+#[test]
+fn removed_item_row_goes_once_note_is_deleted_in_anki() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	fs::remove_dir_all(repo.root.join("iron")).unwrap();
+	let _refused = run_on(&repo, &collection).unwrap();
+	collection.delete_note(note_of(&collection, "iron").note_id);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert!(!read(&repo, "sync.tsv").contains("iron"));
 }
 
 #[test]
@@ -740,7 +850,10 @@ fn note_without_id_is_reported_by_note_id() {
 	assert_eq!(
 		report,
 		Report {
-			unknown: vec![format!("note {nameless}")],
+			not_added: vec![NotAdded {
+				id: format!("note {nameless}"),
+				reason: "no id".to_owned(),
+			}],
 			..Report::default()
 		}
 	);

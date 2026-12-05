@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 
 use crate::error::Error;
 use crate::index::{Entry, INDEX_FILE, parse_index};
+use crate::root_entry::{RootEntry, RootEntryKind};
 
 const ITEM_FILE: &str = "item.toml";
 
@@ -21,8 +22,12 @@ impl Store {
 	}
 
 	pub fn index(&self) -> Result<Vec<Entry>, Error> {
+		parse_index(&self.index_text()?)
+	}
+
+	pub fn index_text(&self) -> Result<String, Error> {
 		let path = self.root.join(INDEX_FILE);
-		parse_index(&at(&path, fs::read_to_string(&path))?)
+		at(&path, fs::read_to_string(&path))
 	}
 
 	pub fn item_id_list(&self) -> Result<Vec<String>, Error> {
@@ -79,6 +84,18 @@ impl Store {
 		at(&path, fs::remove_file(&path))
 	}
 
+	pub fn root_entry_list(&self) -> Result<Vec<RootEntry>, Error> {
+		let mut root_entry_list: Vec<RootEntry> = entry_list(&self.root)?
+			.iter()
+			.map(|entry| RootEntry {
+				kind: root_entry_kind(&entry.path()),
+				name: entry.file_name().to_string_lossy().into_owned(),
+			})
+			.collect();
+		root_entry_list.sort_unstable_by(|left, right| left.name.cmp(&right.name));
+		Ok(root_entry_list)
+	}
+
 	pub fn write(&self, relative: &str, bytes: &[u8]) -> Result<(), Error> {
 		let path = self.root.join(relative);
 		let parent = path.parent().unwrap_or(&self.root);
@@ -86,8 +103,22 @@ impl Store {
 		at(&path, fs::write(&path, bytes))
 	}
 
+	pub fn write_index_text(&self, text: &str) -> Result<(), Error> {
+		self.write(INDEX_FILE, text.as_bytes())
+	}
+
 	pub fn write_item_text(&self, id: &str, text: &str) -> Result<(), Error> {
 		self.write(&item_path(id), text.as_bytes())
+	}
+}
+
+fn root_entry_kind(path: &Path) -> RootEntryKind {
+	if path.join(ITEM_FILE).is_file() {
+		RootEntryKind::Item
+	} else if path.is_dir() {
+		RootEntryKind::Folder
+	} else {
+		RootEntryKind::File
 	}
 }
 

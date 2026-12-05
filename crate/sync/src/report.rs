@@ -1,6 +1,7 @@
 use crate::fsrs_path::fsrs_file;
 
 const SETTING_WRITTEN_LINE: &str = "settings written to anki/ from Anki: review and commit\n";
+const ADDED_HINT: &str = "add sources and its wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank";
 const UPLOAD_LINE: &str =
 	"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\n";
 
@@ -8,6 +9,12 @@ const UPLOAD_LINE: &str =
 pub struct SettingKey {
 	pub key: String,
 	pub path: String,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct NotAdded {
+	pub id: String,
+	pub reason: String,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -20,10 +27,12 @@ pub enum FsrsOutcome {
 
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct Report {
+	pub adopted: Vec<String>,
 	pub created: Vec<String>,
 	pub emptied: Vec<(String, u8)>,
 	pub fsrs: Option<FsrsOutcome>,
 	pub leech: Vec<String>,
+	pub not_added: Vec<NotAdded>,
 	pub note_type_uploaded: bool,
 	pub pulled: Vec<String>,
 	pub pushed: Vec<String>,
@@ -32,7 +41,6 @@ pub struct Report {
 	pub setting_pulled: Vec<SettingKey>,
 	pub setting_pushed: Vec<SettingKey>,
 	pub setting_written: bool,
-	pub unknown: Vec<String>,
 }
 
 #[must_use]
@@ -56,10 +64,21 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 		("pushed", &report.pushed),
 		("pulled", &report.pulled),
 		("recreated", &report.recreated),
-		("unknown", &report.unknown),
 	]
 	.into_iter()
 	.flat_map(|(label, id_list)| id_list.iter().map(move |id| format!("{label} {id}\n")))
+	.chain(
+		report
+			.adopted
+			.iter()
+			.map(|id| format!("{id} added from Anki: {ADDED_HINT}\n")),
+	)
+	.chain(
+		report
+			.not_added
+			.iter()
+			.map(|refused| format!("{} not added: {}\n", refused.id, refused.reason)),
+	)
 	.chain(
 		report
 			.emptied

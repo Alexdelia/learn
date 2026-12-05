@@ -5,6 +5,7 @@ use std::path::Path;
 
 use crate::error::Error;
 use crate::kind::Kind;
+use crate::root_entry::{RootEntry, RootEntryKind};
 use crate::store::Store;
 
 fn assert_io_error<T>(result: Result<T, Error>, path: &Path)
@@ -60,6 +61,57 @@ fn item_id_list_skips_dirs_without_item_file() {
 	fs::write(directory.path().join("index.tsv"), "").unwrap();
 
 	assert_eq!(store.item_id_list().unwrap(), ["iron", "zinc"]);
+}
+
+#[test]
+fn root_entry_list_tells_item_folder_and_file_apart() {
+	let (directory, store) = store();
+	fs::create_dir_all(directory.path().join("zinc")).unwrap();
+	fs::write(directory.path().join("zinc/item.toml"), "").unwrap();
+	fs::create_dir_all(directory.path().join("Card")).unwrap();
+	fs::write(directory.path().join("index.tsv"), "").unwrap();
+
+	assert_eq!(
+		store.root_entry_list().unwrap(),
+		[
+			RootEntry {
+				kind: RootEntryKind::Folder,
+				name: "Card".to_owned(),
+			},
+			RootEntry {
+				kind: RootEntryKind::File,
+				name: "index.tsv".to_owned(),
+			},
+			RootEntry {
+				kind: RootEntryKind::Item,
+				name: "zinc".to_owned(),
+			},
+		]
+	);
+}
+
+#[test]
+fn root_entry_list_of_absent_root_is_error() {
+	let directory = tempfile::tempdir().unwrap();
+	let root = directory.path().join("absent");
+
+	assert_io_error(Store::new(root.clone()).root_entry_list(), &root);
+}
+
+#[test]
+fn index_text_round_trips() {
+	let (_directory, store) = store();
+
+	store.write_index_text("id\n").unwrap();
+
+	assert_eq!(store.index_text().unwrap(), "id\n");
+}
+
+#[test]
+fn index_text_absent_is_error() {
+	let (directory, store) = store();
+
+	assert_io_error(store.index_text(), &directory.path().join("index.tsv"));
 }
 
 #[test]

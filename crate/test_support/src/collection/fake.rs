@@ -33,6 +33,12 @@ impl FakeCollection {
 			.map(|found| found.css.clone())
 	}
 
+	pub fn delete_note(&self, note: u64) {
+		let mut state = self.state.borrow_mut();
+		let _removed = state.note_map.remove(&note);
+		state.card_map.retain(|_, card| card.note_id != note);
+	}
+
 	pub fn empty_cards(&self) {
 		empty_cards(&mut self.state.borrow_mut());
 	}

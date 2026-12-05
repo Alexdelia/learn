@@ -1,3 +1,6 @@
+mod adopt_step;
+#[cfg(test)]
+mod adopt_step_test;
 mod card_file;
 #[cfg(test)]
 mod card_file_test;
@@ -88,5 +91,5 @@ mod views_share_test;
 
 pub use error::Error;
 pub use optimize_step::optimize;
-pub use report::{FsrsOutcome, Report, SettingKey, render_report};
+pub use report::{FsrsOutcome, NotAdded, Report, SettingKey, render_report};
 pub use run::{Synced, World, run};
