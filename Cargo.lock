@@ -690,6 +690,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "setting"
+version = "0.1.0"
+dependencies = [
+ "item",
+ "jiff",
+ "serde_json",
+ "tempfile",
+ "toml",
+ "toml_edit",
+]
+
+[[package]]
 name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

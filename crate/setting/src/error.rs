@@ -1,0 +1,37 @@
+use core::fmt;
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Error {
+	BadKey(String),
+	Conflict(String),
+	NullInside(String),
+	Parse { message: String, path: String },
+	Store(item::Error),
+}
+
+impl Error {
+	pub(crate) fn parse(path: &str, message: &impl fmt::Display) -> Self {
+		Self::Parse {
+			message: message.to_string(),
+			path: path.to_owned(),
+		}
+	}
+}
+
+impl From<item::Error> for Error {
+	fn from(source: item::Error) -> Self {
+		Self::Store(source)
+	}
+}
+
+impl fmt::Display for Error {
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+		match self.clone() {
+			Self::BadKey(key) => write!(f, "{key}: not a bare TOML key"),
+			Self::Conflict(path) => write!(f, "resolve the conflict in {path}"),
+			Self::NullInside(key) => write!(f, "{key}: null inside a list or object"),
+			Self::Parse { message, path } => write!(f, "{path}: {message}"),
+			Self::Store(source) => write!(f, "{source}"),
+		}
+	}
+}

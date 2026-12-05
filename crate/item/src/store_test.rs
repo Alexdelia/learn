@@ -1,5 +1,6 @@
 use core::fmt::Debug;
-use std::fs;
+use std::fs::{self, Permissions};
+use std::os::unix::fs::PermissionsExt as _;
 use std::path::Path;
 
 use crate::error::Error;
@@ -224,4 +225,46 @@ fn item_id_list_of_absent_root_is_error() {
 	let root = directory.path().join("absent");
 
 	assert_io_error(Store::new(root.clone()).item_id_list(), &root);
+}
+
+#[test]
+fn file_tree_lists_nested_files_sorted() {
+	let (_directory, store) = store();
+	store.write("anki/deck/b/lapse.toml", b"").unwrap();
+	store.write("anki/deck/a/lapse.toml", b"").unwrap();
+	store.write("anki/collection/review.toml", b"").unwrap();
+	store.write("anki/synced.toml", b"").unwrap();
+
+	assert_eq!(
+		store.file_tree("anki/deck").unwrap(),
+		["anki/deck/a/lapse.toml", "anki/deck/b/lapse.toml"]
+	);
+}
+
+#[test]
+fn file_tree_of_absent_dir_is_empty() {
+	let (_directory, store) = store();
+
+	assert_eq!(store.file_tree("anki/deck").unwrap(), Vec::<String>::new());
+}
+
+#[test]
+fn file_tree_of_a_file_is_error() {
+	let (directory, store) = store();
+	store.write("anki", b"").unwrap();
+
+	assert_io_error(store.file_tree("anki"), &directory.path().join("anki"));
+}
+
+#[test]
+fn file_tree_with_unlistable_subdir_is_error() {
+	let (directory, store) = store();
+	store.write("anki/deck/chemistry/lapse.toml", b"").unwrap();
+	let subdir = directory.path().join("anki/deck/chemistry");
+	fs::set_permissions(&subdir, Permissions::from_mode(0o000)).unwrap();
+
+	let result = store.file_tree("anki/deck");
+
+	fs::set_permissions(&subdir, Permissions::from_mode(0o755)).unwrap();
+	assert_io_error(result, &subdir);
 }

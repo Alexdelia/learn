@@ -13,6 +13,13 @@ pub struct Store {
 }
 
 impl Store {
+	pub fn file_tree(&self, relative_dir: &str) -> Result<Vec<String>, Error> {
+		let mut path_list = Vec::new();
+		collect_file(&self.root, relative_dir, &mut path_list)?;
+		path_list.sort_unstable();
+		Ok(path_list)
+	}
+
 	pub fn index(&self) -> Result<Vec<Entry>, Error> {
 		let path = self.root.join(INDEX_FILE);
 		parse_index(&at(&path, fs::read_to_string(&path))?)
@@ -94,4 +101,22 @@ fn at<T>(path: &Path, result: io::Result<T>) -> Result<T, Error> {
 
 fn entry_list(directory: &Path) -> Result<Vec<DirEntry>, Error> {
 	Ok(at(directory, fs::read_dir(directory))?.flatten().collect())
+}
+
+fn collect_file(root: &Path, relative_dir: &str, path_list: &mut Vec<String>) -> Result<(), Error> {
+	let directory = root.join(relative_dir);
+	let read = match fs::read_dir(&directory) {
+		Ok(read) => read,
+		Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
+		Err(error) => return Err(Error::io(&directory, &error)),
+	};
+	for entry in read.flatten() {
+		let relative = format!("{relative_dir}/{}", entry.file_name().to_string_lossy());
+		if entry.path().is_dir() {
+			collect_file(root, &relative, path_list)?;
+		} else {
+			path_list.push(relative);
+		}
+	}
+	Ok(())
 }
