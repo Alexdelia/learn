@@ -5,9 +5,7 @@ symbol = "Hs"
 number = 108
 hook = "Element 108: with only a few atoms at a time, chemists showed it reacts readily with oxygen to form a volatile tetroxide. It was found by \"cold fusion\", where the colliding nuclei differ less in mass."
 name_origin = "Hassia, the Latin name of the German state of Hesse, home of the institute that found it; proposed by the GSI team in 1992 and accepted in 1997, after IUPAC recommended \"hahnium\" in 1994"
-found_in = "Not found in nature: made only in a laboratory; natural occurrences have been hypothesized but never found"
 radioactive = true
-known_for = "Its isotope hassium-270 has magic numbers of protons and neutrons for deformed nuclei, which makes it more stable against spontaneous fission; its most stable known isotopes live about ten seconds"
 tags = ["story-transfermium", "origin-place"]
 sources = [
 	"https://en.wikipedia.org/wiki/Hassium",
@@ -15,9 +13,9 @@ sources = [
 ]
 
 [discovery]
-who = "Peter Armbruster, Gottfried Münzenberg and colleagues; the 1993 Transfermium Working Group gave them the major credit over a Dubna claim"
-when = "1984, three atoms of hassium-265; a fourth, hassium-264, two years later"
-where = "GSI, Darmstadt, Hesse, then West Germany, by bombarding lead-208 with iron-58"
+who = "Peter Armbruster, Gottfried Münzenberg and colleagues"
+when = "1984"
+where = "GSI Helmholtz Centre for Heavy Ion Research, Darmstadt, Hesse, Germany"
 
 [[picture]]
 slot = 1

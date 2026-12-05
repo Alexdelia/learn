@@ -1,3 +1,5 @@
+use core::ops::RangeInclusive;
+
 use serde::Deserialize;
 
 use crate::picture_kind::PictureKind;
@@ -18,4 +20,16 @@ pub struct Picture {
 	pub slot: u8,
 	#[serde(default)]
 	pub source: String,
+}
+
+#[must_use]
+pub fn picture_file_prefix(slot: u8) -> String {
+	format!("picture-{slot}.")
+}
+
+#[must_use]
+pub fn slot_range() -> RangeInclusive<u8> {
+	let first = SLOT_LIST.iter().min().copied().unwrap_or_default();
+	let last = SLOT_LIST.iter().max().copied().unwrap_or_default();
+	first..=last
 }

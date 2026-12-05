@@ -3,7 +3,7 @@ kind = "element"
 name = "Thallium"
 symbol = "Tl"
 number = 81
-hook = "Its nearly tasteless salts made it \"the poisoner's poison\", nicknamed \"inheritance powder\"; poisoning usually shows as hair loss."
+hook = "Its nearly tasteless salts made it \"the poisoner's poison\"; poisoning usually shows as hair loss."
 name_origin = "Greek thallos, green shoot or twig, for the bright green line in its spectrum"
 found_in = "Never free: traces in potassium minerals and in copper, lead and zinc ores, taken from the flue dust of sulfuric acid plants; the Allchar deposit in North Macedonia was the only area where it was actively mined, mostly between 1888 and 1908"
 uses = "Thallium-doped sodium iodide crystals in gamma radiation detectors, infrared optics, high-index glass, thallium-201 in heart scans; rat poison until banned in the United States in 1972"
@@ -15,8 +15,8 @@ sources = [
 
 [discovery]
 who = "William Crookes and Claude-Auguste Lamy, independently"
-when = "1861; isolated 1862"
-where = "London and Lille, in residues of sulfuric acid production, found by flame spectroscopy"
+when = "1861"
+where = "London and Lille"
 
 [[picture]]
 slot = 1

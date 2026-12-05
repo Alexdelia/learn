@@ -5,9 +5,7 @@ symbol = "Bh"
 number = 107
 hook = "Element 107, found in 1981 as five atoms. Its discoverers wanted a name made of the namesake's first and last name; IUPAC turned it down in 1994, as no element had ever carried a scientist's full name."
 name_origin = "Niels Bohr, the Danish atomic physicist; the German discoverers proposed \"nielsbohrium\" (Ns) in 1992, IUPAC recommended bohrium in 1994 for lack of precedent, and it was recognised in 1997; the oxyanions of boron and this element sound alike (borate, bohrate)"
-found_in = "Not found in nature: made only in particle accelerators"
 radioactive = true
-known_for = "Its most stable known isotope, bohrium-270, has a half-life of about 2.4 minutes; chemistry experiments show it behaves as the heavier homologue of rhenium"
 tags = ["story-transfermium", "origin-person"]
 sources = [
 	"https://en.wikipedia.org/wiki/Bohrium",
@@ -15,9 +13,9 @@ sources = [
 ]
 
 [discovery]
-who = "Peter Armbruster, Gottfried Münzenberg and colleagues; recognised by the Transfermium Working Group in 1992, after an earlier Soviet claim of 1976 that was not convincing"
-when = "1981, five atoms of bohrium-262"
-where = "GSI Helmholtz Centre for Heavy Ion Research, Darmstadt, Germany, by bombarding bismuth-209 with chromium-54"
+who = "Peter Armbruster, Gottfried Münzenberg and colleagues"
+when = "1981"
+where = "GSI Helmholtz Centre for Heavy Ion Research, Darmstadt, Germany"
 
 [[picture]]
 slot = 1

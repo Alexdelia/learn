@@ -289,6 +289,35 @@ fn name_in_caption() {
 }
 
 #[test]
+fn name_variant_in_hook_or_caption() {
+	let mut giveaway = item();
+	giveaway.name_variant = Some("steel, stainless metal".to_owned());
+	giveaway.hook = "Stainless Metal resists rust.".to_owned();
+	giveaway.picture_list[0].caption = "A STEEL beam".to_owned();
+
+	assert_eq!(
+		problem_list(&giveaway, "iron"),
+		[
+			Problem::NameGiven("hook".to_owned()),
+			Problem::NameGiven("picture 1 caption".to_owned())
+		]
+	);
+}
+
+#[test]
+fn name_variant_is_whole_word_and_reported_once_per_place() {
+	let mut fine = item();
+	fine.name_variant = Some("steel, ".to_owned());
+	fine.hook = "Steelmaking turns it into steel steel.".to_owned();
+	fine.picture_list[0].caption = "Steelworks".to_owned();
+
+	assert_eq!(
+		problem_list(&fine, "iron"),
+		[Problem::NameGiven("hook".to_owned())]
+	);
+}
+
+#[test]
 fn no_source_is_reported() {
 	let mut bare = item();
 	bare.sources.clear();

@@ -15,11 +15,6 @@ sources = [
 	"https://periodic-table.rsc.org/element/48/cadmium",
 ]
 
-[discovery]
-who = "Friedrich Stromeyer; simultaneously Karl Hermann"
-when = "1817"
-where = "Germany, as an impurity in zinc carbonate sold by pharmacies"
-
 [[picture]]
 slot = 1
 kind = "nature"
@@ -33,7 +28,7 @@ license = "CC BY 2.0"
 slot = 2
 kind = "pure"
 file = "picture-2.jpg"
-caption = "Soft bluish-silvery lump of the pure metal, a by-product of zinc refining"
+caption = "Soft bluish-silvery lump of the pure metal behind Japan's itai-itai disease"
 source = "https://commons.wikimedia.org/wiki/File:Cadmium_(48_Cd).jpg"
 author = "Hi-Res Images of Chemical Elements"
 license = "CC BY 3.0"

@@ -5,9 +5,7 @@ symbol = "Md"
 number = 101
 hook = "Element 101: seventeen atoms made in an all-night experiment in 1955 gave the first isotope of any element synthesized one atom at a time. In the Cold War its American discoverers had to ask their government's permission to name it for a Russian."
 name_origin = "Dmitri Mendeleev, the Russian chemist whose periodic table the discoverers used to predict chemical properties; accepted by IUPAC in 1955 with the symbol Mv, changed to Md in 1957"
-found_in = "Not found in nature: made only in particle accelerators, by bombarding einsteinium with alpha particles"
 radioactive = true
-known_for = "The first element that currently cannot be made in macroscopic quantities by neutron bombardment; its longest-lived isotope, mendelevium-258, has a half-life of 51.6 days"
 tags = ["story-seaborg", "origin-person"]
 sources = [
 	"https://en.wikipedia.org/wiki/Mendelevium",
@@ -15,9 +13,9 @@ sources = [
 ]
 
 [discovery]
-who = "Albert Ghiorso, Glenn T. Seaborg, Gregory Choppin, Bernard G. Harvey and team leader Stanley G. Thompson"
-when = "Early 1955, seventeen atoms of mendelevium-256"
-where = "University of California, Berkeley, in the Radiation Laboratory's 60-inch cyclotron, by bombarding einsteinium-253 with alpha particles"
+who = "Albert Ghiorso, Glenn T. Seaborg and colleagues, under team leader Stanley G. Thompson"
+when = "1955"
+where = "University of California, Berkeley, United States"
 
 [[picture]]
 slot = 1

@@ -5,9 +5,8 @@ symbol = "Ds"
 number = 110
 hook = "Element 110: three atoms in November 1994 proved it, and \"policium\" was floated as a joke name, because 1-1-0 is the emergency number of the country where it was found."
 name_origin = "Darmstadt, the German city where the element was discovered; the GSI team also considered \"wixhausium\", after a suburb of Darmstadt; IUPAC recommended darmstadtium on 16 August 2003"
-found_in = "Not found in nature: made only in a laboratory"
 radioactive = true
-known_for = "Its most stable known isotope, darmstadtium-281, has a half-life of about 14 seconds; a fourth atom reported on 11 November 1994 rested on fabricated data and was retracted"
+known_for = "A fourth atom reported on 11 November 1994 rested on fabricated data and was retracted"
 tags = ["story-transfermium", "origin-place"]
 sources = [
 	"https://en.wikipedia.org/wiki/Darmstadtium",
@@ -16,5 +15,5 @@ sources = [
 
 [discovery]
 who = "Peter Armbruster and Gottfried Münzenberg, under the direction of Sigurd Hofmann"
-when = "9 November 1994, with two more atoms on 12 and 17 November"
-where = "GSI Helmholtz Centre for Heavy Ion Research, Darmstadt, Germany, by bombarding lead-208 with nickel-62"
+when = "1994"
+where = "GSI Helmholtz Centre for Heavy Ion Research, Darmstadt, Germany"

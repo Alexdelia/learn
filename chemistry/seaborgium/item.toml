@@ -5,9 +5,7 @@ symbol = "Sg"
 number = 106
 hook = "Element 106, named after a man who was still alive at the time: one of only two elements so named. IUPAC banned such names in 1994 and dropped it; after worldwide protests it was approved in 1997."
 name_origin = "Glenn T. Seaborg, the American nuclear chemist who was instrumental in producing several transuranium elements; announced in March 1994, dropped by IUPAC that September, approved in August 1997; Seaborg died on 25 February 1999"
-found_in = "Not found in nature: made only in a laboratory"
 radioactive = true
-known_for = "Its most stable known isotopes have half-lives of several minutes; a carbonyl believed to be Sg(CO)6 has been made"
 tags = ["story-transfermium", "story-seaborg", "origin-person"]
 sources = [
 	"https://en.wikipedia.org/wiki/Seaborgium",
@@ -15,9 +13,9 @@ sources = [
 ]
 
 [discovery]
-who = "Berkeley team including Albert Ghiorso, Glenn T. Seaborg, Carol Alonso and, from Livermore, E. Kenneth Hulet; a Dubna team led by Yuri Oganessian also claimed it"
-when = "1974; the Berkeley team was recognised as discoverer in the 1993 report of the Transfermium Working Group"
-where = "University of California, Berkeley, by bombarding californium-249 with oxygen-18"
+who = "Albert Ghiorso, Glenn T. Seaborg and colleagues; a Dubna team led by Yuri Oganessian also claimed it"
+when = "1974"
+where = "University of California, Berkeley, United States"
 
 [[picture]]
 slot = 1

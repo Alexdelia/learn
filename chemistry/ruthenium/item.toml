@@ -16,13 +16,13 @@ sources = [
 [discovery]
 who = "Karl Ernst Claus"
 when = "1844"
-where = "Kazan University, Russia, from platinum residues of ruble-coin production; the platinum came from the Ural Mountains"
+where = "Kazan University, Russia"
 
 [[picture]]
 slot = 1
 kind = "pure"
 file = "picture-1.jpg"
-caption = "Shiny crystals grown from the gas phase, on squared paper, of the platinum-group metal that has tipped fountain-pen nibs"
+caption = "Shiny crystals grown from the gas phase, on squared paper, of the platinum-group metal whose alloy tipped the nib of the Parker 51 fountain pen"
 source = "https://commons.wikimedia.org/wiki/File:Ruthenium_crystals.jpg"
 author = "Periodictableru"
 license = "CC BY 3.0"

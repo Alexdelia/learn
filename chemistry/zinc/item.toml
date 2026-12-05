@@ -5,12 +5,13 @@ symbol = "Zn"
 number = 30
 hook = "Coats steel and corrodes in its place, so the steel does not rust: galvanising took 55% of it in the US in 2009. With copper it makes brass."
 name_origin = "Probably German Zinke, prong or tooth, for its jagged crystals; first recorded by Paracelsus in the 16th century"
-found_in = "Sphalerite, a sulfide ore with 60-62% of the metal; largest deposits in China, Peru and Australia"
+found_in = "Sphalerite, a sulfide ore with 60-62% of the metal; China, Peru and Australia were the largest mine producers in 2024 (USGS)"
 uses = "Galvanising (55%), brass and bronze (16%), other alloys (21%) (US); batteries; US one-cent coins, mostly made of it since 1982"
 known_for = "Second most abundant trace metal in the human body after iron; its deficiency affects about two billion people"
 tags = ["story-ancient"]
 sources = [
 	"https://en.wikipedia.org/wiki/Zinc",
+	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-zinc.pdf",
 ]
 
 [[picture]]

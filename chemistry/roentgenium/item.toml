@@ -5,9 +5,7 @@ symbol = "Rg"
 number = 111
 hook = "Element 111, predicted to be a noble metal with a higher electrode potential than the gold above it (1.9 V against 1.5 V). Its first three nuclei were detected on 8 December 1994, after a 1986 attempt in the Soviet Union found none."
 name_origin = "Wilhelm Conrad Röntgen, the German physicist who discovered X-rays; the name was suggested by the discoverers in 2004 and accepted by IUPAC on 1 November 2004"
-found_in = "Not found in nature: made only in a laboratory"
 radioactive = true
-known_for = "Only a few atoms have ever been made, with no practical application; the most stable known isotope, roentgenium-282, has a half-life of 130 seconds"
 tags = ["story-transfermium", "origin-person"]
 sources = [
 	"https://en.wikipedia.org/wiki/Roentgenium",
@@ -16,8 +14,8 @@ sources = [
 
 [discovery]
 who = "Sigurd Hofmann and an international team"
-when = "8 December 1994, three nuclei; the experiment was repeated in 2002; GSI credited with the discovery in 2003"
-where = "GSI Helmholtz Centre for Heavy Ion Research, Darmstadt, Germany, by bombarding bismuth-209 with nickel-64"
+when = "1994"
+where = "GSI Helmholtz Centre for Heavy Ion Research, Darmstadt, Germany"
 
 [[picture]]
 slot = 1

@@ -5,9 +5,7 @@ symbol = "Db"
 number = 105
 hook = "Element 105: Soviet claim in 1968, American claim in 1970, credit shared in 1993. In 1997 it was named for the town of the Soviet team's institute, replacing the American proposal."
 name_origin = "Dubna, the Russian town that hosts the Joint Institute for Nuclear Research; named in 1997 to recognise the Dubna team's contributions to the synthesis of transactinide elements; the Soviet team had proposed \"nielsbohrium\", the American team \"hahnium\""
-found_in = "Not found in nature: made only in a laboratory"
 radioactive = true
-known_for = "Its most stable known isotope, dubnium-268, has a half-life of about 16 hours, measured in 2022; that short life limits research on the element"
 tags = ["story-transfermium", "origin-place"]
 sources = [
 	"https://en.wikipedia.org/wiki/Dubnium",
@@ -15,9 +13,9 @@ sources = [
 ]
 
 [discovery]
-who = "A team led by Georgy Flerov at Dubna and a team led by Albert Ghiorso at Berkeley; credit shared by the 1993 Transfermium Working Group"
-when = "April 1968 at Dubna, April 1970 at Berkeley; named in 1997"
-where = "Joint Institute for Nuclear Research, Dubna, Soviet Union (americium-243 with neon-22), and Lawrence Berkeley Laboratory, California (californium-249 with nitrogen-15)"
+who = "Teams led by Georgy Flerov (Dubna) and Albert Ghiorso (Berkeley); credit shared by IUPAC"
+when = "1968 at Dubna, 1970 at Berkeley"
+where = "Dubna, Soviet Union, and Lawrence Berkeley Laboratory, United States"
 
 [[picture]]
 slot = 1

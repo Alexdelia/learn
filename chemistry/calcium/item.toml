@@ -13,10 +13,6 @@ sources = [
 	"https://en.wikipedia.org/wiki/Pamukkale",
 ]
 
-[discovery]
-who = "Humphry Davy, by electrolysis"
-when = "1808"
-
 [[picture]]
 slot = 1
 kind = "pure"

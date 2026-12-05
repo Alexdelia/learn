@@ -14,16 +14,11 @@ sources = [
 	"https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-platinum-group.pdf",
 ]
 
-[discovery]
-who = "William Hyde Wollaston"
-when = "1803"
-where = "In a crude platinum ore, presumably from South America"
-
 [[picture]]
 slot = 1
 kind = "pure"
 file = "picture-1.jpg"
-caption = "One gram each as powder, pressed cylinder and remelted bead of the rare silvery-white metal"
+caption = "One gram each as powder, pressed cylinder and remelted bead of the metal plated on the 1979 Guinness disc given to Paul McCartney"
 source = "https://commons.wikimedia.org/wiki/File:Rhodium_powder_pressed_melted.jpg"
 author = "Alchemist-hp (talk) www.pse-mendelejew.de derivative work: Purpy Pupple (talk)"
 license = "CC BY-SA 3.0 de"

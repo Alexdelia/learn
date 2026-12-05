@@ -1,4 +1,4 @@
-use item::{Picture, PictureKind, Store, write_picture};
+use item::{Picture, PictureKind, Store, picture_file_prefix, write_picture};
 
 use crate::commons::Fetched;
 use crate::error::Error;
@@ -11,7 +11,7 @@ pub fn save(
 	fetched: &Fetched,
 ) -> Result<String, Error> {
 	let text = store.item_text(id)?;
-	let file = format!("{}{}", slot_prefix(slot), fetched.extension);
+	let file = format!("{}{}", picture_file_prefix(slot), fetched.extension);
 	let picture = Picture {
 		author: fetched.author.clone(),
 		caption: String::new(),
@@ -28,12 +28,8 @@ pub fn save(
 	Ok(file)
 }
 
-fn slot_prefix(slot: u8) -> String {
-	format!("picture-{slot}.")
-}
-
 fn remove_other_file(store: &Store, id: &str, slot: u8, keep: &str) -> Result<(), Error> {
-	let prefix = slot_prefix(slot);
+	let prefix = picture_file_prefix(slot);
 	for name in store.list(id)? {
 		if name.starts_with(&prefix) && name != keep {
 			store.remove(&format!("{id}/{name}"))?;

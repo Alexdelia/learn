@@ -3,7 +3,7 @@ extern crate alloc;
 use alloc::collections::BTreeSet;
 
 use crate::item::Item;
-use crate::picture::{Picture, SLOT_LIST};
+use crate::picture::{Picture, SLOT_LIST, picture_file_prefix};
 use crate::validate::Problem;
 
 const JPEG: &str = "jpeg";
@@ -33,7 +33,7 @@ pub(crate) fn picture_problem_list(item: &Item, file_set: &BTreeSet<String>) -> 
 fn is_named_by_slot(picture: &Picture) -> bool {
 	picture
 		.file
-		.strip_prefix(&format!("picture-{}.", picture.slot))
+		.strip_prefix(&picture_file_prefix(picture.slot))
 		.is_some_and(is_standard_extension)
 }
 

@@ -6,6 +6,7 @@ use core::{fmt, iter};
 use crate::index::Entry;
 use crate::item::Item;
 use crate::name_in_text::name_in_text;
+use crate::picture::slot_range;
 use crate::picture_problem::picture_problem_list;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -49,7 +50,15 @@ impl fmt::Display for Problem {
 				write!(f, "picture {slot} {field} is missing")
 			}
 			Self::PictureMissing(slot) => write!(f, "picture {slot} file is missing"),
-			Self::SlotOutOfRange(slot) => write!(f, "picture slot {slot} is not in 1..6"),
+			Self::SlotOutOfRange(slot) => {
+				let range = slot_range();
+				write!(
+					f,
+					"picture slot {slot} is not in {}..{}",
+					range.start(),
+					range.end()
+				)
+			}
 		}
 	}
 }
@@ -110,6 +119,7 @@ fn mismatch_list(item: &Item, entry: &Entry) -> Vec<Problem> {
 }
 
 fn name_given_list(item: &Item) -> Vec<Problem> {
+	let given_list = given_name_list(item);
 	let caption_list = item.picture_list.iter().map(|picture| {
 		(
 			format!("picture {} caption", picture.slot),
@@ -118,7 +128,18 @@ fn name_given_list(item: &Item) -> Vec<Problem> {
 	});
 	iter::once(("hook".to_owned(), &item.hook))
 		.chain(caption_list)
-		.filter(|&(_, text)| name_in_text(&item.name, text))
+		.filter(|&(_, text)| given_list.iter().any(|name| name_in_text(name, text)))
 		.map(|(place, _)| Problem::NameGiven(place))
+		.collect()
+}
+
+fn given_name_list(item: &Item) -> Vec<&str> {
+	iter::once(item.name.as_str())
+		.chain(
+			item.name_variant
+				.iter()
+				.flat_map(|variant| variant.split(','))
+				.map(str::trim),
+		)
 		.collect()
 }

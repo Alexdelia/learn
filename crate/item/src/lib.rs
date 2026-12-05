@@ -42,7 +42,7 @@ pub use error::Error;
 pub use index::{Entry, parse_index};
 pub use item::{Discovery, Item, parse_item};
 pub use kind::Kind;
-pub use picture::{Picture, SLOT_LIST};
+pub use picture::{Picture, SLOT_LIST, picture_file_prefix, slot_range};
 pub use picture_form::picture_form_problem;
 pub use picture_kind::PictureKind;
 pub use store::Store;

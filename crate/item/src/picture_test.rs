@@ -1,4 +1,5 @@
 use crate::item::parse_item;
+use crate::picture::{SLOT_LIST, picture_file_prefix, slot_range};
 use crate::picture_kind::PictureKind;
 
 const HEAD: &str = "id = \"iron\"\nkind = \"element\"\nname = \"Iron\"\nhook = \"Rusts.\"\n";
@@ -71,4 +72,18 @@ fn picture_unknown_kind_is_error() {
 	let error = parse_item(&text).unwrap_err();
 
 	assert!(error.to_string().contains("unknown variant"), "{error}");
+}
+
+#[test]
+fn picture_file_prefix_names_slot_and_dot() {
+	assert_eq!(picture_file_prefix(1), "picture-1.");
+	assert_eq!(picture_file_prefix(6), "picture-6.");
+}
+
+#[test]
+fn slot_range_spans_slot_list() {
+	let range = slot_range();
+
+	assert_eq!(range, 1..=6);
+	assert!(SLOT_LIST.iter().all(|slot| range.contains(slot)));
 }

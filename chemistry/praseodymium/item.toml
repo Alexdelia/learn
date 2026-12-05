@@ -3,7 +3,7 @@ kind = "element"
 name = "Praseodymium"
 symbol = "Pr"
 number = 59
-hook = "Element 59 hid for 44 years inside a supposed single element, 'didymium', until 1885. A silicate crystal doped with it has slowed a pulse of light to a few hundred metres per second."
+hook = "Element 59 hid for 44 years inside a mixture taken for one element, until 1885. A silicate crystal doped with it has slowed a pulse of light to a few hundred metres per second."
 name_origin = "Greek prasios didymos, 'green twin': leek-green for the colour of its salts, twin after didymium, the mixture it was split from; neodymium kept the old name of didymium, with a prefix"
 found_in = "Never as a dominant rare earth in its minerals: with cerium, lanthanum and neodymium in monazite and bastnäsite; about 9 ppm of the Earth's crust, like boron"
 uses = "Yellow glass and ceramic stains; didymium glass for welders' and glassblowers' goggles; magnets with neodymium; magnesium alloys for aircraft engines; carbon arc lights for film projection"
@@ -14,7 +14,7 @@ sources = [
 ]
 
 [discovery]
-who = "Carl Auer von Welsbach, who split didymium, named by Carl Gustaf Mosander in 1841, into two elements"
+who = "Carl Auer von Welsbach"
 when = "1885"
 
 [[picture]]

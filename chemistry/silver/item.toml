@@ -8,7 +8,7 @@ name_origin = "Proto-Germanic *silubrą; symbol Ag from Latin argentum, from a r
 found_in = "Native metal, but mostly a byproduct of lead-zinc, copper and gold mining"
 uses = "Jewellery, coins and bullion, electrical contacts, solar panels, mirrors; photographic film, now declining"
 known_for = "Cerro Rico above Potosí, Bolivia, gave 80% of the world's supply from the 16th to the 18th century, most of it shipped to Spain"
-tags = ["story-ancient", "latin-symbol"]
+tags = ["story-ancient", "origin-property", "latin-symbol"]
 sources = [
 	"https://en.wikipedia.org/wiki/Silver",
 	"https://en.wikipedia.org/wiki/Cerro_Rico",

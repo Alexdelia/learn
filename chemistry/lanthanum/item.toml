@@ -7,7 +7,6 @@ hook = "Element 57 is classed with the rare earths yet is almost three times as 
 name_origin = "Greek lanthanein, to lie hidden: found in 1839 as an impurity in cerium nitrate, its properties differing only slightly from cerium's"
 found_in = "Monazite and bastnäsite, always with cerium and the other rare earths; 28th most abundant element in the Earth's crust"
 uses = "Nickel-metal hydride batteries (hybrid cars), hydrogen-storage alloys, camera and telescope lens glass, petroleum cracking catalysts, mischmetal lighter flints, carbon arc lamps for studio lights and projectors"
-tags = ["origin-property"]
 sources = [
 	"https://en.wikipedia.org/wiki/Lanthanum",
 	"https://periodic-table.rsc.org/element/57/lanthanum",

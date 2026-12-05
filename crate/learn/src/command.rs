@@ -1,8 +1,9 @@
 use std::ffi::OsString;
 use std::io::{self, Write};
 
+use clap::builder::RangedI64ValueParser;
 use clap::{Parser, Subcommand};
-use item::{Kind, PictureKind, Store};
+use item::{Kind, PictureKind, Store, slot_range};
 
 use crate::error::Error;
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
@@ -24,7 +25,7 @@ enum Command {
 	#[command(about = "Fetch a Commons image and its attribution into a picture slot of an item")]
 	Image {
 		id: String,
-		#[arg(value_parser = clap::value_parser!(u8).range(1..=6))]
+		#[arg(value_parser = slot_parser())]
 		slot: u8,
 		kind: PictureKind,
 		file: String,
@@ -58,6 +59,11 @@ where
 		Err(error) if error.use_stderr() => Err(Error::Command(error.to_string())),
 		Err(error) => write!(out, "{error}").map_err(Error::from),
 	}
+}
+
+fn slot_parser() -> RangedI64ValueParser<u8> {
+	let range = slot_range();
+	clap::value_parser!(u8).range(i64::from(*range.start())..=i64::from(*range.end()))
 }
 
 fn login_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {

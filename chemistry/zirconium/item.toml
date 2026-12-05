@@ -12,11 +12,6 @@ sources = [
 	"https://periodic-table.rsc.org/element/40/zirconium",
 ]
 
-[discovery]
-who = "Martin Klaproth (the oxide, 1789); Jöns Jacob Berzelius (impure metal, 1824)"
-when = "1789; metal 1824"
-where = "Germany, from a zircon of Ceylon (now Sri Lanka)"
-
 [[picture]]
 slot = 1
 kind = "nature"
@@ -30,7 +25,7 @@ license = "CC BY-SA 3.0"
 slot = 2
 kind = "pure"
 file = "picture-2.jpg"
-caption = "Crystal bar of 99.97% pure metal grown by the iodide process, with a ruler for scale"
+caption = "Crystal bar of 99.97% pure metal grown by the iodide process, with a ruler for scale, of the metal that clads nuclear fuel rods"
 source = "https://commons.wikimedia.org/wiki/File:Zr-crystal-bar.jpg"
 author = "Alchemist-hp (talk) (www.pse-mendelejew.de)"
 license = "CC BY-SA 3.0 de"
