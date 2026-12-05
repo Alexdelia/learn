@@ -6,9 +6,11 @@ use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
+use anki::SettingMap;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
+use serde_json::json;
 use test_support::{
 	FakeAccount, FakeClock, FakeCollection, FakePrompt, FakeRunner, FakeTransport,
 	write_card_fixture,
@@ -19,7 +21,7 @@ use crate::error::Error;
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
-const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry";
+const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry anki";
 
 const THUMB: &str = "https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg";
 
@@ -534,7 +536,6 @@ fn sync_help_keeps_edits_around_manual_steps() {
 	for needle in [
 		"Before changing the note type, run `learn sync` once, so Anki edits",
 		"2. Sync Anki desktop (or open it: it syncs on open), then",
-		"same day; then sync Anki desktop.",
 		"The first `learn sync` gets the collection from AnkiWeb",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
@@ -554,10 +555,75 @@ fn sync_help_says_upload_on_first_sync() {
 }
 
 #[test]
-fn sync_help_names_sibling_burying() {
-	assert!(SYNC_LONG_ABOUT.contains("learn::chemistry"));
-	assert!(SYNC_LONG_ABOUT.contains("\"Bury new siblings\""));
-	assert!(SYNC_LONG_ABOUT.contains("\"Bury review siblings\""));
+fn sync_help_names_anki_dir_and_conflict() {
+	for needle in [
+		"anki/",
+		"anki/synced.toml",
+		"<<<<<<< repo",
+		"=======",
+		">>>>>>> anki",
+		"resolve",
+		"conflict on",
+		"settings written to anki/ from Anki",
+		"if Anki cannot unset it, sync stops and names the key",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+}
+
+#[test]
+fn sync_help_drops_manual_burying_and_new_card_note() {
+	assert!(!SYNC_LONG_ABOUT.contains("Bury new siblings"));
+	assert!(!SYNC_LONG_ABOUT.contains("not set by sync"));
+	assert!(!SYNC_LONG_ABOUT.contains("same day; then sync Anki desktop."));
+}
+
+#[test]
+fn sync_command_writes_anki_dir_at_repo_root() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	collection.seed_settings(SettingMap::from([(
+		"collection/scheduling".to_owned(),
+		BTreeMap::from([("fsrs".to_owned(), json!(true))]),
+	)]));
+	let runner = clean_runner();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+
+	run(argument_list(&["learn", "sync"]), &world, &mut Vec::new()).unwrap();
+
+	assert_eq!(
+		fs::read_to_string(directory.path().join("anki/collection/scheduling.toml")).unwrap(),
+		"fsrs = true\n"
+	);
+}
+
+#[test]
+fn sync_command_stops_on_conflict_marker() {
+	let directory = sync_repo();
+	let anki = directory.path().join("anki/collection");
+	fs::create_dir_all(&anki).unwrap();
+	fs::write(
+		anki.join("review.toml"),
+		"<<<<<<< repo\nx = 1\n=======\nx = 2\n>>>>>>> anki\n",
+	)
+	.unwrap();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = clean_runner();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+
+	let result = run(argument_list(&["learn", "sync"]), &world, &mut Vec::new());
+
+	assert_eq!(
+		result.unwrap_err().to_string(),
+		"resolve the conflict in anki/collection/review.toml"
+	);
+	assert_eq!(collection.sync_count(), 0);
 }
 
 #[test]

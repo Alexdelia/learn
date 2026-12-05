@@ -1,0 +1,72 @@
+use anki::Collection;
+use item::Store;
+use setting::{
+	Base, Merged, SettingMap, first_run, load_base, load_repo, merge, save_base, write_repo,
+};
+
+use crate::error::Error;
+use crate::report::{Report, SettingKey};
+use crate::step::DECK;
+
+pub(crate) struct SettingLoad {
+	base: Base,
+	repo: Option<SettingMap>,
+}
+
+pub(crate) fn load_setting(store: &Store) -> Result<SettingLoad, Error> {
+	let repo = load_repo(store)?;
+	let base = load_base(store)?;
+	Ok(SettingLoad { base, repo })
+}
+
+pub(crate) fn sync_setting(
+	collection: &dyn Collection,
+	store: &Store,
+	loaded: &SettingLoad,
+	report: &mut Report,
+) -> Result<(), Error> {
+	let anki = collection.settings(&[DECK])?;
+	let merged = loaded.repo.as_ref().map_or_else(
+		|| first_run(&anki),
+		|repo| merge(repo, &loaded.base.setting, &anki),
+	);
+	collection.set_settings(&[DECK], &merged.to_anki)?;
+	write_repo(store, &merged.to_repo, &merged.conflict)?;
+	save_base(
+		store,
+		&Base {
+			last_fit: loaded.base.last_fit,
+			setting: merged.base.clone(),
+		},
+	)?;
+	if loaded.repo.is_some() {
+		record(report, &merged);
+	} else {
+		report.setting_written = !merged.to_repo.is_empty();
+	}
+	Ok(())
+}
+
+fn record(report: &mut Report, merged: &Merged) {
+	report.setting_pushed = key_list(&merged.to_anki);
+	report.setting_pulled = key_list(&merged.to_repo);
+	report.setting_conflict = merged
+		.conflict
+		.iter()
+		.map(|entry| SettingKey {
+			key: entry.key.clone(),
+			path: entry.path.clone(),
+		})
+		.collect();
+}
+
+fn key_list(map: &SettingMap) -> Vec<SettingKey> {
+	map.iter()
+		.flat_map(|(path, section)| {
+			section.keys().map(|key| SettingKey {
+				key: key.clone(),
+				path: path.clone(),
+			})
+		})
+		.collect()
+}

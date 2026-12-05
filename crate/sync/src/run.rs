@@ -19,6 +19,7 @@ use crate::note_by_id::note_by_id;
 use crate::order_step::order_new_card;
 use crate::progress_step::{Outcome, review_all};
 use crate::report::Report;
+use crate::setting_step::{load_setting, sync_setting};
 use crate::state::{State, load_state, save_state};
 use crate::step::{Context, DECK, apply};
 
@@ -27,6 +28,7 @@ pub struct World<'world> {
 	pub collection: &'world dyn Collection,
 	pub repo_root: &'world Path,
 	pub runner: &'world dyn Runner,
+	pub setting_store: &'world Store,
 	pub store: &'world Store,
 }
 
@@ -48,6 +50,7 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let rank = rank::load(world.store)?;
 	let previous = load_state(world.store)?;
 	let model = load_model(world.store)?;
+	let setting = load_setting(world.setting_store)?;
 	let collection = world.collection;
 	let uploaded_early = first_sync(collection)?;
 	let note_map = note_by_id(collection)?;
@@ -62,6 +65,7 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 		unknown: unknown_list(&note_map, &loaded_list),
 		..Report::default()
 	};
+	sync_setting(collection, world.setting_store, &setting, &mut report)?;
 	let mut applied = BTreeMap::new();
 	let finished = apply_all(
 		&context,

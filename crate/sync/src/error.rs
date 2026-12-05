@@ -25,6 +25,7 @@ pub enum Error {
 		message: String,
 	},
 	Rank(rank::Error),
+	Setting(setting::Error),
 	Store(item::Error),
 	TemplateMismatch {
 		expected: Vec<String>,
@@ -38,7 +39,7 @@ impl fmt::Display for Error {
 			Self::Anki(source) => write!(f, "{source}"),
 			Self::Dirty(line_list) => write!(
 				f,
-				"chemistry/ has uncommitted changes, commit it first:\n{}",
+				"chemistry/ or anki/ has uncommitted changes, commit it first:\n{}",
 				line_list.join("\n")
 			),
 			Self::DuplicateNote { count, id } => {
@@ -55,6 +56,7 @@ impl fmt::Display for Error {
 			Self::MissingFile(path) => write!(f, "{path}: file is missing"),
 			Self::Parse { file, message } => write!(f, "{file}: {message}"),
 			Self::Rank(source) => write!(f, "{source}"),
+			Self::Setting(source) => write!(f, "{source}"),
 			Self::Store(source) => write!(f, "{source}"),
 			Self::TemplateMismatch { expected, found } => write!(
 				f,
@@ -75,6 +77,12 @@ impl From<anki::Error> for Error {
 impl From<rank::Error> for Error {
 	fn from(error: rank::Error) -> Self {
 		Self::Rank(error)
+	}
+}
+
+impl From<setting::Error> for Error {
+	fn from(error: setting::Error) -> Self {
+		Self::Setting(error)
 	}
 }
 

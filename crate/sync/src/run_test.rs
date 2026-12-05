@@ -10,11 +10,13 @@ use item::{SLOT_LIST, Store};
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
+use serde_json::{Value, json};
+use setting::{Base, SettingMap, save_base};
 use test_support::{FakeClock, FakeCollection, FakeRunner, write_card_fixture};
 
 use crate::error::Error;
 use crate::model::load_model;
-use crate::report::Report;
+use crate::report::{Report, SettingKey};
 use crate::run::{Synced, World, run};
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
@@ -28,7 +30,9 @@ const REVIEW_TIME: i64 = 1_795_908_600_000;
 
 struct Repo {
 	_directory: tempfile::TempDir,
+	_setting_directory: tempfile::TempDir,
 	root: PathBuf,
+	setting_store: Store,
 	store: Store,
 }
 
@@ -54,9 +58,13 @@ fn repo() -> Repo {
 		fs::write(root.join(id).join("picture-1.jpg"), id).unwrap();
 	}
 	let store = Store::new(root.clone());
+	let setting_directory = tempfile::tempdir().unwrap();
+	let setting_store = Store::new(setting_directory.path().to_path_buf());
 	Repo {
 		_directory: directory,
+		_setting_directory: setting_directory,
 		root,
+		setting_store,
 		store,
 	}
 }
@@ -73,7 +81,7 @@ fn clock() -> FakeClock {
 fn clean_runner() -> FakeRunner {
 	let runner = FakeRunner::new();
 	runner.respond(
-		"git status --porcelain --untracked-files=all -- chemistry",
+		"git status --porcelain --untracked-files=all -- chemistry anki",
 		Output {
 			success: true,
 			stdout: String::new(),
@@ -91,6 +99,7 @@ fn synced_on(repo: &Repo, collection: &FakeCollection) -> Result<Synced, Error> 
 		collection,
 		repo_root: &repo.root,
 		runner: &runner,
+		setting_store: &repo.setting_store,
 		store: &repo.store,
 	})
 }
@@ -456,6 +465,7 @@ fn world_debug_is_opaque() {
 		collection: &collection,
 		repo_root: &repo.root,
 		runner: &runner,
+		setting_store: &repo.setting_store,
 		store: &repo.store,
 	};
 
@@ -1100,7 +1110,7 @@ fn dirty_tree_stops_before_anki() {
 	let collection = FakeCollection::new();
 	let runner = FakeRunner::new();
 	runner.respond(
-		"git status --porcelain --untracked-files=all -- chemistry",
+		"git status --porcelain --untracked-files=all -- chemistry anki",
 		Output {
 			success: true,
 			stdout: " M chemistry/gold/item.toml\n".to_owned(),
@@ -1116,6 +1126,7 @@ fn dirty_tree_stops_before_anki() {
 		collection: &collection,
 		repo_root: &repo.root,
 		runner: &runner,
+		setting_store: &repo.setting_store,
 		store: &repo.store,
 	});
 
@@ -1612,4 +1623,118 @@ fn item_without_picture_syncs() {
 			assert_eq!(iron.field[&key], "", "{key}");
 		}
 	}
+}
+
+fn scheduling_setting(value: Value) -> SettingMap {
+	SettingMap::from([(
+		"collection/scheduling".to_owned(),
+		BTreeMap::from([("learn_ahead".to_owned(), value)]),
+	)])
+}
+
+#[test]
+fn run_writes_anki_dir_from_anki() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	collection.seed_settings(scheduling_setting(json!(20_i32)));
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		repo.setting_store
+			.read_text("anki/collection/scheduling.toml")
+			.unwrap(),
+		Some("learn_ahead = 20\n".to_owned())
+	);
+	assert!(report.setting_written);
+}
+
+#[test]
+fn marker_left_stops_before_sync() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	repo.setting_store
+		.write(
+			"anki/collection/scheduling.toml",
+			b"<<<<<<< repo\nlearn_ahead = 2\n=======\nlearn_ahead = 3\n>>>>>>> anki\n",
+		)
+		.unwrap();
+
+	let result = run_on(&repo, &collection);
+
+	assert_eq!(
+		result,
+		Err(Error::Setting(setting::Error::Conflict(
+			"anki/collection/scheduling.toml".to_owned()
+		)))
+	);
+	assert_eq!(collection.sync_count(), 0);
+	assert!(!repo.root.join("sync.tsv").exists());
+}
+
+#[test]
+fn conflict_written_and_reported_rest_of_run_done() {
+	let repo = repo();
+	repo.setting_store
+		.write("anki/collection/scheduling.toml", b"learn_ahead = 2\n")
+		.unwrap();
+	save_base(
+		&repo.setting_store,
+		&Base {
+			last_fit: None,
+			setting: scheduling_setting(json!(1_i32)),
+		},
+	)
+	.unwrap();
+	let collection = FakeCollection::new();
+	collection.seed_settings(scheduling_setting(json!(3_i32)));
+
+	let synced = synced_on(&repo, &collection).unwrap();
+
+	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(synced.report.created, id_list(&["gold", "iron"]));
+	assert_eq!(
+		synced.report.setting_conflict,
+		[SettingKey {
+			key: "learn_ahead".to_owned(),
+			path: "collection/scheduling".to_owned()
+		}]
+	);
+	assert_eq!(collection.sync_count(), 2);
+	assert!(
+		repo.setting_store
+			.read_text("anki/collection/scheduling.toml")
+			.unwrap()
+			.unwrap()
+			.contains("<<<<<<< repo")
+	);
+}
+
+#[test]
+fn failed_setting_apply_keeps_old_base() {
+	let repo = repo();
+	repo.setting_store
+		.write("anki/collection/scheduling.toml", b"learn_ahead = 2\n")
+		.unwrap();
+	save_base(
+		&repo.setting_store,
+		&Base {
+			last_fit: None,
+			setting: scheduling_setting(json!(1_i32)),
+		},
+	)
+	.unwrap();
+	let before = repo.setting_store.read_text("anki/synced.toml").unwrap();
+	let collection = FakeCollection::new();
+	collection.seed_settings(scheduling_setting(json!(1_i32)));
+	collection.fail_call("set_settings", 0);
+
+	let result = run_on(&repo, &collection);
+
+	assert!(matches!(result, Err(Error::Anki(_))));
+	assert_eq!(
+		repo.setting_store.read_text("anki/synced.toml").unwrap(),
+		before
+	);
+	assert!(!repo.root.join("sync.tsv").exists());
 }

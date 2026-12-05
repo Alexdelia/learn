@@ -109,11 +109,13 @@ fn image_command(
 
 fn sync_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
 	let store = Store::new(world.root.join(CHEMISTRY_DIR));
+	let setting_store = Store::new(world.root.clone());
 	let synced = sync::run(&sync::World {
 		clock: world.clock,
 		collection: world.collection,
 		repo_root: &world.root,
 		runner: world.runner,
+		setting_store: &setting_store,
 		store: &store,
 	})?;
 	write!(out, "{}", sync::render_report(&synced.report))?;

@@ -13,10 +13,12 @@ item = { path = "../item", version = "0.1.0" }
 jiff = "1"
 process = { path = "../process", version = "0.1.0" }
 rank = { path = "../rank", version = "0.1.0" }
+setting = { path = "../setting", version = "0.1.0" }
 toml_edit = "0.25"
 tsv = { path = "../tsv", version = "0.1.0" }
 
 [dev-dependencies]
+serde_json = "1"
 tempfile = "3"
 test_support = { path = "../test_support", version = "0.1.0" }
 

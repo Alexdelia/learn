@@ -1,5 +1,12 @@
+const SETTING_WRITTEN_LINE: &str = "settings written to anki/ from Anki: review and commit\n";
 const UPLOAD_LINE: &str =
 	"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\n";
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SettingKey {
+	pub key: String,
+	pub path: String,
+}
 
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct Report {
@@ -9,6 +16,10 @@ pub struct Report {
 	pub pulled: Vec<String>,
 	pub pushed: Vec<String>,
 	pub recreated: Vec<String>,
+	pub setting_conflict: Vec<SettingKey>,
+	pub setting_pulled: Vec<SettingKey>,
+	pub setting_pushed: Vec<SettingKey>,
+	pub setting_written: bool,
 	pub unknown: Vec<String>,
 }
 
@@ -43,6 +54,32 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 			.iter()
 			.map(|emptied| emptied_line(&emptied.0, emptied.1)),
 	)
+	.chain(setting_line_list(report))
+}
+
+fn setting_line_list(report: &Report) -> impl Iterator<Item = String> {
+	let written = report
+		.setting_written
+		.then(|| SETTING_WRITTEN_LINE.to_owned());
+	let pushed = report
+		.setting_pushed
+		.iter()
+		.map(|entry| format!("setting pushed {} {}\n", entry.path, entry.key));
+	let pulled = report
+		.setting_pulled
+		.iter()
+		.map(|entry| format!("setting pulled {} {}\n", entry.path, entry.key));
+	let conflict = report.setting_conflict.iter().map(|entry| {
+		format!(
+			"anki/{}.toml: conflict on {}, resolve and commit\n",
+			entry.path, entry.key
+		)
+	});
+	written
+		.into_iter()
+		.chain(pushed)
+		.chain(pulled)
+		.chain(conflict)
 }
 
 fn emptied_line(id: &str, slot: u8) -> String {

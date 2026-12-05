@@ -19,6 +19,7 @@ transport = { path = "../transport", version = "0.1.0" }
 
 [dev-dependencies]
 jiff = "1"
+serde_json = "1"
 tempfile = "3"
 test_support = { path = "../test_support", version = "0.1.0" }
 

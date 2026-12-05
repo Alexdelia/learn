@@ -64,7 +64,7 @@ fn dirty_lists_each_path_and_asks_for_commit() {
 
 	assert_eq!(
 		message,
-		"chemistry/ has uncommitted changes, commit it first:\n M chemistry/iron/item.toml\n?? chemistry/gold/"
+		"chemistry/ or anki/ has uncommitted changes, commit it first:\n M chemistry/iron/item.toml\n?? chemistry/gold/"
 	);
 }
 
@@ -92,5 +92,13 @@ fn mismatch_points_to_help() {
 		}
 		.to_string()
 		.ends_with(hint)
+	);
+}
+
+#[test]
+fn setting_names_its_source() {
+	assert_eq!(
+		Error::Setting(setting::Error::Conflict("anki/x.toml".to_owned())).to_string(),
+		"resolve the conflict in anki/x.toml"
 	);
 }

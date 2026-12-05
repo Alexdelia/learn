@@ -1,4 +1,4 @@
-use crate::report::{Report, render_report};
+use crate::report::{Report, SettingKey, render_report};
 
 fn id_list(list: &[&str]) -> Vec<String> {
 	list.iter().map(|name| (*name).to_owned()).collect()
@@ -11,6 +11,10 @@ fn renders_each_group() {
 		pulled: id_list(&["gold", "neon"]),
 		pushed: id_list(&["argon"]),
 		recreated: id_list(&["tin"]),
+		setting_conflict: Vec::new(),
+		setting_pulled: Vec::new(),
+		setting_pushed: Vec::new(),
+		setting_written: false,
 		unknown: id_list(&["mystery"]),
 		emptied: Vec::new(),
 		note_type_uploaded: false,
@@ -67,5 +71,27 @@ fn upload_alone_is_not_nothing_to_do() {
 	assert_eq!(
 		render_report(&report),
 		"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\n"
+	);
+}
+
+fn setting_key(path: &str, key: &str) -> SettingKey {
+	SettingKey {
+		key: key.to_owned(),
+		path: path.to_owned(),
+	}
+}
+
+#[test]
+fn setting_lines() {
+	let report = Report {
+		setting_conflict: vec![setting_key("deck/chemistry/lapse", "leech_threshold")],
+		setting_pulled: vec![setting_key("collection/review", "learn_ahead")],
+		setting_pushed: vec![setting_key("collection/scheduling", "fsrs")],
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"setting pushed collection/scheduling fsrs\nsetting pulled collection/review learn_ahead\nanki/deck/chemistry/lapse.toml: conflict on leech_threshold, resolve and commit\n"
 	);
 }

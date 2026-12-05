@@ -1,10 +1,11 @@
-pub(crate) const SYNC_ABOUT: &str = "Sync chemistry/ with Anki, both ways";
+pub(crate) const SYNC_ABOUT: &str = "Sync chemistry/ and anki/ with Anki, both ways";
 
 pub(crate) const SYNC_LONG_ABOUT: &str = "\
-Sync chemistry/ with Anki, both ways: item content, progress, mastered and
-new-card order. Sync keeps its own Anki collection in
-$XDG_DATA_HOME/learn/collection.anki2 (default ~/.local/share/learn/) and
-syncs it with AnkiWeb: Anki desktop does not need to be open.
+Sync chemistry/ and anki/ with Anki, both ways: item content, progress,
+mastered, new-card order and Anki settings. Sync keeps its own Anki
+collection in $XDG_DATA_HOME/learn/collection.anki2 (default
+~/.local/share/learn/) and syncs it with AnkiWeb: Anki desktop does not need
+to be open.
 
 First-time setup:
   1. Create a free AnkiWeb account at https://ankiweb.net
@@ -17,25 +18,43 @@ First-time setup:
      On a new or empty AnkiWeb account, choose Upload.
   4. Install AnkiDroid on the phone, log in to AnkiWeb, and sync.
      The first sync downloads the collection.
-  5. The first `learn sync` gets the collection from AnkiWeb.
-  6. After the first `learn sync`, sync Anki desktop, open the
-     learn::chemistry deck options and turn on \"Bury new siblings\" and
-     \"Bury review siblings\", so the cards of one item do not come the
-     same day; then sync Anki desktop.
+  5. The first `learn sync` gets the collection from AnkiWeb and writes
+     anki/ from Anki's settings: commit it (see Settings).
   Details: https://docs.ankiweb.net/syncing.html
 
 Every run:
   - Sync AnkiDroid and Anki desktop first (desktop syncs when closed). An
     edit or review not yet on AnkiWeb can be lost when sync pushes the same
     note or moves new cards.
-  - chemistry/ must be committed: sync refuses uncommitted changes because
-    it overwrites item files when it pulls an Anki edit.
+  - chemistry/ and anki/ must be committed: sync refuses uncommitted changes
+    because it overwrites item and setting files when it pulls an Anki edit.
 
 After a run:
   - Review `git diff chemistry/`: a pulled item shows Anki's text. To keep
     the repo text, revert that hunk only, and always commit `sync.tsv` as
     written: the next run pushes the kept text.
   - Sync AnkiDroid and Anki desktop to get the run's changes.
+
+Settings:
+  - anki/ holds the settings AnkiWeb syncs, in files named after Anki's
+    screens: anki/collection/<section>.toml (Preferences) and
+    anki/deck/chemistry/<section>.toml (the options preset of
+    learn::chemistry). anki/synced.toml is the state at the last sync:
+    commit it as written, never edit it.
+  - First run: sync writes anki/ from Anki's values, changes nothing in
+    Anki and reports \"settings written to anki/ from Anki\".
+  - A value changed in a file reaches Anki, a value changed in Anki reaches
+    its file; the report says `setting pushed <section> <key>` or
+    `setting pulled <section> <key>`. Deleting a key unsets that setting in
+    Anki; if Anki cannot unset it, sync stops and names the key.
+  - A key changed on both sides to different values is a conflict: sync
+    writes <<<<<<< repo, =======, >>>>>>> anki around it in its file,
+    changes nothing in Anki for that key, finishes the run and reports
+    \"anki/<file>: conflict on <key>, resolve and commit\".
+    To resolve: edit the file, keep one value, delete the 3 marker lines,
+    commit and run sync again. While a marker remains, sync stops before
+    it calls Anki or AnkiWeb: \"resolve the conflict in <file>\".
+  - After a run, review `git diff anki/` like chemistry/ and commit it.
 
 Typed answers:
   - Every card asks the answer typed: the name on every card but `name`,
@@ -102,6 +121,4 @@ Removing a picture:
     \"<id> picture <slot> removed\" until Tools > Empty Cards in Anki desktop
     deletes that picture's card and Anki desktop syncs. Do both before
     giving the slot a new subject, or the new picture inherits the old
-    picture's reviews.
-
-New cards per day is a deck option in Anki (default 20), not set by sync.";
+    picture's reviews.";

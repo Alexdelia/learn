@@ -6,7 +6,7 @@ use test_support::FakeRunner;
 use crate::error::Error;
 use crate::gate::ensure_clean;
 
-const STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry";
+const STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry anki";
 
 fn output(success: bool, stdout: &str) -> Output {
 	Output {
@@ -106,4 +106,17 @@ fn missing_git_is_error() {
 	let error = ensure_clean(&runner, Path::new(".")).unwrap_err();
 
 	assert_eq!(error, Error::Git(STATUS.to_owned()));
+}
+
+#[test]
+fn gate_covers_anki_dir() {
+	let runner = FakeRunner::new();
+	runner.respond(STATUS, output(true, " M anki/collection/review.toml\n"));
+
+	let error = ensure_clean(&runner, Path::new(".")).unwrap_err();
+
+	assert_eq!(
+		error,
+		Error::Dirty(vec![" M anki/collection/review.toml".to_owned()])
+	);
 }

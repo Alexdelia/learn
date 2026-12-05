@@ -59,6 +59,9 @@ mod report_test;
 mod run;
 #[cfg(test)]
 mod run_test;
+mod setting_step;
+#[cfg(test)]
+mod setting_step_test;
 mod state;
 #[cfg(test)]
 mod state_test;
@@ -71,5 +74,5 @@ mod views_share;
 mod views_share_test;
 
 pub use error::Error;
-pub use report::{Report, render_report};
+pub use report::{Report, SettingKey, render_report};
 pub use run::{Synced, World, run};

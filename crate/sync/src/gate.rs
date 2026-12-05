@@ -14,6 +14,7 @@ pub(crate) fn ensure_clean(runner: &dyn Runner, repo_root: &Path) -> Result<(), 
 				"--untracked-files=all",
 				"--",
 				"chemistry",
+				"anki",
 			],
 			repo_root,
 		)
