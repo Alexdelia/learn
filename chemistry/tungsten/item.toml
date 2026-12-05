@@ -5,6 +5,7 @@ symbol = "W"
 number = 74
 hook = "Highest melting point of all metals, 3,422 °C, which made it the glowing filament of old light bulbs."
 name_origin = "Swedish tung sten, heavy stone; symbol W from its German name, wolfram, after the ore wolframite"
+name_variant = "wolfram"
 found_in = "Wolframite and scheelite; China mined 67,000 t in 2025, over 20 times the next country, Vietnam, and holds about half of known reserves"
 uses = "Carbide for wear-resistant cutting and mining tools (about half its use), light bulb filaments"
 tags = ["latin-symbol", "origin-property"]

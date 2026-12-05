@@ -3,6 +3,7 @@ kind = "alloy"
 name = "Nichrome"
 composition = "Nickel and chromium, sometimes with iron; the A grade is 80% nickel and 20% chromium by mass"
 hook = "The oldest documented alloy for resistance heating, patented in 1906. Red-hot in a toaster, it grows a thin oxide skin that keeps the wire from burning away."
+name_variant = "nickel-chromium, chromium-nickel"
 uses = "Heating elements in toasters, kettles, hair dryers and space heaters; bridgewires of electric matches and model-rocket igniters; hot-wire foam cutters; internal supports for clay sculptures fired in kilns; flame-test wire in place of platinum"
 known_for = "The C grade has a resistivity about 66 times that of copper and a melting point of about 1,400 °C"
 sources = [

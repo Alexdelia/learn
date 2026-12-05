@@ -5,6 +5,7 @@ symbol = "S"
 number = 16
 hook = "Bright yellow crystals found pure around volcanoes; it burns with a blue flame, and its compound with hydrogen gives rotten eggs their smell."
 name_origin = "Latin sulpur, respelt sulphur in the mistaken belief that it came from Greek"
+name_variant = "sulphur, brimstone"
 found_in = "Volcanic regions and hot springs; today mostly recovered from natural gas and petroleum"
 uses = "Sulfuric acid (about 85% of it in 1989), mainly for fertiliser; vulcanised rubber, matches, gunpowder"
 known_for = "Brimstone, burning stone, of the Bible's 'fire and brimstone'"

@@ -5,6 +5,7 @@ symbol = "Nb"
 number = 41
 hook = "Known under two names for about a century, one American and one European, until a 1949 compromise. Under 0.1% of it strengthens the steel of gas pipelines."
 name_origin = "Niobe, daughter of Tantalus in Greek myth, for its close likeness to tantalum; the first name, columbium, honoured Columbia, a poetic name for the United States"
+name_variant = "columbium"
 found_in = "Pyrochlore and columbite; Brazil made about 92% of world output in 2024 and Canada about 7% (USGS); the largest deposit is at Araxá, Minas Gerais"
 uses = "Microalloying of high-strength steel for gas pipelines (at most 0.1%), jet-engine superalloys, superconducting magnets of MRI scanners and particle accelerators, hypoallergenic jewellery"
 tags = ["story-planet-myth"]

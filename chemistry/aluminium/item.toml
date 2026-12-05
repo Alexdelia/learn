@@ -5,6 +5,7 @@ symbol = "Al"
 number = 13
 hook = "The most abundant metal in Earth's crust, yet so hard to extract that it once cost more than gold; electrolysis made it cheap from 1886."
 name_origin = "Alumine, an old name for its oxide alumina, from Latin alumen, alum"
+name_variant = "aluminum"
 found_in = "Bauxite, a rock rich in its oxides; virtually never as free metal"
 uses = "Transport (cars, aircraft, ships), packaging (cans, foil), construction; the most produced non-ferrous metal since 1954"
 sources = [

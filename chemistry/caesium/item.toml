@@ -5,6 +5,7 @@ symbol = "Cs"
 number = 55
 hook = "Atomic clocks keep time by its atoms: since 1967 the second has been 9,192,631,770 cycles of their radiation. A soft silvery-golden metal that melts at 28.5 °C and explodes in water."
 name_origin = "Latin caesius, bluish grey, for the bright blue lines of its spectrum"
+name_variant = "cesium"
 found_in = "Pollucite; the Tanco mine at Bernic Lake, Manitoba, Canada, holds over two thirds of world reserves"
 uses = "Dense salt brines for oil-well drilling (largest use), atomic clocks timing phone networks and the Internet, photoelectric cells"
 known_for = "Its radioactive isotope 137, a fission product, builds up in forest mushrooms and, after Chernobyl, in lakes"
