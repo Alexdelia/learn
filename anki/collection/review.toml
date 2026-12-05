@@ -1,0 +1,5 @@
+hide_audio_play_buttons = false
+interrupt_audio_when_answering = true
+render_latex = false
+show_intervals_on_buttons = true
+show_remaining_due_counts = true

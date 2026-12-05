@@ -1,0 +1,4 @@
+easy_interval = 4
+graduating_interval = 1
+insertion_order = "due"
+learning_step = ["1m", "10m"]

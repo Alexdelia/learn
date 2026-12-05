@@ -1,0 +1,4 @@
+answer_action = "bury_card"
+question_action = "show_answer"
+seconds_to_show_answer = 0.0
+seconds_to_show_question = 0.0
