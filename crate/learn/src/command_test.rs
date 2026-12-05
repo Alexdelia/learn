@@ -18,6 +18,7 @@ use test_support::{
 
 use crate::command::run;
 use crate::error::Error;
+use crate::optimize_help::OPTIMIZE_LONG_ABOUT;
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
@@ -779,4 +780,95 @@ fn sync_help_names_typed_answer_and_upload() {
 	}
 	assert!(SYNC_LONG_ABOUT.contains("Note type changed:"));
 	assert!(SYNC_LONG_ABOUT.contains("removed, renamed or reordered"));
+}
+
+#[test]
+fn learn_optimize_runs_step() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	collection.seed_fsrs_fit(vec![0.5_f64, 1.5_f64]);
+	let runner = clean_runner();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+	let mut out = Vec::new();
+
+	run(argument_list(&["learn", "optimize"]), &world, &mut out).unwrap();
+
+	assert_eq!(String::from_utf8(out).unwrap(), "FSRS optimized\n");
+	assert_eq!(collection.sync_count(), 2);
+	assert_eq!(runner.call_list(), [GIT_STATUS]);
+	assert_eq!(
+		fs::read_to_string(directory.path().join("anki/deck/chemistry/fsrs.toml")).unwrap(),
+		"weight = [0.5, 1.5]\n"
+	);
+}
+
+#[test]
+fn learn_optimize_final_sync_failure_still_prints_report() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	collection.fail_call("sync", 1);
+	let runner = clean_runner();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+	let mut out = Vec::new();
+
+	let result = run(argument_list(&["learn", "optimize"]), &world, &mut out);
+
+	assert_eq!(
+		String::from_utf8(out).unwrap(),
+		"FSRS optimize skipped: too few reviews\n"
+	);
+	assert!(result.is_err());
+}
+
+#[test]
+fn optimize_help_names_its_about() {
+	let directory = repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+	let mut out = Vec::new();
+
+	run(argument_list(&["learn", "--help"]), &world, &mut out).unwrap();
+	run(
+		argument_list(&["learn", "optimize", "--help"]),
+		&world,
+		&mut out,
+	)
+	.unwrap();
+
+	let text = String::from_utf8(out).unwrap();
+	assert!(text.contains("Fit FSRS to your reviews now"));
+	assert!(text.contains("anki/learn.toml"));
+	assert!(text.contains("FSRS optimized: weights unchanged"));
+}
+
+#[test]
+fn optimize_help_fits_eighty_columns() {
+	for line in OPTIMIZE_LONG_ABOUT.lines() {
+		assert!(line.len() <= 80, "{} columns: {line}", line.len());
+	}
+}
+
+#[test]
+fn sync_help_names_optimize_and_leech() {
+	for text in [
+		"optimize_every_days",
+		"FSRS optimized",
+		"learn optimize",
+		"leech: rework its hook, picture or caption",
+		"remove the leech tag",
+		"FSRS optimized: weights unchanged",
+		"optimize_every_days days later",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(text), "{text}");
+	}
 }

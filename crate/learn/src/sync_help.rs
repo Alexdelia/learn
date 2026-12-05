@@ -56,6 +56,26 @@ Settings:
     it calls Anki or AnkiWeb: \"resolve the conflict in <file>\".
   - After a run, review `git diff anki/` like chemistry/ and commit it.
 
+FSRS optimize:
+  - When FSRS is on (anki/collection/scheduling.toml, fsrs = true), sync
+    fits the FSRS weights of learn::chemistry to your reviews every
+    optimize_every_days days (anki/learn.toml, default 30; never sent to
+    Anki). It writes them to Anki, anki/deck/chemistry/fsrs.toml (key
+    weight) and anki/synced.toml, and reports \"FSRS optimized\": commit.
+  - \"FSRS optimized: weights unchanged\": the fit kept the weights.
+    \"FSRS optimize skipped: too few reviews\": Anki declined the fit; the
+    weights stay. Either way anki/synced.toml records the date (commit it)
+    and the next fit comes optimize_every_days days later.
+  - A conflict in fsrs.toml skips the fit for that run.
+  - `learn optimize` runs the fit now, whatever the switch and the date.
+
+Leeches:
+  - A card you keep failing becomes a leech: Anki tags its note `leech`
+    and keeps it in your reviews. Every run reports
+    \"<id> leech: rework its hook, picture or caption\".
+  - Rework the item in chemistry/<id>/, sync, then remove the leech tag
+    from the note in Anki: the line stops.
+
 Typed answers:
   - Every card asks the answer typed: the name on every card but `name`,
     the symbol on the `name` card. The name ignores accents, not case; the

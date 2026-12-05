@@ -27,7 +27,7 @@ from anki_bridge.action.note import (
 	notes_info,
 	update_note_fields,
 )
-from anki_bridge.action.setting import get_settings, set_settings
+from anki_bridge.action.setting import get_settings, optimize_fsrs, set_settings
 from anki_bridge.action.sync import schema_changed, sync
 from anki_bridge.action.tag import add_tags, remove_tags
 from anki_bridge.handler_map import handler_map
@@ -70,4 +70,5 @@ def test_handler_map_holds_every_action(tmp_path: Path) -> None:
 		"schemaChanged": schema_changed,
 		"getSettings": get_settings,
 		"setSettings": set_settings,
+		"optimizeFsrs": optimize_fsrs,
 	}

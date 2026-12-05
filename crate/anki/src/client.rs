@@ -13,10 +13,11 @@ use crate::channel::Channel;
 use crate::collection::Collection;
 use crate::envelope::{call, call_unit};
 use crate::error::Error;
+use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
 use crate::setting::SettingMap;
-use crate::wire::{WireCard, WireNote, WireReview, WireStyling, WireTemplateList};
+use crate::wire::{WireCard, WireFit, WireNote, WireReview, WireStyling, WireTemplateList};
 
 #[derive(Clone, Copy)]
 pub struct Client<'channel> {
@@ -134,6 +135,11 @@ impl Collection for Client<'_> {
 		let params = json!({"notes": note_list});
 		let wire_list: Vec<WireNote> = call(self.channel, "notesInfo", &params)?;
 		Ok(wire_list.into_iter().map(NoteInfo::from).collect())
+	}
+
+	fn optimize_fsrs(&self, deck: &str) -> Result<FsrsFit, Error> {
+		let fit: WireFit = call(self.channel, "optimizeFsrs", &json!({"deck": deck}))?;
+		Ok(FsrsFit::from(fit))
 	}
 
 	fn remove_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error> {

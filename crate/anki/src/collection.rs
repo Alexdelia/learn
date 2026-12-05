@@ -4,6 +4,7 @@ use alloc::collections::BTreeMap;
 
 use crate::card::{CardInfo, Review};
 use crate::error::Error;
+use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
 use crate::setting::SettingMap;
@@ -23,6 +24,7 @@ pub trait Collection {
 	fn model_styling(&self, model: &str) -> Result<String, Error>;
 	fn model_templates(&self, model: &str) -> Result<Vec<Template>, Error>;
 	fn notes_info(&self, note_list: &[u64]) -> Result<Vec<NoteInfo>, Error>;
+	fn optimize_fsrs(&self, deck: &str) -> Result<FsrsFit, Error>;
 	fn remove_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error>;
 	fn retrieve_media_file(&self, name: &str) -> Result<Option<Vec<u8>>, Error>;
 	fn reviews_of_cards(&self, card_list: &[u64]) -> Result<BTreeMap<u64, Vec<Review>>, Error>;

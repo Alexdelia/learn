@@ -12,6 +12,7 @@ mod envelope;
 mod error;
 #[cfg(test)]
 mod error_test;
+mod fsrs_fit;
 mod model;
 mod note;
 mod pipe_channel;
@@ -29,6 +30,7 @@ pub use channel::Channel;
 pub use client::Client;
 pub use collection::Collection;
 pub use error::Error;
+pub use fsrs_fit::FsrsFit;
 pub use model::{Model, Template};
 pub use note::{NewNote, NoteInfo};
 pub use setting::SettingMap;

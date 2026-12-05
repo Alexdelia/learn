@@ -11,12 +11,12 @@ use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
 use serde_json::{Value, json};
-use setting::{Base, SettingMap, save_base};
+use setting::{Base, SettingMap, load_base, save_base};
 use test_support::{FakeClock, FakeCollection, FakeRunner, write_card_fixture};
 
 use crate::error::Error;
 use crate::model::load_model;
-use crate::report::{Report, SettingKey};
+use crate::report::{FsrsOutcome, Report, SettingKey};
 use crate::run::{Synced, World, run};
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
@@ -1737,4 +1737,109 @@ fn failed_setting_apply_keeps_old_base() {
 		before
 	);
 	assert!(!repo.root.join("sync.tsv").exists());
+}
+
+fn fsrs_on_setting() -> SettingMap {
+	SettingMap::from([
+		(
+			"collection/scheduling".to_owned(),
+			BTreeMap::from([("fsrs".to_owned(), json!(true))]),
+		),
+		(
+			"deck/chemistry/fsrs".to_owned(),
+			BTreeMap::from([("weight".to_owned(), json!([]))]),
+		),
+	])
+}
+
+#[test]
+fn run_optimizes_fsrs_when_due() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	collection.seed_settings(fsrs_on_setting());
+	collection.seed_fsrs_fit(vec![0.5_f64, 1.5_f64]);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(
+		load_base(&repo.setting_store).unwrap().last_fit,
+		Some(date(2026, 11, 29))
+	);
+	assert_eq!(
+		repo.setting_store
+			.read_text("anki/deck/chemistry/fsrs.toml")
+			.unwrap(),
+		Some("weight = [0.5, 1.5]\n".to_owned())
+	);
+}
+
+#[test]
+fn run_reads_optimize_interval_from_learn_toml() {
+	let repo = repo();
+	repo.setting_store
+		.write("anki/learn.toml", b"optimize_every_days = 7\n")
+		.unwrap();
+	save_base(
+		&repo.setting_store,
+		&Base {
+			last_fit: Some(date(2026, 11, 22)),
+			setting: fsrs_on_setting(),
+		},
+	)
+	.unwrap();
+	let collection = FakeCollection::new();
+	collection.seed_settings(fsrs_on_setting());
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report.fsrs, Some(FsrsOutcome::TooFewReviews));
+}
+
+#[test]
+fn bad_learn_toml_stops_before_sync() {
+	let repo = repo();
+	repo.setting_store
+		.write("anki/learn.toml", b"optimize_every_days = \"x\"\n")
+		.unwrap();
+	let collection = FakeCollection::new();
+
+	let result = run_on(&repo, &collection);
+
+	assert!(
+		matches!(result, Err(Error::Parse { file, message }) if file == "anki/learn.toml" && message.contains("optimize_every_days"))
+	);
+	assert_eq!(collection.sync_count(), 0);
+}
+
+#[test]
+fn run_reports_leech_every_run() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let iron = collection
+		.find_notes("deck:learn::chemistry")
+		.unwrap()
+		.into_iter()
+		.find(|note| collection.notes_info(&[*note]).unwrap()[0].field["id"] == "iron")
+		.unwrap();
+	collection.add_tags(&[iron], "leech").unwrap();
+
+	let second = run_on(&repo, &collection).unwrap();
+	let third = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(second.leech, id_list(&["iron"]));
+	assert_eq!(third.leech, id_list(&["iron"]));
+}
+
+#[test]
+fn leech_lookup_failure_fails_run() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	collection.fail_call("find_notes", 2);
+
+	let result = run_on(&repo, &collection);
+
+	assert!(matches!(result, Err(Error::Anki(_))));
+	assert_eq!(collection.sync_count(), 1);
 }

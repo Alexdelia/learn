@@ -104,3 +104,10 @@ fn find_notes_filters_by_deck_note_and_tag() {
 	assert_eq!(fake.find_notes("note:x").unwrap(), Vec::<u64>::new());
 	assert!(matches!(fake.find_notes("front:x"), Err(Error::Anki(_))));
 }
+
+#[test]
+fn find_notes_accepts_quoted_deck() {
+	let fake = ready();
+	let in_chem = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	assert_eq!(fake.find_notes("deck:\"Chem\" tag:a").unwrap(), [in_chem]);
+}

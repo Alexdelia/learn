@@ -12,9 +12,15 @@ mod field_text;
 #[cfg(test)]
 mod field_text_test;
 mod fresh_modified;
+mod fsrs_path;
+#[cfg(test)]
+mod fsrs_path_test;
 mod gate;
 #[cfg(test)]
 mod gate_test;
+mod leech_step;
+#[cfg(test)]
+mod leech_step_test;
 mod load;
 mod mastered;
 mod mastered_step;
@@ -26,8 +32,15 @@ mod model_test;
 mod next_state;
 mod note;
 mod note_by_id;
+mod note_key;
 #[cfg(test)]
 mod note_test;
+mod optimize_interval;
+#[cfg(test)]
+mod optimize_interval_test;
+mod optimize_step;
+#[cfg(test)]
+mod optimize_step_test;
 mod order;
 mod order_step;
 #[cfg(test)]
@@ -74,5 +87,6 @@ mod views_share;
 mod views_share_test;
 
 pub use error::Error;
-pub use report::{Report, SettingKey, render_report};
+pub use optimize_step::optimize;
+pub use report::{FsrsOutcome, Report, SettingKey, render_report};
 pub use run::{Synced, World, run};

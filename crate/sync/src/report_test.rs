@@ -17,6 +17,8 @@ fn renders_each_group() {
 		setting_written: false,
 		unknown: id_list(&["mystery"]),
 		emptied: Vec::new(),
+		fsrs: None,
+		leech: Vec::new(),
 		note_type_uploaded: false,
 	};
 

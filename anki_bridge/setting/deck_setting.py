@@ -34,7 +34,7 @@ class DeckChange:
 
 
 def read_deck(collection: Collection, deck_name: str) -> dict[str, dict[str, object]]:
-	deck_id = _deck_id(collection, deck_name)
+	deck_id = deck_id_of(collection, deck_name)
 	preset = own_preset(collection, deck_id, deck_name)
 	result = read_section_map(preset.config, PRESET_FIELD_LIST)
 	limit_map = read_section_map(deck_limit(collection, deck_id), LIMIT_FIELD_LIST)
@@ -47,7 +47,7 @@ def prepare_deck(
 	collection: Collection, deck_name: str, section_map: SectionMap
 ) -> DeckChange:
 	owner = f"deck/{folder_of_deck(deck_name)}"
-	_deck_id(collection, deck_name)
+	deck_id_of(collection, deck_name)
 	encoded_list = encode_section_map(DECK_BY_PATH, section_map, owner)
 	return DeckChange(
 		deck_name,
@@ -57,7 +57,7 @@ def prepare_deck(
 
 
 def write_deck(collection: Collection, change: DeckChange) -> None:
-	deck_id = _deck_id(collection, change.deck_name)
+	deck_id = deck_id_of(collection, change.deck_name)
 	preset = own_preset(collection, deck_id, change.deck_name)
 	limit = deck_limit(collection, deck_id)
 	write_encoded(preset.config, change.preset_list)
@@ -69,7 +69,7 @@ def _path(encoded: tuple[Field, object]) -> tuple[str, str]:
 	return encoded[0].section, encoded[0].key
 
 
-def _deck_id(collection: Collection, deck_name: str) -> DeckId:
+def deck_id_of(collection: Collection, deck_name: str) -> DeckId:
 	deck_id = collection.decks.id_for_name(deck_name)
 	if deck_id is None:
 		message = f"unknown deck: {deck_name}"

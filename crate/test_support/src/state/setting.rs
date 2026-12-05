@@ -1,8 +1,7 @@
 use anki::{Error, SettingMap};
 
 use crate::state::State;
-
-const DECK_PREFIX: &str = "learn::";
+use crate::state::deck_folder::deck_folder;
 
 pub(crate) fn merge(
 	state: &mut State,
@@ -39,14 +38,7 @@ pub(crate) fn of_decks(state: &State, deck_list: &[&str]) -> SettingMap {
 }
 
 fn folder_list_of(deck_list: &[&str]) -> Vec<String> {
-	deck_list
-		.iter()
-		.map(|deck| {
-			deck.strip_prefix(DECK_PREFIX)
-				.unwrap_or(deck)
-				.replace("::", "/")
-		})
-		.collect()
+	deck_list.iter().map(|deck| deck_folder(deck)).collect()
 }
 
 fn is_listed(path: &str, folder_list: &[String]) -> bool {

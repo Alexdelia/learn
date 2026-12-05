@@ -6,6 +6,7 @@ use anki::{Collection, NoteInfo};
 
 use crate::error::Error;
 use crate::model::MODEL_NAME;
+use crate::note_key::note_key;
 
 pub(crate) fn note_by_id(collection: &dyn Collection) -> Result<BTreeMap<String, NoteInfo>, Error> {
 	let query = format!("note:{MODEL_NAME}");
@@ -21,12 +22,4 @@ pub(crate) fn note_by_id(collection: &dyn Collection) -> Result<BTreeMap<String,
 		}
 	}
 	Ok(key_list.into_iter().zip(note_list).collect())
-}
-
-fn note_key(note: &NoteInfo) -> String {
-	note.field
-		.get("id")
-		.filter(|id| !id.is_empty())
-		.cloned()
-		.unwrap_or_else(|| format!("note {}", note.note_id))
 }

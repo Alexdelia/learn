@@ -2,10 +2,12 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
-use anki::{CardInfo, Collection, Error, Model, NewNote, NoteInfo, Review, SettingMap, Template};
+use anki::{
+	CardInfo, Collection, Error, FsrsFit, Model, NewNote, NoteInfo, Review, SettingMap, Template,
+};
 
 use crate::collection::FakeCollection;
-use crate::state::{card, model, note, setting};
+use crate::state::{card, fsrs, model, note, setting};
 
 impl Collection for FakeCollection {
 	fn add_model_field(&self, model: &str, field: &str) -> Result<(), Error> {
@@ -83,6 +85,10 @@ impl Collection for FakeCollection {
 			.iter()
 			.filter_map(|note| state.note_map.get(note).cloned())
 			.collect())
+	}
+
+	fn optimize_fsrs(&self, deck: &str) -> Result<FsrsFit, Error> {
+		Ok(fsrs::optimize(&mut *self.open("optimize_fsrs")?, deck))
 	}
 
 	fn remove_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error> {

@@ -1,0 +1,21 @@
+pub(crate) const OPTIMIZE_ABOUT: &str = "Fit FSRS to your reviews now";
+
+pub(crate) const OPTIMIZE_LONG_ABOUT: &str = "\
+Fit FSRS to your reviews now: the same step `learn sync` runs on its own
+every optimize_every_days days (anki/learn.toml, default 30) when FSRS is on.
+This command runs it whatever the FSRS switch and the last fit date.
+
+It needs chemistry/ and anki/ committed, like `learn sync`, and stops
+before any Anki call while a conflict marker remains in anki/. It syncs
+with AnkiWeb, fits the FSRS parameters of the learn::chemistry preset on
+its reviews, then syncs again.
+
+Report:
+  - \"FSRS optimized\": the new weights are in Anki,
+    anki/deck/chemistry/fsrs.toml (key weight) and anki/synced.toml.
+    Commit both, then sync Anki desktop and AnkiDroid.
+  - \"FSRS optimized: weights unchanged\": the fit kept the weights.
+  - \"FSRS optimize skipped: too few reviews\": Anki declined the fit; the
+    weights stay.
+  Every outcome records the date in anki/synced.toml (commit it): the next
+  automatic fit by `learn sync` comes optimize_every_days days later.";

@@ -7,6 +7,7 @@ mod entry_test;
 mod error;
 #[cfg(test)]
 mod error_test;
+mod optimize_help;
 mod sync_help;
 mod world;
 

@@ -3,3 +3,7 @@ cache-dir = ".cache/ruff"
 
 [lint.extend-per-file-ignores]
 "anki_bridge/serve.py" = ["BLE001"]
+"anki_bridge/setting/fsrs_fit.py" = ["SLF001"]
+
+[lint.isort]
+known-third-party = ["anki"]

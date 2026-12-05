@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from anki_bridge.action.setting import get_settings, set_settings
+from anki_bridge.action.setting import get_settings, optimize_fsrs, set_settings
 
 if TYPE_CHECKING:
 	from collections.abc import Mapping
@@ -22,6 +22,13 @@ WHOLE_FLOAT_NEW_PER_DAY = 12
 SINGLE_BACKUP = 2
 LATER_NEW_PER_DAY = 9
 WEIGHT = [round(0.4 + 0.1 * index, 1) for index in range(21)]
+FSRS_WEIGHT_COUNT = 21
+REVIEWED_NOTE_COUNT = 200
+FEW_NOTE_COUNT = 3
+REVIEW_PER_CARD = 8
+DAY_MS = 86_400_000
+FIRST_REVIEW_MS = 1_600_000_000_000
+EASE_CYCLE = (3, 3, 1, 3, 4, 3, 2)
 
 SAMPLE: dict[str, dict[str, object]] = {
 	f"{FOLDER}/daily_limit": {
@@ -528,3 +535,131 @@ def test_negative_count_rejected_before_any_write(collection: Collection) -> Non
 	):
 		set_settings(collection, setting_params(settings, DECK, "learn::physics"))
 	assert get_settings(collection, deck_params(DECK, "learn::physics")) == before
+
+
+def seed_reviews(
+	collection: Collection, deck_id: DeckId, note_count: int = REVIEWED_NOTE_COUNT
+) -> None:
+	basic = collection.models.by_name("Basic")
+	assert basic is not None
+	for index in range(note_count):
+		note = collection.new_note(basic)
+		note["Front"] = str(index)
+		collection.add_note(note, deck_id)
+	database = collection.db
+	assert database is not None
+	review_id = FIRST_REVIEW_MS
+	for position, card_id in enumerate(collection.find_cards(f"did:{deck_id}")):
+		interval = 1
+		reviewed_at = FIRST_REVIEW_MS + position
+		for step in range(REVIEW_PER_CARD):
+			review_id += 1
+			ease = EASE_CYCLE[(position + step) % len(EASE_CYCLE)]
+			database.execute(
+				"insert into revlog"
+				" (id, cid, usn, ease, ivl, lastIvl, factor, time, type)"
+				" values (?, ?, -1, ?, ?, ?, 2500, 5000, ?)",
+				reviewed_at + review_id - FIRST_REVIEW_MS,
+				card_id,
+				ease,
+				interval,
+				interval,
+				min(step, 1),
+			)
+			interval = interval * 2 if ease > 1 else 1
+			reviewed_at += interval * DAY_MS
+
+
+def fsrs_weight(collection: Collection) -> object:
+	return get_settings(collection, deck_params(DECK))[f"{FOLDER}/fsrs"]["weight"]
+
+
+def test_optimize_writes_params_when_enough_reviews(collection: Collection) -> None:
+	seed_reviews(collection, new_deck(collection, DECK))
+
+	result = optimize_fsrs(collection, {"deck": DECK})
+
+	assert result["outcome"] == "changed"
+	assert isinstance(result["weight"], list)
+	assert len(result["weight"]) == FSRS_WEIGHT_COUNT
+	assert fsrs_weight(collection) == result["weight"]
+
+
+def test_optimize_again_on_same_reviews_changes_nothing(
+	collection: Collection,
+) -> None:
+	seed_reviews(collection, new_deck(collection, DECK))
+	first = optimize_fsrs(collection, {"deck": DECK})
+
+	again = optimize_fsrs(collection, {"deck": DECK})
+
+	assert again == {"outcome": "unchanged", "weight": first["weight"]}
+
+
+def test_optimize_declines_on_empty_deck(collection: Collection) -> None:
+	new_deck(collection, DECK)
+	set_settings(
+		collection, setting_params({f"{FOLDER}/fsrs": {"weight": WEIGHT}}, DECK)
+	)
+
+	result = optimize_fsrs(collection, {"deck": DECK})
+
+	assert result == {"outcome": "declined", "weight": WEIGHT}
+	assert fsrs_weight(collection) == WEIGHT
+
+
+def test_optimize_declines_few_reviews_with_weights_set(
+	collection: Collection,
+) -> None:
+	seed_reviews(collection, new_deck(collection, DECK), FEW_NOTE_COUNT)
+	set_settings(
+		collection, setting_params({f"{FOLDER}/fsrs": {"weight": WEIGHT}}, DECK)
+	)
+
+	result = optimize_fsrs(collection, {"deck": DECK})
+
+	assert result == {"outcome": "declined", "weight": WEIGHT}
+
+
+def test_optimize_ignores_reviews_before_date(collection: Collection) -> None:
+	seed_reviews(collection, new_deck(collection, DECK))
+	set_settings(
+		collection,
+		setting_params({f"{FOLDER}/fsrs": {"ignore_before_date": "2100-01-01"}}, DECK),
+	)
+
+	result = optimize_fsrs(collection, {"deck": DECK})
+
+	assert result == {"outcome": "declined", "weight": []}
+
+
+def test_optimize_uses_param_search(collection: Collection) -> None:
+	seed_reviews(collection, new_deck(collection, DECK))
+	set_settings(
+		collection,
+		setting_params({f"{FOLDER}/fsrs": {"param_search": "deck:nothing"}}, DECK),
+	)
+
+	result = optimize_fsrs(collection, {"deck": DECK})
+
+	assert result == {"outcome": "declined", "weight": []}
+
+
+def test_optimize_rejects_unknown_deck(collection: Collection) -> None:
+	with pytest.raises(ValueError, match="unknown deck: learn::nothing"):
+		optimize_fsrs(collection, {"deck": "learn::nothing"})
+
+
+def test_optimize_preset_search_takes_underscore_literally(
+	collection: Collection,
+) -> None:
+	underscored = "learn::a_b"
+	seed_reviews(collection, new_deck(collection, underscored))
+	lookalike = "learn::axb"
+	new_deck(collection, lookalike)
+
+	fitted = optimize_fsrs(collection, {"deck": underscored})
+	other = optimize_fsrs(collection, {"deck": lookalike})
+
+	assert fitted["outcome"] == "changed"
+	assert other == {"outcome": "declined", "weight": []}

@@ -59,12 +59,21 @@ impl FakeCollection {
 	}
 
 	#[must_use]
+	pub fn optimize_count(&self) -> u32 {
+		self.state.borrow().optimize_count
+	}
+
+	#[must_use]
 	pub fn position(&self, card: u64) -> Option<u32> {
 		self.state.borrow().position_map.get(&card).copied()
 	}
 
 	pub fn require_full_sync(&self) {
 		self.state.borrow_mut().sync_gate.full_sync_required = true;
+	}
+
+	pub fn seed_fsrs_fit(&self, weight: Vec<f64>) {
+		self.state.borrow_mut().fsrs_fit = Some(weight);
 	}
 
 	pub fn seed_reviews(&self, card: u64, review_list: Vec<Review>) {

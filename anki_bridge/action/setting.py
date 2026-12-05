@@ -6,6 +6,7 @@ from anki_bridge.setting.collection_setting import (
 	write_collection,
 )
 from anki_bridge.setting.deck_setting import prepare_deck, read_deck, write_deck
+from anki_bridge.setting.fsrs_fit import optimize_deck
 from anki_bridge.setting.setting_path import folder_of_deck, split_setting
 
 if TYPE_CHECKING:
@@ -43,3 +44,9 @@ def set_settings(collection: Collection, params: dict[str, object]) -> None:
 	for deck_change in deck_change_list:
 		write_deck(collection, deck_change)
 	write_collection(collection, collection_change)
+
+
+def optimize_fsrs(
+	collection: Collection, params: dict[str, object]
+) -> dict[str, object]:
+	return optimize_deck(collection, str(params["deck"]))

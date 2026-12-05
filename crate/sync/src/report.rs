@@ -1,3 +1,5 @@
+use crate::fsrs_path::fsrs_file;
+
 const SETTING_WRITTEN_LINE: &str = "settings written to anki/ from Anki: review and commit\n";
 const UPLOAD_LINE: &str =
 	"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\n";
@@ -8,10 +10,20 @@ pub struct SettingKey {
 	pub path: String,
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FsrsOutcome {
+	Conflict,
+	Optimized,
+	TooFewReviews,
+	Unchanged,
+}
+
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct Report {
 	pub created: Vec<String>,
 	pub emptied: Vec<(String, u8)>,
+	pub fsrs: Option<FsrsOutcome>,
+	pub leech: Vec<String>,
 	pub note_type_uploaded: bool,
 	pub pulled: Vec<String>,
 	pub pushed: Vec<String>,
@@ -55,6 +67,25 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 			.map(|emptied| emptied_line(&emptied.0, emptied.1)),
 	)
 	.chain(setting_line_list(report))
+	.chain(report.fsrs.map(fsrs_line))
+	.chain(
+		report
+			.leech
+			.iter()
+			.map(|id| format!("{id} leech: rework its hook, picture or caption\n")),
+	)
+}
+
+fn fsrs_line(outcome: FsrsOutcome) -> String {
+	match outcome {
+		FsrsOutcome::Conflict => format!(
+			"FSRS optimize skipped: resolve the conflict in {} first\n",
+			fsrs_file()
+		),
+		FsrsOutcome::Optimized => "FSRS optimized\n".to_owned(),
+		FsrsOutcome::TooFewReviews => "FSRS optimize skipped: too few reviews\n".to_owned(),
+		FsrsOutcome::Unchanged => "FSRS optimized: weights unchanged\n".to_owned(),
+	}
 }
 
 fn setting_line_list(report: &Report) -> impl Iterator<Item = String> {

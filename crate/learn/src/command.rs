@@ -6,6 +6,7 @@ use clap::{Parser, Subcommand};
 use item::{Kind, PictureKind, Store, slot_range};
 
 use crate::error::Error;
+use crate::optimize_help::{OPTIMIZE_ABOUT, OPTIMIZE_LONG_ABOUT};
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
@@ -34,6 +35,8 @@ enum Command {
 		about = "Log in to AnkiWeb once, for `learn sync` (keeps the sync key, never the password)"
 	)]
 	Login,
+	#[command(about = OPTIMIZE_ABOUT, long_about = OPTIMIZE_LONG_ABOUT)]
+	Optimize,
 	#[command(about = "Refresh the fame rank from Wikipedia pageviews")]
 	Rank,
 	#[command(about = SYNC_ABOUT, long_about = SYNC_LONG_ABOUT)]
@@ -53,8 +56,9 @@ where
 				file,
 			} => image_command(&id, slot, kind, &file, world, out),
 			Command::Login => login_command(world, out),
+			Command::Optimize => sync_step_command(world, out, sync::optimize),
 			Command::Rank => rank_command(world, out),
-			Command::Sync => sync_command(world, out),
+			Command::Sync => sync_step_command(world, out, sync::run),
 		},
 		Err(error) if error.use_stderr() => Err(Error::Command(error.to_string())),
 		Err(error) => write!(out, "{error}").map_err(Error::from),
@@ -107,10 +111,14 @@ fn image_command(
 	Ok(())
 }
 
-fn sync_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
+fn sync_step_command(
+	world: &World<'_>,
+	out: &mut dyn Write,
+	step: fn(&sync::World<'_>) -> Result<sync::Synced, sync::Error>,
+) -> Result<(), Error> {
 	let store = Store::new(world.root.join(CHEMISTRY_DIR));
 	let setting_store = Store::new(world.root.clone());
-	let synced = sync::run(&sync::World {
+	let synced = step(&sync::World {
 		clock: world.clock,
 		collection: world.collection,
 		repo_root: &world.root,

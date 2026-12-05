@@ -7,6 +7,8 @@ mod fake;
 #[cfg(test)]
 mod fake_test;
 #[cfg(test)]
+mod fsrs_test;
+#[cfg(test)]
 mod media_test;
 #[cfg(test)]
 mod model_test;

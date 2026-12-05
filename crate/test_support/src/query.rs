@@ -47,6 +47,6 @@ fn parse_term(token: &str) -> Result<Term, Error> {
 	};
 	Ok(Term {
 		kind,
-		value: value.to_owned(),
+		value: value.trim_matches('"').to_owned(),
 	})
 }

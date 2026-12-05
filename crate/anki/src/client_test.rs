@@ -8,6 +8,7 @@ use crate::account::Account as _;
 use crate::client::Client;
 use crate::collection::Collection as _;
 use crate::error::Error;
+use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::NewNote;
 use crate::setting::SettingMap;
@@ -758,5 +759,65 @@ fn client_set_settings_refusal_is_anki_error() {
 	assert_eq!(
 		error,
 		Error::Anki("setting is not nullable: new_per_day".to_owned())
+	);
+}
+
+#[test]
+fn client_optimize_fsrs_sends_deck_and_returns_changed_weight() {
+	let fake = fake_reply(&parse(r#"{"outcome": "changed", "weight": [0.5, 1.25]}"#));
+
+	let result = Client::new(&fake)
+		.optimize_fsrs("learn::chemistry")
+		.unwrap();
+
+	assert_eq!(result, FsrsFit::Changed(vec![0.5_f64, 1.25_f64]));
+	assert_eq!(
+		sent(&fake),
+		parse(
+			r#"{"action": "optimizeFsrs", "version": 6,
+				"params": {"deck": "learn::chemistry"}}"#
+		)
+	);
+}
+
+#[test]
+fn client_optimize_fsrs_tells_unchanged_from_declined() {
+	for (outcome, expected) in [
+		("unchanged", FsrsFit::Unchanged),
+		("declined", FsrsFit::Declined),
+	] {
+		let reply = format!(r#"{{"outcome": "{outcome}", "weight": [0.5]}}"#);
+		let fake = fake_reply(&parse(&reply));
+
+		let result = Client::new(&fake)
+			.optimize_fsrs("learn::chemistry")
+			.unwrap();
+
+		assert_eq!(result, expected, "{outcome}");
+	}
+}
+
+#[test]
+fn client_optimize_fsrs_unknown_outcome_is_decode_error() {
+	let fake = fake_reply(&parse(r#"{"outcome": "maybe", "weight": []}"#));
+
+	let error = Client::new(&fake)
+		.optimize_fsrs("learn::chemistry")
+		.unwrap_err();
+
+	assert!(matches!(error, Error::Decode(_)), "{error:?}");
+}
+
+#[test]
+fn client_optimize_fsrs_refusal_is_anki_error() {
+	let fake = fake_error("unknown deck: learn::nothing");
+
+	let error = Client::new(&fake)
+		.optimize_fsrs("learn::nothing")
+		.unwrap_err();
+
+	assert_eq!(
+		error,
+		Error::Anki("unknown deck: learn::nothing".to_owned())
 	);
 }

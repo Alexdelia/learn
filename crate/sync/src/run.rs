@@ -12,14 +12,17 @@ use process::Runner;
 use crate::emptied_slot::emptied_slot_list;
 use crate::error::Error;
 use crate::gate::ensure_clean;
+use crate::leech_step::leech_list;
 use crate::load::{Loaded, load_all};
 use crate::model::{ModelChange, ensure_model, load_model};
 use crate::next_state::next_state;
 use crate::note_by_id::note_by_id;
+use crate::optimize_interval::optimize_every_days;
+use crate::optimize_step::optimize_when_due;
 use crate::order_step::order_new_card;
 use crate::progress_step::{Outcome, review_all};
 use crate::report::Report;
-use crate::setting_step::{load_setting, sync_setting};
+use crate::setting_step::{SettingLoad, load_setting, sync_setting};
 use crate::state::{State, load_state, save_state};
 use crate::step::{Context, DECK, apply};
 
@@ -51,6 +54,7 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let previous = load_state(world.store)?;
 	let model = load_model(world.store)?;
 	let setting = load_setting(world.setting_store)?;
+	let every_days = optimize_every_days(world.setting_store)?;
 	let collection = world.collection;
 	let uploaded_early = first_sync(collection)?;
 	let note_map = note_by_id(collection)?;
@@ -65,7 +69,7 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 		unknown: unknown_list(&note_map, &loaded_list),
 		..Report::default()
 	};
-	sync_setting(collection, world.setting_store, &setting, &mut report)?;
+	settle_setting(world, &setting, every_days, &mut report)?;
 	let mut applied = BTreeMap::new();
 	let finished = apply_all(
 		&context,
@@ -83,12 +87,29 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let state = next_state(&loaded_list, &applied, outcome_map, &previous);
 	save_state(world.store, &state)?;
 	finished.map(drop)?;
+	report.leech = leech_list(collection)?;
 	let outcome = final_sync(collection, appended);
 	report.note_type_uploaded = uploaded_early || (appended && outcome.is_ok());
 	Ok(Synced {
 		final_sync: outcome,
 		report,
 	})
+}
+
+fn settle_setting(
+	world: &World<'_>,
+	setting: &SettingLoad,
+	every_days: u16,
+	report: &mut Report,
+) -> Result<(), Error> {
+	sync_setting(world.collection, world.setting_store, setting, report)?;
+	optimize_when_due(
+		world.collection,
+		world.setting_store,
+		world.clock.now().date(),
+		every_days,
+		report,
+	)
 }
 
 fn first_sync(collection: &dyn Collection) -> Result<bool, Error> {

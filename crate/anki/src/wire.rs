@@ -7,6 +7,7 @@ use serde::Deserialize;
 use serde::de::{Deserializer, MapAccess, Visitor};
 
 use crate::card::{CardInfo, Review};
+use crate::fsrs_fit::FsrsFit;
 use crate::model::Template;
 use crate::note::NoteInfo;
 
@@ -15,6 +16,20 @@ const NEW_CARD_TYPE: u8 = 0;
 #[derive(Deserialize)]
 struct WireField {
 	value: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum WireOutcome {
+	Changed,
+	Declined,
+	Unchanged,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct WireFit {
+	pub outcome: WireOutcome,
+	pub weight: Vec<f64>,
 }
 
 #[derive(Deserialize)]
@@ -101,6 +116,16 @@ impl WireTemplate {
 			back: self.back,
 			front: self.front,
 			name,
+		}
+	}
+}
+
+impl From<WireFit> for FsrsFit {
+	fn from(wire: WireFit) -> Self {
+		match wire.outcome {
+			WireOutcome::Changed => Self::Changed(wire.weight),
+			WireOutcome::Declined => Self::Declined,
+			WireOutcome::Unchanged => Self::Unchanged,
 		}
 	}
 }
