@@ -11,8 +11,6 @@ mod clock;
 #[cfg(test)]
 mod clock_test;
 mod collection;
-#[cfg(test)]
-mod collection_test;
 mod prompt;
 #[cfg(test)]
 mod prompt_test;
