@@ -85,11 +85,11 @@
           pkgs.cargo-outdated
           pkgs.openssl
           pkgs.pkg-config
+          (import ./dx/anki/desktop.nix { inherit pkgs; })
           python
           pkgs.ruff
           pkgs.ty
           (import ./dx/python/coverage { inherit pkgs python; })
-          pkgs.anki
         ]
         ++ import ./dx/rust/wrapper { inherit pkgs; };
         shellHook = ''export COVERAGE_RCFILE="$DX_DIR/python/coverage.toml"'';
