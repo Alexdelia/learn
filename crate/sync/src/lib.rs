@@ -66,6 +66,8 @@ mod rank_label;
 mod rank_label_test;
 #[cfg(test)]
 mod real_item_test;
+#[cfg(test)]
+mod real_setting_test;
 mod repo_progress;
 #[cfg(test)]
 mod repo_progress_test;

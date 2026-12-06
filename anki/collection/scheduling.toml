@@ -1,7 +1,7 @@
 apply_all_parent_limits = false
 card_state_customizer = ""
 day_learn_first = false
-fsrs = false
+fsrs = true
 fsrs_health_check = true
 fsrs_legacy_evaluate = false
 fsrs_short_term_with_steps_enabled = false
