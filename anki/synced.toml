@@ -1,3 +1,5 @@
+last_fit = "2026-12-06"
+
 ["collection/backup"]
 daily = 12
 minimum_interval_mins = 30
@@ -24,7 +26,7 @@ show_remaining_due_counts = true
 apply_all_parent_limits = false
 card_state_customizer = ""
 day_learn_first = false
-fsrs = false
+fsrs = true
 fsrs_health_check = true
 fsrs_legacy_evaluate = false
 fsrs_short_term_with_steps_enabled = false
@@ -56,9 +58,9 @@ seconds_to_show_answer = 0.0
 seconds_to_show_question = 0.0
 
 ["deck/chemistry/burying"]
-bury_interday = false
-bury_new = false
-bury_review = false
+bury_interday = true
+bury_new = true
+bury_review = true
 
 ["deck/chemistry/daily_limit"]
 new_per_day = 20
