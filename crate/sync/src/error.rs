@@ -31,6 +31,10 @@ pub enum Error {
 		expected: Vec<String>,
 		found: Vec<String>,
 	},
+	UnsyncedEdit {
+		file: String,
+		key: String,
+	},
 }
 
 impl fmt::Display for Error {
@@ -63,6 +67,10 @@ impl fmt::Display for Error {
 				"note type card templates differ: expected [{}], found [{}]{MISMATCH_HINT}",
 				expected.join(", "),
 				found.join(", ")
+			),
+			Self::UnsyncedEdit { file, key } => write!(
+				f,
+				"{file}: {key} changed since the last sync: run learn sync first"
 			),
 		}
 	}

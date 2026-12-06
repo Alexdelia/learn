@@ -8,7 +8,7 @@ use anki::{Collection as _, NewNote, NoteInfo};
 use item::{Store, parse_item};
 use test_support::FakeCollection;
 
-use crate::adopt_step::adopt_all;
+use crate::adopt_step::{Adopted, adopt_all};
 use crate::error::Error;
 use crate::report::{NotAdded, Report};
 use crate::state::{Seen, State};
@@ -101,6 +101,11 @@ fn root_name_list(repo: &Repo) -> Vec<String> {
 		.collect()
 }
 
+fn seen_of(adopted: Adopted) -> BTreeMap<String, Seen> {
+	adopted.outcome.unwrap();
+	adopted.seen
+}
+
 fn not_added(id: &str, reason: &str) -> NotAdded {
 	NotAdded {
 		id: id.to_owned(),
@@ -120,14 +125,13 @@ fn adopt_writes_item_media_index_state() {
 	let current = collection.notes_info(&[stale.note_id]).unwrap()[0].modified;
 	let mut report = Report::default();
 
-	let recorded = adopt_all(
+	let recorded = seen_of(adopt_all(
 		&collection,
 		&repo.store,
 		&[&stale],
 		&State::default(),
 		&mut report,
-	)
-	.unwrap();
+	));
 
 	assert_eq!(
 		recorded,
@@ -169,14 +173,13 @@ fn adopt_skips_index_row_when_present() {
 	collection.store_media_file("phone.JPEG", b"roof").unwrap();
 	let note = add(&collection, zinc_field("zinc"));
 
-	let recorded = adopt_all(
+	let recorded = seen_of(adopt_all(
 		&collection,
 		&repo.store,
 		&[&note],
 		&State::default(),
 		&mut Report::default(),
-	)
-	.unwrap();
+	));
 
 	assert_eq!(recorded.len(), 1);
 	assert_eq!(read(&repo, "index.tsv"), index);
@@ -204,14 +207,13 @@ fn adopt_rejects_bad_or_taken_id() {
 	let note_ref_list: Vec<&NoteInfo> = note_list.iter().collect();
 	let mut report = Report::default();
 
-	let recorded = adopt_all(
+	let recorded = seen_of(adopt_all(
 		&collection,
 		&repo.store,
 		&note_ref_list,
 		&State::default(),
 		&mut report,
-	)
-	.unwrap();
+	));
 
 	assert!(recorded.is_empty());
 	let kebab = "id is not kebab-case (a-z, 0-9, words joined by single -)";
@@ -242,14 +244,13 @@ fn adopt_rejects_bad_field_or_missing_media() {
 	let note_list = [add(&collection, rock), add(&collection, zinc_field("zinc"))];
 	let mut report = Report::default();
 
-	let recorded = adopt_all(
+	let recorded = seen_of(adopt_all(
 		&collection,
 		&repo.store,
 		&[&note_list[0], &note_list[1]],
 		&State::default(),
 		&mut report,
-	)
-	.unwrap();
+	));
 
 	assert!(recorded.is_empty());
 	assert_eq!(
@@ -271,14 +272,13 @@ fn adopt_rejects_tab_in_index_cell() {
 	let note = add(&collection, field);
 	let mut report = Report::default();
 
-	let recorded = adopt_all(
+	let recorded = seen_of(adopt_all(
 		&collection,
 		&repo.store,
 		&[&note],
 		&State::default(),
 		&mut report,
-	)
-	.unwrap();
+	));
 
 	assert_eq!(recorded, BTreeMap::new());
 	assert_eq!(report.not_added.len(), 1);
@@ -305,7 +305,10 @@ fn adopt_stops_on_unreadable_index() {
 		&mut Report::default(),
 	);
 
-	assert!(matches!(outcome, Err(Error::Store(_))), "{outcome:?}");
+	assert!(
+		matches!(outcome.outcome, Err(Error::Store(_))),
+		"{outcome:?}"
+	);
 }
 
 #[test]
@@ -323,7 +326,10 @@ fn adopt_stops_when_anki_fails() {
 		&mut Report::default(),
 	);
 
-	assert!(matches!(outcome, Err(Error::Anki(_))), "{outcome:?}");
+	assert!(
+		matches!(outcome.outcome, Err(Error::Anki(_))),
+		"{outcome:?}"
+	);
 }
 
 #[test]
@@ -341,7 +347,10 @@ fn adopt_stops_when_repo_root_is_unreadable() {
 		&mut Report::default(),
 	);
 
-	assert!(matches!(outcome, Err(Error::Store(_))), "{outcome:?}");
+	assert!(
+		matches!(outcome.outcome, Err(Error::Store(_))),
+		"{outcome:?}"
+	);
 }
 
 #[test]
@@ -360,7 +369,10 @@ fn adopt_stops_when_index_is_not_a_file() {
 		&mut Report::default(),
 	);
 
-	assert!(matches!(outcome, Err(Error::Store(_))), "{outcome:?}");
+	assert!(
+		matches!(outcome.outcome, Err(Error::Store(_))),
+		"{outcome:?}"
+	);
 }
 
 #[test]
@@ -381,17 +393,19 @@ fn adopt_failure_leaves_no_item_and_blocks_retry_with_hint() {
 	);
 
 	fs::set_permissions(&index_path, Permissions::from_mode(0o644)).unwrap();
-	assert!(matches!(outcome, Err(Error::Store(_))), "{outcome:?}");
+	assert!(
+		matches!(outcome.outcome, Err(Error::Store(_))),
+		"{outcome:?}"
+	);
 	assert_eq!(repo.store.item_id_list().unwrap(), ["Copper"]);
 	let mut report = Report::default();
-	let recorded = adopt_all(
+	let recorded = seen_of(adopt_all(
 		&collection,
 		&repo.store,
 		&[&note],
 		&State::default(),
 		&mut report,
-	)
-	.unwrap();
+	));
 	assert_eq!(recorded, BTreeMap::new());
 	assert_eq!(report.not_added, [not_added("zinc", &without_item("zinc"))]);
 }
@@ -413,7 +427,13 @@ fn adopt_skips_note_removed_from_repo() {
 	};
 	let mut report = Report::default();
 
-	let recorded = adopt_all(&collection, &repo.store, &[&note], &previous, &mut report).unwrap();
+	let recorded = seen_of(adopt_all(
+		&collection,
+		&repo.store,
+		&[&note],
+		&previous,
+		&mut report,
+	));
 
 	assert_eq!(recorded, previous.note);
 	assert_eq!(
@@ -442,5 +462,41 @@ fn adopt_stops_when_modified_cannot_be_read() {
 		&mut Report::default(),
 	);
 
-	assert!(matches!(outcome, Err(Error::Anki(_))), "{outcome:?}");
+	assert!(
+		matches!(outcome.outcome, Err(Error::Anki(_))),
+		"{outcome:?}"
+	);
+}
+
+#[test]
+fn failure_keeps_rows_recorded_before_it_and_removed_rows_after_it() {
+	let repo = repo();
+	let collection = collection();
+	collection.store_media_file("phone.JPEG", b"roof").unwrap();
+	let zinc = add(&collection, zinc_field("zinc"));
+	let lead = add(&collection, zinc_field("lead"));
+	let gone = add(&collection, zinc_field("gone"));
+	let kept = Seen {
+		mastered: true,
+		modified: 1,
+	};
+	let previous = State {
+		note: BTreeMap::from([("gone".to_owned(), kept)]),
+	};
+	collection.fail_call("notes_info", 1);
+
+	let adopted = adopt_all(
+		&collection,
+		&repo.store,
+		&[&zinc, &lead, &gone],
+		&previous,
+		&mut Report::default(),
+	);
+
+	assert!(
+		matches!(adopted.outcome, Err(Error::Anki(_))),
+		"{adopted:?}"
+	);
+	assert_eq!(adopted.seen.keys().collect::<Vec<_>>(), ["gone", "zinc"]);
+	assert_eq!(adopted.seen["gone"], kept);
 }

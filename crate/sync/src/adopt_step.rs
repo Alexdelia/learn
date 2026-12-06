@@ -4,18 +4,17 @@ use alloc::collections::BTreeMap;
 use core::iter;
 
 use anki::{Collection, NoteInfo};
-use item::{
-	Entry, NoteItem, NotePicture, RootEntry, RootEntryKind, Store, append_index_entry,
-	item_from_note, parse_index,
-};
+use item::{Entry, NoteItem, NotePicture, Store, append_index_entry, item_from_note, parse_index};
 
+use crate::adoption_id::id_problem;
 use crate::error::Error;
 use crate::fresh_modified::fresh_modified;
+use crate::load::Loaded;
 use crate::note_key::note_key;
 use crate::report::{NotAdded, Report};
+use crate::run::World;
 use crate::state::{Seen, State};
 
-const NOT_KEBAB: &str = "id is not kebab-case (a-z, 0-9, words joined by single -)";
 const REMOVED: &str = "removed from repo; delete the note in Anki or restore the item";
 
 struct Media {
@@ -35,33 +34,85 @@ struct Adoption {
 	text: String,
 }
 
+#[derive(Debug)]
+pub(crate) struct Adopted {
+	pub outcome: Result<(), Error>,
+	pub seen: BTreeMap<String, Seen>,
+}
+
+pub(crate) fn adopt_unknown(
+	world: &World<'_>,
+	note_map: &BTreeMap<String, NoteInfo>,
+	loaded_list: &[Loaded],
+	previous: &State,
+	report: &mut Report,
+) -> Adopted {
+	adopt_all(
+		world.collection,
+		world.store,
+		&unknown_note_list(note_map, loaded_list),
+		previous,
+		report,
+	)
+}
+
+fn unknown_note_list<'note>(
+	note_map: &'note BTreeMap<String, NoteInfo>,
+	loaded_list: &[Loaded],
+) -> Vec<&'note NoteInfo> {
+	note_map
+		.iter()
+		.filter(|&(id, _)| !loaded_list.iter().any(|loaded| loaded.item.id == *id))
+		.map(|(_, note)| note)
+		.collect()
+}
+
 pub(crate) fn adopt_all(
 	collection: &dyn Collection,
 	store: &Store,
 	note_list: &[&NoteInfo],
 	previous: &State,
 	report: &mut Report,
-) -> Result<BTreeMap<String, Seen>, Error> {
-	let mut recorded = BTreeMap::new();
-	for note in note_list {
-		let id = note_key(note);
-		if let Some(seen) = previous.note.get(&id) {
-			recorded.extend([(id.clone(), *seen)]);
-			report.not_added.push(NotAdded {
-				id,
-				reason: REMOVED.to_owned(),
-			});
-			continue;
-		}
-		match prepare(collection, store, note)? {
-			Ok(adoption) => {
-				recorded.extend([(id.clone(), adopt(collection, store, note, &adoption)?)]);
-				report.adopted.push(id);
-			}
-			Err(reason) => report.not_added.push(NotAdded { id, reason }),
-		}
+) -> Adopted {
+	let mut seen = BTreeMap::new();
+	let outcome = note_list
+		.iter()
+		.try_for_each(|note| adopt_one(collection, store, note, previous, report, &mut seen));
+	keep_previous_row(note_list, previous, &mut seen);
+	Adopted { outcome, seen }
+}
+
+fn adopt_one(
+	collection: &dyn Collection,
+	store: &Store,
+	note: &NoteInfo,
+	previous: &State,
+	report: &mut Report,
+	seen: &mut BTreeMap<String, Seen>,
+) -> Result<(), Error> {
+	let id = note_key(note);
+	if previous.note.contains_key(&id) {
+		report.not_added.push(NotAdded {
+			id,
+			reason: REMOVED.to_owned(),
+		});
+		return Ok(());
 	}
-	Ok(recorded)
+	match prepare(collection, store, note)? {
+		Ok(adoption) => {
+			seen.extend([(id.clone(), adopt(collection, store, note, &adoption)?)]);
+			report.adopted.push(id);
+		}
+		Err(reason) => report.not_added.push(NotAdded { id, reason }),
+	}
+	Ok(())
+}
+
+fn keep_previous_row(note_list: &[&NoteInfo], previous: &State, seen: &mut BTreeMap<String, Seen>) {
+	seen.extend(note_list.iter().filter_map(|note| {
+		let id = note_key(note);
+		previous.note.get(&id).map(|found| (id, *found))
+	}));
 }
 
 fn adopt(
@@ -109,40 +160,6 @@ fn prepare(
 		media_list,
 		text: parsed.note_item.text,
 	}))
-}
-
-fn id_problem(store: &Store, id: &str) -> Result<Option<String>, Error> {
-	if id.is_empty() {
-		return Ok(Some("no id".to_owned()));
-	}
-	if !is_kebab_case(id) {
-		return Ok(Some(NOT_KEBAB.to_owned()));
-	}
-	Ok(store
-		.root_entry_list()?
-		.iter()
-		.find(|entry| entry.name.to_lowercase() == id)
-		.map(clash_reason))
-}
-
-fn clash_reason(entry: &RootEntry) -> String {
-	let name = &entry.name;
-	match entry.kind {
-		RootEntryKind::File => format!("file {name} already exists"),
-		RootEntryKind::Folder => format!(
-			"folder {name} already exists without item.toml; if a failed adoption left it, delete it to retry"
-		),
-		RootEntryKind::Item => format!("folder {name} already exists"),
-	}
-}
-
-fn is_kebab_case(id: &str) -> bool {
-	id.split('-').all(|word| {
-		!word.is_empty()
-			&& word
-				.chars()
-				.all(|letter| letter.is_ascii_lowercase() || letter.is_ascii_digit())
-	})
 }
 
 fn parse_note(store: &Store, note: &NoteInfo) -> Result<Result<Parsed, String>, Error> {

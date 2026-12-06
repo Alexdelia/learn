@@ -1,3 +1,5 @@
+use anki::MovedBack;
+
 use crate::report::{NotAdded, Report, SettingKey, render_report};
 
 fn id_list(list: &[&str]) -> Vec<String> {
@@ -23,13 +25,14 @@ fn renders_each_group() {
 		emptied: Vec::new(),
 		fsrs: None,
 		leech: Vec::new(),
+		moved_back: Vec::new(),
 		note_type_uploaded: false,
 	};
 
 	assert_eq!(
 		render_report(&report),
 		"created iron\npushed argon\npulled gold\npulled neon\nrecreated tin\n\
-		zinc added from Anki: add sources and its wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank\n\
+		zinc added from Anki: add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank\n\
 		Tin not added: no id\n"
 	);
 }
@@ -99,5 +102,22 @@ fn setting_lines() {
 	assert_eq!(
 		render_report(&report),
 		"setting pushed collection/scheduling fsrs\nsetting pulled collection/review learn_ahead\nanki/deck/chemistry/lapse.toml: conflict on leech_threshold, resolve and commit\n"
+	);
+}
+
+#[test]
+fn moved_back_line_comes_before_setting_lines() {
+	let report = Report {
+		moved_back: vec![MovedBack {
+			deck: "learn::chemistry".to_owned(),
+			preset: "Default".to_owned(),
+		}],
+		setting_pushed: vec![setting_key("collection/scheduling", "fsrs")],
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"learn::chemistry moved back to its own preset from Default\nsetting pushed collection/scheduling fsrs\n"
 	);
 }

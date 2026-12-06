@@ -403,6 +403,65 @@ fn adopt_failure_stops_the_run() {
 	assert!(!repo.root.join("zinc/item.toml").exists());
 }
 
+fn add_lead_note(collection: &FakeCollection) {
+	let field = [
+		("id", "lead"),
+		("kind", "element"),
+		("name", "Lead"),
+		("symbol", "Pb"),
+		("number", "82"),
+		("hook", "Old pipes"),
+		("picture_1", "<img src=\"roof.png\">"),
+		("picture_kind_1", "use"),
+		("caption_1", "Pipe"),
+	]
+	.into_iter()
+	.map(|(key, value)| (key.to_owned(), value.to_owned()))
+	.collect();
+	let _note = collection
+		.add_note(&NewNote {
+			deck: "learn::chemistry".to_owned(),
+			field,
+			model: "learn-chemistry".to_owned(),
+			tag_list: Vec::new(),
+		})
+		.unwrap();
+}
+
+#[test]
+fn adopt_failure_keeps_row_of_note_adopted_before_it() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let _zinc = add_zinc_note(&collection);
+	add_lead_note(&collection);
+	collection.fail_call("retrieve_media_file", 1);
+
+	let result = run_on(&repo, &collection);
+
+	assert!(matches!(result, Err(Error::Anki(_))), "{result:?}");
+	assert!(repo.root.join("lead/item.toml").exists());
+	assert!(!repo.root.join("zinc/item.toml").exists());
+	let state = read(&repo, "sync.tsv");
+	for id in ["gold", "iron", "lead"] {
+		assert!(state.contains(&format!("\n{id}\t")), "{state}");
+	}
+}
+
+#[test]
+fn failed_setting_leaves_unknown_note_unadopted() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let _zinc = add_zinc_note(&collection);
+	collection.fail_call("set_settings", 0);
+
+	let result = run_on(&repo, &collection);
+
+	assert!(matches!(result, Err(Error::Anki(_))), "{result:?}");
+	assert!(!repo.root.join("zinc").exists());
+}
+
 #[test]
 fn note_removed_from_repo_is_not_adopted_back() {
 	let repo = repo();

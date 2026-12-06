@@ -512,6 +512,7 @@ fn sync_help_explains_notes_added_in_anki() {
 		"kebab-case",
 		"`learn image`",
 		"`learn rank`",
+		"add sources in item.toml and the wikipedia title in\n    index.tsv",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}
@@ -581,6 +582,10 @@ fn sync_help_names_anki_dir_and_conflict() {
 		"conflict on",
 		"settings written to anki/ from Anki",
 		"if Anki cannot unset it, sync stops and names the key",
+		"changes no setting in\n    Anki",
+		"it may also fit the weights",
+		"moved back to its own preset from <preset>",
+		"`learn sync` or `learn optimize`",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}
@@ -788,7 +793,8 @@ fn sync_help_names_typed_answer_and_upload() {
 		"choose Download",
 		"A review not on AnkiWeb before the run is lost",
 		"retried upload",
-		"reviews synced to AnkiWeb between",
+		"reviews, edits and setting changes",
+		"synced to AnkiWeb between the failed run and the retry",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}
@@ -863,6 +869,8 @@ fn optimize_help_names_its_about() {
 	assert!(text.contains("Fit FSRS to your reviews now"));
 	assert!(text.contains("anki/learn.toml"));
 	assert!(text.contains("FSRS optimized: weights unchanged"));
+	assert!(text.contains("run `learn sync` first"));
+	assert!(text.contains("moved back to its own preset from <preset>"));
 }
 
 #[test]

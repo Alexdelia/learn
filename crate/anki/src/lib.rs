@@ -33,4 +33,4 @@ pub use error::Error;
 pub use fsrs_fit::FsrsFit;
 pub use model::{Model, Template};
 pub use note::{NewNote, NoteInfo};
-pub use setting::SettingMap;
+pub use setting::{MovedBack, SettingMap, SettingRead};

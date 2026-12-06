@@ -150,7 +150,7 @@ fn optimize_writes_weight_to_repo_and_base() {
 	assert_eq!(base.setting[FSRS_PATH]["weight"], json!(FIT));
 	assert_eq!(base.setting[FSRS_PATH]["desired_retention"], json!(0.9_f64));
 	assert_eq!(
-		collection.settings(&["learn::chemistry"]).unwrap()[FSRS_PATH]["weight"],
+		collection.settings(&["learn::chemistry"]).unwrap().setting[FSRS_PATH]["weight"],
 		json!(FIT)
 	);
 }
@@ -471,4 +471,119 @@ fn learn_optimize_fit_failure_is_error() {
 
 	assert!(matches!(result, Err(Error::Anki(_))));
 	assert_eq!(collection.sync_count(), 1);
+}
+
+#[test]
+fn learn_optimize_stops_on_weight_edit_not_yet_synced() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	store
+		.write(FSRS_FILE, b"desired_retention = 0.9\nweight = [1.0]\n")
+		.unwrap();
+	let collection = fitting_collection();
+
+	let result = optimize_on(&store, &collection, &runner(""));
+
+	assert_eq!(
+		result.unwrap_err().to_string(),
+		format!("{FSRS_FILE}: weight changed since the last sync: run learn sync first")
+	);
+	assert_eq!(collection.sync_count(), 0);
+	assert_eq!(collection.optimize_count(), 0);
+	assert_eq!(
+		store.read_text(FSRS_FILE).unwrap().unwrap(),
+		"desired_retention = 0.9\nweight = [1.0]\n"
+	);
+}
+
+#[test]
+fn learn_optimize_runs_when_weight_equal_in_meaning() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	save_base(
+		&store,
+		&Base {
+			last_fit: None,
+			setting: SettingMap::from([(
+				FSRS_PATH.to_owned(),
+				[("weight".to_owned(), json!([1_i32]))].into(),
+			)]),
+		},
+	)
+	.unwrap();
+	store.write(FSRS_FILE, b"weight = [1.0]\n").unwrap();
+
+	let synced = optimize_on(&store, &fitting_collection(), &runner("")).unwrap();
+
+	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::Optimized));
+}
+
+#[test]
+fn learn_optimize_stops_when_weight_key_removed_from_repo() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	store
+		.write(FSRS_FILE, b"desired_retention = 0.9\n")
+		.unwrap();
+	let collection = fitting_collection();
+
+	let result = optimize_on(&store, &collection, &runner(""));
+
+	assert_eq!(
+		result.unwrap_err(),
+		Error::UnsyncedEdit {
+			file: FSRS_FILE.to_owned(),
+			key: "weight".to_owned(),
+		}
+	);
+	assert_eq!(collection.sync_count(), 0);
+}
+
+#[test]
+fn learn_optimize_runs_without_anki_dir() {
+	let (_directory, store) = store();
+
+	let synced = optimize_on(&store, &fitting_collection(), &runner("")).unwrap();
+
+	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::Optimized));
+}
+
+#[test]
+fn learn_optimize_runs_when_no_side_has_weight() {
+	let (_directory, store) = store();
+	store
+		.write("anki/collection/scheduling.toml", b"fsrs = true\n")
+		.unwrap();
+
+	let synced = optimize_on(&store, &fitting_collection(), &runner("")).unwrap();
+
+	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::Optimized));
+}
+
+#[test]
+fn learn_optimize_reports_deck_moved_back() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	let collection = fitting_collection();
+	collection.move_off_own_preset("learn::chemistry", "Default");
+
+	let synced = optimize_on(&store, &collection, &runner("")).unwrap();
+
+	assert_eq!(
+		render_report(&synced.report),
+		"learn::chemistry moved back to its own preset from Default\nFSRS optimized\n"
+	);
+}
+
+#[test]
+fn learn_optimize_settings_failure_stops_before_fit() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	let collection = fitting_collection();
+	collection.fail_call("settings", 0);
+
+	let result = optimize_on(&store, &collection, &runner(""));
+
+	assert!(matches!(result, Err(Error::Anki(_))));
+	assert_eq!(collection.optimize_count(), 0);
 }

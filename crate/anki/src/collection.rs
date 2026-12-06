@@ -7,7 +7,7 @@ use crate::error::Error;
 use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
-use crate::setting::SettingMap;
+use crate::setting::{SettingMap, SettingRead};
 
 pub trait Collection {
 	fn add_model_field(&self, model: &str, field: &str) -> Result<(), Error>;
@@ -30,7 +30,7 @@ pub trait Collection {
 	fn reviews_of_cards(&self, card_list: &[u64]) -> Result<BTreeMap<u64, Vec<Review>>, Error>;
 	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error>;
 	fn set_settings(&self, deck_list: &[&str], setting: &SettingMap) -> Result<(), Error>;
-	fn settings(&self, deck_list: &[&str]) -> Result<SettingMap, Error>;
+	fn settings(&self, deck_list: &[&str]) -> Result<SettingRead, Error>;
 	fn store_media_file(&self, name: &str, bytes: &[u8]) -> Result<(), Error>;
 	fn sync(&self) -> Result<(), Error>;
 	fn sync_with_upload(&self) -> Result<(), Error>;

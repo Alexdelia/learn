@@ -5,7 +5,12 @@ from anki_bridge.setting.collection_setting import (
 	read_collection,
 	write_collection,
 )
-from anki_bridge.setting.deck_setting import prepare_deck, read_deck, write_deck
+from anki_bridge.setting.deck_setting import (
+	prepare_deck,
+	preset_to_leave,
+	read_deck,
+	write_deck,
+)
 from anki_bridge.setting.fsrs_fit import optimize_deck
 from anki_bridge.setting.setting_path import folder_of_deck, split_setting
 
@@ -17,12 +22,24 @@ if TYPE_CHECKING:
 
 def get_settings(
 	collection: Collection, params: dict[str, object]
+) -> dict[str, object]:
+	deck_list = cast("list[str]", params["deckList"])
+	moved_back = [
+		{"deck": deck_name, "preset": preset}
+		for deck_name in deck_list
+		if (preset := preset_to_leave(collection, deck_name)) is not None
+	]
+	return {"settings": _read_settings(collection, deck_list), "movedBack": moved_back}
+
+
+def _read_settings(
+	collection: Collection, deck_list: list[str]
 ) -> dict[str, dict[str, object]]:
 	result = {
 		f"collection/{section}": key_value
 		for section, key_value in read_collection(collection).items()
 	}
-	for deck_name in cast("list[str]", params["deckList"]):
+	for deck_name in deck_list:
 		folder = folder_of_deck(deck_name)
 		for section, key_value in read_deck(collection, deck_name).items():
 			result[f"deck/{folder}/{section}"] = key_value

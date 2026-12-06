@@ -1,6 +1,6 @@
 use std::fs;
 
-use anki::Collection as _;
+use anki::{Collection as _, MovedBack};
 use item::Store;
 use jiff::civil::date;
 use serde_json::{Value, json};
@@ -79,7 +79,7 @@ fn first_run_writes_anki_dir() {
 		"new_per_day = 20\n"
 	);
 	assert_eq!(load_base(&store).unwrap().setting, anki);
-	assert_eq!(collection.settings(&DECK).unwrap(), anki);
+	assert_eq!(collection.settings(&DECK).unwrap().setting, anki);
 	assert_eq!(
 		report,
 		Report {
@@ -134,7 +134,7 @@ fn repo_change_reaches_anki() {
 	let report = run_step(&collection, &store).unwrap();
 
 	assert_eq!(
-		collection.settings(&DECK).unwrap(),
+		collection.settings(&DECK).unwrap().setting,
 		setting([(SCHEDULING, "fsrs", json!(false))])
 	);
 	assert_eq!(report.setting_pushed, pair(SCHEDULING, "fsrs"));
@@ -190,7 +190,7 @@ fn conflict_written_and_reported_rest_of_run_done() {
 	assert_eq!(report.setting_conflict, pair(SCHEDULING, "learn_ahead"));
 	assert_eq!(report.setting_pulled, pair(SCHEDULING, "fsrs"));
 	assert_eq!(
-		collection.settings(&DECK).unwrap(),
+		collection.settings(&DECK).unwrap().setting,
 		setting([
 			(SCHEDULING, "learn_ahead", json!(3_i32)),
 			(SCHEDULING, "fsrs", json!(false)),
@@ -319,4 +319,21 @@ fn unwritable_base_is_error() {
 		result,
 		Err(Error::Setting(setting::Error::Store(_)))
 	));
+}
+
+#[test]
+fn deck_moved_back_to_its_own_preset_is_reported() {
+	let (_directory, store) = store();
+	let collection = FakeCollection::new();
+	collection.move_off_own_preset("learn::chemistry", "Default");
+
+	let report = run_step(&collection, &store).unwrap();
+
+	assert_eq!(
+		report.moved_back,
+		[MovedBack {
+			deck: "learn::chemistry".to_owned(),
+			preset: "Default".to_owned(),
+		}]
+	);
 }

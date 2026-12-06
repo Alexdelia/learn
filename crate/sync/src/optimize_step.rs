@@ -3,10 +3,10 @@ use item::Store;
 use jiff::Span;
 use jiff::civil::Date;
 use serde_json::Value;
-use setting::{Base, SettingMap, load_base, load_repo, save_base, write_repo};
+use setting::{Base, SettingMap, load_base, load_repo, same_meaning, save_base, write_repo};
 
 use crate::error::Error;
-use crate::fsrs_path::fsrs_section;
+use crate::fsrs_path::{fsrs_file, fsrs_section};
 use crate::gate::ensure_clean;
 use crate::report::{FsrsOutcome, Report};
 use crate::run::{Synced, World};
@@ -18,10 +18,14 @@ const WEIGHT: &str = "weight";
 
 pub fn optimize(world: &World<'_>) -> Result<Synced, Error> {
 	ensure_clean(world.runner, world.repo_root)?;
-	load_repo(world.setting_store).map(drop)?;
+	let repo = load_repo(world.setting_store)?;
 	let base = load_base(world.setting_store)?;
+	if let Some(found) = repo {
+		ensure_weight_synced(&found, &base.setting)?;
+	}
 	let collection = world.collection;
 	collection.sync()?;
+	let moved_back = collection.settings(&[DECK])?.moved_back;
 	let outcome = fit(
 		collection,
 		world.setting_store,
@@ -32,6 +36,7 @@ pub fn optimize(world: &World<'_>) -> Result<Synced, Error> {
 		final_sync: collection.sync().map_err(Error::from),
 		report: Report {
 			fsrs: Some(outcome),
+			moved_back,
 			..Report::default()
 		},
 	})
@@ -85,6 +90,28 @@ fn write_weight(store: &Store, base: &mut Base, fitted: Value) -> Result<(), Err
 		.or_default()
 		.extend([(WEIGHT.to_owned(), fitted)]);
 	Ok(())
+}
+
+fn ensure_weight_synced(repo: &SettingMap, base: &SettingMap) -> Result<(), Error> {
+	let is_same = match (weight_of(repo), weight_of(base)) {
+		(Some(repo_weight), Some(base_weight)) => same_meaning(repo_weight, base_weight),
+		(None, None) => true,
+		_ => false,
+	};
+	if is_same {
+		Ok(())
+	} else {
+		Err(Error::UnsyncedEdit {
+			file: fsrs_file(),
+			key: WEIGHT.to_owned(),
+		})
+	}
+}
+
+fn weight_of(setting: &SettingMap) -> Option<&Value> {
+	setting
+		.get(&fsrs_section())
+		.and_then(|section| section.get(WEIGHT))
 }
 
 fn is_fsrs_on(setting: &SettingMap) -> bool {

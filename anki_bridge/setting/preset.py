@@ -17,9 +17,7 @@ type DeckLimit = DeckConfigsForUpdate.CurrentDeck.Limits
 def own_preset(collection: Collection, deck_id: DeckId, name: str) -> DeckConfig:
 	option = collection.decks.get_deck_configs_for_update(deck_id)
 	preset_list = [item.config for item in option.all_config]
-	current = next(
-		preset for preset in preset_list if preset.id == option.current_deck.config_id
-	)
+	current = _current_preset(option)
 	if current.name == name:
 		return current
 	chosen = next((preset for preset in preset_list if preset.name == name), None)
@@ -30,6 +28,23 @@ def own_preset(collection: Collection, deck_id: DeckId, name: str) -> DeckConfig
 		chosen.name = name
 	save_preset(collection, deck_id, chosen, option.current_deck.limits)
 	return own_preset(collection, deck_id, name)
+
+
+def preset_moved_off(collection: Collection, deck_id: DeckId, name: str) -> str | None:
+	option = collection.decks.get_deck_configs_for_update(deck_id)
+	current = _current_preset(option).name
+	is_away = current != name and any(
+		item.config.name == name for item in option.all_config
+	)
+	return current if is_away else None
+
+
+def _current_preset(option: DeckConfigsForUpdate) -> DeckConfig:
+	return next(
+		item.config
+		for item in option.all_config
+		if item.config.id == option.current_deck.config_id
+	)
 
 
 def deck_limit(collection: Collection, deck_id: DeckId) -> DeckLimit:

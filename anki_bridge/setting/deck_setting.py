@@ -12,7 +12,12 @@ from anki_bridge.setting.field import (
 	read_section_map,
 	write_encoded,
 )
-from anki_bridge.setting.preset import deck_limit, own_preset, save_preset
+from anki_bridge.setting.preset import (
+	deck_limit,
+	own_preset,
+	preset_moved_off,
+	save_preset,
+)
 from anki_bridge.setting.setting_path import folder_of_deck
 
 if TYPE_CHECKING:
@@ -41,6 +46,11 @@ def read_deck(collection: Collection, deck_name: str) -> dict[str, dict[str, obj
 	for section, key_value in limit_map.items():
 		result.setdefault(section, {}).update(key_value)
 	return result
+
+
+def preset_to_leave(collection: Collection, deck_name: str) -> str | None:
+	deck_id = deck_id_of(collection, deck_name)
+	return preset_moved_off(collection, deck_id, deck_name)
 
 
 def prepare_deck(

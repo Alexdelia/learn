@@ -1,4 +1,4 @@
-use anki::{Error, SettingMap};
+use anki::{Error, MovedBack, SettingMap, SettingRead};
 
 use crate::state::State;
 use crate::state::deck_folder::deck_folder;
@@ -27,7 +27,23 @@ pub(crate) fn merge(
 	Ok(())
 }
 
-pub(crate) fn of_decks(state: &State, deck_list: &[&str]) -> SettingMap {
+pub(crate) fn read(state: &mut State, deck_list: &[&str]) -> SettingRead {
+	let moved_back = deck_list
+		.iter()
+		.filter_map(|deck| {
+			state.off_own_preset.remove(*deck).map(|preset| MovedBack {
+				deck: (*deck).to_owned(),
+				preset,
+			})
+		})
+		.collect();
+	SettingRead {
+		moved_back,
+		setting: of_decks(state, deck_list),
+	}
+}
+
+fn of_decks(state: &State, deck_list: &[&str]) -> SettingMap {
 	let folder_list = folder_list_of(deck_list);
 	state
 		.setting_map

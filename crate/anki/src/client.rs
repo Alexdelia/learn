@@ -16,7 +16,7 @@ use crate::error::Error;
 use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
-use crate::setting::SettingMap;
+use crate::setting::{SettingMap, SettingRead};
 use crate::wire::{WireCard, WireFit, WireNote, WireReview, WireStyling, WireTemplateList};
 
 #[derive(Clone, Copy)]
@@ -198,7 +198,7 @@ impl Collection for Client<'_> {
 		call_unit(self.channel, "setSettings", &params)
 	}
 
-	fn settings(&self, deck_list: &[&str]) -> Result<SettingMap, Error> {
+	fn settings(&self, deck_list: &[&str]) -> Result<SettingRead, Error> {
 		call(self.channel, "getSettings", &json!({"deckList": deck_list}))
 	}
 

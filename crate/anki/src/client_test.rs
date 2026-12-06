@@ -11,7 +11,7 @@ use crate::error::Error;
 use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::NewNote;
-use crate::setting::SettingMap;
+use crate::setting::{MovedBack, SettingMap, SettingRead};
 use crate::test_support::FakeChannel;
 
 fn parse(text: &str) -> Value {
@@ -705,18 +705,25 @@ fn setting_map(text: &str) -> SettingMap {
 #[test]
 fn client_settings_sends_get_settings() {
 	let fake = fake_reply(&parse(
-		r#"{"collection/review": {"learn_ahead_secs": 1200},
-			"deck/chemistry/daily_limit": {"new_per_day": 20}}"#,
+		r#"{"settings": {"collection/review": {"learn_ahead_secs": 1200},
+			"deck/chemistry/daily_limit": {"new_per_day": 20}},
+			"movedBack": [{"deck": "learn::chemistry", "preset": "Default"}]}"#,
 	));
 
 	let result = Client::new(&fake).settings(&["learn::chemistry"]).unwrap();
 
 	assert_eq!(
 		result,
-		setting_map(
-			r#"{"collection/review": {"learn_ahead_secs": 1200},
-				"deck/chemistry/daily_limit": {"new_per_day": 20}}"#
-		)
+		SettingRead {
+			moved_back: vec![MovedBack {
+				deck: "learn::chemistry".to_owned(),
+				preset: "Default".to_owned(),
+			}],
+			setting: setting_map(
+				r#"{"collection/review": {"learn_ahead_secs": 1200},
+					"deck/chemistry/daily_limit": {"new_per_day": 20}}"#
+			),
+		}
 	);
 	assert_eq!(
 		sent(&fake),

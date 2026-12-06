@@ -2,7 +2,8 @@ use core::cmp::Ordering;
 
 use serde_json::Value;
 
-pub(crate) fn same_meaning(left: &Value, right: &Value) -> bool {
+#[must_use]
+pub fn same_meaning(left: &Value, right: &Value) -> bool {
 	same_number(left, right)
 		.or_else(|| same_list(left, right))
 		.or_else(|| same_object(left, right))

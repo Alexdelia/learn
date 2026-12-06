@@ -9,6 +9,7 @@ const FIT: [f64; 2] = [0.5, 1.5];
 fn weight_of(fake: &FakeCollection) -> Option<serde_json::Value> {
 	fake.settings(&[DECK])
 		.unwrap()
+		.setting
 		.get("deck/chemistry/fsrs")
 		.and_then(|section| section.get("weight"))
 		.cloned()

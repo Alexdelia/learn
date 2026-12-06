@@ -1,6 +1,8 @@
 mod adopt_step;
 #[cfg(test)]
 mod adopt_step_test;
+mod adoption_id;
+mod anki_web_sync;
 mod card_file;
 #[cfg(test)]
 mod card_file_test;

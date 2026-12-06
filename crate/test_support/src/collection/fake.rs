@@ -47,6 +47,13 @@ impl FakeCollection {
 		self.state.borrow_mut().failure = Some((action.to_owned(), skip));
 	}
 
+	pub fn move_off_own_preset(&self, deck: &str, preset: &str) {
+		self.state
+			.borrow_mut()
+			.off_own_preset
+			.extend([(deck.to_owned(), preset.to_owned())]);
+	}
+
 	#[must_use]
 	pub fn new() -> Self {
 		Self {

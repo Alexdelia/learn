@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -146,6 +146,18 @@ def deck_params(*deck_list: str) -> dict[str, object]:
 	return {"deckList": list(deck_list)}
 
 
+def settings_of(
+	collection: Collection, params: dict[str, object]
+) -> dict[str, dict[str, object]]:
+	return cast(
+		"dict[str, dict[str, object]]", get_settings(collection, params)["settings"]
+	)
+
+
+def moved_back_of(collection: Collection, *deck_list: str) -> object:
+	return get_settings(collection, deck_params(*deck_list))["movedBack"]
+
+
 def setting_params(
 	settings: Mapping[str, Mapping[str, object]], *deck_list: str
 ) -> dict[str, object]:
@@ -158,7 +170,7 @@ def preset_name_list(collection: Collection) -> list[str]:
 
 def test_get_settings_reads_new_per_day(collection: Collection) -> None:
 	new_deck(collection, DECK)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[f"{FOLDER}/daily_limit"] == {
 		"new_per_day": DEFAULT_NEW_PER_DAY,
 		"review_per_day": 200,
@@ -172,7 +184,7 @@ def test_get_settings_reads_new_per_day(collection: Collection) -> None:
 def test_get_settings_holds_only_requested_deck(collection: Collection) -> None:
 	new_deck(collection, DECK)
 	new_deck(collection, "learn::physics")
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert {path for path in settings if path.startswith("deck/")} == {
 		f"{FOLDER}/{section}"
 		for section in (
@@ -194,14 +206,14 @@ def test_get_settings_holds_only_requested_deck(collection: Collection) -> None:
 def test_get_settings_with_no_deck_reads_collection_only(
 	collection: Collection,
 ) -> None:
-	assert {path.split("/")[0] for path in get_settings(collection, deck_params())} == {
+	assert {path.split("/")[0] for path in settings_of(collection, deck_params())} == {
 		"collection"
 	}
 
 
 def test_get_settings_nested_deck_makes_nested_folder(collection: Collection) -> None:
 	new_deck(collection, "learn::chemistry::organic")
-	settings = get_settings(collection, deck_params("learn::chemistry::organic"))
+	settings = settings_of(collection, deck_params("learn::chemistry::organic"))
 	assert "deck/chemistry/organic/lapse" in settings
 
 
@@ -209,8 +221,8 @@ def test_get_settings_gives_deck_its_own_preset_named_after_it(
 	collection: Collection,
 ) -> None:
 	deck_id = new_deck(collection, DECK)
-	get_settings(collection, deck_params(DECK))
-	get_settings(collection, deck_params(DECK))
+	settings_of(collection, deck_params(DECK))
+	settings_of(collection, deck_params(DECK))
 	assert collection.decks.config_dict_for_deck_id(deck_id)["name"] == DECK
 	assert preset_name_list(collection).count(DECK) == 1
 
@@ -220,7 +232,7 @@ def test_get_settings_clones_current_preset_values(collection: Collection) -> No
 	default = collection.decks.config_dict_for_deck_id(deck_id)
 	default["new"]["perDay"] = CLONED_NEW_PER_DAY
 	collection.decks.update_config(default)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[f"{FOLDER}/daily_limit"]["new_per_day"] == CLONED_NEW_PER_DAY
 
 
@@ -231,7 +243,7 @@ def test_get_settings_moves_deck_onto_preset_already_named_after_it(
 	named = collection.decks.add_config(DECK)
 	named["new"]["perDay"] = NAMED_NEW_PER_DAY
 	collection.decks.update_config(named)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[f"{FOLDER}/daily_limit"]["new_per_day"] == NAMED_NEW_PER_DAY
 	assert collection.decks.config_dict_for_deck_id(deck_id)["id"] == named["id"]
 	assert preset_name_list(collection).count(DECK) == 1
@@ -239,9 +251,9 @@ def test_get_settings_moves_deck_onto_preset_already_named_after_it(
 
 def test_set_settings_round_trips_every_mapped_key(collection: Collection) -> None:
 	new_deck(collection, DECK)
-	before = get_settings(collection, deck_params(DECK))
+	before = settings_of(collection, deck_params(DECK))
 	assert set_settings(collection, setting_params(SAMPLE, DECK)) is None
-	after = get_settings(collection, deck_params(DECK))
+	after = settings_of(collection, deck_params(DECK))
 	assert after == SAMPLE
 	assert set(before) == set(SAMPLE)
 	for path, section in SAMPLE.items():
@@ -252,14 +264,14 @@ def test_set_settings_round_trips_every_mapped_key(collection: Collection) -> No
 
 def test_set_settings_changes_only_given_keys(collection: Collection) -> None:
 	new_deck(collection, DECK)
-	before = get_settings(collection, deck_params(DECK))
+	before = settings_of(collection, deck_params(DECK))
 	set_settings(
 		collection,
 		setting_params({f"{FOLDER}/daily_limit": {"new_per_day": 7}}, DECK),
 	)
 	expected = {path: dict(section) for path, section in before.items()}
 	expected[f"{FOLDER}/daily_limit"]["new_per_day"] = 7
-	assert get_settings(collection, deck_params(DECK)) == expected
+	assert settings_of(collection, deck_params(DECK)) == expected
 
 
 def test_set_settings_accepts_whole_number_float_for_integer_key(
@@ -273,7 +285,7 @@ def test_set_settings_accepts_whole_number_float_for_integer_key(
 			DECK,
 		),
 	)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[f"{FOLDER}/daily_limit"]["new_per_day"] == WHOLE_FLOAT_NEW_PER_DAY
 
 
@@ -284,7 +296,7 @@ def test_set_settings_with_only_collection_needs_no_deck(
 		collection, setting_params({"collection/backup": {"daily": SINGLE_BACKUP}})
 	)
 	assert (
-		get_settings(collection, deck_params())["collection/backup"]["daily"]
+		settings_of(collection, deck_params())["collection/backup"]["daily"]
 		== SINGLE_BACKUP
 	)
 
@@ -312,8 +324,29 @@ def test_deck_on_shared_preset_moves_to_own_preset(collection: Collection) -> No
 	deck_id = new_deck(collection, DECK)
 	new_deck(collection, "learn::physics")
 	default_id = collection.decks.config_dict_for_deck_id(deck_id)["id"]
-	get_settings(collection, deck_params(DECK))
+	settings_of(collection, deck_params(DECK))
 	assert collection.decks.config_dict_for_deck_id(deck_id)["id"] != default_id
+
+
+def test_get_settings_reports_deck_moved_back_to_its_own_preset(
+	collection: Collection,
+) -> None:
+	deck_id = new_deck(collection, DECK)
+	shared_id = collection.decks.config_dict_for_deck_id(deck_id)["id"]
+	settings_of(collection, deck_params(DECK))
+	deck = collection.decks.get(deck_id)
+	assert deck is not None
+	collection.decks.set_config_id_for_deck_dict(deck, shared_id)
+	assert moved_back_of(collection, DECK) == [{"deck": DECK, "preset": "Default"}]
+	assert moved_back_of(collection, DECK) == []
+	assert collection.decks.config_dict_for_deck_id(deck_id)["name"] == DECK
+
+
+def test_get_settings_first_own_preset_is_no_move_back(
+	collection: Collection,
+) -> None:
+	new_deck(collection, DECK)
+	assert moved_back_of(collection, DECK) == []
 
 
 def test_set_settings_keeps_collection_flag_other_decks_need(
@@ -330,29 +363,29 @@ def test_set_settings_keeps_collection_flag_other_decks_need(
 			{f"{FOLDER}/daily_limit": {"new_per_day": LATER_NEW_PER_DAY}}, DECK
 		),
 	)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings["collection/scheduling"]["fsrs"] is True
 	assert settings[f"{FOLDER}/daily_limit"]["new_per_day"] == LATER_NEW_PER_DAY
 
 
 def test_fsrs_weight_round_trips(collection: Collection) -> None:
 	new_deck(collection, DECK)
-	assert get_settings(collection, deck_params(DECK))[f"{FOLDER}/fsrs"]["weight"] == []
+	assert settings_of(collection, deck_params(DECK))[f"{FOLDER}/fsrs"]["weight"] == []
 	set_settings(
 		collection, setting_params({f"{FOLDER}/fsrs": {"weight": WEIGHT}}, DECK)
 	)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[f"{FOLDER}/fsrs"]["weight"] == WEIGHT
 
 
 def test_get_settings_rejects_unknown_deck(collection: Collection) -> None:
 	with pytest.raises(ValueError, match="unknown deck: learn::nothing"):
-		get_settings(collection, deck_params("learn::nothing"))
+		settings_of(collection, deck_params("learn::nothing"))
 
 
 def test_get_settings_rejects_deck_outside_learn(collection: Collection) -> None:
 	with pytest.raises(ValueError, match="deck must be under learn::: Default"):
-		get_settings(collection, deck_params("Default"))
+		settings_of(collection, deck_params("Default"))
 
 
 @pytest.mark.parametrize(
@@ -413,14 +446,14 @@ def test_failed_set_settings_changes_nothing_in_the_deck(
 	collection: Collection,
 ) -> None:
 	new_deck(collection, DECK)
-	before = get_settings(collection, deck_params(DECK))
+	before = settings_of(collection, deck_params(DECK))
 	bad = {
 		f"{FOLDER}/daily_limit": {"new_per_day": 8},
 		f"{FOLDER}/lapse": {"leech_action": "nothing"},
 	}
 	with pytest.raises(ValueError, match="one of"):
 		set_settings(collection, setting_params(bad, DECK))
-	assert get_settings(collection, deck_params(DECK)) == before
+	assert settings_of(collection, deck_params(DECK)) == before
 
 
 def test_this_deck_limit_null_clears_it(collection: Collection) -> None:
@@ -430,13 +463,13 @@ def test_this_deck_limit_null_clears_it(collection: Collection) -> None:
 		collection,
 		setting_params({limit: {"this_deck_new_per_day": THIS_DECK_NEW_PER_DAY}}, DECK),
 	)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[limit]["this_deck_new_per_day"] == THIS_DECK_NEW_PER_DAY
 	set_settings(
 		collection,
 		setting_params({limit: {"this_deck_new_per_day": None}}, DECK),
 	)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[limit]["this_deck_new_per_day"] is None
 
 
@@ -447,7 +480,7 @@ def test_this_deck_limit_keeps_preset_limit(collection: Collection) -> None:
 		collection,
 		setting_params({limit: {"this_deck_new_per_day": THIS_DECK_NEW_PER_DAY}}, DECK),
 	)
-	assert get_settings(collection, deck_params(DECK))[limit]["new_per_day"] == (
+	assert settings_of(collection, deck_params(DECK))[limit]["new_per_day"] == (
 		DEFAULT_NEW_PER_DAY
 	)
 
@@ -473,36 +506,36 @@ def test_text_field_rejects_int(collection: Collection) -> None:
 
 def test_bad_collection_key_changes_no_deck(collection: Collection) -> None:
 	new_deck(collection, DECK)
-	before = get_settings(collection, deck_params(DECK))
+	before = settings_of(collection, deck_params(DECK))
 	settings = {
 		f"{FOLDER}/daily_limit": {"new_per_day": 8},
 		"collection/backup": {"nothing": 1},
 	}
 	with pytest.raises(ValueError, match="unknown setting: collection/backup/nothing"):
 		set_settings(collection, setting_params(settings, DECK))
-	assert get_settings(collection, deck_params(DECK)) == before
+	assert settings_of(collection, deck_params(DECK)) == before
 
 
 def test_bad_second_deck_changes_no_first_deck(collection: Collection) -> None:
 	new_deck(collection, DECK)
 	new_deck(collection, "learn::physics")
-	before = get_settings(collection, deck_params(DECK))
+	before = settings_of(collection, deck_params(DECK))
 	settings = {
 		f"{FOLDER}/daily_limit": {"new_per_day": 8},
 		"deck/physics/lapse": {"leech_action": "nothing"},
 	}
 	with pytest.raises(ValueError, match="one of"):
 		set_settings(collection, setting_params(settings, DECK, "learn::physics"))
-	assert get_settings(collection, deck_params(DECK)) == before
+	assert settings_of(collection, deck_params(DECK)) == before
 
 
 def test_missing_second_deck_changes_no_first_deck(collection: Collection) -> None:
 	new_deck(collection, DECK)
-	before = get_settings(collection, deck_params(DECK))
+	before = settings_of(collection, deck_params(DECK))
 	settings = {f"{FOLDER}/daily_limit": {"new_per_day": 8}}
 	with pytest.raises(ValueError, match="unknown deck: learn::nothing"):
 		set_settings(collection, setting_params(settings, DECK, "learn::nothing"))
-	assert get_settings(collection, deck_params(DECK)) == before
+	assert settings_of(collection, deck_params(DECK)) == before
 
 
 def test_this_deck_desired_retention_null_clears_it(collection: Collection) -> None:
@@ -512,20 +545,20 @@ def test_this_deck_desired_retention_null_clears_it(collection: Collection) -> N
 		collection,
 		setting_params({path: {"this_deck_desired_retention": 0.75}}, DECK),
 	)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[path]["this_deck_desired_retention"] == THIS_DECK_RETENTION
 	set_settings(
 		collection,
 		setting_params({path: {"this_deck_desired_retention": None}}, DECK),
 	)
-	settings = get_settings(collection, deck_params(DECK))
+	settings = settings_of(collection, deck_params(DECK))
 	assert settings[path]["this_deck_desired_retention"] is None
 
 
 def test_negative_count_rejected_before_any_write(collection: Collection) -> None:
 	new_deck(collection, DECK)
 	new_deck(collection, "learn::physics")
-	before = get_settings(collection, deck_params(DECK, "learn::physics"))
+	before = settings_of(collection, deck_params(DECK, "learn::physics"))
 	settings = {
 		f"{FOLDER}/daily_limit": {"new_per_day": 7},
 		"deck/physics/daily_limit": {"new_per_day": -1},
@@ -534,7 +567,7 @@ def test_negative_count_rejected_before_any_write(collection: Collection) -> Non
 		ValueError, match="deck/physics/daily_limit/new_per_day: expected"
 	):
 		set_settings(collection, setting_params(settings, DECK, "learn::physics"))
-	assert get_settings(collection, deck_params(DECK, "learn::physics")) == before
+	assert settings_of(collection, deck_params(DECK, "learn::physics")) == before
 
 
 def seed_reviews(
@@ -571,7 +604,7 @@ def seed_reviews(
 
 
 def fsrs_weight(collection: Collection) -> object:
-	return get_settings(collection, deck_params(DECK))[f"{FOLDER}/fsrs"]["weight"]
+	return settings_of(collection, deck_params(DECK))[f"{FOLDER}/fsrs"]["weight"]
 
 
 def test_optimize_writes_params_when_enough_reviews(collection: Collection) -> None:

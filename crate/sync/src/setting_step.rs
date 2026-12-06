@@ -1,4 +1,4 @@
-use anki::Collection;
+use anki::{Collection, SettingRead};
 use item::Store;
 use setting::{
 	Base, Merged, SettingMap, first_run, load_base, load_repo, merge, save_base, write_repo,
@@ -25,7 +25,10 @@ pub(crate) fn sync_setting(
 	loaded: &SettingLoad,
 	report: &mut Report,
 ) -> Result<(), Error> {
-	let anki = collection.settings(&[DECK])?;
+	let SettingRead {
+		moved_back,
+		setting: anki,
+	} = collection.settings(&[DECK])?;
 	let merged = loaded.repo.as_ref().map_or_else(
 		|| first_run(&anki),
 		|repo| merge(repo, &loaded.base.setting, &anki),
@@ -39,6 +42,7 @@ pub(crate) fn sync_setting(
 			setting: merged.base.clone(),
 		},
 	)?;
+	report.moved_back = moved_back;
 	if loaded.repo.is_some() {
 		record(report, &merged);
 	} else {

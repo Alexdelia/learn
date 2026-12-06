@@ -41,8 +41,13 @@ Settings:
     anki/deck/chemistry/<section>.toml (the options preset of
     learn::chemistry). anki/synced.toml is the state at the last sync:
     commit it as written, never edit it.
-  - First run: sync writes anki/ from Anki's values, changes nothing in
-    Anki and reports \"settings written to anki/ from Anki\".
+  - First run: sync writes anki/ from Anki's values, changes no setting in
+    Anki and reports \"settings written to anki/ from Anki\". With FSRS
+    already on in Anki, it may also fit the weights (see FSRS optimize).
+  - learn::chemistry keeps an options preset of its own, named after it.
+    Switched to another preset in Anki, it is moved back on the next run
+    (`learn sync` or `learn optimize`), which reports \"learn::chemistry
+    moved back to its own preset from <preset>\"; <preset> is left unchanged.
   - A value changed in a file reaches Anki, a value changed in Anki reaches
     its file; the report says `setting pushed <section> <key>` or
     `setting pulled <section> <key>`. Deleting a key unsets that setting in
@@ -109,9 +114,10 @@ Notes added in Anki:
     reported as \"<id> not added: <reason>\".
   - Anki knows no sources, picture license, source or author, nor the
     wikipedia title: sync writes them empty, so the next run stops on that
-    item until you add sources and the wikipedia title in index.tsv, and
-    fill every empty picture field (caption, license, source, author) or
-    replace the picture with `learn image`. Then run `learn rank`, commit.
+    item until you add sources in item.toml and the wikipedia title in
+    index.tsv, and fill every empty picture field (caption, license,
+    source, author) or replace the picture with `learn image`. Then run
+    `learn rank`, commit.
   - A note whose item was removed or renamed in the repo (its row still in
     sync.tsv) is never added back: delete the note in Anki or restore the
     item.
@@ -129,8 +135,8 @@ Note type extended:
   2. After the run, sync Anki desktop and AnkiDroid and choose Download,
      never Upload.
   3. A run that fails after the change retries the upload on the next run;
-     that retried upload also loses the reviews synced to AnkiWeb between
-     the failed run and the retry.
+     that retried upload also loses the reviews, edits and setting changes
+     synced to AnkiWeb between the failed run and the retry.
 
 Note type changed:
   Before changing the note type, run `learn sync` once, so Anki edits

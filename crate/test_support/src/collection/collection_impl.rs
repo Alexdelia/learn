@@ -3,7 +3,8 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use anki::{
-	CardInfo, Collection, Error, FsrsFit, Model, NewNote, NoteInfo, Review, SettingMap, Template,
+	CardInfo, Collection, Error, FsrsFit, Model, NewNote, NoteInfo, Review, SettingMap,
+	SettingRead, Template,
 };
 
 use crate::collection::FakeCollection;
@@ -126,8 +127,8 @@ impl Collection for FakeCollection {
 		setting::merge(&mut *self.open("set_settings")?, deck_list, setting)
 	}
 
-	fn settings(&self, deck_list: &[&str]) -> Result<SettingMap, Error> {
-		Ok(setting::of_decks(&*self.open("settings")?, deck_list))
+	fn settings(&self, deck_list: &[&str]) -> Result<SettingRead, Error> {
+		Ok(setting::read(&mut *self.open("settings")?, deck_list))
 	}
 
 	fn store_media_file(&self, name: &str, bytes: &[u8]) -> Result<(), Error> {

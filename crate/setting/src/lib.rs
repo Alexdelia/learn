@@ -27,4 +27,5 @@ pub use base::{Base, load_base, save_base};
 pub use error::Error;
 pub use file::{load_repo, write_repo};
 pub use merge::{Merged, first_run, merge};
+pub use same_meaning::same_meaning;
 pub use section::{Conflict, Section, SettingMap};

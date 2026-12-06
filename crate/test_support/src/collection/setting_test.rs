@@ -1,4 +1,4 @@
-use anki::{Collection as _, SettingMap};
+use anki::{Collection as _, MovedBack, SettingMap};
 
 use crate::collection::FakeCollection;
 
@@ -10,7 +10,7 @@ fn setting_map(text: &str) -> SettingMap {
 fn settings_of_empty_fake_is_empty() {
 	let fake = FakeCollection::new();
 	assert_eq!(
-		fake.settings(&["learn::chemistry"]).unwrap(),
+		fake.settings(&["learn::chemistry"]).unwrap().setting,
 		SettingMap::new()
 	);
 }
@@ -25,7 +25,7 @@ fn settings_returns_seeded_collection_and_listed_deck() {
 	));
 
 	assert_eq!(
-		fake.settings(&["learn::chemistry"]).unwrap(),
+		fake.settings(&["learn::chemistry"]).unwrap().setting,
 		setting_map(
 			r#"{"collection/review": {"learn_ahead_secs": 1200},
 				"deck/chemistry/daily_limit": {"new_per_day": 20}}"#
@@ -41,11 +41,13 @@ fn settings_maps_nested_deck_to_folder() {
 	));
 
 	assert_eq!(
-		fake.settings(&["learn::chemistry::organic"]).unwrap(),
+		fake.settings(&["learn::chemistry::organic"])
+			.unwrap()
+			.setting,
 		setting_map(r#"{"deck/chemistry/organic/lapse": {"leech_threshold": 8}}"#)
 	);
 	assert_eq!(
-		fake.settings(&["learn::chemistry"]).unwrap(),
+		fake.settings(&["learn::chemistry"]).unwrap().setting,
 		SettingMap::new()
 	);
 }
@@ -60,7 +62,10 @@ fn set_settings_round_trip() {
 
 	fake.set_settings(&["learn::chemistry"], &wanted).unwrap();
 
-	assert_eq!(fake.settings(&["learn::chemistry"]).unwrap(), wanted);
+	assert_eq!(
+		fake.settings(&["learn::chemistry"]).unwrap().setting,
+		wanted
+	);
 }
 
 #[test]
@@ -77,7 +82,7 @@ fn set_settings_merges_per_key() {
 	.unwrap();
 
 	assert_eq!(
-		fake.settings(&["learn::chemistry"]).unwrap(),
+		fake.settings(&["learn::chemistry"]).unwrap().setting,
 		setting_map(
 			r#"{"deck/chemistry/daily_limit": {"new_per_day": 25, "review_per_day": 200}}"#
 		)
@@ -98,7 +103,7 @@ fn set_settings_null_clears_key() {
 	.unwrap();
 
 	assert_eq!(
-		fake.settings(&["learn::chemistry"]).unwrap(),
+		fake.settings(&["learn::chemistry"]).unwrap().setting,
 		setting_map(r#"{"deck/chemistry/daily_limit": {"new_per_day": 20}}"#)
 	);
 }
@@ -114,7 +119,7 @@ fn set_settings_forced_failure_writes_nothing() {
 	);
 
 	assert!(result.is_err());
-	assert_eq!(fake.settings(&[]).unwrap(), SettingMap::new());
+	assert_eq!(fake.settings(&[]).unwrap().setting, SettingMap::new());
 }
 
 #[test]
@@ -132,7 +137,31 @@ fn set_settings_refuses_deck_outside_list_and_writes_nothing() {
 	assert!(result.is_err());
 	assert_eq!(
 		fake.settings(&["learn::chemistry", "learn::physics"])
-			.unwrap(),
+			.unwrap()
+			.setting,
 		SettingMap::new()
+	);
+}
+
+#[test]
+fn settings_report_listed_deck_moved_back_once() {
+	let fake = FakeCollection::new();
+	fake.move_off_own_preset("learn::chemistry", "Default");
+	fake.move_off_own_preset("learn::physics", "Shared");
+
+	let first = fake.settings(&["learn::chemistry"]).unwrap().moved_back;
+	let second = fake.settings(&["learn::chemistry"]).unwrap().moved_back;
+
+	assert_eq!(
+		first,
+		[MovedBack {
+			deck: "learn::chemistry".to_owned(),
+			preset: "Default".to_owned(),
+		}]
+	);
+	assert_eq!(second, []);
+	assert_eq!(
+		fake.settings(&["learn::physics"]).unwrap().moved_back.len(),
+		1
 	);
 }

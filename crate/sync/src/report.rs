@@ -1,7 +1,9 @@
+use anki::MovedBack;
+
 use crate::fsrs_path::fsrs_file;
 
 const SETTING_WRITTEN_LINE: &str = "settings written to anki/ from Anki: review and commit\n";
-const ADDED_HINT: &str = "add sources and its wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank";
+const ADDED_HINT: &str = "add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank";
 const UPLOAD_LINE: &str =
 	"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\n";
 
@@ -32,6 +34,7 @@ pub struct Report {
 	pub emptied: Vec<(String, u8)>,
 	pub fsrs: Option<FsrsOutcome>,
 	pub leech: Vec<String>,
+	pub moved_back: Vec<MovedBack>,
 	pub not_added: Vec<NotAdded>,
 	pub note_type_uploaded: bool,
 	pub pulled: Vec<String>,
@@ -111,6 +114,12 @@ fn setting_line_list(report: &Report) -> impl Iterator<Item = String> {
 	let written = report
 		.setting_written
 		.then(|| SETTING_WRITTEN_LINE.to_owned());
+	let moved_back = report.moved_back.iter().map(|moved| {
+		format!(
+			"{} moved back to its own preset from {}\n",
+			moved.deck, moved.preset
+		)
+	});
 	let pushed = report
 		.setting_pushed
 		.iter()
@@ -125,8 +134,8 @@ fn setting_line_list(report: &Report) -> impl Iterator<Item = String> {
 			entry.path, entry.key
 		)
 	});
-	written
-		.into_iter()
+	moved_back
+		.chain(written)
 		.chain(pushed)
 		.chain(pulled)
 		.chain(conflict)
