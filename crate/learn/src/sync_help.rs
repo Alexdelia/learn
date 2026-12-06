@@ -82,9 +82,10 @@ Leeches:
     from the note in Anki: the line stops.
 
 Typed answers:
-  - Every card asks the answer typed: the name on every card but `name`,
-    the symbol on the `name` card. The name ignores accents, not case; the
-    symbol is case-sensitive, so \"FE\" is wrong.
+  - Every card asks the answer typed: the name on every card but the
+    `name` and `number` cards, the symbol on the `name` card, the atomic
+    number on the `number` card (exact digits). The name ignores accents,
+    not case; the symbol is case-sensitive, so \"FE\" is wrong.
   - Show Answer compares each letter: green is right, red is wrong, grey
     is missing. Then grade yourself:
     - accepted variant (\"Aluminum\" for \"Aluminium\"):

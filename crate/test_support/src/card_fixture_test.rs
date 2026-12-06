@@ -22,6 +22,8 @@ fn writes_every_card_file() {
 			"head.css",
 			"name_back.html",
 			"name_front.html",
+			"number_back.html",
+			"number_front.html",
 			"picture_back.html",
 			"picture_front.html",
 			"style.css",

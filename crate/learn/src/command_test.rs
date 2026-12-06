@@ -776,6 +776,17 @@ fn sync_help_and_flow_unchanged() {
 }
 
 #[test]
+fn sync_help_names_number_card() {
+	for needle in [
+		"but the\n    `name` and `number` cards",
+		"the symbol on the `name` card",
+		"number on the `number` card (exact digits)",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+}
+
+#[test]
 fn sync_help_names_typed_answer_and_upload() {
 	for needle in [
 		"Typed answers",

@@ -992,7 +992,7 @@ fn writes_progress_per_item() {
 	assert_eq!(report, Report::default());
 	assert_eq!(
 		read(&repo, "gold/progress.toml"),
-		"[fact]\nfirst_seen = 2026-11-28\nfirst_mature = 2026-12-20\nmature = true\nreviews = 2\nlapses = 2\n\n[name]\nmature = false\nreviews = 0\nlapses = 0\n\n[picture_1]\nmature = false\nreviews = 0\nlapses = 0\n\n[symbol]\nmature = false\nreviews = 0\nlapses = 0\n\n[table]\nmature = false\nreviews = 0\nlapses = 0\n"
+		"[fact]\nfirst_seen = 2026-11-28\nfirst_mature = 2026-12-20\nmature = true\nreviews = 2\nlapses = 2\n\n[name]\nmature = false\nreviews = 0\nlapses = 0\n\n[number]\nmature = false\nreviews = 0\nlapses = 0\n\n[picture_1]\nmature = false\nreviews = 0\nlapses = 0\n\n[symbol]\nmature = false\nreviews = 0\nlapses = 0\n\n[table]\nmature = false\nreviews = 0\nlapses = 0\n"
 	);
 	let before = snapshot(&repo);
 	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
@@ -1484,7 +1484,7 @@ fn removed_template_fails_naming_it() {
 
 	assert_eq!(
 		error.to_string(),
-		"note type card templates differ: expected [fact, picture_1, picture_2, picture_3, picture_4, picture_5, picture_6, table, symbol, name], found [picture_1, picture_2, picture_3, picture_4, picture_5, picture_6, table, symbol, name]; see learn sync --help, \"Note type changed\""
+		"note type card templates differ: expected [fact, picture_1, picture_2, picture_3, picture_4, picture_5, picture_6, table, symbol, name, number], found [picture_1, picture_2, picture_3, picture_4, picture_5, picture_6, table, symbol, name, number]; see learn sync --help, \"Note type changed\""
 	);
 	assert_eq!(collection.update_model_count(), 0);
 }
@@ -1769,7 +1769,7 @@ fn picture_card_appears_only_for_filled_slot() {
 		.map(|card| card.ord)
 		.collect();
 
-	assert_eq!(ord_list, [0, 1, 7, 8, 9]);
+	assert_eq!(ord_list, [0, 1, 7, 8, 9, 10]);
 }
 
 #[test]

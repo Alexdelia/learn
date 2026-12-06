@@ -6,7 +6,7 @@ use crate::error::Error;
 use crate::note::FIELD_LIST;
 
 pub(crate) const MODEL_NAME: &str = "learn-chemistry";
-pub(crate) const CARD_LIST: [&str; 10] = [
+pub(crate) const CARD_LIST: [&str; 11] = [
 	"fact",
 	"picture_1",
 	"picture_2",
@@ -17,6 +17,7 @@ pub(crate) const CARD_LIST: [&str; 10] = [
 	"table",
 	"symbol",
 	"name",
+	"number",
 ];
 const CSS_LIST: [&str; 4] = ["style.css", "head.css", "table.css", "type.css"];
 const PICTURE_SOURCE: &str = "picture";

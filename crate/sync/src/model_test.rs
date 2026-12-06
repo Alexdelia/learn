@@ -4,7 +4,7 @@ use alloc::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use anki::{Collection as _, Model, NewNote};
+use anki::{Collection as _, Model, NewNote, Review};
 use item::{SLOT_LIST, Store};
 use test_support::FakeCollection;
 
@@ -21,7 +21,7 @@ fn temp_store() -> (tempfile::TempDir, Store) {
 	let directory = tempfile::tempdir().unwrap();
 	let card = directory.path().join("card");
 	fs::create_dir_all(&card).unwrap();
-	for name in ["fact", "picture", "table", "symbol", "name"] {
+	for name in ["fact", "picture", "table", "symbol", "name", "number"] {
 		for side in ["front", "back"] {
 			fs::write(
 				card.join(format!("{name}_{side}.html")),
@@ -120,8 +120,10 @@ fn committed_templates_load() {
 	assert_eq!(model.name, MODEL_NAME);
 	assert_ne!(model.css, "");
 	for template in &model.template_list {
+		let shows_sheet = template.back.contains("{{kind}}") && template.back.contains("{{rank}}");
+
 		assert_ne!(template.front, "");
-		assert!(template.back.contains("{{kind}}") && template.back.contains("{{rank}}"));
+		assert_eq!(shows_sheet, template.name != "number", "{}", template.name);
 	}
 }
 
@@ -204,7 +206,7 @@ fn changed_template_updates_model() {
 	assert_eq!(collection.update_model_count(), 1);
 	assert!(
 		collection
-			.template_of(MODEL_NAME, "name")
+			.template_of(MODEL_NAME, "number")
 			.unwrap()
 			.1
 			.ends_with("<hr>")
@@ -308,7 +310,8 @@ fn card_list_order() {
 			"picture_6",
 			"table",
 			"symbol",
-			"name"
+			"name",
+			"number"
 		]
 	);
 	let (_directory, store) = temp_store();
@@ -422,8 +425,9 @@ fn real_highlight_rule_per_number() {
 fn real_fact_back_omits_hook_section() {
 	for template in committed_model().template_list {
 		let shows_hook = template.back.contains("{{hook}}");
+		let hides_hook = ["fact", "number"].contains(&template.name.as_str());
 
-		assert_eq!(shows_hook, template.name != "fact", "{}", template.name);
+		assert_eq!(shows_hook, !hides_hook, "{}", template.name);
 	}
 	assert!(real_template("fact").front.contains("{{hook}}"));
 }
@@ -570,7 +574,7 @@ fn removed_template_still_mismatch() {
 			.to_string()
 			.starts_with("note type card templates differ")
 	);
-	assert_eq!(collection.model_templates(MODEL_NAME).unwrap().len(), 9);
+	assert_eq!(collection.model_templates(MODEL_NAME).unwrap().len(), 10);
 }
 
 #[test]
@@ -653,17 +657,17 @@ fn fresh_model_is_created() {
 	);
 }
 
-fn template_without(name: &str) -> Vec<anki::Template> {
+fn name_cue_template_list() -> Vec<anki::Template> {
 	committed_model()
 		.template_list
 		.into_iter()
-		.filter(|template| template.name != name)
+		.filter(|template| !["name", "number"].contains(&template.name.as_str()))
 		.collect()
 }
 
 #[test]
 fn every_name_cue_card_types_the_name() {
-	let cue_list: Vec<anki::Template> = template_without("name");
+	let cue_list = name_cue_template_list();
 
 	assert_eq!(cue_list.len(), 9);
 	for template in cue_list {
@@ -702,7 +706,7 @@ fn name_card_types_the_symbol_only_for_symbols() {
 
 #[test]
 fn back_shows_variant() {
-	for template in template_without("name") {
+	for template in name_cue_template_list() {
 		let comparison = template.back.find("{{type:nc:name}}").unwrap();
 		let variant = template.back.find("{{name_variant}}").unwrap();
 		let sheet = template.back.find("class=\"sheet").unwrap();
@@ -725,10 +729,102 @@ fn field_list_ends_with_name_variant() {
 }
 
 #[test]
-fn card_list_ends_with_name() {
-	assert_eq!(CARD_LIST.len(), 10);
-	assert_eq!(CARD_LIST.last(), Some(&"name"));
-	assert_eq!(CARD_LIST[8], "symbol");
+fn card_list_ends_with_number() {
+	assert_eq!(CARD_LIST.len(), 11);
+	assert_eq!(CARD_LIST.last(), Some(&"number"));
+	assert_eq!(CARD_LIST[9], "name");
+}
+
+#[test]
+fn number_card_only_for_element() {
+	let template = real_template("number");
+	let front = template.front.trim();
+
+	assert!(front.starts_with("{{#number}}"));
+	assert!(front.ends_with("{{/number}}"));
+	assert!(front.contains("{{name}}"));
+	assert!(front.contains("{{type:number}}"));
+}
+
+#[test]
+fn number_front_hides_answer() {
+	let front = real_template("number").front;
+
+	assert_eq!(front.matches("{{type:number}}").count(), 1);
+	assert_eq!(
+		front.matches("number}}").count(),
+		3,
+		"only the guard and the typed box name number"
+	);
+	for hidden in [
+		"{{number}}",
+		"at{{",
+		"class=\"grid",
+		"{{symbol}}",
+		"{{hook}}",
+	] {
+		assert!(!front.contains(hidden), "{hidden}");
+	}
+	assert_eq!(front.matches("{{type:").count(), 1);
+}
+
+#[test]
+fn number_back_shows_grid_cell() {
+	let back = real_template("number").back;
+	let typed = back.find("{{type:number}}").unwrap();
+	let grid = back.find("grid at{{number}}").unwrap();
+
+	assert!(back.starts_with("{{FrontSide}}"));
+	assert!(back.contains("<hr id=\"answer\">"));
+	assert!(typed < grid);
+	assert_eq!(back.matches("{{type:").count(), 1);
+	assert_eq!(back.matches("{{type:number}}").count(), 1);
+}
+
+#[test]
+fn number_template_appended_in_place() {
+	let collection = FakeCollection::new();
+	let model = committed_model();
+	let mut stale = model.clone();
+	let appended = stale.template_list.pop().unwrap();
+	assert_eq!(appended.name, "number");
+	collection.create_model(&stale).unwrap();
+	collection.create_deck("learn::chemistry").unwrap();
+	let element = collection
+		.add_note(&NewNote {
+			deck: "learn::chemistry".to_owned(),
+			field: BTreeMap::from([
+				("id".to_owned(), "iron".to_owned()),
+				("number".to_owned(), "26".to_owned()),
+			]),
+			model: MODEL_NAME.to_owned(),
+			tag_list: Vec::new(),
+		})
+		.unwrap();
+	let alloy = seed_note(&collection, "steel");
+	let reviewed = collection.notes_info(&[element]).unwrap()[0].card_list[0];
+	let review = Review {
+		ease: 3,
+		interval: 3,
+		time_ms: 1_795_908_600_000,
+	};
+	collection.seed_reviews(reviewed, vec![review]);
+	let card_count = |note: u64| collection.notes_info(&[note]).unwrap()[0].card_list.len();
+	let element_before = card_count(element);
+	let alloy_before = card_count(alloy);
+
+	assert_eq!(ensure_model(&collection, &model), Ok(ModelChange::Appended));
+
+	assert_eq!(
+		collection.model_templates(MODEL_NAME).unwrap(),
+		model.template_list
+	);
+	assert_eq!(card_count(element), element_before + 1);
+	assert_eq!(card_count(alloy), alloy_before);
+	assert_eq!(
+		collection.reviews_of_cards(&[reviewed]).unwrap()[&reviewed],
+		[review]
+	);
 }
 
 #[test]
