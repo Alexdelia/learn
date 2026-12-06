@@ -92,6 +92,7 @@ Typed answers:
       correct, Good or Hard by effort
     - case slip: Good
     - misspelling (\"yterbium\"): Again
+    - wrong digit (\"62\" for \"26\"): Again
     - Hard means correct with effort, never wrong
   - To skip typing on any card, leave the box empty and press Show Answer:
     the usual 4 buttons follow.

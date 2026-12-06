@@ -771,12 +771,12 @@ fn number_front_hides_answer() {
 #[test]
 fn number_back_shows_grid_cell() {
 	let back = real_template("number").back;
+	let answer = back.find("<hr id=\"answer\">").unwrap();
 	let typed = back.find("{{type:number}}").unwrap();
 	let grid = back.find("grid at{{number}}").unwrap();
 
 	assert!(back.starts_with("{{FrontSide}}"));
-	assert!(back.contains("<hr id=\"answer\">"));
-	assert!(typed < grid);
+	assert!(answer < typed && typed < grid);
 	assert_eq!(back.matches("{{type:").count(), 1);
 	assert_eq!(back.matches("{{type:number}}").count(), 1);
 }

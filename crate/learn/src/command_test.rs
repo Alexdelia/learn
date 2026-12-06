@@ -781,6 +781,7 @@ fn sync_help_names_number_card() {
 		"but the\n    `name` and `number` cards",
 		"the symbol on the `name` card",
 		"number on the `number` card (exact digits)",
+		"- wrong digit (\"62\" for \"26\"): Again",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}
