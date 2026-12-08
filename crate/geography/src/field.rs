@@ -47,7 +47,7 @@ pub fn field_list() -> Vec<String> {
 }
 
 #[must_use]
-pub fn fields(item: &Item) -> BTreeMap<String, String> {
+pub fn fields(model: &str, item: &Item) -> BTreeMap<String, String> {
 	let mut map: BTreeMap<String, String> = text_field_list(item)
 		.into_iter()
 		.map(|(name, text)| (name.to_owned(), html_from_text(&text)))
@@ -60,7 +60,7 @@ pub fn fields(item: &Item) -> BTreeMap<String, String> {
 			.map(|(name, text)| (name.to_owned(), text)),
 	);
 	for slot in SLOT_LIST {
-		map.extend(picture_field_list(item, slot));
+		map.extend(picture_field_list(model, item, slot));
 	}
 	map
 }
@@ -132,12 +132,12 @@ fn source_field_list(item: &Item) -> [(String, String); 2] {
 	]
 }
 
-fn picture_field_list(item: &Item, slot: u8) -> [(String, String); 3] {
+fn picture_field_list(model: &str, item: &Item, slot: u8) -> [(String, String); 3] {
 	let picture = item.picture_list.iter().find(|found| found.slot == slot);
 	[
 		(
 			format!("picture_{slot}"),
-			picture.map_or_default(|found| picture_image(&item.id, found)),
+			picture.map_or_default(|found| picture_image(model, &item.id, found)),
 		),
 		(
 			format!("picture_kind_{slot}"),
@@ -150,6 +150,6 @@ fn picture_field_list(item: &Item, slot: u8) -> [(String, String); 3] {
 	]
 }
 
-fn picture_image(id: &str, picture: &Picture) -> String {
-	format!("<img src=\"{}\">", picture_media_name(id, picture))
+fn picture_image(model: &str, id: &str, picture: &Picture) -> String {
+	format!("<img src=\"{}\">", picture_media_name(model, id, picture))
 }

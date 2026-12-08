@@ -1,3 +1,5 @@
+#[cfg(test)]
+mod adopt_test;
 mod badge;
 #[cfg(test)]
 mod badge_test;
@@ -19,21 +21,33 @@ mod dated_test;
 mod field;
 #[cfg(test)]
 mod field_test;
+mod geography;
+#[cfg(test)]
+mod geography_test;
 mod item;
 #[cfg(test)]
 mod item_test;
 mod kind;
 #[cfg(test)]
 mod kind_test;
+mod load;
+#[cfg(test)]
+mod load_test;
 mod media;
 #[cfg(test)]
 mod media_test;
+mod model;
+#[cfg(test)]
+mod model_test;
 mod name;
 #[cfg(test)]
 mod name_test;
 mod population;
 #[cfg(test)]
 mod population_test;
+mod pull;
+#[cfg(test)]
+mod pull_test;
 mod recognition_text;
 #[cfg(test)]
 mod recognition_text_test;
@@ -51,6 +65,7 @@ pub use capital::Capital;
 pub use claim::{Claim, ClaimScope};
 pub use dated::Dated;
 pub use field::{field_list, fields};
+pub use geography::Geography;
 pub use item::{Item, parse_item};
 pub use kind::Kind;
 pub use media::{media_name, picture_media_name};

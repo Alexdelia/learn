@@ -4,15 +4,17 @@ use std::io::{self, Write};
 use chemistry::Chemistry;
 use clap::builder::RangedI64ValueParser;
 use clap::{Parser, Subcommand};
+use geography::Geography;
 use item::{Kind, PictureKind, slot_range};
 use store::Store;
-use subject::Subject as _;
+use subject::Subject;
 
 use crate::error::Error;
 use crate::optimize_help::{OPTIMIZE_ABOUT, OPTIMIZE_LONG_ABOUT};
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
+const SUBJECT_LIST: [&dyn Subject; 2] = [&Chemistry, &Geography];
 const USERNAME_LABEL: &str = "AnkiWeb username: ";
 const PASSWORD_LABEL: &str = "AnkiWeb password: ";
 
@@ -88,6 +90,16 @@ fn subject_store(world: &World<'_>) -> Store {
 	Store::new(world.root.join(Chemistry.name().dir))
 }
 
+fn item_store(world: &World<'_>, id: &str) -> Result<Store, Error> {
+	for subject in SUBJECT_LIST {
+		let store = Store::new(world.root.join(subject.name().dir));
+		if store.item_id_list()?.iter().any(|found| found == id) {
+			return Ok(store);
+		}
+	}
+	Err(Error::Command(format!("no item {id} in any subject")))
+}
+
 fn rank_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
 	let store = subject_store(world);
 	let file = rank::refresh(&store, world.transport, world.clock, out)?;
@@ -110,7 +122,7 @@ fn image_command(
 	world: &World<'_>,
 	out: &mut dyn Write,
 ) -> Result<(), Error> {
-	let store = subject_store(world);
+	let store = item_store(world, id)?;
 	let fetched = picture::fetch(world.transport, title)?;
 	let file = picture::save(&store, id, slot, kind, &fetched)?;
 	writeln!(out, "saved {id}/{file} by {}", fetched.author)?;
@@ -129,7 +141,7 @@ fn sync_step_command(
 		repo_root: &world.root,
 		runner: world.runner,
 		setting_store: &setting_store,
-		subject_list: &[&Chemistry],
+		subject_list: &SUBJECT_LIST,
 	})?;
 	write!(out, "{}", sync::render_report(&synced.report))?;
 	Ok(synced.final_sync?)

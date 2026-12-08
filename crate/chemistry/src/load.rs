@@ -10,7 +10,6 @@ use subject::{Error, ItemView, Media};
 use crate::load_rank::load_rank;
 use crate::note::{fields, picture_media_name};
 use crate::rank_label::rank_label;
-use crate::subject_error::subject_error;
 
 struct Loaded {
 	entry: Entry,
@@ -19,7 +18,7 @@ struct Loaded {
 }
 
 pub(crate) fn load_all(store: &Store, model: &str) -> Result<Vec<ItemView>, Error> {
-	let index = read_index(store).map_err(subject_error)?;
+	let index = read_index(store).map_err(Error::from)?;
 	let loaded_list = store
 		.item_id_list()?
 		.iter()

@@ -9,14 +9,12 @@ use item::{
 use store::Store;
 use subject::{AdoptedMedia, Adoption, Error, FileWrite};
 
-use crate::subject_error::subject_error;
-
 pub(crate) fn adopt(
 	store: &Store,
 	field: &BTreeMap<String, String>,
 ) -> Result<Result<Adoption, String>, Error> {
 	let current_index = index_text(store)?;
-	let index = parse_index(&current_index).map_err(subject_error)?;
+	let index = parse_index(&current_index).map_err(Error::from)?;
 	let parsed = item_from_note(field).and_then(|note_item| {
 		next_index_text(&current_index, &index, &note_item.entry)
 			.map(|index_text| adoption_of(field, note_item, index_text))

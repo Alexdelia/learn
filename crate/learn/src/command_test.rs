@@ -2,8 +2,9 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 use std::ffi::OsString;
-use std::fs;
+use std::fs::{self, Permissions};
 use std::io::{self, Write};
+use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
 use anki::SettingMap;
@@ -22,8 +23,11 @@ use crate::optimize_help::OPTIMIZE_LONG_ABOUT;
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
-const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry anki";
+const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry geography anki";
 
+const GEOGRAPHY_ITEM: &str =
+	"id = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n";
+const GEOGRAPHY_CARD_LIST: [&str; 4] = ["flag_name", "map_name", "capital", "population"];
 const THUMB: &str = "https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg";
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
@@ -247,6 +251,34 @@ fn image_takes_slot_and_kind() {
 	assert!(text.contains("author = \"A\""));
 }
 
+#[test]
+fn image_finds_geography_item() {
+	let directory = repo();
+	let item_dir = directory.path().join("geography/france");
+	fs::create_dir_all(&item_dir).unwrap();
+	fs::write(item_dir.join("item.toml"), GEOGRAPHY_ITEM).unwrap();
+	let fake = fake_with_image();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+	let mut out = Vec::new();
+
+	run(
+		argument_list(&["learn", "image", "france", "1", "flag", "File:X.jpg"]),
+		&world,
+		&mut out,
+	)
+	.unwrap();
+
+	assert_eq!(
+		String::from_utf8(out).unwrap(),
+		"saved france/picture-1.jpg by A\n"
+	);
+	assert_eq!(fs::read(item_dir.join("picture-1.jpg")).unwrap(), vec![7]);
+}
+
 fn image_usage_error(argument: &[&str]) -> String {
 	let directory = repo();
 	let _item_dir = add_iron(&directory);
@@ -282,6 +314,7 @@ fn image_unknown_kind_is_usage_error() {
 #[test]
 fn image_fetch_failure_is_error() {
 	let directory = repo();
+	let _item_dir = add_iron(&directory);
 	let fake = FakeTransport::new();
 	let clock = clock();
 	let collection = FakeCollection::new();
@@ -295,7 +328,7 @@ fn image_fetch_failure_is_error() {
 }
 
 #[test]
-fn image_for_missing_item_is_error() {
+fn image_for_missing_item_is_error_and_never_fetches() {
 	let directory = repo();
 	let fake = fake_with_image();
 	let clock = clock();
@@ -306,7 +339,52 @@ fn image_for_missing_item_is_error() {
 
 	let result = run(image_arguments(), &world, &mut Vec::new());
 
-	assert_eq!(result.unwrap_err().to_string(), "iron: no such item");
+	assert_eq!(
+		result.unwrap_err().to_string(),
+		"no item iron in any subject"
+	);
+	assert_eq!(fake.request_list(), []);
+}
+
+#[test]
+fn image_unlistable_subject_dir_is_store_error() {
+	let directory = repo();
+	let chemistry = directory.path().join("chemistry");
+	fs::set_permissions(&chemistry, Permissions::from_mode(0o311)).unwrap();
+	let fake = fake_with_image();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+
+	let result = run(image_arguments(), &world, &mut Vec::new());
+	fs::set_permissions(&chemistry, Permissions::from_mode(0o755)).unwrap();
+
+	assert_eq!(
+		result.unwrap_err().to_string(),
+		format!("{}: Permission denied (os error 13)", chemistry.display())
+	);
+}
+
+#[test]
+fn image_save_failure_is_error() {
+	let directory = repo();
+	let item_dir = add_iron(&directory);
+	fs::write(item_dir.join("item.toml"), "id = [").unwrap();
+	let fake = fake_with_image();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+
+	let result = run(image_arguments(), &world, &mut Vec::new());
+
+	assert_eq!(
+		result.unwrap_err().to_string(),
+		"item: TOML parse error at line 1, column 7\n  |\n1 | id = [\n  |       ^\nunclosed array, expected `]`\n"
+	);
 }
 
 #[test]
@@ -338,8 +416,18 @@ fn clean_runner() -> FakeRunner {
 	runner
 }
 
+fn write_geography_card(card_dir: &Path) {
+	fs::create_dir_all(card_dir).unwrap();
+	fs::write(card_dir.join("style.css"), "css").unwrap();
+	for card in GEOGRAPHY_CARD_LIST {
+		fs::write(card_dir.join(format!("{card}_front.html")), "{{name}}").unwrap();
+		fs::write(card_dir.join(format!("{card}_back.html")), card).unwrap();
+	}
+}
+
 fn sync_repo() -> tempfile::TempDir {
 	let directory = repo();
+	write_geography_card(&directory.path().join("geography/card"));
 	let chemistry = directory.path().join("chemistry");
 	fs::write(
 		chemistry.join("index.tsv"),
@@ -836,7 +924,10 @@ fn learn_optimize_runs_step() {
 
 	run(argument_list(&["learn", "optimize"]), &world, &mut out).unwrap();
 
-	assert_eq!(String::from_utf8(out).unwrap(), "FSRS optimized\n");
+	assert_eq!(
+		String::from_utf8(out).unwrap(),
+		"FSRS optimized\nFSRS optimized\n"
+	);
 	assert_eq!(collection.sync_count(), 2);
 	assert_eq!(runner.call_list(), [GIT_STATUS]);
 	assert_eq!(
@@ -861,7 +952,7 @@ fn learn_optimize_final_sync_failure_still_prints_report() {
 
 	assert_eq!(
 		String::from_utf8(out).unwrap(),
-		"FSRS optimize skipped: too few reviews\n"
+		"FSRS optimize skipped: too few reviews\nFSRS optimize skipped: too few reviews\n"
 	);
 	assert!(result.is_err());
 }

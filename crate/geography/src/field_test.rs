@@ -103,7 +103,7 @@ source = "https://example.org/rec"
 "#;
 
 fn field_of(text: &str, name: &str) -> String {
-	fields(&parse_item(text).unwrap())[name].clone()
+	fields("learn-geography", &parse_item(text).unwrap())[name].clone()
 }
 
 #[test]
@@ -142,7 +142,7 @@ fn field_list_order_is_fixed() {
 
 #[test]
 fn fields_hold_exactly_the_field_list() {
-	let map = fields(&parse_item(FRANCE).unwrap());
+	let map = fields("learn-geography", &parse_item(FRANCE).unwrap());
 	let mut expected = field_list();
 	expected.sort_unstable();
 

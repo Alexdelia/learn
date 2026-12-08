@@ -26,7 +26,6 @@ mod pull_test;
 mod rank_label;
 #[cfg(test)]
 mod rank_label_test;
-mod subject_error;
 mod view_kind;
 #[cfg(test)]
 mod view_kind_test;

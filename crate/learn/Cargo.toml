@@ -10,6 +10,7 @@ anki = { path = "../anki", version = "0.1.0" }
 chemistry = { path = "../chemistry", version = "0.1.0" }
 clap = { version = "4", features = ["derive"] }
 clock = { path = "../clock", version = "0.1.0" }
+geography = { path = "../geography", version = "0.1.0" }
 item = { path = "../item", version = "0.1.0" }
 picture = { path = "../picture", version = "0.1.0" }
 process = { path = "../process", version = "0.1.0" }

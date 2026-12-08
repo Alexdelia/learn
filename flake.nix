@@ -38,7 +38,11 @@
       craneLib = (crane.mkLib pkgs).overrideToolchain (_: toolchain);
       rustSrc = lib.cleanSourceWith {
         src = ./.;
-        filter = path: type: craneLib.filterCargoSources path type || lib.hasInfix "/chemistry/" "${path}/";
+        filter =
+          path: type:
+          craneLib.filterCargoSources path type
+          || lib.hasInfix "/chemistry/" "${path}/"
+          || lib.hasInfix "/geography/" "${path}/";
       };
       rustCheck = import ./dx/rust/check.nix {
         inherit pkgs craneLib;
@@ -77,7 +81,10 @@
           (import ./dx/python/hook { inherit pkgs python; })
           {
             python-coverage.after = [ "ty-check" ];
-            ascii-only.excludes = [ "^chemistry/.*\\.(toml|tsv)$" ];
+            ascii-only.excludes = [
+              "^chemistry/.*\\.(toml|tsv)$"
+              "^geography/.*\\.(toml|tsv)$"
+            ];
             file-size.excludes = [ "^Cargo\\.lock$" ];
           }
         ];

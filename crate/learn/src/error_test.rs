@@ -51,3 +51,10 @@ fn prompt_error_names_login() {
 
 	assert_eq!(error.to_string(), "AnkiWeb login prompt: eof");
 }
+
+#[test]
+fn store_error_converts() {
+	let error = Error::from(store::Error::NoItem("iron".to_owned()));
+
+	assert_eq!(error.to_string(), "iron: no such item");
+}

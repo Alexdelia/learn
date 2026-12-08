@@ -8,6 +8,7 @@ pub(crate) enum Error {
 	LoginPrompt(String),
 	Picture(picture::Error),
 	Rank(rank::Error),
+	Store(store::Error),
 	Sync(sync::Error),
 	Write(String),
 }
@@ -26,6 +27,7 @@ impl fmt::Display for Error {
 			Self::LoginPrompt(message) => write!(f, "AnkiWeb login prompt: {message}"),
 			Self::Picture(source) => write!(f, "{source}"),
 			Self::Rank(source) => write!(f, "{source}"),
+			Self::Store(source) => write!(f, "{source}"),
 			Self::Sync(source) => write!(f, "{source}"),
 		}
 	}
@@ -52,6 +54,12 @@ impl From<rank::Error> for Error {
 impl From<picture::Error> for Error {
 	fn from(error: picture::Error) -> Self {
 		Self::Picture(error)
+	}
+}
+
+impl From<store::Error> for Error {
+	fn from(error: store::Error) -> Self {
+		Self::Store(error)
 	}
 }
 

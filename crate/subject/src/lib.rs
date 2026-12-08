@@ -7,6 +7,9 @@ mod error;
 #[cfg(test)]
 mod error_test;
 mod file_write;
+mod from_item_error;
+#[cfg(test)]
+mod from_item_error_test;
 mod item_view;
 mod media;
 mod subject;
