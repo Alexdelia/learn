@@ -8,13 +8,13 @@ use crate::file::{load_repo, write_repo};
 use crate::section::{Conflict, SettingMap};
 use crate::test_support::{error_text, float, int};
 
-fn store() -> (tempfile::TempDir, item::Store) {
+fn store() -> (tempfile::TempDir, store::Store) {
 	let directory = tempfile::tempdir().unwrap();
-	let store = item::Store::new(directory.path().to_path_buf());
+	let store = store::Store::new(directory.path().to_path_buf());
 	(directory, store)
 }
 
-fn text(store: &item::Store, path: &str) -> String {
+fn text(store: &store::Store, path: &str) -> String {
 	store.read_text(path).unwrap().unwrap()
 }
 

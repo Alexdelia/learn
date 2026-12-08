@@ -1,5 +1,7 @@
+use store::INDEX_FILE;
+
 use crate::error::Error;
-use crate::index::{Entry, HEADER, INDEX_FILE, parse_index};
+use crate::index::{Entry, HEADER, parse_index};
 
 pub fn append_index_entry(text: &str, entry: &Entry) -> Result<String, Error> {
 	let _parsed = parse_index(text)?;

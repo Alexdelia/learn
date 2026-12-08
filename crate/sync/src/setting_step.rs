@@ -1,8 +1,8 @@
 use anki::{Collection, SettingRead};
-use item::Store;
 use setting::{
 	Base, Merged, SettingMap, first_run, load_base, load_repo, merge, save_base, write_repo,
 };
+use store::Store;
 
 use crate::error::Error;
 use crate::report::{Report, SettingKey};

@@ -5,7 +5,7 @@ use core::fmt::Display;
 use core::num::ParseIntError;
 use core::str::ParseBoolError;
 
-use item::Store;
+use store::Store;
 use tsv::Row;
 
 use crate::error::Error;

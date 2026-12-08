@@ -4,7 +4,6 @@ use std::os::unix::fs::PermissionsExt as _;
 use std::path::Path;
 
 use crate::error::Error;
-use crate::kind::Kind;
 use crate::root_entry::{RootEntry, RootEntryKind};
 use crate::store::Store;
 
@@ -25,28 +24,6 @@ fn store() -> (tempfile::TempDir, Store) {
 	let directory = tempfile::tempdir().unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 	(directory, store)
-}
-
-#[test]
-fn index_reads_index_file() {
-	let (directory, store) = store();
-	fs::write(
-		directory.path().join("index.tsv"),
-		"id\tkind\tname\tsymbol\tnumber\twikipedia\nx\talloy\tX\t\t\tX\n",
-	)
-	.unwrap();
-
-	let entry_list = store.index().unwrap();
-
-	assert_eq!(entry_list.len(), 1);
-	assert_eq!(entry_list[0].kind, Kind::Alloy);
-}
-
-#[test]
-fn index_absent_is_error() {
-	let (directory, store) = store();
-
-	assert_io_error(store.index(), &directory.path().join("index.tsv"));
 }
 
 #[test]

@@ -6,8 +6,8 @@ use std::path::Path;
 
 use anki::{Collection, NoteInfo};
 use clock::Clock;
-use item::Store;
 use process::Runner;
+use store::Store;
 
 use crate::adopt_step::adopt_unknown;
 use crate::anki_web_sync::{final_sync, first_sync};

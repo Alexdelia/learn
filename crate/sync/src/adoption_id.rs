@@ -1,4 +1,4 @@
-use item::{RootEntry, RootEntryKind, Store};
+use store::{RootEntry, RootEntryKind, Store};
 
 use crate::error::Error;
 

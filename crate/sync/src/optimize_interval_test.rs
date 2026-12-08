@@ -1,6 +1,6 @@
 use std::fs;
 
-use item::Store;
+use store::Store;
 
 use crate::error::Error;
 use crate::optimize_interval::optimize_every_days;

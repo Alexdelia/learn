@@ -6,7 +6,7 @@ pub enum Error {
 	Conflict(String),
 	NullInside(String),
 	Parse { message: String, path: String },
-	Store(item::Error),
+	Store(store::Error),
 }
 
 impl Error {
@@ -18,8 +18,8 @@ impl Error {
 	}
 }
 
-impl From<item::Error> for Error {
-	fn from(source: item::Error) -> Self {
+impl From<store::Error> for Error {
+	fn from(source: store::Error) -> Self {
 		Self::Store(source)
 	}
 }

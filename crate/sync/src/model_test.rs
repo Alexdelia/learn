@@ -5,7 +5,8 @@ use std::fs;
 use std::path::Path;
 
 use anki::{Collection as _, Model, NewNote, Review};
-use item::{SLOT_LIST, Store};
+use item::SLOT_LIST;
+use store::Store;
 use test_support::FakeCollection;
 
 use crate::error::Error;
@@ -259,7 +260,7 @@ fn invalid_utf8_card_file_is_error() {
 
 	assert_eq!(
 		error,
-		Error::Store(item::Error::Decode {
+		Error::Store(store::Error::Decode {
 			path: directory.path().join("card/style.css")
 		})
 	);

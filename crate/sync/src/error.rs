@@ -26,7 +26,7 @@ pub enum Error {
 	},
 	Rank(rank::Error),
 	Setting(setting::Error),
-	Store(item::Error),
+	Store(store::Error),
 	TemplateMismatch {
 		expected: Vec<String>,
 		found: Vec<String>,
@@ -96,6 +96,18 @@ impl From<setting::Error> for Error {
 
 impl From<item::Error> for Error {
 	fn from(error: item::Error) -> Self {
+		match error {
+			item::Error::Parse { message, what } => Self::Parse {
+				file: what,
+				message,
+			},
+			item::Error::Store(source) => Self::Store(source),
+		}
+	}
+}
+
+impl From<store::Error> for Error {
+	fn from(error: store::Error) -> Self {
 		Self::Store(error)
 	}
 }

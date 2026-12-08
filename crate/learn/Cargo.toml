@@ -13,6 +13,7 @@ item = { path = "../item", version = "0.1.0" }
 picture = { path = "../picture", version = "0.1.0" }
 process = { path = "../process", version = "0.1.0" }
 rank = { path = "../rank", version = "0.1.0" }
+store = { path = "../store", version = "0.1.0" }
 sync = { path = "../sync", version = "0.1.0" }
 terminal = { path = "../terminal", version = "0.1.0" }
 transport = { path = "../transport", version = "0.1.0" }

@@ -1,7 +1,8 @@
 use std::fs::{self, Permissions};
 use std::os::unix::fs::PermissionsExt as _;
 
-use item::{PictureKind, Store, parse_item};
+use item::{PictureKind, parse_item};
+use store::Store;
 
 use crate::commons::Fetched;
 use crate::error::Error;
@@ -90,17 +91,17 @@ fn item_missing_is_error() {
 
 	assert_eq!(
 		save_slot_2(&store, "gold", "jpg"),
-		Err(Error::Store(item::Error::NoItem("gold".to_owned())))
+		Err(Error::Store(store::Error::NoItem("gold".to_owned())))
 	);
 }
 
 #[test]
-fn bad_item_text_is_store_error_and_leaves_picture() {
+fn bad_item_text_is_item_error_and_leaves_picture() {
 	let (directory, store) = store_with("picture = 3\n");
 
 	let result = save_slot_2(&store, "bromine", "jpg");
 
-	assert!(matches!(result, Err(Error::Store(_))));
+	assert!(matches!(result, Err(Error::Item(_))));
 	assert!(directory.path().join("bromine/picture-2.png").is_file());
 }
 
@@ -192,7 +193,7 @@ fn invalid_utf8_item_is_error_and_nothing_written() {
 
 	assert_eq!(
 		result,
-		Err(Error::Store(item::Error::Decode {
+		Err(Error::Store(store::Error::Decode {
 			path: item_dir.join("item.toml")
 		}))
 	);

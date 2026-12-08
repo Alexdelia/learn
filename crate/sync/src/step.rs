@@ -3,8 +3,8 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use anki::{Collection, NewNote, NoteInfo};
-use item::Store;
 use rank::RankFile;
+use store::Store;
 
 use crate::decision::{Decision, decide};
 use crate::error::Error;

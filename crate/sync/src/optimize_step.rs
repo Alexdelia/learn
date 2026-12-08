@@ -1,9 +1,9 @@
 use anki::{Collection, FsrsFit};
-use item::Store;
 use jiff::Span;
 use jiff::civil::Date;
 use serde_json::Value;
 use setting::{Base, SettingMap, load_base, load_repo, same_meaning, save_base, write_repo};
+use store::Store;
 
 use crate::error::Error;
 use crate::fsrs_path::{fsrs_file, fsrs_section};

@@ -4,7 +4,8 @@ use alloc::collections::BTreeMap;
 use core::iter;
 
 use anki::{Collection, NoteInfo};
-use item::{Entry, NoteItem, NotePicture, Store, append_index_entry, item_from_note, parse_index};
+use item::{Entry, NoteItem, NotePicture, append_index_entry, item_from_note, parse_index};
+use store::Store;
 
 use crate::adoption_id::id_problem;
 use crate::error::Error;

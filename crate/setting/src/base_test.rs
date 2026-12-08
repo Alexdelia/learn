@@ -6,9 +6,9 @@ use crate::error::Error;
 use crate::section::SettingMap;
 use crate::test_support::{error_text, int};
 
-fn store() -> (tempfile::TempDir, item::Store) {
+fn store() -> (tempfile::TempDir, store::Store) {
 	let directory = tempfile::tempdir().unwrap();
-	let store = item::Store::new(directory.path().to_path_buf());
+	let store = store::Store::new(directory.path().to_path_buf());
 	(directory, store)
 }
 

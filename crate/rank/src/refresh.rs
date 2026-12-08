@@ -2,7 +2,8 @@ use core::time::Duration;
 use std::io::Write;
 
 use clock::Clock;
-use item::{Entry, Store};
+use item::{Entry, read_index};
+use store::Store;
 use transport::Transport;
 
 use crate::error::Error;
@@ -22,7 +23,7 @@ pub fn refresh(
 	clock: &dyn Clock,
 	out: &mut dyn Write,
 ) -> Result<RankFile, Error> {
-	let entry_list = store.index().map_err(Error::Store)?;
+	let entry_list = read_index(store)?;
 	let period = last_twelve_months(clock.now().date());
 	let mut view_list = Vec::new();
 	for entry in &entry_list {

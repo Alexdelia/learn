@@ -1,4 +1,4 @@
-use item::Store;
+use store::Store;
 use toml_edit::DocumentMut;
 
 use crate::error::Error;

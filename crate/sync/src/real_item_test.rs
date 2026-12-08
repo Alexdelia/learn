@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use item::Store;
+use store::Store;
 
 use crate::load::load_all;
 

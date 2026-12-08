@@ -1,6 +1,6 @@
 use std::fs;
 
-use item::Store;
+use store::Store;
 
 use crate::card_file::expand;
 use crate::error::Error;

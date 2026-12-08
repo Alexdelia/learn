@@ -1,5 +1,6 @@
 use anki::Collection;
-use item::{Item, Picture, Store};
+use item::{Item, Picture};
+use store::Store;
 
 use crate::error::Error;
 use crate::note::picture_media_name;

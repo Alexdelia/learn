@@ -6,12 +6,13 @@ use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
 use anki::{Collection as _, Error as AnkiError, NewNote, NoteInfo, Review};
-use item::{SLOT_LIST, Store};
+use item::SLOT_LIST;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
 use serde_json::{Value, json};
 use setting::{Base, SettingMap, load_base, save_base};
+use store::Store;
 use test_support::{FakeClock, FakeCollection, FakeRunner, write_card_fixture};
 
 use crate::error::Error;
@@ -1324,7 +1325,7 @@ fn invalid_utf8_progress_file_fails_untouched() {
 
 	assert_eq!(
 		outcome,
-		Err(Error::Store(item::Error::Decode { path: path.clone() }))
+		Err(Error::Store(store::Error::Decode { path: path.clone() }))
 	);
 	assert_eq!(fs::read(&path).unwrap(), bytes);
 }

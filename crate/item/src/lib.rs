@@ -5,6 +5,9 @@ mod from_note;
 #[cfg(test)]
 mod from_note_test;
 mod index;
+mod index_read;
+#[cfg(test)]
+mod index_read_test;
 #[cfg(test)]
 mod index_test;
 mod index_write;
@@ -33,11 +36,7 @@ mod picture_problem;
 mod picture_table;
 #[cfg(test)]
 mod picture_test;
-mod root_entry;
 mod set_value;
-mod store;
-#[cfg(test)]
-mod store_test;
 mod text_field;
 #[cfg(test)]
 mod text_field_test;
@@ -51,6 +50,7 @@ mod write_test;
 pub use error::Error;
 pub use from_note::{NoteItem, item_from_note};
 pub use index::{Entry, parse_index};
+pub use index_read::read_index;
 pub use index_write::append_index_entry;
 pub use item::{Discovery, Item, parse_item};
 pub use kind::Kind;
@@ -58,8 +58,6 @@ pub use note_picture::NotePicture;
 pub use picture::{Picture, SLOT_LIST, picture_file_prefix, slot_range};
 pub use picture_form::picture_form_problem;
 pub use picture_kind::PictureKind;
-pub use root_entry::{RootEntry, RootEntryKind};
-pub use store::Store;
 pub use text_field::TextField;
 pub use validate::{Problem, validate};
 pub use write::{write_picture, write_text};

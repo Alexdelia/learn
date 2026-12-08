@@ -1,8 +1,8 @@
 use std::path::Path;
 
-use item::Store;
 use serde_json::{Value, json};
 use setting::{SettingMap, load_repo};
+use store::Store;
 use toml_edit::DocumentMut;
 
 use crate::optimize_interval::optimize_every_days;

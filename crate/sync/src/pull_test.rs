@@ -79,7 +79,7 @@ fn missing_note_field_is_left() {
 fn invalid_item_text_fails() {
 	assert!(matches!(
 		pull("hook = [", &note(&[("hook", "x")])),
-		Err(Error::Store(_))
+		Err(Error::Parse { file, message }) if file == "item" && !message.is_empty()
 	));
 }
 

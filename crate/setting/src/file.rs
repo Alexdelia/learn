@@ -2,8 +2,8 @@ extern crate alloc;
 
 use alloc::collections::BTreeSet;
 
-use item::Store;
 use serde_json::Value;
+use store::Store;
 use toml_edit::{Decor, DocumentMut, Item};
 
 use crate::error::Error;

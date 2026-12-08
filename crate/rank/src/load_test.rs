@@ -1,6 +1,7 @@
 use std::fs;
 
-use item::{Kind, Store};
+use item::Kind;
+use store::Store;
 
 use crate::error::Error;
 use crate::load::load;
@@ -40,7 +41,7 @@ fn invalid_utf8_rank_file_is_store_error() {
 
 	assert_eq!(
 		load(&store),
-		Err(Error::Store(item::Error::Decode { path }))
+		Err(Error::Store(store::Error::Decode { path }))
 	);
 }
 

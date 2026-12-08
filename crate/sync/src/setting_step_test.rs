@@ -1,10 +1,10 @@
 use std::fs;
 
 use anki::{Collection as _, MovedBack};
-use item::Store;
 use jiff::civil::date;
 use serde_json::{Value, json};
 use setting::{Base, SettingMap, load_base, save_base};
+use store::Store;
 use test_support::FakeCollection;
 
 use crate::error::Error;

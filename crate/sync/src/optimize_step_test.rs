@@ -3,12 +3,12 @@ use std::os::unix::fs::PermissionsExt as _;
 use std::path::Path;
 
 use anki::Collection as _;
-use item::Store;
 use jiff::civil::{Date, date};
 use jiff::tz::TimeZone;
 use process::Output;
 use serde_json::json;
 use setting::{Base, SettingMap, load_base, save_base};
+use store::Store;
 use test_support::{FakeClock, FakeCollection, FakeRunner};
 
 use crate::error::Error;

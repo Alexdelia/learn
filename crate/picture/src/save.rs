@@ -1,4 +1,5 @@
-use item::{Picture, PictureKind, Store, picture_file_prefix, write_picture};
+use item::{Picture, PictureKind, picture_file_prefix, write_picture};
+use store::Store;
 
 use crate::commons::Fetched;
 use crate::error::Error;

@@ -1,5 +1,6 @@
 use anki::{Collection, Model, Template};
-use item::{SLOT_LIST, Store};
+use item::SLOT_LIST;
+use store::Store;
 
 use crate::card_file::{expand, read};
 use crate::error::Error;

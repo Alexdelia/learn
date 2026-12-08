@@ -55,6 +55,32 @@ fn display_names_each_case() {
 }
 
 #[test]
+fn store_shows_source() {
+	assert_eq!(
+		Error::Store(store::Error::NoItem("iron".to_owned())).to_string(),
+		"iron: no such item"
+	);
+}
+
+#[test]
+fn item_error_converts_by_cause() {
+	assert_eq!(
+		Error::from(item::Error::Store(store::Error::NoItem("iron".to_owned()))),
+		Error::Store(store::Error::NoItem("iron".to_owned()))
+	);
+	assert_eq!(
+		Error::from(item::Error::Parse {
+			message: "m".to_owned(),
+			what: "w".to_owned(),
+		}),
+		Error::Parse {
+			file: "w".to_owned(),
+			message: "m".to_owned(),
+		}
+	);
+}
+
+#[test]
 fn dirty_lists_each_path_and_asks_for_commit() {
 	let message = Error::Dirty(vec![
 		" M chemistry/iron/item.toml".to_owned(),

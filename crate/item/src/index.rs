@@ -1,12 +1,12 @@
 use core::fmt::Display;
 use core::num::ParseIntError;
 
+use store::INDEX_FILE;
 use tsv::Row;
 
 use crate::error::Error;
 use crate::kind::Kind;
 
-pub(crate) const INDEX_FILE: &str = "index.tsv";
 const ID: &str = "id";
 const KIND: &str = "kind";
 const NAME: &str = "name";

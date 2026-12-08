@@ -2,7 +2,8 @@ extern crate alloc;
 
 use alloc::collections::BTreeSet;
 
-use item::{Entry, Item, Store, parse_item, picture_form_problem, validate};
+use item::{Entry, Item, parse_item, picture_form_problem, read_index, validate};
+use store::Store;
 
 use crate::error::Error;
 use crate::repo_progress::{RepoProgress, load_progress};
@@ -16,7 +17,7 @@ pub(crate) struct Loaded {
 }
 
 pub(crate) fn load_all(store: &Store) -> Result<Vec<Loaded>, Error> {
-	let index = store.index()?;
+	let index = read_index(store)?;
 	store
 		.item_id_list()?
 		.iter()

@@ -6,7 +6,7 @@ fn display_each_variant() {
 		message: "refused".to_owned(),
 		url: "http://a/".to_owned(),
 	});
-	let store = Error::from(item::Error::Parse {
+	let item = Error::from(item::Error::Parse {
 		message: "m".to_owned(),
 		what: "w".to_owned(),
 	});
@@ -20,5 +20,17 @@ fn display_each_variant() {
 		Error::NotFound("X.jpg".to_owned()).to_string(),
 		"X.jpg: not on Commons"
 	);
-	assert_eq!(store.to_string(), "w: m");
+	assert_eq!(item.to_string(), "w: m");
+}
+
+#[test]
+fn item_error_converts_by_cause() {
+	assert_eq!(
+		Error::from(item::Error::Store(store::Error::NoItem("iron".to_owned()))),
+		Error::Store(store::Error::NoItem("iron".to_owned()))
+	);
+	assert_eq!(
+		Error::from(store::Error::NoItem("iron".to_owned())).to_string(),
+		"iron: no such item"
+	);
 }

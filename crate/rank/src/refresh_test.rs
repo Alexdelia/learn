@@ -5,9 +5,9 @@ use core::cell::{Cell, RefCell};
 use core::time::Duration;
 use std::fs;
 
-use item::Store;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
+use store::Store;
 use test_support::{FakeClock, FakeTransport};
 use transport::{Error as TransportError, Transport};
 

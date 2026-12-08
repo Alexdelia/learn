@@ -5,7 +5,8 @@ use std::fs::{self, Permissions};
 use std::os::unix::fs::PermissionsExt as _;
 
 use anki::{Collection as _, NewNote, NoteInfo};
-use item::{Store, parse_item};
+use item::parse_item;
+use store::Store;
 use test_support::FakeCollection;
 
 use crate::adopt_step::{Adopted, adopt_all};
@@ -305,9 +306,12 @@ fn adopt_stops_on_unreadable_index() {
 		&mut Report::default(),
 	);
 
-	assert!(
-		matches!(outcome.outcome, Err(Error::Store(_))),
-		"{outcome:?}"
+	assert_eq!(
+		outcome.outcome,
+		Err(Error::Parse {
+			file: "index.tsv".to_owned(),
+			message: "wrong header: bad".to_owned(),
+		})
 	);
 }
 

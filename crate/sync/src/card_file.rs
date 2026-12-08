@@ -1,4 +1,4 @@
-use item::Store;
+use store::Store;
 
 use crate::error::Error;
 

@@ -3,7 +3,8 @@ use std::io::{self, Write};
 
 use clap::builder::RangedI64ValueParser;
 use clap::{Parser, Subcommand};
-use item::{Kind, PictureKind, Store, slot_range};
+use item::{Kind, PictureKind, slot_range};
+use store::Store;
 
 use crate::error::Error;
 use crate::optimize_help::{OPTIMIZE_ABOUT, OPTIMIZE_LONG_ABOUT};

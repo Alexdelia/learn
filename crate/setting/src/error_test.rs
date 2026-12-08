@@ -20,16 +20,16 @@ fn parse_names_file_and_message() {
 
 #[test]
 fn store_shows_source() {
-	let error = Error::Store(item::Error::NoItem("iron".to_owned()));
+	let error = Error::Store(store::Error::NoItem("iron".to_owned()));
 
 	assert_eq!(error.to_string(), "iron: no such item");
 }
 
 #[test]
 fn store_error_converts() {
-	let error = Error::from(item::Error::NoItem("iron".to_owned()));
+	let error = Error::from(store::Error::NoItem("iron".to_owned()));
 
-	assert_eq!(error, Error::Store(item::Error::NoItem("iron".to_owned())));
+	assert_eq!(error, Error::Store(store::Error::NoItem("iron".to_owned())));
 }
 
 #[test]

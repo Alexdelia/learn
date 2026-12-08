@@ -4,8 +4,9 @@ use core::fmt;
 pub enum Error {
 	Decode(String),
 	Fetch(transport::Error),
+	Item(item::Error),
 	NotFound(String),
-	Store(item::Error),
+	Store(store::Error),
 }
 
 impl fmt::Display for Error {
@@ -13,6 +14,7 @@ impl fmt::Display for Error {
 		match self.clone() {
 			Self::Decode(message) => write!(f, "bad Commons body: {message}"),
 			Self::Fetch(source) => write!(f, "{source}"),
+			Self::Item(source) => write!(f, "{source}"),
 			Self::NotFound(title) => write!(f, "{title}: not on Commons"),
 			Self::Store(source) => write!(f, "{source}"),
 		}
@@ -21,6 +23,16 @@ impl fmt::Display for Error {
 
 impl From<item::Error> for Error {
 	fn from(error: item::Error) -> Self {
+		if let item::Error::Store(source) = error {
+			Self::Store(source)
+		} else {
+			Self::Item(error)
+		}
+	}
+}
+
+impl From<store::Error> for Error {
+	fn from(error: store::Error) -> Self {
 		Self::Store(error)
 	}
 }

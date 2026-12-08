@@ -3,9 +3,9 @@ use std::io::{self, ErrorKind};
 use std::path::{Path, PathBuf};
 
 use crate::error::Error;
-use crate::index::{Entry, INDEX_FILE, parse_index};
 use crate::root_entry::{RootEntry, RootEntryKind};
 
+pub const INDEX_FILE: &str = "index.tsv";
 const ITEM_FILE: &str = "item.toml";
 
 #[derive(Clone, Debug)]
@@ -19,10 +19,6 @@ impl Store {
 		collect_file(&self.root, relative_dir, &mut path_list)?;
 		path_list.sort_unstable();
 		Ok(path_list)
-	}
-
-	pub fn index(&self) -> Result<Vec<Entry>, Error> {
-		parse_index(&self.index_text()?)
 	}
 
 	pub fn index_text(&self) -> Result<String, Error> {

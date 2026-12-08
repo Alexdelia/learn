@@ -1,7 +1,8 @@
 use std::fs;
 
 use anki::Collection as _;
-use item::{Item, Store, parse_item};
+use item::{Item, parse_item};
+use store::Store;
 use test_support::FakeCollection;
 
 use crate::error::Error;
