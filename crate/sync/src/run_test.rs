@@ -2162,3 +2162,41 @@ fn second_subject_failure_still_records_the_first() {
 	assert!(matches!(result, Err(Error::Anki(_))));
 	assert!(directory.path().join("alpha/sync.tsv").is_file());
 }
+
+#[test]
+fn repo_media_is_pushed_in_a_two_subject_run() {
+	let (directory, setting_directory) = alpha_beta_repo(&[("alpha", "one"), ("beta", "two")]);
+	fs::create_dir_all(directory.path().join("anki/media")).unwrap();
+	fs::write(
+		directory.path().join("anki/media/_learn-judge.wasm"),
+		b"wasm",
+	)
+	.unwrap();
+	let collection = FakeCollection::new();
+
+	let synced = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
+
+	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(
+		collection.retrieve_media_file("_learn-judge.wasm").unwrap(),
+		Some(b"wasm".to_vec())
+	);
+}
+
+#[test]
+fn repo_media_failure_fails_run_before_any_note() {
+	let (directory, setting_directory) = alpha_beta_repo(&[("alpha", "one")]);
+	fs::create_dir_all(directory.path().join("anki/media")).unwrap();
+	fs::write(
+		directory.path().join("anki/media/_learn-judge.wasm"),
+		b"wasm",
+	)
+	.unwrap();
+	let collection = FakeCollection::new();
+	collection.fail_call("store_media_file", 0);
+
+	let result = run_alpha_beta(directory.path(), setting_directory.path(), &collection);
+
+	assert!(matches!(result, Err(Error::Anki(_))));
+	assert_eq!(collection.find_notes("note:learn-alpha").unwrap().len(), 0);
+}

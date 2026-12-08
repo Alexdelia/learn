@@ -18,6 +18,7 @@ use crate::model::{ModelChange, ensure_model};
 use crate::note_by_id::note_by_id;
 use crate::optimize_interval::optimize_every_days;
 use crate::optimize_step::optimize_when_due;
+use crate::repo_media::push_repo_media;
 use crate::report::Report;
 use crate::setting_step::{SettingLoad, load_setting, sync_setting};
 use crate::subject_scope::{Scope, load_scope};
@@ -76,6 +77,7 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let collection = world.collection;
 	let uploaded_early = first_sync(collection)?;
 	let prepared = prepare_note_type(collection, &scope_list)?;
+	push_repo_media(collection, &Store::new(world.repo_root.to_path_buf()))?;
 	let mut report = Report::default();
 	settle_setting(world, &name_list, &setting, every_days, &mut report)?;
 	for (scope, note_map) in scope_list.iter().zip(&prepared.note_map_list) {

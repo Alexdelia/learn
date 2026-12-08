@@ -373,6 +373,13 @@ name = "judge"
 version = "0.1.0"
 
 [[package]]
+name = "judge_wasm"
+version = "0.1.0"
+dependencies = [
+ "judge",
+]
+
+[[package]]
 name = "learn"
 version = "0.1.0"
 dependencies = [

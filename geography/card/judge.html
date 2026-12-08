@@ -1,0 +1,103 @@
+<style>
+code#typeans {
+	display: none;
+}
+.verdict {
+	margin: 0.6em 0;
+	padding: 0.4em 0.8em;
+	border-radius: 6px;
+	color: #fff;
+}
+.verdict.green {
+	background: #2e7d32;
+}
+.verdict.orange {
+	background: #ef6c00;
+}
+.verdict.red {
+	background: #c62828;
+}
+</style>
+<script>
+(function () {
+	const STORAGE_KEY = "learn-typed";
+	const WASM_FILE = "_learn-judge.wasm";
+	const KIND = { name: 0, list: 1, number: 2 };
+	const TYPED = 0;
+	const EXPECTED = 1;
+	const VARIANT = 2;
+	const encoder = new TextEncoder();
+	const decoder = new TextDecoder();
+
+	function save(value) {
+		try {
+			sessionStorage.setItem(STORAGE_KEY, value);
+		} catch (error) {}
+	}
+
+	function saved() {
+		try {
+			return sessionStorage.getItem(STORAGE_KEY) || "";
+		} catch (error) {
+			return "";
+		}
+	}
+
+	function track(input) {
+		save("");
+		input.addEventListener("input", () => save(input.value));
+	}
+
+	function put(exports, slot, text) {
+		const bytes = encoder.encode(text);
+		const pointer = exports.input(slot, bytes.length);
+		if (bytes.length > 0) {
+			new Uint8Array(exports.memory.buffer, pointer, bytes.length).set(bytes);
+		}
+	}
+
+	async function load() {
+		const response = await fetch(WASM_FILE);
+		const module = await WebAssembly.instantiate(await response.arrayBuffer());
+		return module.instance.exports;
+	}
+
+	function show(target, color, message) {
+		const verdict = document.createElement("div");
+		verdict.className = "verdict " + color;
+		verdict.textContent = message;
+		target.replaceChildren(verdict);
+	}
+
+	async function judge(target) {
+		try {
+			const exports = await load();
+			put(exports, TYPED, saved());
+			put(exports, EXPECTED, target.dataset.expected || "");
+			put(exports, VARIANT, target.dataset.variant || "");
+			const length = exports.judge(KIND[target.dataset.kind]);
+			const bytes = new Uint8Array(exports.memory.buffer, exports.output(), length);
+			const [color, ...message] = decoder.decode(bytes).split("\t");
+			show(target, color, message.join("\t"));
+		} catch (error) {
+			show(target, "red", "judge unavailable");
+		}
+	}
+
+	function start() {
+		const target = document.getElementById("verdict");
+		const input = document.getElementById("typeans");
+		if (target) {
+			judge(target);
+		} else if (input && input.tagName === "INPUT") {
+			track(input);
+		}
+	}
+
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", start);
+	} else {
+		setTimeout(start, 0);
+	}
+})();
+</script>

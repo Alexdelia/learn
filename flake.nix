@@ -48,6 +48,11 @@
           nativeBuildInputs = [ pkgs.pkg-config ];
         };
       };
+      judgeWasm = import ./dx/rust/judge-wasm.nix {
+        inherit pkgs craneLib;
+        src = rustSrc;
+        committed = ./anki/media/_learn-judge.wasm;
+      };
       format = treefmt-nix.lib.evalModule pkgs {
         imports = [ ./dx/format/treefmt.nix ];
         programs.rustfmt.package = toolchain;
@@ -100,6 +105,10 @@
 
       devShells.${system}.default = devShell;
 
+      packages.${system}.judge-wasm = judgeWasm.package;
+
+      apps.${system}.judge-wasm = judgeWasm.app;
+
       checks.${system} = {
         pre-commit = hook;
         inherit (rustCheck)
@@ -109,6 +118,7 @@
           deny
           workspace-lint
           ;
+        judge-wasm-fresh = judgeWasm.check;
         treefmt = formatCheck ./.;
         inherit (pythonCheck) ruff ty;
         python-coverage = pythonCheck.coverage;

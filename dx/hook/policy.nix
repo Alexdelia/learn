@@ -5,4 +5,5 @@ pkgs.lib.genAttrs [
   "file-size"
   "no-lint-suppression"
   "no-node"
+  "no-unsafe"
 ] (import ./script.nix { inherit pkgs; })

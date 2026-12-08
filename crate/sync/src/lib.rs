@@ -53,6 +53,9 @@ mod push;
 mod push_test;
 #[cfg(test)]
 mod real_setting_test;
+mod repo_media;
+#[cfg(test)]
+mod repo_media_test;
 mod repo_progress;
 #[cfg(test)]
 mod repo_progress_test;
