@@ -34,3 +34,11 @@ fn item_error_converts_by_cause() {
 		"iron: no such item"
 	);
 }
+
+#[test]
+fn image_error_names_image() {
+	assert_eq!(
+		Error::Image("too wide".to_owned()).to_string(),
+		"bad image: too wide"
+	);
+}
