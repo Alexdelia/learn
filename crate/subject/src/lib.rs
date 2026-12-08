@@ -2,9 +2,11 @@ mod adoption;
 mod card_file;
 #[cfg(test)]
 mod card_file_test;
+mod card_order;
 mod error;
 #[cfg(test)]
 mod error_test;
+mod file_write;
 mod item_view;
 mod media;
 mod subject;
@@ -16,7 +18,9 @@ mod subject_test;
 
 pub use adoption::{AdoptedMedia, Adoption};
 pub use card_file::{expand, read};
+pub use card_order::CardOrder;
 pub use error::Error;
+pub use file_write::FileWrite;
 pub use item_view::ItemView;
 pub use media::Media;
 pub use subject::Subject;

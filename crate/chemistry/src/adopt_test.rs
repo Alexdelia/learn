@@ -5,7 +5,7 @@ use std::fs;
 
 use item::parse_item;
 use store::Store;
-use subject::{AdoptedMedia, Adoption, Error};
+use subject::{AdoptedMedia, Adoption, Error, FileWrite};
 
 use crate::adopt::adopt;
 
@@ -52,8 +52,11 @@ fn adoption_carries_item_text_index_and_media() {
 
 	assert_eq!(adoption.id, "zinc");
 	assert_eq!(
-		adoption.index_text,
-		Some(format!("{INDEX}zinc\telement\tZinc\tZn\t30\t\n"))
+		adoption.index_write,
+		Some(FileWrite {
+			path: "index.tsv".to_owned(),
+			text: format!("{INDEX}zinc\telement\tZinc\tZn\t30\t\n"),
+		})
 	);
 	assert_eq!(
 		adoption.media_list,
@@ -72,7 +75,7 @@ fn adoption_carries_item_text_index_and_media() {
 fn adoption_skips_index_row_when_present() {
 	let index = format!("{INDEX}zinc\telement\tZinc\tZn\t30\tZinc\n");
 
-	assert_eq!(adopted(&zinc_field(), &index).index_text, None);
+	assert_eq!(adopted(&zinc_field(), &index).index_write, None);
 }
 
 #[test]

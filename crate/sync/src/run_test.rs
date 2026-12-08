@@ -597,10 +597,13 @@ fn invalid_rank_file_fails() {
 	let repo = repo();
 	fs::write(repo.root.join("rank.tsv"), "wrong\n").unwrap();
 
+	let error = run_on(&repo, &FakeCollection::new()).unwrap_err();
+
 	assert!(matches!(
-		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Rank(_))
+		&error,
+		Error::Subject(subject::Error::Load(message)) if message.starts_with("rank.tsv: ")
 	));
+	assert!(error.to_string().starts_with("rank.tsv: "));
 }
 
 #[test]
@@ -731,15 +734,19 @@ fn unlistable_item_dir_is_store_error() {
 }
 
 #[test]
-fn unreadable_rank_file_is_store_error() {
+fn unreadable_rank_file_is_load_error() {
 	let repo = repo();
 	fs::remove_file(repo.root.join("rank.tsv")).unwrap();
 	fs::create_dir_all(repo.root.join("rank.tsv")).unwrap();
+	let path = repo.root.join("rank.tsv").display().to_string();
+
+	let error = run_on(&repo, &FakeCollection::new()).unwrap_err();
 
 	assert!(matches!(
-		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Rank(rank::Error::Store(_)))
+		&error,
+		Error::Subject(subject::Error::Load(message)) if message.starts_with(&path)
 	));
+	assert!(error.to_string().starts_with(&path));
 }
 
 #[test]

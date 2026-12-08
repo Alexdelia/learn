@@ -3,7 +3,6 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use anki::{CardInfo, NoteInfo};
-use item::SLOT_LIST;
 
 use crate::progress_step::Outcome;
 
@@ -16,11 +15,18 @@ pub(crate) fn emptied_slot_list(
 		.iter()
 		.filter_map(|(id, outcome)| note_map.get(id).map(|note| (id, note, &outcome.card_list)))
 		.flat_map(|(id, note, card_list)| {
-			SLOT_LIST
+			picture_slot_list(card_name_list)
 				.into_iter()
 				.filter(|slot| is_emptied(note, card_list, *slot, card_name_list))
 				.map(|slot| (id.clone(), slot))
 		})
+		.collect()
+}
+
+fn picture_slot_list(card_name_list: &[&str]) -> Vec<u8> {
+	card_name_list
+		.iter()
+		.filter_map(|name| name.strip_prefix("picture_")?.parse().ok())
 		.collect()
 }
 

@@ -5,11 +5,12 @@ use alloc::collections::BTreeMap;
 use anki::{Model, NoteInfo};
 use item::TextField;
 use store::Store;
-use subject::{Adoption, Error, ItemView, Subject, SubjectName};
+use subject::{Adoption, CardOrder, Error, ItemView, Subject, SubjectName};
 
 use crate::adopt::adopt;
 use crate::load::load_all;
 use crate::model::{CARD_LIST, load_model};
+use crate::note_order::note_order;
 use crate::pull::pull;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -42,6 +43,10 @@ impl Subject for Chemistry {
 			dir: "chemistry",
 			model: "learn-chemistry",
 		}
+	}
+
+	fn order(&self, store: &Store, view_list: &[ItemView]) -> Result<CardOrder, Error> {
+		note_order(store, view_list)
 	}
 
 	fn pull(&self, item_text: &str, note: &NoteInfo) -> Result<String, Error> {

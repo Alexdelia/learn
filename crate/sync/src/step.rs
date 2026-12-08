@@ -3,7 +3,6 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use anki::{Collection, NewNote, NoteInfo};
-use rank::RankFile;
 use store::Store;
 use subject::{Subject, SubjectName};
 
@@ -26,7 +25,6 @@ enum Applied {
 pub(crate) struct Context<'context> {
 	pub collection: &'context dyn Collection,
 	pub name: SubjectName,
-	pub rank: Option<&'context RankFile>,
 	pub store: &'context Store,
 	pub subject: &'context dyn Subject,
 }

@@ -1,3 +1,5 @@
+use crate::file_write::FileWrite;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AdoptedMedia {
 	pub anki_name: String,
@@ -8,7 +10,7 @@ pub struct AdoptedMedia {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Adoption {
 	pub id: String,
-	pub index_text: Option<String>,
+	pub index_write: Option<FileWrite>,
 	pub media_list: Vec<AdoptedMedia>,
 	pub text: String,
 }

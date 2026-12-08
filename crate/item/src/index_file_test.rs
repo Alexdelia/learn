@@ -1,6 +1,8 @@
+use std::fs;
+
 use store::Store;
 
-use crate::index_file::{INDEX_FILE, index_text, write_index_text};
+use crate::index_file::{INDEX_FILE, index_text};
 
 fn store() -> (tempfile::TempDir, Store) {
 	let directory = tempfile::tempdir().unwrap();
@@ -14,10 +16,9 @@ fn index_file_is_index_tsv() {
 }
 
 #[test]
-fn index_text_round_trips() {
-	let (_directory, store) = store();
-
-	write_index_text(&store, "id\n").unwrap();
+fn index_text_reads_the_file() {
+	let (directory, store) = store();
+	fs::write(directory.path().join("index.tsv"), "id\n").unwrap();
 
 	assert_eq!(index_text(&store).unwrap(), "id\n");
 }

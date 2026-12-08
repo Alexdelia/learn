@@ -19,7 +19,6 @@ pub enum Error {
 		file: String,
 		message: String,
 	},
-	Rank(rank::Error),
 	Setting(setting::Error),
 	Store(store::Error),
 	Subject(subject::Error),
@@ -53,7 +52,6 @@ impl fmt::Display for Error {
 			),
 			Self::Git(message) => write!(f, "git: {message}"),
 			Self::Parse { file, message } => write!(f, "{file}: {message}"),
-			Self::Rank(source) => write!(f, "{source}"),
 			Self::Setting(source) => write!(f, "{source}"),
 			Self::Store(source) => write!(f, "{source}"),
 			Self::Subject(source) => write!(f, "{source}"),
@@ -77,12 +75,6 @@ impl From<anki::Error> for Error {
 	}
 }
 
-impl From<rank::Error> for Error {
-	fn from(error: rank::Error) -> Self {
-		Self::Rank(error)
-	}
-}
-
 impl From<setting::Error> for Error {
 	fn from(error: setting::Error) -> Self {
 		Self::Setting(error)
@@ -92,18 +84,6 @@ impl From<setting::Error> for Error {
 impl From<subject::Error> for Error {
 	fn from(error: subject::Error) -> Self {
 		Self::Subject(error)
-	}
-}
-
-impl From<item::Error> for Error {
-	fn from(error: item::Error) -> Self {
-		match error {
-			item::Error::Parse { message, what } => Self::Parse {
-				file: what,
-				message,
-			},
-			item::Error::Store(source) => Self::Store(source),
-		}
 	}
 }
 

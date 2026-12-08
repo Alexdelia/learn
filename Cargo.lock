@@ -784,7 +784,6 @@ dependencies = [
  "item",
  "jiff",
  "process",
- "rank",
  "serde_json",
  "setting",
  "store",

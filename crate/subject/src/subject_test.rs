@@ -7,6 +7,7 @@ use anki::NoteInfo;
 use store::Store;
 
 use crate::adoption::{AdoptedMedia, Adoption};
+use crate::card_order::CardOrder;
 use crate::error::Error;
 use crate::item_view::ItemView;
 use crate::media::Media;
@@ -26,7 +27,7 @@ impl Subject for Fake {
 			|id| {
 				Ok(Adoption {
 					id: id.clone(),
-					index_text: None,
+					index_write: None,
 					media_list: vec![AdoptedMedia {
 						anki_name: "a.jpg".to_owned(),
 						label: "picture 1".to_owned(),
@@ -65,6 +66,15 @@ impl Subject for Fake {
 			dir: "fake",
 			model: "learn-fake",
 		}
+	}
+
+	fn order(&self, _store: &Store, view_list: &[ItemView]) -> Result<CardOrder, Error> {
+		Ok(CardOrder::ByCard(
+			view_list
+				.iter()
+				.map(|view| ((view.id.clone(), "only".to_owned()), 3))
+				.collect(),
+		))
 	}
 
 	fn pull(&self, item_text: &str, note: &NoteInfo) -> Result<String, Error> {
@@ -133,5 +143,17 @@ fn adopt_reports_adoption_or_reason() {
 	assert_eq!(
 		subject.adopt(&store, &BTreeMap::new()).unwrap(),
 		Err("no id".to_owned())
+	);
+}
+
+#[test]
+fn order_is_reachable_through_trait_object() {
+	let subject: &dyn Subject = &Fake;
+	let store = Store::new(PathBuf::new());
+	let view_list = subject.load(&store).unwrap();
+
+	assert_eq!(
+		subject.order(&store, &view_list).unwrap(),
+		CardOrder::ByCard(BTreeMap::from([(("x".to_owned(), "only".to_owned()), 3)]))
 	);
 }

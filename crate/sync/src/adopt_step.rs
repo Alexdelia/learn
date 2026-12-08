@@ -4,9 +4,8 @@ use alloc::collections::BTreeMap;
 use core::iter;
 
 use anki::{Collection, NoteInfo};
-use item::write_index_text;
 use store::Store;
-use subject::{AdoptedMedia, Subject};
+use subject::{AdoptedMedia, FileWrite, Subject};
 
 use crate::adoption_id::id_problem;
 use crate::error::Error;
@@ -26,7 +25,7 @@ struct Media {
 
 struct Prepared {
 	id: String,
-	index_text: Option<String>,
+	index_write: Option<FileWrite>,
 	media_list: Vec<Media>,
 	text: String,
 }
@@ -128,9 +127,9 @@ fn adopt(
 		.iter()
 		.map(|media| store.write(&media.path, &media.bytes));
 	let index_write = prepared
-		.index_text
+		.index_write
 		.iter()
-		.map(|text| write_index_text(store, text));
+		.map(|write| store.write(&write.path, write.text.as_bytes()));
 	let item_write = iter::once_with(|| store.write_item_text(&prepared.id, &prepared.text));
 	media_write
 		.chain(index_write)
@@ -159,7 +158,7 @@ fn prepare(
 	let fetched = fetch_media(collection, &adoption.media_list)?;
 	Ok(fetched.map(|fetched_list| Prepared {
 		id: adoption.id,
-		index_text: adoption.index_text,
+		index_write: adoption.index_write,
 		media_list: fetched_list,
 		text: adoption.text,
 	}))

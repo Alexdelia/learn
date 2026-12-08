@@ -6,7 +6,7 @@ use std::path::Path;
 
 use anki::NoteInfo;
 use store::Store;
-use subject::{Subject as _, SubjectName};
+use subject::{CardOrder, ItemView, Subject as _, SubjectName};
 
 use crate::chemistry::Chemistry;
 
@@ -87,4 +87,22 @@ fn adopt_goes_through_the_trait() {
 
 	assert_eq!(adoption.id, "zinc");
 	assert_eq!(adoption.media_list, []);
+}
+
+#[test]
+fn order_is_per_note_through_the_trait() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	let view = ItemView {
+		field: BTreeMap::new(),
+		id: "iron".to_owned(),
+		media_list: Vec::new(),
+		tag_list: Vec::new(),
+		text: String::new(),
+	};
+
+	assert_eq!(
+		Chemistry.order(&store, &[view]).unwrap(),
+		CardOrder::ByNote(BTreeMap::from([("iron".to_owned(), 0)]))
+	);
 }

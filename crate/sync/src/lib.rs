@@ -37,7 +37,6 @@ mod optimize_interval_test;
 mod optimize_step;
 #[cfg(test)]
 mod optimize_step_test;
-mod order;
 mod order_step;
 #[cfg(test)]
 mod order_test;
@@ -72,9 +71,6 @@ mod step;
 mod tag;
 #[cfg(test)]
 mod tag_test;
-mod view_kind;
-#[cfg(test)]
-mod view_kind_test;
 
 pub use error::Error;
 pub use optimize_step::optimize;

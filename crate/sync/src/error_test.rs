@@ -12,14 +12,6 @@ fn display_names_each_case() {
 		"note type fields differ: expected [a, b], found [a]; see learn sync --help, \"Note type changed\""
 	);
 	assert_eq!(
-		Error::from(item::Error::Parse {
-			message: "m".to_owned(),
-			what: "w".to_owned(),
-		})
-		.to_string(),
-		"w: m"
-	);
-	assert_eq!(
 		Error::Subject(subject::Error::MissingFile("card/x".to_owned())).to_string(),
 		"card/x: file is missing"
 	);
@@ -34,10 +26,6 @@ fn display_names_each_case() {
 		}
 		.to_string(),
 		"sync.tsv: bad"
-	);
-	assert_eq!(
-		Error::from(rank::Error::Parse("m".to_owned())).to_string(),
-		"rank.tsv: m"
 	);
 	assert_eq!(
 		Error::DuplicateNote {
@@ -68,24 +56,6 @@ fn subject_error_converts_and_shows_source() {
 	assert_eq!(
 		Error::Subject(subject::Error::Load("rank broke".to_owned())).to_string(),
 		"rank broke"
-	);
-}
-
-#[test]
-fn item_error_converts_by_cause() {
-	assert_eq!(
-		Error::from(item::Error::Store(store::Error::NoItem("iron".to_owned()))),
-		Error::Store(store::Error::NoItem("iron".to_owned()))
-	);
-	assert_eq!(
-		Error::from(item::Error::Parse {
-			message: "m".to_owned(),
-			what: "w".to_owned(),
-		}),
-		Error::Parse {
-			file: "w".to_owned(),
-			message: "m".to_owned(),
-		}
 	);
 }
 

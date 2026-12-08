@@ -3,10 +3,11 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use item::{
-	Entry, NoteItem, NotePicture, append_index_entry, index_text, item_from_note, parse_index,
+	Entry, INDEX_FILE, NoteItem, NotePicture, append_index_entry, index_text, item_from_note,
+	parse_index,
 };
 use store::Store;
-use subject::{AdoptedMedia, Adoption, Error};
+use subject::{AdoptedMedia, Adoption, Error, FileWrite};
 
 use crate::subject_error::subject_error;
 
@@ -31,7 +32,10 @@ fn adoption_of(
 	let id = field.get("id").map_or("", String::as_str);
 	Adoption {
 		id: id.to_owned(),
-		index_text,
+		index_write: index_text.map(|text| FileWrite {
+			path: INDEX_FILE.to_owned(),
+			text,
+		}),
 		media_list: note_item
 			.picture_list
 			.iter()
