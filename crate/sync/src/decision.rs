@@ -3,8 +3,8 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use anki::NoteInfo;
+use html_text::field_text;
 
-use crate::field_text::field_text;
 use crate::state::Seen;
 use crate::tag::{has_tag, is_item_tag};
 

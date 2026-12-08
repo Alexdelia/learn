@@ -1,5 +1,10 @@
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
+use std::fs;
 use std::path::Path;
 
+use anki::NoteInfo;
 use store::Store;
 use subject::{Subject as _, SubjectName};
 
@@ -43,4 +48,43 @@ fn model_reads_the_real_repo() {
 	let model = Chemistry.model(&store).unwrap();
 
 	assert_eq!(model.name, "learn-chemistry");
+}
+
+#[test]
+fn pull_goes_through_the_trait() {
+	let note = NoteInfo {
+		card_list: Vec::new(),
+		field: BTreeMap::from([("hook".to_owned(), "Hard".to_owned())]),
+		model_name: "learn-chemistry".to_owned(),
+		modified: 1,
+		note_id: 1,
+		tag_list: Vec::new(),
+	};
+	let text = "hook = \"Strong\"\nid = \"iron\"\nkind = \"element\"\nname = \"Iron\"\n";
+
+	assert_eq!(
+		Chemistry.pull(text, &note).unwrap(),
+		text.replace("Strong", "Hard")
+	);
+}
+
+#[test]
+fn adopt_goes_through_the_trait() {
+	let directory = tempfile::tempdir().unwrap();
+	fs::write(
+		directory.path().join("index.tsv"),
+		"id\tkind\tname\tsymbol\tnumber\twikipedia\n",
+	)
+	.unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	let field = BTreeMap::from([
+		("id".to_owned(), "zinc".to_owned()),
+		("kind".to_owned(), "element".to_owned()),
+		("name".to_owned(), "Zinc".to_owned()),
+	]);
+
+	let adoption = Chemistry.adopt(&store, &field).unwrap().unwrap();
+
+	assert_eq!(adoption.id, "zinc");
+	assert_eq!(adoption.media_list, []);
 }

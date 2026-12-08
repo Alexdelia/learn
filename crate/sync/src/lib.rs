@@ -10,9 +10,6 @@ mod emptied_slot;
 mod error;
 #[cfg(test)]
 mod error_test;
-mod field_text;
-#[cfg(test)]
-mod field_text_test;
 mod fresh_modified;
 mod fsrs_path;
 #[cfg(test)]
@@ -51,9 +48,6 @@ mod progress_file_test;
 mod progress_step;
 #[cfg(test)]
 mod progress_test;
-mod pull;
-#[cfg(test)]
-mod pull_test;
 mod push;
 #[cfg(test)]
 mod push_test;

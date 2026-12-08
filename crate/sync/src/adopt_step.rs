@@ -4,11 +4,9 @@ use alloc::collections::BTreeMap;
 use core::iter;
 
 use anki::{Collection, NoteInfo};
-use item::{
-	Entry, NoteItem, NotePicture, append_index_entry, index_text, item_from_note, parse_index,
-	write_index_text,
-};
+use item::write_index_text;
 use store::Store;
+use subject::{AdoptedMedia, Subject};
 
 use crate::adoption_id::id_problem;
 use crate::error::Error;
@@ -26,12 +24,7 @@ struct Media {
 	path: String,
 }
 
-struct Parsed {
-	index_text: Option<String>,
-	note_item: NoteItem,
-}
-
-struct Adoption {
+struct Prepared {
 	id: String,
 	index_text: Option<String>,
 	media_list: Vec<Media>,
@@ -52,6 +45,7 @@ pub(crate) fn adopt_unknown(
 	report: &mut Report,
 ) -> Adopted {
 	adopt_all(
+		world.subject,
 		world.collection,
 		world.store,
 		&unknown_note_list(note_map, loaded_list),
@@ -72,6 +66,7 @@ fn unknown_note_list<'note>(
 }
 
 pub(crate) fn adopt_all(
+	subject: &dyn Subject,
 	collection: &dyn Collection,
 	store: &Store,
 	note_list: &[&NoteInfo],
@@ -79,14 +74,17 @@ pub(crate) fn adopt_all(
 	report: &mut Report,
 ) -> Adopted {
 	let mut seen = BTreeMap::new();
-	let outcome = note_list
-		.iter()
-		.try_for_each(|note| adopt_one(collection, store, note, previous, report, &mut seen));
+	let outcome = note_list.iter().try_for_each(|note| {
+		adopt_one(
+			subject, collection, store, note, previous, report, &mut seen,
+		)
+	});
 	keep_previous_row(note_list, previous, &mut seen);
 	Adopted { outcome, seen }
 }
 
 fn adopt_one(
+	subject: &dyn Subject,
 	collection: &dyn Collection,
 	store: &Store,
 	note: &NoteInfo,
@@ -102,9 +100,9 @@ fn adopt_one(
 		});
 		return Ok(());
 	}
-	match prepare(collection, store, note)? {
-		Ok(adoption) => {
-			seen.extend([(id.clone(), adopt(collection, store, note, &adoption)?)]);
+	match prepare(subject, collection, store, note)? {
+		Ok(prepared) => {
+			seen.extend([(id.clone(), adopt(collection, store, note, &prepared)?)]);
 			report.adopted.push(id);
 		}
 		Err(reason) => report.not_added.push(NotAdded { id, reason }),
@@ -123,17 +121,17 @@ fn adopt(
 	collection: &dyn Collection,
 	store: &Store,
 	note: &NoteInfo,
-	adoption: &Adoption,
+	prepared: &Prepared,
 ) -> Result<Seen, Error> {
-	let media_write = adoption
+	let media_write = prepared
 		.media_list
 		.iter()
 		.map(|media| store.write(&media.path, &media.bytes));
-	let index_write = adoption
+	let index_write = prepared
 		.index_text
 		.iter()
 		.map(|text| write_index_text(store, text));
-	let item_write = iter::once_with(|| store.write_item_text(&adoption.id, &adoption.text));
+	let item_write = iter::once_with(|| store.write_item_text(&prepared.id, &prepared.text));
 	media_write
 		.chain(index_write)
 		.chain(item_write)
@@ -145,72 +143,48 @@ fn adopt(
 }
 
 fn prepare(
+	subject: &dyn Subject,
 	collection: &dyn Collection,
 	store: &Store,
 	note: &NoteInfo,
-) -> Result<Result<Adoption, String>, Error> {
-	let id = note.field.get("id").map_or("", String::as_str);
-	if let Some(reason) = id_problem(store, id)? {
+) -> Result<Result<Prepared, String>, Error> {
+	let note_id = note.field.get("id").map_or("", String::as_str);
+	if let Some(reason) = id_problem(store, note_id)? {
 		return Ok(Err(reason));
 	}
-	let parsed = match parse_note(store, note)? {
+	let adoption = match subject.adopt(store, &note.field)? {
 		Ok(found) => found,
 		Err(reason) => return Ok(Err(reason)),
 	};
-	let media = fetch_media(collection, id, &parsed.note_item.picture_list)?;
-	Ok(media.map(|media_list| Adoption {
-		id: id.to_owned(),
-		index_text: parsed.index_text,
-		media_list,
-		text: parsed.note_item.text,
+	let fetched = fetch_media(collection, &adoption.media_list)?;
+	Ok(fetched.map(|fetched_list| Prepared {
+		id: adoption.id,
+		index_text: adoption.index_text,
+		media_list: fetched_list,
+		text: adoption.text,
 	}))
-}
-
-fn parse_note(store: &Store, note: &NoteInfo) -> Result<Result<Parsed, String>, Error> {
-	let current_index = index_text(store)?;
-	let index = parse_index(&current_index)?;
-	let parsed = item_from_note(&note.field).and_then(|note_item| {
-		next_index_text(&current_index, &index, &note_item.entry).map(|index_text| Parsed {
-			index_text,
-			note_item,
-		})
-	});
-	Ok(parsed.map_err(|error| error.to_string()))
-}
-
-fn next_index_text(
-	index_text: &str,
-	index: &[Entry],
-	entry: &Entry,
-) -> Result<Option<String>, item::Error> {
-	if index.iter().any(|found| found.id == entry.id) {
-		Ok(None)
-	} else {
-		append_index_entry(index_text, entry).map(Some)
-	}
 }
 
 fn fetch_media(
 	collection: &dyn Collection,
-	id: &str,
-	picture_list: &[NotePicture],
+	adopted_list: &[AdoptedMedia],
 ) -> Result<Result<Vec<Media>, String>, Error> {
 	let mut media_list = Vec::new();
-	for picture in picture_list {
-		match collection.retrieve_media_file(&picture.source)? {
+	for adopted in adopted_list {
+		match collection.retrieve_media_file(&adopted.anki_name)? {
 			Some(bytes) => media_list.push(Media {
 				bytes,
-				path: format!("{id}/{}", picture.file),
+				path: adopted.path.clone(),
 			}),
-			None => return Ok(Err(missing_media(picture))),
+			None => return Ok(Err(missing_media(adopted))),
 		}
 	}
 	Ok(Ok(media_list))
 }
 
-fn missing_media(picture: &NotePicture) -> String {
+fn missing_media(adopted: &AdoptedMedia) -> String {
 	format!(
-		"picture {} file {} is missing in Anki",
-		picture.slot, picture.source
+		"{} file {} is missing in Anki",
+		adopted.label, adopted.anki_name
 	)
 }

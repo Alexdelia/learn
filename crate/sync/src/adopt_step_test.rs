@@ -5,6 +5,7 @@ use std::fs::{self, Permissions};
 use std::os::unix::fs::PermissionsExt as _;
 
 use anki::{Collection as _, NewNote, NoteInfo};
+use chemistry::Chemistry;
 use item::parse_item;
 use store::Store;
 use test_support::FakeCollection;
@@ -127,6 +128,7 @@ fn adopt_writes_item_media_index_state() {
 	let mut report = Report::default();
 
 	let recorded = seen_of(adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&stale],
@@ -166,27 +168,6 @@ fn adopt_writes_item_media_index_state() {
 }
 
 #[test]
-fn adopt_skips_index_row_when_present() {
-	let repo = repo();
-	let index = format!("{INDEX}zinc\telement\tZinc\tZn\t30\tZinc\n");
-	fs::write(repo.directory.path().join("index.tsv"), &index).unwrap();
-	let collection = collection();
-	collection.store_media_file("phone.JPEG", b"roof").unwrap();
-	let note = add(&collection, zinc_field("zinc"));
-
-	let recorded = seen_of(adopt_all(
-		&collection,
-		&repo.store,
-		&[&note],
-		&State::default(),
-		&mut Report::default(),
-	));
-
-	assert_eq!(recorded.len(), 1);
-	assert_eq!(read(&repo, "index.tsv"), index);
-}
-
-#[test]
 fn adopt_rejects_bad_or_taken_id() {
 	let repo = repo();
 	let collection = collection();
@@ -209,6 +190,7 @@ fn adopt_rejects_bad_or_taken_id() {
 	let mut report = Report::default();
 
 	let recorded = seen_of(adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&note_ref_list,
@@ -246,6 +228,7 @@ fn adopt_rejects_bad_field_or_missing_media() {
 	let mut report = Report::default();
 
 	let recorded = seen_of(adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&note_list[0], &note_list[1]],
@@ -265,32 +248,6 @@ fn adopt_rejects_bad_field_or_missing_media() {
 }
 
 #[test]
-fn adopt_rejects_tab_in_index_cell() {
-	let repo = repo();
-	let collection = collection();
-	let mut field = zinc_field("zinc");
-	let _replaced = field.insert("name".to_owned(), "Zi\tnc".to_owned());
-	let note = add(&collection, field);
-	let mut report = Report::default();
-
-	let recorded = seen_of(adopt_all(
-		&collection,
-		&repo.store,
-		&[&note],
-		&State::default(),
-		&mut report,
-	));
-
-	assert_eq!(recorded, BTreeMap::new());
-	assert_eq!(report.not_added.len(), 1);
-	assert!(
-		report.not_added[0].reason.starts_with("index.tsv: "),
-		"{:?}",
-		report.not_added
-	);
-}
-
-#[test]
 fn adopt_stops_on_unreadable_index() {
 	let repo = repo();
 	fs::write(repo.directory.path().join("index.tsv"), "bad\n").unwrap();
@@ -299,6 +256,7 @@ fn adopt_stops_on_unreadable_index() {
 	let note = add(&collection, zinc_field("zinc"));
 
 	let outcome = adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&note],
@@ -308,10 +266,10 @@ fn adopt_stops_on_unreadable_index() {
 
 	assert_eq!(
 		outcome.outcome,
-		Err(Error::Parse {
+		Err(Error::Subject(subject::Error::Parse {
 			file: "index.tsv".to_owned(),
 			message: "wrong header: bad".to_owned(),
-		})
+		}))
 	);
 }
 
@@ -323,6 +281,7 @@ fn adopt_stops_when_anki_fails() {
 	collection.fail_call("retrieve_media_file", 0);
 
 	let outcome = adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&note],
@@ -344,6 +303,7 @@ fn adopt_stops_when_repo_root_is_unreadable() {
 	let note = add(&collection, zinc_field("zinc"));
 
 	let outcome = adopt_all(
+		&Chemistry,
 		&collection,
 		&store,
 		&[&note],
@@ -366,6 +326,7 @@ fn adopt_stops_when_index_is_not_a_file() {
 	let note = add(&collection, zinc_field("zinc"));
 
 	let outcome = adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&note],
@@ -374,7 +335,10 @@ fn adopt_stops_when_index_is_not_a_file() {
 	);
 
 	assert!(
-		matches!(outcome.outcome, Err(Error::Store(_))),
+		matches!(
+			outcome.outcome,
+			Err(Error::Subject(subject::Error::Store(_)))
+		),
 		"{outcome:?}"
 	);
 }
@@ -389,6 +353,7 @@ fn adopt_failure_leaves_no_item_and_blocks_retry_with_hint() {
 	fs::set_permissions(&index_path, Permissions::from_mode(0o444)).unwrap();
 
 	let outcome = adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&note],
@@ -404,6 +369,7 @@ fn adopt_failure_leaves_no_item_and_blocks_retry_with_hint() {
 	assert_eq!(repo.store.item_id_list().unwrap(), ["Copper"]);
 	let mut report = Report::default();
 	let recorded = seen_of(adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&note],
@@ -432,6 +398,7 @@ fn adopt_skips_note_removed_from_repo() {
 	let mut report = Report::default();
 
 	let recorded = seen_of(adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&note],
@@ -459,6 +426,7 @@ fn adopt_stops_when_modified_cannot_be_read() {
 	collection.fail_call("notes_info", 0);
 
 	let outcome = adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&note],
@@ -490,6 +458,7 @@ fn failure_keeps_rows_recorded_before_it_and_removed_rows_after_it() {
 	collection.fail_call("notes_info", 1);
 
 	let adopted = adopt_all(
+		&Chemistry,
 		&collection,
 		&repo.store,
 		&[&zinc, &lead, &gone],

@@ -1,11 +1,12 @@
 use anki::NoteInfo;
+use html_text::{field_text, trim_newline};
 use item::{Item, TextField, parse_item, write_text};
+use subject::Error;
 
-use crate::error::Error;
-use crate::field_text::{field_text, trim_newline};
+use crate::subject_error::subject_error;
 
 pub(crate) fn pull(item_text: &str, note: &NoteInfo) -> Result<String, Error> {
-	let item = parse_item(item_text)?;
+	let item = parse_item(item_text).map_err(subject_error)?;
 	TextField::ALL
 		.iter()
 		.filter(|field| has_slot(&item, **field))
@@ -32,5 +33,5 @@ fn pull_field(
 	if emptied_required || trim_newline(item.text(field).unwrap_or_default()) == value {
 		return Ok(text);
 	}
-	write_text(&text, field, &value).map_err(Error::from)
+	write_text(&text, field, &value).map_err(subject_error)
 }

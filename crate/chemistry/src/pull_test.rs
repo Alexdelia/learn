@@ -4,7 +4,8 @@ use alloc::collections::BTreeMap;
 
 use anki::NoteInfo;
 
-use crate::error::Error;
+use subject::Error;
+
 use crate::pull::pull;
 
 const ITEM: &str = "hook = \"Strong\"\nid = \"iron\"\nkind = \"element\"\nname = \"Iron\"\nuses = \"tools\"\n\n[[picture]]\ncaption = \"Rust\"\nfile = \"picture-2.jpg\"\nkind = \"nature\"\nslot = 2\n";

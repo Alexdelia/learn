@@ -3,8 +3,10 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 use std::path::PathBuf;
 
+use anki::NoteInfo;
 use store::Store;
 
+use crate::adoption::{AdoptedMedia, Adoption};
 use crate::error::Error;
 use crate::item_view::ItemView;
 use crate::media::Media;
@@ -14,6 +16,28 @@ use crate::subject_name::SubjectName;
 struct Fake;
 
 impl Subject for Fake {
+	fn adopt(
+		&self,
+		_store: &Store,
+		field: &BTreeMap<String, String>,
+	) -> Result<Result<Adoption, String>, Error> {
+		Ok(field.get("id").map_or_else(
+			|| Err("no id".to_owned()),
+			|id| {
+				Ok(Adoption {
+					id: id.clone(),
+					index_text: None,
+					media_list: vec![AdoptedMedia {
+						anki_name: "a.jpg".to_owned(),
+						label: "picture 1".to_owned(),
+						path: format!("{id}/a.jpg"),
+					}],
+					text: String::new(),
+				})
+			},
+		))
+	}
+
 	fn card_list(&self) -> &'static [&'static str] {
 		&["only"]
 	}
@@ -41,6 +65,10 @@ impl Subject for Fake {
 			dir: "fake",
 			model: "learn-fake",
 		}
+	}
+
+	fn pull(&self, item_text: &str, note: &NoteInfo) -> Result<String, Error> {
+		Ok(format!("{item_text}{}", note.note_id))
 	}
 
 	fn text_field_list(&self) -> Vec<String> {
@@ -74,5 +102,36 @@ fn load_and_model_are_reachable() {
 	assert_eq!(
 		subject.model(&store).unwrap_err(),
 		Error::Load("no model".to_owned())
+	);
+}
+
+#[test]
+fn pull_is_reachable_through_trait_object() {
+	let subject: &dyn Subject = &Fake;
+	let note = NoteInfo {
+		card_list: Vec::new(),
+		field: BTreeMap::new(),
+		model_name: "learn-fake".to_owned(),
+		modified: 1,
+		note_id: 7,
+		tag_list: Vec::new(),
+	};
+
+	assert_eq!(subject.pull("text", &note).unwrap(), "text7");
+}
+
+#[test]
+fn adopt_reports_adoption_or_reason() {
+	let subject: &dyn Subject = &Fake;
+	let store = Store::new(PathBuf::new());
+	let adoptable = BTreeMap::from([("id".to_owned(), "x".to_owned())]);
+
+	let adoption = subject.adopt(&store, &adoptable).unwrap().unwrap();
+
+	assert_eq!(adoption.id, "x");
+	assert_eq!(adoption.media_list[0].path, "x/a.jpg");
+	assert_eq!(
+		subject.adopt(&store, &BTreeMap::new()).unwrap(),
+		Err("no id".to_owned())
 	);
 }

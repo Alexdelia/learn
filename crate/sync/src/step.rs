@@ -11,7 +11,6 @@ use crate::decision::{Decision, decide};
 use crate::error::Error;
 use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
-use crate::pull::pull;
 use crate::push::push_media;
 use crate::report::Report;
 use crate::state::Seen;
@@ -115,8 +114,11 @@ fn write_pulled(
 	found: &NoteInfo,
 	report: &mut Report,
 ) -> Result<Applied, Error> {
-	let changed =
-		pull(&loaded.view.text, found).and_then(|text| write_if_changed(context, loaded, &text))?;
+	let changed = context
+		.subject
+		.pull(&loaded.view.text, found)
+		.map_err(Error::from)
+		.and_then(|text| write_if_changed(context, loaded, &text))?;
 	if changed {
 		report.pulled.push(loaded.view.id.clone());
 	}
