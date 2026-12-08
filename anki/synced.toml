@@ -121,9 +121,9 @@ seconds_to_show_answer = 0.0
 seconds_to_show_question = 0.0
 
 ["deck/geography/burying"]
-bury_interday = false
-bury_new = false
-bury_review = false
+bury_interday = true
+bury_new = true
+bury_review = true
 
 ["deck/geography/daily_limit"]
 new_per_day = 20
@@ -132,9 +132,9 @@ review_per_day = 200
 
 ["deck/geography/display_order"]
 interday_learning_mix = "mix_with_reviews"
-new_gather_priority = "deck"
+new_gather_priority = "lowest_position"
 new_review_mix = "mix_with_reviews"
-new_sort_order = "template"
+new_sort_order = "no_sort"
 review_sort_order = "day"
 
 ["deck/geography/easy_day"]
