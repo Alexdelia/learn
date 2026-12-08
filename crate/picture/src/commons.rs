@@ -1,11 +1,13 @@
-use serde::Deserialize;
 use transport::Transport;
 
 use crate::artist::clean;
+use crate::commons_response::Response;
+use crate::drawn_height::drawn_height;
 use crate::error::Error;
 
-const API_URL: &str = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=500&titles=";
+const API_URL: &str = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=500&titles=";
 const FILE_PREFIX: &str = "File:";
+const SVG_MIME: &str = "image/svg+xml";
 const JPEG: &str = "jpeg";
 const JPG: &str = "jpg";
 const UNRESERVED: &[u8] = b"-_.~";
@@ -14,47 +16,11 @@ const UNRESERVED: &[u8] = b"-_.~";
 pub struct Fetched {
 	pub author: String,
 	pub bytes: Vec<u8>,
+	pub drawn_height: Option<u32>,
 	pub extension: String,
 	pub license: String,
+	pub original: Option<Vec<u8>>,
 	pub source: String,
-}
-
-#[derive(Default, Deserialize)]
-struct Field {
-	#[serde(default)]
-	value: String,
-}
-
-#[derive(Default, Deserialize)]
-struct Metadata {
-	#[serde(default, rename = "Artist")]
-	artist: Field,
-	#[serde(default, rename = "LicenseShortName")]
-	license: Field,
-}
-
-#[derive(Deserialize)]
-struct Info {
-	descriptionurl: String,
-	#[serde(default)]
-	extmetadata: Metadata,
-	thumburl: String,
-}
-
-#[derive(Deserialize)]
-struct Page {
-	#[serde(default)]
-	imageinfo: Vec<Info>,
-}
-
-#[derive(Deserialize)]
-struct Query {
-	pages: Vec<Page>,
-}
-
-#[derive(Deserialize)]
-struct Response {
-	query: Query,
 }
 
 pub fn fetch(transport: &dyn Transport, file_title: &str) -> Result<Fetched, Error> {
@@ -69,11 +35,22 @@ pub fn fetch(transport: &dyn Transport, file_title: &str) -> Result<Fetched, Err
 		.next()
 		.ok_or_else(|| Error::NotFound(file_title.to_owned()))?;
 	let extension = extension(&info.thumburl)?;
+	let is_svg = info.mime == SVG_MIME;
+	let bytes = transport.get(&info.thumburl)?;
+	let original = if is_svg {
+		Some(transport.get(&info.url)?)
+	} else {
+		None
+	};
 	Ok(Fetched {
 		author: clean(&info.extmetadata.artist.value),
-		bytes: transport.get(&info.thumburl)?,
+		bytes,
+		drawn_height: is_svg
+			.then(|| drawn_height(info.width, info.height, info.thumbwidth))
+			.flatten(),
 		extension,
 		license: info.extmetadata.license.value,
+		original,
 		source: info.descriptionurl,
 	})
 }

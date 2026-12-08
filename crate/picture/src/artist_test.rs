@@ -33,3 +33,128 @@ fn bare_less_than_kept() {
 fn nbsp_decoded() {
 	assert_eq!(clean("Jane&nbsp;Doe"), "Jane Doe");
 }
+
+#[test]
+fn unknown_author_not_doubled() {
+	let html = "Unknown author<span style=\"display: none;\">Unknown author</span>";
+
+	assert_eq!(clean(html), "Unknown author");
+}
+
+#[test]
+fn visible_style_kept() {
+	assert_eq!(clean("A<span style=\"color: red\">B</span>"), "AB");
+}
+
+fn hidden(tag: &str) -> String {
+	format!("{tag} style=\"display:none\"")
+}
+
+#[test]
+fn hidden_open_without_close_keeps_rest() {
+	assert_eq!(
+		clean(&format!("A<span {}>B", "style=\"display:none\"")),
+		"AB"
+	);
+}
+
+#[test]
+fn hidden_void_tag_keeps_rest() {
+	assert_eq!(clean(&format!("A<{}>B", hidden("br"))), "AB");
+}
+
+#[test]
+fn hidden_self_closing_keeps_rest() {
+	assert_eq!(clean(&format!("A<{}/>B</span>C", hidden("span"))), "ABC");
+}
+
+#[test]
+fn close_tag_matched_case_insensitively() {
+	assert_eq!(clean(&format!("A<{}>X</SPAN>B", hidden("span"))), "AB");
+}
+
+#[test]
+fn close_tag_with_space() {
+	assert_eq!(clean(&format!("A<{}>X</span >B", hidden("span"))), "AB");
+}
+
+#[test]
+fn bare_less_than_before_hidden_tag() {
+	assert_eq!(
+		clean(&format!("1 < 2 <{}>x</span> Jane", hidden("span"))),
+		"1 < 2 Jane"
+	);
+}
+
+#[test]
+fn nested_same_name_inside_hidden_dropped() {
+	assert_eq!(
+		clean(&format!("A<{}><span>a</span>b</span>C", hidden("span"))),
+		"AC"
+	);
+}
+
+#[test]
+fn spaced_and_uppercase_style_is_hidden() {
+	for style in ["display :none", "DISPLAY:NONE", "color:red; display:  none"] {
+		let html = format!("A<span style=\"{style}\">X</span>B");
+
+		assert_eq!(clean(&html), "AB", "{style}");
+	}
+}
+
+#[test]
+fn title_mentioning_display_none_is_visible() {
+	assert_eq!(clean("A<span title=\"display:none\">X</span>B"), "AXB");
+}
+
+#[test]
+fn style_single_quoted() {
+	assert_eq!(clean("A<span style='display:none'>X</span>B"), "AB");
+}
+
+#[test]
+fn unquoted_style_is_hidden() {
+	assert_eq!(clean("A<span style=display:none>X</span>B"), "AB");
+}
+
+#[test]
+fn other_tags_inside_hidden_dropped() {
+	assert_eq!(
+		clean(&format!("A<{}><b>x</b></span>B", hidden("span"))),
+		"AB"
+	);
+}
+
+#[test]
+fn style_without_value_is_visible() {
+	assert_eq!(clean("A<span style>X</span>B"), "AXB");
+}
+
+#[test]
+fn unterminated_tag_inside_hidden_keeps_rest() {
+	assert_eq!(clean(&format!("A<{}>X<b", hidden("span"))), "AX");
+}
+
+#[test]
+fn newline_before_style_is_hidden() {
+	assert_eq!(clean("A<span\nstyle=\"display:none\">X</span>B"), "AB");
+}
+
+#[test]
+fn style_word_in_title_before_real_style() {
+	assert_eq!(
+		clean("A<span title=\"a style b\" style=\"display:none\">X</span>B"),
+		"AB"
+	);
+}
+
+#[test]
+fn style_inside_word_is_not_attribute() {
+	assert_eq!(clean("A<span data-style=\"display:none\">X</span>B"), "AXB");
+}
+
+#[test]
+fn bare_less_than_inside_hidden_dropped() {
+	assert_eq!(clean("A<span style=\"display:none\">a < b</span>C"), "AC");
+}

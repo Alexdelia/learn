@@ -204,7 +204,7 @@ fn fake_with_image() -> FakeTransport {
 	fake.respond(
 		&picture::info_url("File:X.jpg"),
 		Ok(format!(
-			r#"{{"query":{{"pages":[{{"imageinfo":[{{"thumburl":"{THUMB}","descriptionurl":"https://d","extmetadata":{{"Artist":{{"value":"A"}},"LicenseShortName":{{"value":"CC0"}}}}}}]}}]}}}}"#
+			r#"{{"query":{{"pages":[{{"imageinfo":[{{"url":"u","mime":"image/png","width":500,"height":500,"thumbwidth":500,"thumburl":"{THUMB}","descriptionurl":"https://d","extmetadata":{{"Artist":{{"value":"A"}},"LicenseShortName":{{"value":"CC0"}}}}}}]}}]}}}}"#
 		)
 		.into_bytes()),
 	);

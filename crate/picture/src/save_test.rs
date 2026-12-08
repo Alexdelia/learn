@@ -17,6 +17,8 @@ fn fetched(extension: &str) -> Fetched {
 		source: "https://s".to_owned(),
 		author: "Jane".to_owned(),
 		license: "CC0".to_owned(),
+		original: None,
+		drawn_height: None,
 	}
 }
 

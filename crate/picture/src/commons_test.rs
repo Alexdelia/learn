@@ -3,11 +3,21 @@ use test_support::FakeTransport;
 use crate::commons::{fetch, info_url};
 use crate::error::Error;
 
+const ORIGINAL: &str = "https://upload.wikimedia.org/Bromine_vial.svg";
 const THUMB: &str = "https://upload.wikimedia.org/thumb/Bromine_vial.jpg/500px-Bromine_vial.jpg";
 
 fn info_body(thumb: &str, artist: &str) -> Vec<u8> {
+	sized_body(thumb, artist, "image/jpeg", (500, 500, 500))
+}
+
+fn sized_body(
+	thumb: &str,
+	artist: &str,
+	mime: &str,
+	(width, height, thumbheight): (u64, u64, u64),
+) -> Vec<u8> {
 	format!(
-		r#"{{"query":{{"pages":[{{"title":"File:Bromine_vial.jpg","imageinfo":[{{"thumburl":"{thumb}","descriptionurl":"https://commons.wikimedia.org/wiki/File:Bromine_vial.jpg","extmetadata":{{"Artist":{{"value":{artist}}},"LicenseShortName":{{"value":"CC BY-SA 4.0"}}}}}}]}}]}}}}"#
+		r#"{{"query":{{"pages":[{{"title":"File:Bromine_vial.jpg","imageinfo":[{{"url":"{ORIGINAL}","mime":"{mime}","width":{width},"height":{height},"thumbwidth":500,"thumbheight":{thumbheight},"thumburl":"{thumb}","descriptionurl":"https://commons.wikimedia.org/wiki/File:Bromine_vial.jpg","extmetadata":{{"Artist":{{"value":{artist}}},"LicenseShortName":{{"value":"CC BY-SA 4.0"}}}}}}]}}]}}}}"#
 	)
 	.into_bytes()
 }
@@ -30,7 +40,7 @@ fn fake(thumb: &str, html: &str) -> FakeTransport {
 fn info_url_for_title() {
 	assert_eq!(
 		info_url("File:Bromine_vial.jpg"),
-		"https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=500&titles=File%3ABromine_vial.jpg"
+		"https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=500&titles=File%3ABromine_vial.jpg"
 	);
 }
 
@@ -129,7 +139,7 @@ fn missing_metadata_is_empty() {
 	fake.respond(
 		&info_url("A.jpg"),
 		Ok(format!(
-			r#"{{"query":{{"pages":[{{"imageinfo":[{{"thumburl":"{THUMB}","descriptionurl":"d"}}]}}]}}}}"#
+			r#"{{"query":{{"pages":[{{"imageinfo":[{{"url":"u","mime":"image/jpeg","width":1,"height":1,"thumbwidth":1,"thumbheight":1,"thumburl":"{THUMB}","descriptionurl":"d"}}]}}]}}}}"#
 		)
 		.into_bytes()),
 	);
@@ -241,4 +251,84 @@ fn non_alphanumeric_extension_is_decode_error() {
 		fetch(&fake, "Bromine_vial.jpg"),
 		Err(Error::Decode(_))
 	));
+}
+
+fn svg_fake(size: (u64, u64, u64)) -> FakeTransport {
+	let fake = FakeTransport::new();
+	fake.respond(
+		&info_url("Bromine_vial.svg"),
+		Ok(sized_body(THUMB, &artist("A"), "image/svg+xml", size)),
+	);
+	fake.respond(THUMB, Ok(vec![1, 2, 3]));
+	fake.respond(ORIGINAL, Ok(b"<svg/>".to_vec()));
+	fake
+}
+
+#[test]
+fn svg_source_fetches_original() {
+	let fake = svg_fake((500, 500, 500));
+
+	let fetched = fetch(&fake, "Bromine_vial.svg").unwrap();
+
+	assert_eq!(fetched.original, Some(b"<svg/>".to_vec()));
+	assert_eq!(fetched.bytes, vec![1, 2, 3]);
+	assert_eq!(fake.request_list().len(), 3);
+	assert_eq!(fetched.drawn_height, Some(500));
+}
+
+#[test]
+fn svg_source_drawn_height_is_floored() {
+	let fake = svg_fake((1005, 567, 282));
+
+	assert_eq!(
+		fetch(&fake, "Bromine_vial.svg").unwrap().drawn_height,
+		Some(282)
+	);
+}
+
+#[test]
+fn svg_original_failure_is_fetch_error() {
+	let fake = FakeTransport::new();
+	fake.respond(
+		&info_url("Bromine_vial.svg"),
+		Ok(sized_body(THUMB, &artist("A"), "image/svg+xml", (1, 1, 1))),
+	);
+	fake.respond(THUMB, Ok(vec![1]));
+
+	assert!(matches!(
+		fetch(&fake, "Bromine_vial.svg"),
+		Err(Error::Fetch(_))
+	));
+}
+
+#[test]
+fn raster_source_has_no_original() {
+	let fake = FakeTransport::new();
+	fake.respond(
+		&info_url("Bromine_vial.jpg"),
+		Ok(sized_body(
+			THUMB,
+			&artist("A"),
+			"image/jpeg",
+			(1005, 567, 282),
+		)),
+	);
+	fake.respond(THUMB, Ok(vec![1, 2, 3]));
+
+	let fetched = fetch(&fake, "Bromine_vial.jpg").unwrap();
+
+	assert_eq!(fetched.original, None);
+	assert_eq!(fetched.drawn_height, None);
+	assert_eq!(fake.request_list().len(), 2);
+}
+
+#[test]
+fn missing_mime_is_decode_error() {
+	let fake = FakeTransport::new();
+	fake.respond(
+		&info_url("A.jpg"),
+		Ok(br#"{"query":{"pages":[{"imageinfo":[{"url":"u","width":1,"height":1,"thumbwidth":1,"thumbheight":1,"thumburl":"t.jpg","descriptionurl":"d"}]}]}}"#.to_vec()),
+	);
+
+	assert!(matches!(fetch(&fake, "A.jpg"), Err(Error::Decode(_))));
 }
