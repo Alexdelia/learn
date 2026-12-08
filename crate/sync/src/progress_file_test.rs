@@ -2,10 +2,27 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
-use jiff::civil::date;
+use chemistry::Chemistry;
+use jiff::civil::{Date, date};
+use subject::Subject as _;
 
+use crate::error::Error;
 use crate::progress::CardProgress;
-use crate::progress_file::{read_mastered, write_progress};
+use crate::progress_file::{
+	read_mastered as read_mastered_of, write_progress as write_progress_of,
+};
+
+fn read_mastered(text: Option<&str>) -> Result<Option<Date>, Error> {
+	read_mastered_of(text, Chemistry.card_list())
+}
+
+fn write_progress(
+	text: Option<&str>,
+	card: &BTreeMap<&'static str, CardProgress>,
+	mastered: Option<Date>,
+) -> Result<String, Error> {
+	write_progress_of(text, card, mastered, Chemistry.card_list())
+}
 
 fn seen() -> CardProgress {
 	CardProgress {

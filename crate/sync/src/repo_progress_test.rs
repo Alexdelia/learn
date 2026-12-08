@@ -16,7 +16,7 @@ fn parse_error_is_moved_to_the_item_path() {
 
 #[test]
 fn other_error_is_kept() {
-	let error = Error::MissingFile("x".to_owned());
+	let error = Error::Git("x".to_owned());
 
 	assert_eq!(locate(error.clone(), "gold/progress.toml"), error);
 }

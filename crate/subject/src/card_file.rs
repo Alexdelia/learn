@@ -4,7 +4,7 @@ use crate::error::Error;
 
 const SLOT_MARKER: &str = "@slot@";
 
-pub(crate) fn expand(store: &Store, text: &str, slot: Option<u8>) -> Result<String, Error> {
+pub fn expand(store: &Store, text: &str, slot: Option<u8>) -> Result<String, Error> {
 	let included = text
 		.split('\n')
 		.map(|line| expand_line(store, line))
@@ -33,7 +33,7 @@ const fn is_name_char(character: char) -> bool {
 	character.is_ascii_lowercase() || character == '_'
 }
 
-pub(crate) fn read(store: &Store, file: &str) -> Result<String, Error> {
+pub fn read(store: &Store, file: &str) -> Result<String, Error> {
 	let path = format!("card/{file}");
 	store.read_text(&path)?.ok_or(Error::MissingFile(path))
 }

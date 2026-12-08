@@ -5,6 +5,9 @@ mod from_note;
 #[cfg(test)]
 mod from_note_test;
 mod index;
+mod index_file;
+#[cfg(test)]
+mod index_file_test;
 mod index_read;
 #[cfg(test)]
 mod index_read_test;
@@ -50,6 +53,7 @@ mod write_test;
 pub use error::Error;
 pub use from_note::{NoteItem, item_from_note};
 pub use index::{Entry, parse_index};
+pub use index_file::{INDEX_FILE, index_text, write_index_text};
 pub use index_read::read_index;
 pub use index_write::append_index_entry;
 pub use item::{Discovery, Item, parse_item};

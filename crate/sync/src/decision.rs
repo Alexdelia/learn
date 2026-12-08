@@ -3,7 +3,6 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use anki::NoteInfo;
-use item::TextField;
 
 use crate::field_text::field_text;
 use crate::state::Seen;
@@ -22,6 +21,7 @@ pub(crate) fn decide(
 	note: Option<&NoteInfo>,
 	seen: Option<&Seen>,
 	item_tag_list: &[String],
+	text_field_list: &[String],
 ) -> Decision {
 	let Some(found) = note else {
 		return Decision::Create {
@@ -30,7 +30,9 @@ pub(crate) fn decide(
 	};
 	if seen.is_none_or(|record| record.modified != found.modified) {
 		Decision::Pull
-	} else if repo.iter().any(|(key, value)| differs(key, value, found))
+	} else if repo
+		.iter()
+		.any(|(key, value)| differs(key, value, found, text_field_list))
 		|| item_tag_list
 			.iter()
 			.filter(|tag| is_item_tag(tag))
@@ -42,9 +44,9 @@ pub(crate) fn decide(
 	}
 }
 
-fn differs(key: &str, repo_value: &str, note: &NoteInfo) -> bool {
+fn differs(key: &str, repo_value: &str, note: &NoteInfo, text_field_list: &[String]) -> bool {
 	let note_value = note.field.get(key).map_or("", String::as_str);
-	if TextField::ALL.iter().any(|field| field.note_name() == key) {
+	if text_field_list.iter().any(|field| field == key) {
 		field_text(repo_value) != field_text(note_value)
 	} else {
 		repo_value != note_value

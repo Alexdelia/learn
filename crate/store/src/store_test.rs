@@ -76,19 +76,21 @@ fn root_entry_list_of_absent_root_is_error() {
 }
 
 #[test]
-fn index_text_round_trips() {
+fn read_required_text_reads_file() {
 	let (_directory, store) = store();
+	store.write("note/a.txt", b"id\n").unwrap();
 
-	store.write_index_text("id\n").unwrap();
-
-	assert_eq!(store.index_text().unwrap(), "id\n");
+	assert_eq!(store.read_required_text("note/a.txt").unwrap(), "id\n");
 }
 
 #[test]
-fn index_text_absent_is_error() {
+fn read_required_text_absent_is_error() {
 	let (directory, store) = store();
 
-	assert_io_error(store.index_text(), &directory.path().join("index.tsv"));
+	assert_io_error(
+		store.read_required_text("a.txt"),
+		&directory.path().join("a.txt"),
+	);
 }
 
 #[test]

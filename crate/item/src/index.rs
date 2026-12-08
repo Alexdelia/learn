@@ -1,10 +1,10 @@
 use core::fmt::Display;
 use core::num::ParseIntError;
 
-use store::INDEX_FILE;
 use tsv::Row;
 
 use crate::error::Error;
+use crate::index_file::INDEX_FILE;
 use crate::kind::Kind;
 
 const ID: &str = "id";

@@ -7,15 +7,17 @@ use jiff::civil::Date;
 use toml_edit::{DocumentMut, Item, Table, Value, value};
 
 use crate::error::Error;
-use crate::model::CARD_LIST;
 use crate::progress::CardProgress;
 
 const FILE: &str = "progress.toml";
 const MASTERED: &str = "mastered";
 const KEY_LIST: [&str; 5] = ["first_seen", "first_mature", "mature", "reviews", "lapses"];
 
-pub(crate) fn read_mastered(progress_text: Option<&str>) -> Result<Option<Date>, Error> {
-	mastered_of(&parse_document(progress_text)?)
+pub(crate) fn read_mastered(
+	progress_text: Option<&str>,
+	card_list: &[&str],
+) -> Result<Option<Date>, Error> {
+	mastered_of(&parse_document(progress_text, card_list)?)
 }
 
 fn mastered_of(document: &DocumentMut) -> Result<Option<Date>, Error> {
@@ -35,15 +37,16 @@ pub(crate) fn write_progress(
 	progress_text: Option<&str>,
 	card: &BTreeMap<&'static str, CardProgress>,
 	mastered: Option<Date>,
+	card_list: &[&str],
 ) -> Result<String, Error> {
-	let mut document = parse_document(progress_text)?;
+	let mut document = parse_document(progress_text, card_list)?;
 	if mastered_of(&document)? != mastered {
 		match mastered {
 			Some(date) => set(&mut document, MASTERED, value(date_value(date)?)),
 			None => drop(document.remove(MASTERED)),
 		}
 	}
-	for name in CARD_LIST.iter().filter(|name| !card.contains_key(*name)) {
+	for name in card_list.iter().filter(|name| !card.contains_key(*name)) {
 		drop(document.remove(name));
 	}
 	for (name, progress) in card {
@@ -52,17 +55,17 @@ pub(crate) fn write_progress(
 	Ok(document.to_string())
 }
 
-fn parse_document(text: Option<&str>) -> Result<DocumentMut, Error> {
+fn parse_document(text: Option<&str>, card_list: &[&str]) -> Result<DocumentMut, Error> {
 	let document = text
 		.unwrap_or_default()
 		.parse::<DocumentMut>()
 		.map_err(|source| error(&source))?;
-	check_card_table(&document)?;
+	check_card_table(&document, card_list)?;
 	Ok(document)
 }
 
-fn check_card_table(document: &DocumentMut) -> Result<(), Error> {
-	let stray = CARD_LIST
+fn check_card_table(document: &DocumentMut, card_list: &[&str]) -> Result<(), Error> {
+	let stray = card_list
 		.iter()
 		.filter_map(|name| document.get(name).and_then(Item::as_table))
 		.flat_map(Table::iter)

@@ -3,9 +3,6 @@ mod adopt_step;
 mod adopt_step_test;
 mod adoption_id;
 mod anki_web_sync;
-mod card_file;
-#[cfg(test)]
-mod card_file_test;
 mod decision;
 #[cfg(test)]
 mod decision_test;
@@ -35,11 +32,8 @@ mod model;
 #[cfg(test)]
 mod model_test;
 mod next_state;
-mod note;
 mod note_by_id;
 mod note_key;
-#[cfg(test)]
-mod note_test;
 mod optimize_interval;
 #[cfg(test)]
 mod optimize_interval_test;
@@ -63,11 +57,6 @@ mod pull_test;
 mod push;
 #[cfg(test)]
 mod push_test;
-mod rank_label;
-#[cfg(test)]
-mod rank_label_test;
-#[cfg(test)]
-mod real_item_test;
 #[cfg(test)]
 mod real_setting_test;
 mod repo_progress;
@@ -89,9 +78,9 @@ mod step;
 mod tag;
 #[cfg(test)]
 mod tag_test;
-mod views_share;
+mod view_kind;
 #[cfg(test)]
-mod views_share_test;
+mod view_kind_test;
 
 pub use error::Error;
 pub use optimize_step::optimize;

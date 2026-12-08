@@ -14,10 +14,15 @@ pub(crate) fn progress_path(id: &str) -> String {
 	format!("{id}/progress.toml")
 }
 
-pub(crate) fn load_progress(store: &Store, id: &str) -> Result<RepoProgress, Error> {
+pub(crate) fn load_progress(
+	store: &Store,
+	id: &str,
+	card_list: &[&str],
+) -> Result<RepoProgress, Error> {
 	let path = progress_path(id);
 	let text = store.read_text(&path)?;
-	let mastered = read_mastered(text.as_deref()).map_err(|error| locate(error, &path))?;
+	let mastered =
+		read_mastered(text.as_deref(), card_list).map_err(|error| locate(error, &path))?;
 	Ok(RepoProgress { mastered, text })
 }
 

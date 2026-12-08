@@ -6,16 +6,11 @@ fn display_names_each_case() {
 		expected: vec!["a".to_owned(), "b".to_owned()],
 		found: vec!["a".to_owned()],
 	};
-	let item = Error::Item {
-		id: "iron".to_owned(),
-		message: "bad".to_owned(),
-	};
 
 	assert_eq!(
 		mismatch.to_string(),
 		"note type fields differ: expected [a, b], found [a]; see learn sync --help, \"Note type changed\""
 	);
-	assert_eq!(item.to_string(), "iron: bad");
 	assert_eq!(
 		Error::from(item::Error::Parse {
 			message: "m".to_owned(),
@@ -25,7 +20,7 @@ fn display_names_each_case() {
 		"w: m"
 	);
 	assert_eq!(
-		Error::MissingFile("card/x".to_owned()).to_string(),
+		Error::Subject(subject::Error::MissingFile("card/x".to_owned())).to_string(),
 		"card/x: file is missing"
 	);
 	assert_eq!(
@@ -59,6 +54,20 @@ fn store_shows_source() {
 	assert_eq!(
 		Error::Store(store::Error::NoItem("iron".to_owned())).to_string(),
 		"iron: no such item"
+	);
+}
+
+#[test]
+fn subject_error_converts_and_shows_source() {
+	let source = subject::Error::Item {
+		id: "iron".to_owned(),
+		message: "bad".to_owned(),
+	};
+
+	assert_eq!(Error::from(source.clone()), Error::Subject(source));
+	assert_eq!(
+		Error::Subject(subject::Error::Load("rank broke".to_owned())).to_string(),
+		"rank broke"
 	);
 }
 

@@ -4,8 +4,18 @@ use alloc::collections::BTreeMap;
 
 use anki::NoteInfo;
 
-use crate::decision::{Decision, decide};
+use crate::decision::{Decision, decide as decide_with};
 use crate::state::Seen;
+
+fn decide(
+	repo: &BTreeMap<String, String>,
+	note: Option<&NoteInfo>,
+	seen: Option<&Seen>,
+	item_tag_list: &[String],
+) -> Decision {
+	let text_field_list = ["name".to_owned(), "uses".to_owned()];
+	decide_with(repo, note, seen, item_tag_list, &text_field_list)
+}
 
 fn map(pair_list: &[(&str, &str)]) -> BTreeMap<String, String> {
 	pair_list

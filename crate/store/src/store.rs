@@ -5,7 +5,6 @@ use std::path::{Path, PathBuf};
 use crate::error::Error;
 use crate::root_entry::{RootEntry, RootEntryKind};
 
-pub const INDEX_FILE: &str = "index.tsv";
 const ITEM_FILE: &str = "item.toml";
 
 #[derive(Clone, Debug)]
@@ -19,11 +18,6 @@ impl Store {
 		collect_file(&self.root, relative_dir, &mut path_list)?;
 		path_list.sort_unstable();
 		Ok(path_list)
-	}
-
-	pub fn index_text(&self) -> Result<String, Error> {
-		let path = self.root.join(INDEX_FILE);
-		at(&path, fs::read_to_string(&path))
 	}
 
 	pub fn item_id_list(&self) -> Result<Vec<String>, Error> {
@@ -65,6 +59,11 @@ impl Store {
 		}
 	}
 
+	pub fn read_required_text(&self, relative: &str) -> Result<String, Error> {
+		let path = self.root.join(relative);
+		at(&path, fs::read_to_string(&path))
+	}
+
 	pub fn read_text(&self, relative: &str) -> Result<Option<String>, Error> {
 		self.read(relative)?
 			.map(|bytes| {
@@ -97,10 +96,6 @@ impl Store {
 		let parent = path.parent().unwrap_or(&self.root);
 		at(parent, fs::create_dir_all(parent))?;
 		at(&path, fs::write(&path, bytes))
-	}
-
-	pub fn write_index_text(&self, text: &str) -> Result<(), Error> {
-		self.write(INDEX_FILE, text.as_bytes())
 	}
 
 	pub fn write_item_text(&self, id: &str, text: &str) -> Result<(), Error> {

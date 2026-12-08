@@ -4,7 +4,10 @@ use alloc::collections::BTreeMap;
 use core::iter;
 
 use anki::{Collection, NoteInfo};
-use item::{Entry, NoteItem, NotePicture, append_index_entry, item_from_note, parse_index};
+use item::{
+	Entry, NoteItem, NotePicture, append_index_entry, index_text, item_from_note, parse_index,
+	write_index_text,
+};
 use store::Store;
 
 use crate::adoption_id::id_problem;
@@ -63,7 +66,7 @@ fn unknown_note_list<'note>(
 ) -> Vec<&'note NoteInfo> {
 	note_map
 		.iter()
-		.filter(|&(id, _)| !loaded_list.iter().any(|loaded| loaded.item.id == *id))
+		.filter(|&(id, _)| !loaded_list.iter().any(|loaded| loaded.view.id == *id))
 		.map(|(_, note)| note)
 		.collect()
 }
@@ -129,7 +132,7 @@ fn adopt(
 	let index_write = adoption
 		.index_text
 		.iter()
-		.map(|text| store.write_index_text(text));
+		.map(|text| write_index_text(store, text));
 	let item_write = iter::once_with(|| store.write_item_text(&adoption.id, &adoption.text));
 	media_write
 		.chain(index_write)
@@ -164,7 +167,7 @@ fn prepare(
 }
 
 fn parse_note(store: &Store, note: &NoteInfo) -> Result<Result<Parsed, String>, Error> {
-	let current_index = store.index_text()?;
+	let current_index = index_text(store)?;
 	let index = parse_index(&current_index)?;
 	let parsed = item_from_note(&note.field).and_then(|note_item| {
 		next_index_text(&current_index, &index, &note_item.entry).map(|index_text| Parsed {

@@ -17,7 +17,7 @@ use crate::error::Error;
 use crate::gate::ensure_clean;
 use crate::leech_step::leech_list;
 use crate::load::{Loaded, load_all};
-use crate::model::{ModelChange, ensure_model, load_model};
+use crate::model::{ModelChange, ensure_model};
 use crate::next_state::next_state;
 use crate::note_by_id::note_by_id;
 use crate::optimize_interval::optimize_every_days;
@@ -54,10 +54,10 @@ pub struct Synced {
 pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let name = world.subject.name();
 	ensure_clean(world.runner, world.repo_root, &name)?;
-	let loaded_list = load_all(world.store)?;
 	let rank = rank::load(world.store)?;
+	let loaded_list = load_all(world.subject, world.store)?;
 	let previous = load_state(world.store)?;
-	let model = load_model(world.store, &name)?;
+	let model = world.subject.model(world.store)?;
 	let setting = load_setting(world.setting_store)?;
 	let every_days = optimize_every_days(world.setting_store)?;
 	let collection = world.collection;
@@ -69,6 +69,7 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 		name,
 		rank: rank.as_ref(),
 		store: world.store,
+		subject: world.subject,
 	};
 	let mut report = Report::default();
 	settle_setting(world, &name, &setting, every_days, &mut report)?;
@@ -95,7 +96,17 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	state.note.extend(adopted.seen);
 	save_state(world.store, &state)?;
 	finished.map(drop)?;
-	report.leech = leech_list(collection, &name)?;
+	conclude(collection, &name, report, appended, uploaded_early)
+}
+
+fn conclude(
+	collection: &dyn Collection,
+	name: &SubjectName,
+	mut report: Report,
+	appended: bool,
+	uploaded_early: bool,
+) -> Result<Synced, Error> {
+	report.leech = leech_list(collection, name)?;
 	let outcome = final_sync(collection, appended);
 	report.note_type_uploaded = uploaded_early || (appended && outcome.is_ok());
 	Ok(Synced {
@@ -141,7 +152,7 @@ fn apply_all(
 	applied: &mut BTreeMap<String, i64>,
 ) -> Result<(), Error> {
 	for loaded in loaded_list {
-		let id = &loaded.item.id;
+		let id = &loaded.view.id;
 		let recorded = apply(
 			context,
 			loaded,
@@ -170,6 +181,6 @@ fn review_order_and_flag_emptied(
 		&world.clock.now(),
 	)?;
 	order_new_card(context.collection, context.rank, loaded_list, &outcome_map)?;
-	report.emptied = emptied_slot_list(&note_map, &outcome_map);
+	report.emptied = emptied_slot_list(&note_map, &outcome_map, context.subject.card_list());
 	Ok(outcome_map)
 }

@@ -1,7 +1,7 @@
-use chemistry::Chemistry;
 use item::{Entry, Item, Kind, parse_item};
 use subject::Subject as _;
 
+use crate::chemistry::Chemistry;
 use crate::note::{FIELD_LIST, fields, media_name};
 
 const FULL: &str = r#"

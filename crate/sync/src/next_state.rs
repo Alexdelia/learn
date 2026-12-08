@@ -15,7 +15,7 @@ pub(crate) fn next_state(
 	let note = loaded_list
 		.iter()
 		.filter_map(|loaded| {
-			let id = &loaded.item.id;
+			let id = &loaded.view.id;
 			let seen = applied.get(id).map_or_else(
 				|| previous.note.get(id).copied(),
 				|&recorded| {

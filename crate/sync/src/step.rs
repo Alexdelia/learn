@@ -5,16 +5,14 @@ use alloc::collections::BTreeMap;
 use anki::{Collection, NewNote, NoteInfo};
 use rank::RankFile;
 use store::Store;
-use subject::SubjectName;
+use subject::{Subject, SubjectName};
 
 use crate::decision::{Decision, decide};
 use crate::error::Error;
 use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
-use crate::note::fields;
 use crate::pull::pull;
 use crate::push::push_media;
-use crate::rank_label::rank_label;
 use crate::report::Report;
 use crate::state::Seen;
 use crate::tag::{has_tag, is_item_tag};
@@ -31,6 +29,7 @@ pub(crate) struct Context<'context> {
 	pub name: SubjectName,
 	pub rank: Option<&'context RankFile>,
 	pub store: &'context Store,
+	pub subject: &'context dyn Subject,
 }
 
 pub(crate) fn apply(
@@ -40,15 +39,17 @@ pub(crate) fn apply(
 	seen: Option<&Seen>,
 	report: &mut Report,
 ) -> Result<i64, Error> {
-	let field = fields(
-		&loaded.item,
-		&loaded.entry,
-		&rank_label(context.rank, &loaded.item.id, loaded.item.kind),
-		context.name.model,
+	let field = &loaded.view.field;
+	let decision = decide(
+		field,
+		note,
+		seen,
+		&loaded.view.tag_list,
+		&context.subject.text_field_list(),
 	);
-	let applied = match (note, decide(&field, note, seen, &loaded.item.tags)) {
-		(None, decision) => create(context, loaded, field, decision, report),
-		(Some(found), Decision::Push) => push(context, loaded, found, &field, report),
+	let applied = match (note, decision) {
+		(None, created) => create(context, loaded, field.clone(), created, report),
+		(Some(found), Decision::Push) => push(context, loaded, found, field, report),
 		(Some(found), Decision::Same) => keep(context, loaded, found),
 		(Some(found), _) => write_pulled(context, loaded, found, report),
 	}?;
@@ -70,25 +71,20 @@ fn create(
 		field,
 		model: context.name.model.to_owned(),
 		tag_list: loaded
-			.item
-			.tags
+			.view
+			.tag_list
 			.iter()
 			.filter(|tag| is_item_tag(tag))
 			.cloned()
 			.collect(),
 	})?;
-	push_media(
-		context.collection,
-		context.store,
-		&loaded.item,
-		context.name.model,
-	)?;
+	push_media(context.collection, context.store, &loaded.view.media_list)?;
 	let group = if matches!(decision, Decision::Create { recreated: true }) {
 		&mut report.recreated
 	} else {
 		&mut report.created
 	};
-	group.push(loaded.item.id.clone());
+	group.push(loaded.view.id.clone());
 	Ok(Applied::Reread(created))
 }
 
@@ -103,23 +99,13 @@ fn push(
 		.collection
 		.update_note_fields(found.note_id, field)?;
 	add_missing_tags(context, loaded, found)?;
-	push_media(
-		context.collection,
-		context.store,
-		&loaded.item,
-		context.name.model,
-	)?;
-	report.pushed.push(loaded.item.id.clone());
+	push_media(context.collection, context.store, &loaded.view.media_list)?;
+	report.pushed.push(loaded.view.id.clone());
 	Ok(Applied::Reread(found.note_id))
 }
 
 fn keep(context: &Context<'_>, loaded: &Loaded, found: &NoteInfo) -> Result<Applied, Error> {
-	push_media(
-		context.collection,
-		context.store,
-		&loaded.item,
-		context.name.model,
-	)?;
+	push_media(context.collection, context.store, &loaded.view.media_list)?;
 	Ok(Applied::Unchanged(found.modified))
 }
 
@@ -130,9 +116,9 @@ fn write_pulled(
 	report: &mut Report,
 ) -> Result<Applied, Error> {
 	let changed =
-		pull(&loaded.text, found).and_then(|text| write_if_changed(context, loaded, &text))?;
+		pull(&loaded.view.text, found).and_then(|text| write_if_changed(context, loaded, &text))?;
 	if changed {
-		report.pulled.push(loaded.item.id.clone());
+		report.pulled.push(loaded.view.id.clone());
 	}
 	let tagged = missing_tag_list(loaded, found).is_empty();
 	add_missing_tags(context, loaded, found)?;
@@ -144,17 +130,17 @@ fn write_pulled(
 }
 
 fn write_if_changed(context: &Context<'_>, loaded: &Loaded, text: &str) -> Result<bool, Error> {
-	if text == loaded.text {
+	if text == loaded.view.text {
 		return Ok(false);
 	}
-	context.store.write_item_text(&loaded.item.id, text)?;
+	context.store.write_item_text(&loaded.view.id, text)?;
 	Ok(true)
 }
 
 fn missing_tag_list<'loaded>(loaded: &'loaded Loaded, found: &NoteInfo) -> Vec<&'loaded String> {
 	loaded
-		.item
-		.tags
+		.view
+		.tag_list
 		.iter()
 		.filter(|tag| is_item_tag(tag) && !has_tag(&found.tag_list, tag))
 		.collect()

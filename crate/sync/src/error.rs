@@ -15,11 +15,6 @@ pub enum Error {
 		found: Vec<String>,
 	},
 	Git(String),
-	Item {
-		id: String,
-		message: String,
-	},
-	MissingFile(String),
 	Parse {
 		file: String,
 		message: String,
@@ -27,6 +22,7 @@ pub enum Error {
 	Rank(rank::Error),
 	Setting(setting::Error),
 	Store(store::Error),
+	Subject(subject::Error),
 	TemplateMismatch {
 		expected: Vec<String>,
 		found: Vec<String>,
@@ -56,12 +52,11 @@ impl fmt::Display for Error {
 				found.join(", ")
 			),
 			Self::Git(message) => write!(f, "git: {message}"),
-			Self::Item { id, message } => write!(f, "{id}: {message}"),
-			Self::MissingFile(path) => write!(f, "{path}: file is missing"),
 			Self::Parse { file, message } => write!(f, "{file}: {message}"),
 			Self::Rank(source) => write!(f, "{source}"),
 			Self::Setting(source) => write!(f, "{source}"),
 			Self::Store(source) => write!(f, "{source}"),
+			Self::Subject(source) => write!(f, "{source}"),
 			Self::TemplateMismatch { expected, found } => write!(
 				f,
 				"note type card templates differ: expected [{}], found [{}]{MISMATCH_HINT}",
@@ -91,6 +86,12 @@ impl From<rank::Error> for Error {
 impl From<setting::Error> for Error {
 	fn from(error: setting::Error) -> Self {
 		Self::Setting(error)
+	}
+}
+
+impl From<subject::Error> for Error {
+	fn from(error: subject::Error) -> Self {
+		Self::Subject(error)
 	}
 }
 

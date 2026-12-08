@@ -18,7 +18,6 @@ use subject::Subject as _;
 use test_support::{FakeClock, FakeCollection, FakeRunner, write_card_fixture};
 
 use crate::error::Error;
-use crate::model::load_model;
 use crate::report::{FsrsOutcome, NotAdded, Report, SettingKey};
 use crate::run::{Synced, World, run};
 
@@ -523,10 +522,10 @@ fn inline_picture_array_stops_before_anki() {
 
 	assert_eq!(
 		run_on(&repo, &collection),
-		Err(Error::Item {
+		Err(Error::Subject(subject::Error::Item {
 			id: "gold".to_owned(),
 			message: "picture must be written as [[picture]] tables".to_owned(),
-		})
+		}))
 	);
 	assert_eq!(collection.sync_count(), 0);
 }
@@ -545,10 +544,10 @@ fn invalid_item_stops_before_anki() {
 
 	assert_eq!(
 		outcome,
-		Err(Error::Item {
+		Err(Error::Subject(subject::Error::Item {
 			id: "gold".to_owned(),
 			message: "id differs from its directory name, id is not in index.tsv".to_owned(),
-		})
+		}))
 	);
 	assert_eq!(collection.sync_count(), 0);
 	assert!(repo.store.read("sync.tsv").unwrap().is_none());
@@ -565,7 +564,9 @@ fn unparsable_item_error_names_its_id() {
 
 	let error = run_on(&repo, &FakeCollection::new()).unwrap_err();
 
-	assert!(matches!(&error, Error::Item { id, message: _message } if id == "gold"));
+	assert!(
+		matches!(&error, Error::Subject(subject::Error::Item { id, message: _message }) if id == "gold")
+	);
 	assert!(error.to_string().starts_with("gold: "));
 	assert!(error.to_string().contains("hook"));
 }
@@ -679,7 +680,7 @@ fn missing_index_is_store_error() {
 
 	assert!(matches!(
 		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Store(_))
+		Err(Error::Subject(subject::Error::Store(_)))
 	));
 }
 
@@ -689,7 +690,7 @@ fn unlistable_root_is_store_error() {
 
 	assert!(with_mode(&repo.root, 0o311, || matches!(
 		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Store(_))
+		Err(Error::Subject(subject::Error::Store(_)))
 	)));
 }
 
@@ -700,7 +701,7 @@ fn unreadable_item_is_store_error() {
 
 	assert!(with_mode(&item_file, 0o200, || matches!(
 		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Store(_))
+		Err(Error::Subject(subject::Error::Store(_)))
 	)));
 }
 
@@ -712,10 +713,10 @@ fn picture_path_holding_a_directory_is_missing() {
 
 	assert_eq!(
 		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Item {
+		Err(Error::Subject(subject::Error::Item {
 			id: "gold".to_owned(),
 			message: "picture 1 file is missing".to_owned(),
-		})
+		}))
 	);
 }
 
@@ -725,7 +726,7 @@ fn unlistable_item_dir_is_store_error() {
 
 	assert!(with_mode(&repo.root.join("gold"), 0o311, || matches!(
 		run_on(&repo, &FakeCollection::new()),
-		Err(Error::Store(_))
+		Err(Error::Subject(subject::Error::Store(_)))
 	)));
 }
 
@@ -748,7 +749,9 @@ fn missing_card_file_is_error() {
 
 	assert_eq!(
 		run_on(&repo, &FakeCollection::new()),
-		Err(Error::MissingFile("card/style.css".to_owned()))
+		Err(Error::Subject(subject::Error::MissingFile(
+			"card/style.css".to_owned()
+		)))
 	);
 }
 
@@ -931,7 +934,7 @@ fn missing_card_file_stops_before_anki() {
 
 	assert!(matches!(
 		run_on(&repo, &collection),
-		Err(Error::MissingFile(_))
+		Err(Error::Subject(subject::Error::MissingFile(_)))
 	));
 	assert_eq!(collection.sync_count(), 0);
 }
@@ -1482,7 +1485,7 @@ fn changed_css_updates_model() {
 fn removed_template_fails_naming_it() {
 	let repo = repo();
 	let collection = FakeCollection::new();
-	let mut old_model = load_model(&repo.store, &Chemistry.name()).unwrap();
+	let mut old_model = Chemistry.model(&repo.store).unwrap();
 	drop(old_model.template_list.remove(0));
 	collection.create_model(&old_model).unwrap();
 
@@ -1497,7 +1500,7 @@ fn removed_template_fails_naming_it() {
 
 fn stale_collection(repo: &Repo) -> FakeCollection {
 	let collection = FakeCollection::new();
-	let mut old_model = load_model(&repo.store, &Chemistry.name()).unwrap();
+	let mut old_model = Chemistry.model(&repo.store).unwrap();
 	drop(old_model.template_list.pop());
 	drop(old_model.field_list.pop());
 	collection.create_model(&old_model).unwrap();

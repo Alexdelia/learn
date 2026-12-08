@@ -1,33 +1,25 @@
 use anki::Collection;
-use item::{Item, Picture};
 use store::Store;
+use subject::Media;
 
 use crate::error::Error;
-use crate::note::picture_media_name;
 
 pub(crate) fn push_media(
 	collection: &dyn Collection,
 	store: &Store,
-	item: &Item,
-	model: &str,
+	media_list: &[Media],
 ) -> Result<(), Error> {
-	item.picture_list
+	media_list
 		.iter()
-		.try_for_each(|picture| push_picture(collection, store, &item.id, picture, model))
+		.try_for_each(|media| push_one(collection, store, media))
 }
 
-fn push_picture(
-	collection: &dyn Collection,
-	store: &Store,
-	id: &str,
-	picture: &Picture,
-	model: &str,
-) -> Result<(), Error> {
-	let path = format!("{id}/{}", picture.file);
-	let bytes = store.read(&path)?.ok_or(Error::MissingFile(path))?;
-	let name = picture_media_name(model, id, picture);
-	if collection.retrieve_media_file(&name)?.as_deref() == Some(bytes.as_slice()) {
+fn push_one(collection: &dyn Collection, store: &Store, media: &Media) -> Result<(), Error> {
+	let bytes = store
+		.read(&media.path)?
+		.ok_or_else(|| subject::Error::MissingFile(media.path.clone()))?;
+	if collection.retrieve_media_file(&media.anki_name)?.as_deref() == Some(bytes.as_slice()) {
 		return Ok(());
 	}
-	Ok(collection.store_media_file(&name, &bytes)?)
+	Ok(collection.store_media_file(&media.anki_name, &bytes)?)
 }
