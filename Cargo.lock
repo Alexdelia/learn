@@ -824,6 +824,8 @@ dependencies = [
  "jiff",
  "process",
  "serde_json",
+ "store",
+ "subject",
  "tempfile",
  "terminal",
  "transport",

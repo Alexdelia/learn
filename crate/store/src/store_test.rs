@@ -68,9 +68,10 @@ fn root_entry_list_tells_item_folder_and_file_apart() {
 }
 
 #[test]
-fn root_entry_list_of_absent_root_is_error() {
+fn root_entry_list_of_file_root_is_error() {
 	let directory = tempfile::tempdir().unwrap();
-	let root = directory.path().join("absent");
+	let root = directory.path().join("file");
+	fs::write(&root, "").unwrap();
 
 	assert_io_error(Store::new(root.clone()).root_entry_list(), &root);
 }
@@ -251,11 +252,21 @@ fn io_error_names_path() {
 }
 
 #[test]
-fn item_id_list_of_absent_root_is_error() {
+fn item_id_list_of_file_root_is_error() {
 	let directory = tempfile::tempdir().unwrap();
-	let root = directory.path().join("absent");
+	let root = directory.path().join("file");
+	fs::write(&root, "").unwrap();
 
 	assert_io_error(Store::new(root.clone()).item_id_list(), &root);
+}
+
+#[test]
+fn missing_root_lists_nothing() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().join("absent"));
+
+	assert_eq!(store.item_id_list().unwrap(), Vec::<String>::new());
+	assert_eq!(store.root_entry_list().unwrap(), Vec::<RootEntry>::new());
 }
 
 #[test]

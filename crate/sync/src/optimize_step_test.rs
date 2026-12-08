@@ -10,8 +10,8 @@ use process::Output;
 use serde_json::json;
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
-use subject::Subject as _;
-use test_support::{FakeClock, FakeCollection, FakeRunner};
+use subject::{Subject, SubjectName};
+use test_support::{FakeClock, FakeCollection, FakeRunner, FakeSubject};
 
 use crate::error::Error;
 use crate::optimize_step::{optimize, optimize_when_due};
@@ -71,13 +71,13 @@ fn fitting_collection() -> FakeCollection {
 }
 
 fn step(collection: &FakeCollection, store: &Store, report: &mut Report) -> Result<(), Error> {
-	optimize_when_due(collection, store, today(), 30, report, &Chemistry.name())
+	optimize_when_due(collection, store, today(), 30, report, &[Chemistry.name()])
 }
 
 fn fsrs_of(store: &Store) -> Option<FsrsOutcome> {
 	let mut report = Report::default();
 	step(&fitting_collection(), store, &mut report).unwrap();
-	report.fsrs
+	report.fsrs.first().map(|entry| entry.1)
 }
 
 #[test]
@@ -121,11 +121,11 @@ fn optimize_follows_given_interval() {
 		today(),
 		7,
 		&mut report,
-		&Chemistry.name(),
+		&[Chemistry.name()],
 	)
 	.unwrap();
 
-	assert_eq!(report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(report.fsrs, [(Chemistry.name(), FsrsOutcome::Optimized)]);
 }
 
 #[test]
@@ -173,7 +173,10 @@ fn optimize_declined_records_last_fit_and_keeps_weight() {
 
 	step(&FakeCollection::new(), &store, &mut report).unwrap();
 
-	assert_eq!(report.fsrs, Some(FsrsOutcome::TooFewReviews));
+	assert_eq!(
+		report.fsrs,
+		[(Chemistry.name(), FsrsOutcome::TooFewReviews)]
+	);
 	let base = load_base(&store).unwrap();
 	assert_eq!(base.last_fit, Some(today()));
 	assert_eq!(base.setting, base_setting(true));
@@ -200,7 +203,7 @@ fn optimize_unchanged_records_last_fit_and_keeps_weight() {
 
 	step(&unchanged_collection(), &store, &mut report).unwrap();
 
-	assert_eq!(report.fsrs, Some(FsrsOutcome::Unchanged));
+	assert_eq!(report.fsrs, [(Chemistry.name(), FsrsOutcome::Unchanged)]);
 	let base = load_base(&store).unwrap();
 	assert_eq!(base.last_fit, Some(today()));
 	assert_eq!(base.setting, base_setting(true));
@@ -225,11 +228,11 @@ fn unchanged_and_declined_are_not_due_next_day() {
 			tomorrow,
 			30,
 			&mut report,
-			&Chemistry.name(),
+			&[Chemistry.name()],
 		)
 		.unwrap();
 
-		assert_eq!(report.fsrs, None);
+		assert_eq!(report.fsrs, Vec::new());
 		assert_eq!(collection.optimize_count(), 1);
 	}
 }
@@ -249,7 +252,7 @@ fn optimize_skipped_on_fsrs_conflict() {
 
 	step(&collection, &store, &mut report).unwrap();
 
-	assert_eq!(report.fsrs, Some(FsrsOutcome::Conflict));
+	assert_eq!(report.fsrs, [(Chemistry.name(), FsrsOutcome::Conflict)]);
 	assert_eq!(collection.optimize_count(), 0);
 }
 
@@ -267,7 +270,7 @@ fn optimize_runs_with_conflict_elsewhere() {
 
 	step(&fitting_collection(), &store, &mut report).unwrap();
 
-	assert_eq!(report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(report.fsrs, [(Chemistry.name(), FsrsOutcome::Optimized)]);
 }
 
 #[test]
@@ -300,10 +303,10 @@ fn fsrs_lines_render() {
 		),
 	] {
 		let report = Report {
-			fsrs: Some(outcome),
+			fsrs: vec![(Chemistry.name(), outcome)],
 			..Report::default()
 		};
-		assert_eq!(render_report(&report, &Chemistry.name()), line);
+		assert_eq!(render_report(&report), line);
 	}
 }
 
@@ -334,6 +337,15 @@ fn optimize_on(
 	collection: &FakeCollection,
 	runner: &FakeRunner,
 ) -> Result<Synced, Error> {
+	optimize_subject_list(store, collection, runner, &[&Chemistry])
+}
+
+fn optimize_subject_list(
+	store: &Store,
+	collection: &FakeCollection,
+	runner: &FakeRunner,
+	subject_list: &[&dyn Subject],
+) -> Result<Synced, Error> {
 	let clock = clock();
 	optimize(&World {
 		clock: &clock,
@@ -341,8 +353,7 @@ fn optimize_on(
 		repo_root: Path::new("/repo"),
 		runner,
 		setting_store: store,
-		store,
-		subject: &Chemistry,
+		subject_list,
 	})
 }
 
@@ -355,7 +366,10 @@ fn learn_optimize_syncs_fits_and_syncs_whatever_fsrs_flag() {
 	let synced = optimize_on(&store, &collection, &runner("")).unwrap();
 
 	assert_eq!(synced.final_sync, Ok(()));
-	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(
+		synced.report.fsrs,
+		[(Chemistry.name(), FsrsOutcome::Optimized)]
+	);
 	assert_eq!(collection.sync_count(), 2);
 	assert_eq!(
 		load_base(&store).unwrap().setting[FSRS_PATH]["weight"],
@@ -371,7 +385,13 @@ fn learn_optimize_stops_on_dirty_tree() {
 
 	let result = optimize_on(&store, &collection, &runner(" M anki/synced.toml\n"));
 
-	assert!(matches!(result, Err(Error::Dirty(_))));
+	assert_eq!(
+		result.unwrap_err(),
+		Error::Dirty {
+			dir_list: vec!["chemistry".to_owned(), "anki".to_owned()],
+			line_list: vec![" M anki/synced.toml".to_owned()],
+		}
+	);
 	assert_eq!(collection.sync_count(), 0);
 }
 
@@ -420,7 +440,10 @@ fn learn_optimize_keeps_final_sync_failure() {
 	let synced = optimize_on(&store, &collection, &runner("")).unwrap();
 
 	assert!(matches!(synced.final_sync, Err(Error::Anki(_))));
-	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(
+		synced.report.fsrs,
+		[(Chemistry.name(), FsrsOutcome::Optimized)]
+	);
 }
 
 #[test]
@@ -430,7 +453,10 @@ fn learn_optimize_declined_reports_it() {
 
 	let synced = optimize_on(&store, &FakeCollection::new(), &runner("")).unwrap();
 
-	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::TooFewReviews));
+	assert_eq!(
+		synced.report.fsrs,
+		[(Chemistry.name(), FsrsOutcome::TooFewReviews)]
+	);
 }
 
 #[test]
@@ -534,7 +560,10 @@ fn learn_optimize_runs_when_weight_equal_in_meaning() {
 
 	let synced = optimize_on(&store, &fitting_collection(), &runner("")).unwrap();
 
-	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(
+		synced.report.fsrs,
+		[(Chemistry.name(), FsrsOutcome::Optimized)]
+	);
 }
 
 #[test]
@@ -564,7 +593,10 @@ fn learn_optimize_runs_without_anki_dir() {
 
 	let synced = optimize_on(&store, &fitting_collection(), &runner("")).unwrap();
 
-	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(
+		synced.report.fsrs,
+		[(Chemistry.name(), FsrsOutcome::Optimized)]
+	);
 }
 
 #[test]
@@ -576,7 +608,10 @@ fn learn_optimize_runs_when_no_side_has_weight() {
 
 	let synced = optimize_on(&store, &fitting_collection(), &runner("")).unwrap();
 
-	assert_eq!(synced.report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(
+		synced.report.fsrs,
+		[(Chemistry.name(), FsrsOutcome::Optimized)]
+	);
 }
 
 #[test]
@@ -589,7 +624,7 @@ fn learn_optimize_reports_deck_moved_back() {
 	let synced = optimize_on(&store, &collection, &runner("")).unwrap();
 
 	assert_eq!(
-		render_report(&synced.report, &Chemistry.name()),
+		render_report(&synced.report),
 		"learn::chemistry moved back to its own preset from Default\nFSRS optimized\n"
 	);
 }
@@ -605,4 +640,249 @@ fn learn_optimize_settings_failure_stops_before_fit() {
 
 	assert!(matches!(result, Err(Error::Anki(_))));
 	assert_eq!(collection.optimize_count(), 0);
+}
+
+fn alpha_beta() -> [SubjectName; 2] {
+	[FakeSubject::alpha().name(), FakeSubject::beta().name()]
+}
+
+fn alpha_beta_runner() -> FakeRunner {
+	let runner = FakeRunner::new();
+	runner.respond(
+		"git status --porcelain --untracked-files=all -- alpha beta anki",
+		Output {
+			success: true,
+			stdout: String::new(),
+			stderr: String::new(),
+		},
+	);
+	runner
+}
+
+#[test]
+fn optimize_when_due_fits_every_deck_and_records_one_last_fit() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	let collection = fitting_collection();
+	let mut report = Report::default();
+
+	optimize_when_due(&collection, &store, today(), 30, &mut report, &alpha_beta()).unwrap();
+
+	let [alpha, beta] = alpha_beta();
+	assert_eq!(
+		report.fsrs,
+		[
+			(alpha, FsrsOutcome::Optimized),
+			(beta, FsrsOutcome::Optimized)
+		]
+	);
+	assert_eq!(collection.optimize_count(), 2);
+	let base = load_base(&store).unwrap();
+	assert_eq!(base.last_fit, Some(today()));
+	assert_eq!(base.setting["deck/alpha/fsrs"]["weight"], json!(FIT));
+	assert_eq!(base.setting["deck/beta/fsrs"]["weight"], json!(FIT));
+	assert_eq!(
+		store
+			.read_text("anki/deck/beta/fsrs.toml")
+			.unwrap()
+			.unwrap(),
+		"weight = [0.5, 1.5]\n"
+	);
+}
+
+#[test]
+fn optimize_when_due_fits_the_deck_without_conflict_and_waits_for_the_other() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	let collection = fitting_collection();
+	let mut report = Report {
+		setting_conflict: vec![SettingKey {
+			key: "desired_retention".to_owned(),
+			path: "deck/alpha/fsrs".to_owned(),
+		}],
+		..Report::default()
+	};
+
+	optimize_when_due(&collection, &store, today(), 30, &mut report, &alpha_beta()).unwrap();
+
+	let [alpha, beta] = alpha_beta();
+	assert_eq!(
+		report.fsrs,
+		[
+			(alpha, FsrsOutcome::Conflict),
+			(beta, FsrsOutcome::Optimized)
+		]
+	);
+	assert_eq!(collection.optimize_count(), 1);
+	let base = load_base(&store).unwrap();
+	assert_eq!(base.last_fit, None);
+	assert_eq!(base.setting["deck/beta/fsrs"]["weight"], json!(FIT));
+}
+
+#[test]
+fn optimize_when_due_with_every_deck_in_conflict_saves_nothing() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	let before = store.read_text("anki/synced.toml").unwrap();
+	let mut report = Report {
+		setting_conflict: ["deck/alpha/fsrs", "deck/beta/fsrs"]
+			.map(|path| SettingKey {
+				key: "desired_retention".to_owned(),
+				path: path.to_owned(),
+			})
+			.to_vec(),
+		..Report::default()
+	};
+
+	optimize_when_due(
+		&fitting_collection(),
+		&store,
+		today(),
+		30,
+		&mut report,
+		&alpha_beta(),
+	)
+	.unwrap();
+
+	let [alpha, beta] = alpha_beta();
+	assert_eq!(
+		report.fsrs,
+		[
+			(alpha, FsrsOutcome::Conflict),
+			(beta, FsrsOutcome::Conflict)
+		]
+	);
+	assert_eq!(store.read_text("anki/synced.toml").unwrap(), before);
+}
+
+#[test]
+fn learn_optimize_fits_every_deck_and_reads_every_deck_setting() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	let collection = fitting_collection();
+	collection.move_off_own_preset("learn::beta", "Default");
+
+	let synced = optimize_subject_list(
+		&store,
+		&collection,
+		&alpha_beta_runner(),
+		&[&FakeSubject::alpha(), &FakeSubject::beta()],
+	)
+	.unwrap();
+
+	assert_eq!(collection.optimize_count(), 2);
+	assert_eq!(collection.sync_count(), 2);
+	assert_eq!(load_base(&store).unwrap().last_fit, Some(today()));
+	assert_eq!(
+		render_report(&synced.report),
+		"learn::beta moved back to its own preset from Default\nFSRS optimized\nFSRS optimized\n"
+	);
+}
+
+#[test]
+fn learn_optimize_stops_on_weight_edit_not_yet_synced_in_any_deck() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	store
+		.write("anki/deck/beta/fsrs.toml", b"weight = [1.0]\n")
+		.unwrap();
+	let collection = fitting_collection();
+
+	let result = optimize_subject_list(
+		&store,
+		&collection,
+		&alpha_beta_runner(),
+		&[&FakeSubject::alpha(), &FakeSubject::beta()],
+	);
+
+	assert_eq!(
+		result.unwrap_err(),
+		Error::UnsyncedEdit {
+			file: "anki/deck/beta/fsrs.toml".to_owned(),
+			key: "weight".to_owned(),
+		}
+	);
+	assert_eq!(collection.sync_count(), 0);
+}
+
+#[test]
+fn learn_optimize_unwritable_base_is_error() {
+	let (directory, store) = store();
+	seed(&store, true, None);
+	let base_file = directory.path().join("anki/synced.toml");
+	fs::set_permissions(&base_file, Permissions::from_mode(0o444)).unwrap();
+
+	let result = optimize_on(&store, &fitting_collection(), &runner(""));
+
+	fs::set_permissions(&base_file, Permissions::from_mode(0o644)).unwrap();
+	assert!(matches!(result, Err(Error::Setting(_))));
+}
+
+#[test]
+fn optimize_when_due_keeps_the_weight_of_a_deck_fitted_before_a_failure() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	let collection = fitting_collection();
+	collection.fail_call("optimize_fsrs", 1);
+
+	let result = optimize_when_due(
+		&collection,
+		&store,
+		today(),
+		30,
+		&mut Report::default(),
+		&alpha_beta(),
+	);
+
+	assert!(matches!(result, Err(Error::Anki(_))));
+	let base = load_base(&store).unwrap();
+	assert_eq!(base.setting["deck/alpha/fsrs"]["weight"], json!(FIT));
+	assert_eq!(base.last_fit, None);
+}
+
+#[test]
+fn learn_optimize_keeps_the_weight_of_a_deck_fitted_before_a_failure() {
+	let (_directory, store) = store();
+	seed(&store, true, None);
+	let collection = fitting_collection();
+	collection.fail_call("optimize_fsrs", 1);
+
+	let result = optimize_subject_list(
+		&store,
+		&collection,
+		&alpha_beta_runner(),
+		&[&FakeSubject::alpha(), &FakeSubject::beta()],
+	);
+
+	assert!(matches!(result, Err(Error::Anki(_))));
+	assert_eq!(
+		load_base(&store).unwrap().setting["deck/alpha/fsrs"]["weight"],
+		json!(FIT)
+	);
+}
+
+#[test]
+fn optimize_declined_with_unwritable_base_is_error() {
+	let (directory, store) = store();
+	seed(&store, true, None);
+	let base_file = directory.path().join("anki/synced.toml");
+	fs::set_permissions(&base_file, Permissions::from_mode(0o444)).unwrap();
+
+	let result = step(&FakeCollection::new(), &store, &mut Report::default());
+
+	fs::set_permissions(&base_file, Permissions::from_mode(0o644)).unwrap();
+	assert!(matches!(result, Err(Error::Setting(_))));
+}
+
+#[test]
+fn learn_optimize_declined_with_unwritable_base_is_error() {
+	let (directory, store) = store();
+	seed(&store, true, None);
+	let base_file = directory.path().join("anki/synced.toml");
+	fs::set_permissions(&base_file, Permissions::from_mode(0o444)).unwrap();
+
+	let result = optimize_on(&store, &FakeCollection::new(), &runner(""));
+
+	fs::set_permissions(&base_file, Permissions::from_mode(0o644)).unwrap();
+	assert!(matches!(result, Err(Error::Setting(_))));
 }

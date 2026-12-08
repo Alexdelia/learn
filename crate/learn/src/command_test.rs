@@ -496,6 +496,14 @@ fn sync_help_fits_eighty_columns() {
 }
 
 #[test]
+fn sync_help_names_each_subject_folder() {
+	assert!(SYNC_ABOUT.contains("each subject folder"));
+	assert!(SYNC_LONG_ABOUT.starts_with("Sync each subject folder and anki/"));
+	assert!(SYNC_LONG_ABOUT.contains("Each subject folder and anki/ must be committed"));
+	assert!(!SYNC_LONG_ABOUT.contains("chemistry/ and anki/"));
+}
+
+#[test]
 fn sync_help_explains_phone_unmaster() {
 	assert!(
 		SYNC_LONG_ABOUT.contains("adds it back"),

@@ -5,6 +5,7 @@ use setting::{
 use store::Store;
 use subject::SubjectName;
 
+use crate::deck_list::deck_list;
 use crate::error::Error;
 use crate::report::{Report, SettingKey};
 
@@ -24,17 +25,18 @@ pub(crate) fn sync_setting(
 	store: &Store,
 	loaded: &SettingLoad,
 	report: &mut Report,
-	name: &SubjectName,
+	name_list: &[SubjectName],
 ) -> Result<(), Error> {
+	let deck_list = deck_list(name_list);
 	let SettingRead {
 		moved_back,
 		setting: anki,
-	} = collection.settings(&[name.deck])?;
+	} = collection.settings(&deck_list)?;
 	let merged = loaded.repo.as_ref().map_or_else(
 		|| first_run(&anki),
 		|repo| merge(repo, &loaded.base.setting, &anki),
 	);
-	collection.set_settings(&[name.deck], &merged.to_anki)?;
+	collection.set_settings(&deck_list, &merged.to_anki)?;
 	write_repo(store, &merged.to_repo, &merged.conflict)?;
 	save_base(
 		store,

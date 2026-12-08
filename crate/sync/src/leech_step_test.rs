@@ -5,7 +5,7 @@ use alloc::collections::BTreeMap;
 use anki::{Collection as _, NewNote};
 use chemistry::Chemistry;
 use subject::Subject as _;
-use test_support::FakeCollection;
+use test_support::{FakeCollection, FakeSubject};
 
 use crate::error::Error;
 use crate::leech_step::leech_list;
@@ -47,7 +47,7 @@ fn leech_note_reported() {
 	add_note(&collection, "learn::chemistry", "gold", &["metal"]);
 	add_note(&collection, "Other", "tin", &["leech"]);
 
-	let leech = leech_list(&collection, &Chemistry.name()).unwrap();
+	let leech = leech_list(&collection, &[Chemistry.name()]).unwrap();
 
 	assert_eq!(leech, ["iron"]);
 	let report = Report {
@@ -55,7 +55,7 @@ fn leech_note_reported() {
 		..Report::default()
 	};
 	assert_eq!(
-		render_report(&report, &Chemistry.name()),
+		render_report(&report),
 		"iron leech: rework its hook, picture or caption\n"
 	);
 }
@@ -65,7 +65,7 @@ fn leech_without_id_is_named_by_note_id() {
 	let collection = collection();
 	add_note(&collection, "learn::chemistry", "", &["leech"]);
 
-	let leech = leech_list(&collection, &Chemistry.name()).unwrap();
+	let leech = leech_list(&collection, &[Chemistry.name()]).unwrap();
 
 	assert_eq!(leech.len(), 1);
 	assert!(leech[0].starts_with("note "));
@@ -76,17 +76,14 @@ fn no_leech_no_line() {
 	let collection = collection();
 	add_note(&collection, "learn::chemistry", "iron", &["metal"]);
 
-	let leech = leech_list(&collection, &Chemistry.name()).unwrap();
+	let leech = leech_list(&collection, &[Chemistry.name()]).unwrap();
 
 	assert_eq!(leech, Vec::<String>::new());
 	assert_eq!(
-		render_report(
-			&Report {
-				leech,
-				..Report::default()
-			},
-			&Chemistry.name()
-		),
+		render_report(&Report {
+			leech,
+			..Report::default()
+		}),
 		"nothing to do\n"
 	);
 }
@@ -97,7 +94,7 @@ fn leech_lookup_failure_is_error() {
 	collection.fail_call("find_notes", 0);
 
 	assert!(matches!(
-		leech_list(&collection, &Chemistry.name()),
+		leech_list(&collection, &[Chemistry.name()]),
 		Err(Error::Anki(_))
 	));
 }
@@ -108,7 +105,21 @@ fn leech_note_info_failure_is_error() {
 	collection.fail_call("notes_info", 0);
 
 	assert!(matches!(
-		leech_list(&collection, &Chemistry.name()),
+		leech_list(&collection, &[Chemistry.name()]),
 		Err(Error::Anki(_))
 	));
+}
+
+#[test]
+fn leech_note_of_every_subject_deck_reported() {
+	let collection = collection();
+	add_note(&collection, "learn::alpha", "one", &["leech"]);
+	add_note(&collection, "learn::beta", "two", &["leech"]);
+	add_note(&collection, "learn::beta", "three", &["metal"]);
+	add_note(&collection, "Other", "four", &["leech"]);
+	let name_list = [FakeSubject::alpha().name(), FakeSubject::beta().name()];
+
+	let leech = leech_list(&collection, &name_list).unwrap();
+
+	assert_eq!(leech, ["one", "two"]);
 }

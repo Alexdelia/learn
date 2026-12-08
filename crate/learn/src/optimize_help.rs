@@ -5,12 +5,12 @@ Fit FSRS to your reviews now: the same step `learn sync` runs on its own
 every optimize_every_days days (anki/learn.toml, default 30) when FSRS is on.
 This command runs it whatever the FSRS switch and the last fit date.
 
-It needs chemistry/ and anki/ committed, like `learn sync`, and stops
-before any Anki call while a conflict marker remains in anki/, or while
-weight in anki/deck/chemistry/fsrs.toml differs from anki/synced.toml (an
-edit not yet synced: run `learn sync` first). It syncs with AnkiWeb, fits
-the FSRS parameters of the learn::chemistry preset on its reviews, then
-syncs again.
+It needs each subject folder and anki/ committed, like `learn sync`, and
+stops before any Anki call while a conflict marker remains in anki/, or
+while weight in anki/deck/chemistry/fsrs.toml differs from anki/synced.toml
+(an edit not yet synced: run `learn sync` first). It syncs with AnkiWeb,
+fits the FSRS parameters of the learn::chemistry preset on its reviews,
+then syncs again.
 
 Report:
   - \"FSRS optimized\": the new weights are in Anki,

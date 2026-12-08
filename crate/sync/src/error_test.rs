@@ -61,10 +61,13 @@ fn subject_error_converts_and_shows_source() {
 
 #[test]
 fn dirty_lists_each_path_and_asks_for_commit() {
-	let message = Error::Dirty(vec![
-		" M chemistry/iron/item.toml".to_owned(),
-		"?? chemistry/gold/".to_owned(),
-	])
+	let message = Error::Dirty {
+		dir_list: vec!["chemistry".to_owned(), "anki".to_owned()],
+		line_list: vec![
+			" M chemistry/iron/item.toml".to_owned(),
+			"?? chemistry/gold/".to_owned(),
+		],
+	}
 	.to_string();
 
 	assert_eq!(
@@ -105,5 +108,37 @@ fn setting_names_its_source() {
 	assert_eq!(
 		Error::Setting(setting::Error::Conflict("anki/x.toml".to_owned())).to_string(),
 		"resolve the conflict in anki/x.toml"
+	);
+}
+
+#[test]
+fn dirty_names_every_gated_dir() {
+	let message = Error::Dirty {
+		dir_list: vec![
+			"chemistry".to_owned(),
+			"geography".to_owned(),
+			"anki".to_owned(),
+		],
+		line_list: vec![" M anki/synced.toml".to_owned()],
+	}
+	.to_string();
+
+	assert_eq!(
+		message,
+		"chemistry/, geography/ or anki/ has uncommitted changes, commit it first:\n M anki/synced.toml"
+	);
+}
+
+#[test]
+fn dirty_names_a_single_gated_dir() {
+	let message = Error::Dirty {
+		dir_list: vec!["anki".to_owned()],
+		line_list: vec![" M anki/synced.toml".to_owned()],
+	}
+	.to_string();
+
+	assert_eq!(
+		message,
+		"anki/ has uncommitted changes, commit it first:\n M anki/synced.toml"
 	);
 }

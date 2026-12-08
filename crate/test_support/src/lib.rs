@@ -19,6 +19,9 @@ mod runner;
 #[cfg(test)]
 mod runner_test;
 mod state;
+mod subject;
+#[cfg(test)]
+mod subject_test;
 mod sync_gate;
 mod transport;
 #[cfg(test)]
@@ -30,4 +33,5 @@ pub use self::clock::FakeClock;
 pub use self::collection::FakeCollection;
 pub use self::prompt::FakePrompt;
 pub use self::runner::FakeRunner;
+pub use self::subject::FakeSubject;
 pub use self::transport::FakeTransport;

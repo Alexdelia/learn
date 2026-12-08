@@ -6,6 +6,7 @@ use setting::{Base, SettingMap, load_base, load_repo, same_meaning, save_base, w
 use store::Store;
 use subject::SubjectName;
 
+use crate::deck_list::deck_list;
 use crate::error::Error;
 use crate::fsrs_path::{fsrs_file, fsrs_section};
 use crate::gate::ensure_clean;
@@ -17,27 +18,31 @@ const FSRS_FLAG: &str = "fsrs";
 const WEIGHT: &str = "weight";
 
 pub fn optimize(world: &World<'_>) -> Result<Synced, Error> {
-	let name = world.subject.name();
-	ensure_clean(world.runner, world.repo_root, &name)?;
+	let name_list = world.name_list();
+	ensure_clean(world.runner, world.repo_root, &name_list)?;
 	let repo = load_repo(world.setting_store)?;
-	let base = load_base(world.setting_store)?;
+	let mut base = load_base(world.setting_store)?;
 	if let Some(found) = repo {
-		ensure_weight_synced(&found, &base.setting, &name)?;
+		name_list
+			.iter()
+			.try_for_each(|name| ensure_weight_synced(&found, &base.setting, name))?;
 	}
 	let collection = world.collection;
 	collection.sync()?;
-	let moved_back = collection.settings(&[name.deck])?.moved_back;
-	let outcome = fit(
-		collection,
-		world.setting_store,
-		base,
-		world.clock.now().date(),
-		&name,
-	)?;
+	let moved_back = collection.settings(&deck_list(&name_list))?.moved_back;
+	let mut fsrs = Vec::new();
+	for name in &name_list {
+		fsrs.push((
+			*name,
+			fit(collection, world.setting_store, &mut base, name)?,
+		));
+	}
+	base.last_fit = Some(world.clock.now().date());
+	save_base(world.setting_store, &base)?;
 	Ok(Synced {
 		final_sync: collection.sync().map_err(Error::from),
 		report: Report {
-			fsrs: Some(outcome),
+			fsrs,
 			moved_back,
 			..Report::default()
 		},
@@ -50,39 +55,49 @@ pub(crate) fn optimize_when_due(
 	today: Date,
 	every_days: u16,
 	report: &mut Report,
-	name: &SubjectName,
+	name_list: &[SubjectName],
 ) -> Result<(), Error> {
-	let base = load_base(store)?;
+	let mut base = load_base(store)?;
 	if !is_fsrs_on(&base.setting) || !is_due(base.last_fit, today, every_days) {
 		return Ok(());
 	}
-	let outcome = if has_fsrs_conflict(report, name) {
-		FsrsOutcome::Conflict
-	} else {
-		fit(collection, store, base, today, name)?
-	};
-	report.fsrs = Some(outcome);
+	let mut outcome_list = Vec::new();
+	for name in name_list {
+		let outcome = if has_fsrs_conflict(report, name) {
+			FsrsOutcome::Conflict
+		} else {
+			fit(collection, store, &mut base, name)?
+		};
+		outcome_list.push((*name, outcome));
+	}
+	let conflict_count = outcome_list
+		.iter()
+		.filter(|&&(_, outcome)| outcome == FsrsOutcome::Conflict)
+		.count();
+	if conflict_count == 0 {
+		base.last_fit = Some(today);
+	}
+	if conflict_count < outcome_list.len() {
+		save_base(store, &base)?;
+	}
+	report.fsrs.extend(outcome_list);
 	Ok(())
 }
 
 fn fit(
 	collection: &dyn Collection,
 	store: &Store,
-	mut base: Base,
-	today: Date,
+	base: &mut Base,
 	name: &SubjectName,
 ) -> Result<FsrsOutcome, Error> {
-	let outcome = match collection.optimize_fsrs(name.deck)? {
+	Ok(match collection.optimize_fsrs(name.deck)? {
 		FsrsFit::Changed(weight) => {
-			write_weight(store, &mut base, Value::from(weight), name)?;
+			write_weight(store, base, Value::from(weight), name)?;
 			FsrsOutcome::Optimized
 		}
 		FsrsFit::Declined => FsrsOutcome::TooFewReviews,
 		FsrsFit::Unchanged => FsrsOutcome::Unchanged,
-	};
-	base.last_fit = Some(today);
-	save_base(store, &base)?;
-	Ok(outcome)
+	})
 }
 
 fn write_weight(
@@ -100,6 +115,7 @@ fn write_weight(
 		.entry(fsrs_section(name))
 		.or_default()
 		.extend([(WEIGHT.to_owned(), fitted)]);
+	save_base(store, base)?;
 	Ok(())
 }
 

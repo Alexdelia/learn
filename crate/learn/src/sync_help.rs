@@ -1,8 +1,8 @@
-pub(crate) const SYNC_ABOUT: &str = "Sync chemistry/ and anki/ with Anki, both ways";
+pub(crate) const SYNC_ABOUT: &str = "Sync each subject folder and anki/ with Anki, both ways";
 
 pub(crate) const SYNC_LONG_ABOUT: &str = "\
-Sync chemistry/ and anki/ with Anki, both ways: item content, progress,
-mastered, new-card order and Anki settings. Sync keeps its own Anki
+Sync each subject folder and anki/ with Anki, both ways: item content,
+progress, mastered, new-card order and Anki settings. Sync keeps its own Anki
 collection in $XDG_DATA_HOME/learn/collection.anki2 (default
 ~/.local/share/learn/) and syncs it with AnkiWeb: Anki desktop does not need
 to be open.
@@ -26,13 +26,14 @@ Every run:
   - Sync AnkiDroid and Anki desktop first (desktop syncs when closed). An
     edit or review not yet on AnkiWeb can be lost when sync pushes the same
     note or moves new cards.
-  - chemistry/ and anki/ must be committed: sync refuses uncommitted changes
-    because it overwrites item and setting files when it pulls an Anki edit.
+  - Each subject folder and anki/ must be committed: sync refuses uncommitted
+    changes because it overwrites item and setting files when it pulls an Anki
+    edit.
 
 After a run:
-  - Review `git diff chemistry/`: a pulled item shows Anki's text. To keep
-    the repo text, revert that hunk only, and always commit `sync.tsv` as
-    written: the next run pushes the kept text.
+  - Review `git diff` of each subject folder: a pulled item shows Anki's
+    text. To keep the repo text, revert that hunk only, and always
+    commit `sync.tsv` as written: the next run pushes the kept text.
   - Sync AnkiDroid and Anki desktop to get the run's changes.
 
 Settings:
@@ -59,7 +60,7 @@ Settings:
     To resolve: edit the file, keep one value, delete the 3 marker lines,
     commit and run sync again. While a marker remains, sync stops before
     it calls Anki or AnkiWeb: \"resolve the conflict in <file>\".
-  - After a run, review `git diff anki/` like chemistry/ and commit it.
+  - After a run, review `git diff anki/` like a subject folder and commit it.
 
 FSRS optimize:
   - When FSRS is on (anki/collection/scheduling.toml, fsrs = true), sync

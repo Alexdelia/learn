@@ -21,7 +21,7 @@ impl Store {
 	}
 
 	pub fn item_id_list(&self) -> Result<Vec<String>, Error> {
-		let mut id_list: Vec<String> = entry_list(&self.root)?
+		let mut id_list: Vec<String> = entry_list_or_empty(&self.root)?
 			.iter()
 			.filter(|entry| entry.path().join(ITEM_FILE).is_file())
 			.map(|entry| entry.file_name().to_string_lossy().into_owned())
@@ -80,7 +80,7 @@ impl Store {
 	}
 
 	pub fn root_entry_list(&self) -> Result<Vec<RootEntry>, Error> {
-		let mut root_entry_list: Vec<RootEntry> = entry_list(&self.root)?
+		let mut root_entry_list: Vec<RootEntry> = entry_list_or_empty(&self.root)?
 			.iter()
 			.map(|entry| RootEntry {
 				kind: root_entry_kind(&entry.path()),
@@ -125,14 +125,17 @@ fn entry_list(directory: &Path) -> Result<Vec<DirEntry>, Error> {
 	Ok(at(directory, fs::read_dir(directory))?.flatten().collect())
 }
 
+fn entry_list_or_empty(directory: &Path) -> Result<Vec<DirEntry>, Error> {
+	match fs::read_dir(directory) {
+		Ok(read) => Ok(read.flatten().collect()),
+		Err(error) if error.kind() == ErrorKind::NotFound => Ok(Vec::new()),
+		Err(error) => Err(Error::io(directory, &error)),
+	}
+}
+
 fn collect_file(root: &Path, relative_dir: &str, path_list: &mut Vec<String>) -> Result<(), Error> {
 	let directory = root.join(relative_dir);
-	let read = match fs::read_dir(&directory) {
-		Ok(read) => read,
-		Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
-		Err(error) => return Err(Error::io(&directory, &error)),
-	};
-	for entry in read.flatten() {
+	for entry in entry_list_or_empty(&directory)? {
 		let relative = format!("{relative_dir}/{}", entry.file_name().to_string_lossy());
 		if entry.path().is_dir() {
 			collect_file(root, &relative, path_list)?;

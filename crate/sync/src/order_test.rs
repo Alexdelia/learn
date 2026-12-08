@@ -3,10 +3,10 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 use std::path::PathBuf;
 
-use anki::{Collection as _, Model, NewNote, NoteInfo, Template};
+use anki::{Collection as _, Model, NewNote, Template};
 use store::Store;
-use subject::{Adoption, CardOrder, Error as SubjectError, ItemView, Subject, SubjectName};
-use test_support::FakeCollection;
+use subject::{CardOrder, Error as SubjectError, ItemView, SubjectName};
+use test_support::{FakeCollection, FakeSubject};
 
 use crate::error::Error;
 use crate::load::Loaded;
@@ -14,51 +14,11 @@ use crate::order_step::order_new_card;
 use crate::progress_step::Outcome;
 use crate::repo_progress::RepoProgress;
 
-struct Fake {
-	order: Result<CardOrder, SubjectError>,
-}
-
-impl Subject for Fake {
-	fn adopt(
-		&self,
-		_store: &Store,
-		_field: &BTreeMap<String, String>,
-	) -> Result<Result<Adoption, String>, SubjectError> {
-		Ok(Err("fake".to_owned()))
-	}
-
-	fn card_list(&self) -> &'static [&'static str] {
-		&["flag", "map"]
-	}
-
-	fn load(&self, _store: &Store) -> Result<Vec<ItemView>, SubjectError> {
-		Ok(Vec::new())
-	}
-
-	fn model(&self, _store: &Store) -> Result<Model, SubjectError> {
-		Err(SubjectError::Load("fake".to_owned()))
-	}
-
-	fn name(&self) -> SubjectName {
-		SubjectName {
-			deck: "learn::fake",
-			dir: "fake",
-			model: "learn-fake",
-		}
-	}
-
-	fn order(&self, _store: &Store, _view_list: &[ItemView]) -> Result<CardOrder, SubjectError> {
-		self.order.clone()
-	}
-
-	fn pull(&self, item_text: &str, _note: &NoteInfo) -> Result<String, SubjectError> {
-		Ok(item_text.to_owned())
-	}
-
-	fn text_field_list(&self) -> Vec<String> {
-		Vec::new()
-	}
-}
+const NAME: SubjectName = SubjectName {
+	deck: "learn::fake",
+	dir: "fake",
+	model: "learn-fake",
+};
 
 struct Scene {
 	collection: FakeCollection,
@@ -131,7 +91,7 @@ fn scene(id_list: &[&str]) -> Scene {
 fn order(scene: &Scene, order: Result<CardOrder, SubjectError>) -> Result<(), Error> {
 	order_new_card(
 		&scene.collection,
-		&Fake { order },
+		&FakeSubject::named(NAME).with_order(order),
 		&Store::new(PathBuf::new()),
 		&scene.loaded_list,
 		&scene.outcome_map,
@@ -244,35 +204,6 @@ fn anki_failure_is_returned() {
 	);
 
 	assert!(matches!(result, Err(Error::Anki(_))));
-}
-
-#[test]
-fn fake_subject_answers_every_other_question() {
-	let subject: &dyn Subject = &Fake {
-		order: Ok(CardOrder::ByNote(BTreeMap::new())),
-	};
-	let store = Store::new(PathBuf::new());
-	let note = NoteInfo {
-		card_list: Vec::new(),
-		field: BTreeMap::new(),
-		model_name: "learn-fake".to_owned(),
-		modified: 1,
-		note_id: 1,
-		tag_list: Vec::new(),
-	};
-
-	assert_eq!(
-		subject.adopt(&store, &BTreeMap::new()),
-		Ok(Err("fake".to_owned()))
-	);
-	assert_eq!(subject.load(&store), Ok(Vec::new()));
-	assert_eq!(
-		subject.model(&store),
-		Err(SubjectError::Load("fake".to_owned()))
-	);
-	assert_eq!(subject.name().dir, "fake");
-	assert_eq!(subject.pull("text", &note), Ok("text".to_owned()));
-	assert_eq!(subject.text_field_list(), Vec::<String>::new());
 }
 
 #[test]

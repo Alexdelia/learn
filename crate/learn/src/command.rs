@@ -122,7 +122,6 @@ fn sync_step_command(
 	out: &mut dyn Write,
 	step: fn(&sync::World<'_>) -> Result<sync::Synced, sync::Error>,
 ) -> Result<(), Error> {
-	let store = subject_store(world);
 	let setting_store = Store::new(world.root.clone());
 	let synced = step(&sync::World {
 		clock: world.clock,
@@ -130,13 +129,8 @@ fn sync_step_command(
 		repo_root: &world.root,
 		runner: world.runner,
 		setting_store: &setting_store,
-		store: &store,
-		subject: &Chemistry,
+		subject_list: &[&Chemistry],
 	})?;
-	write!(
-		out,
-		"{}",
-		sync::render_report(&synced.report, &Chemistry.name())
-	)?;
+	write!(out, "{}", sync::render_report(&synced.report))?;
 	Ok(synced.final_sync?)
 }

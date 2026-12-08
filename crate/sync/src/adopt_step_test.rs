@@ -298,7 +298,9 @@ fn adopt_stops_when_anki_fails() {
 #[test]
 fn adopt_stops_when_repo_root_is_unreadable() {
 	let repo = repo();
-	let store = Store::new(repo.directory.path().join("absent"));
+	let root = repo.directory.path().join("file");
+	fs::write(&root, "").unwrap();
+	let store = Store::new(root);
 	let collection = collection();
 	let note = add(&collection, zinc_field("zinc"));
 

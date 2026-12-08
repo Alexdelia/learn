@@ -33,7 +33,7 @@ pub struct Report {
 	pub adopted: Vec<String>,
 	pub created: Vec<String>,
 	pub emptied: Vec<(String, u8)>,
-	pub fsrs: Option<FsrsOutcome>,
+	pub fsrs: Vec<(SubjectName, FsrsOutcome)>,
 	pub leech: Vec<String>,
 	pub moved_back: Vec<MovedBack>,
 	pub not_added: Vec<NotAdded>,
@@ -48,12 +48,12 @@ pub struct Report {
 }
 
 #[must_use]
-pub fn render_report(report: &Report, name: &SubjectName) -> String {
+pub fn render_report(report: &Report) -> String {
 	let text: String = report
 		.note_type_uploaded
 		.then(|| UPLOAD_LINE.to_owned())
 		.into_iter()
-		.chain(group_line_list(report, name))
+		.chain(group_line_list(report))
 		.collect();
 	if text.is_empty() {
 		"nothing to do\n".to_owned()
@@ -62,10 +62,7 @@ pub fn render_report(report: &Report, name: &SubjectName) -> String {
 	}
 }
 
-fn group_line_list<'report>(
-	report: &'report Report,
-	name: &SubjectName,
-) -> impl Iterator<Item = String> + 'report {
+fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 	[
 		("created", &report.created),
 		("pushed", &report.pushed),
@@ -93,7 +90,12 @@ fn group_line_list<'report>(
 			.map(|emptied| emptied_line(&emptied.0, emptied.1)),
 	)
 	.chain(setting_line_list(report))
-	.chain(report.fsrs.map(|outcome| fsrs_line(outcome, name)))
+	.chain(
+		report
+			.fsrs
+			.iter()
+			.map(|&(name, outcome)| fsrs_line(outcome, &name)),
+	)
 	.chain(
 		report
 			.leech

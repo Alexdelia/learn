@@ -6,9 +6,13 @@ use crate::note_key::note_key;
 
 pub(crate) fn leech_list(
 	collection: &dyn Collection,
-	name: &SubjectName,
+	name_list: &[SubjectName],
 ) -> Result<Vec<String>, Error> {
-	let query = format!("deck:\"{}\" tag:leech", name.deck);
-	let note_list = collection.notes_info(&collection.find_notes(&query)?)?;
-	Ok(note_list.iter().map(note_key).collect())
+	let mut leech = Vec::new();
+	for name in name_list {
+		let query = format!("deck:\"{}\" tag:leech", name.deck);
+		let note_list = collection.notes_info(&collection.find_notes(&query)?)?;
+		leech.extend(note_list.iter().map(note_key));
+	}
+	Ok(leech)
 }

@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
 use subject::Subject as _;
-use test_support::FakeCollection;
+use test_support::{FakeCollection, FakeSubject};
 
 use crate::error::Error;
 use crate::report::{Report, SettingKey, render_report};
@@ -39,7 +39,7 @@ fn setting<const COUNT: usize>(entry_list: [(&str, &str, Value); COUNT]) -> Sett
 fn run_step(collection: &FakeCollection, store: &Store) -> Result<Report, Error> {
 	let loaded = load_setting(store)?;
 	let mut report = Report::default();
-	sync_setting(collection, store, &loaded, &mut report, &Chemistry.name())?;
+	sync_setting(collection, store, &loaded, &mut report, &[Chemistry.name()])?;
 	Ok(report)
 }
 
@@ -100,7 +100,7 @@ fn first_run_reports_written_anki_dir() {
 
 	assert!(report.setting_written);
 	assert_eq!(
-		render_report(&report, &Chemistry.name()),
+		render_report(&report),
 		"settings written to anki/ from Anki: review and commit\n"
 	);
 }
@@ -337,5 +337,42 @@ fn deck_moved_back_to_its_own_preset_is_reported() {
 			deck: "learn::chemistry".to_owned(),
 			preset: "Default".to_owned(),
 		}]
+	);
+}
+
+#[test]
+fn first_run_covers_every_deck() {
+	let (_directory, store) = store();
+	let anki = setting([
+		("deck/alpha/daily_limit", "new_per_day", json!(20_i32)),
+		("deck/beta/daily_limit", "new_per_day", json!(5_i32)),
+	]);
+	let collection = collection_with(anki.clone());
+	let name_list = [FakeSubject::alpha().name(), FakeSubject::beta().name()];
+	let loaded = load_setting(&store).unwrap();
+
+	sync_setting(
+		&collection,
+		&store,
+		&loaded,
+		&mut Report::default(),
+		&name_list,
+	)
+	.unwrap();
+
+	assert_eq!(
+		text(&store, "anki/deck/alpha/daily_limit.toml"),
+		"new_per_day = 20\n"
+	);
+	assert_eq!(
+		text(&store, "anki/deck/beta/daily_limit.toml"),
+		"new_per_day = 5\n"
+	);
+	assert_eq!(
+		collection
+			.settings(&["learn::alpha", "learn::beta"])
+			.unwrap()
+			.setting,
+		anki
 	);
 }

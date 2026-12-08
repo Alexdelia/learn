@@ -6,6 +6,7 @@ mod anki_web_sync;
 mod decision;
 #[cfg(test)]
 mod decision_test;
+mod deck_list;
 mod emptied_slot;
 mod error;
 #[cfg(test)]
@@ -68,6 +69,8 @@ mod state;
 #[cfg(test)]
 mod state_test;
 mod step;
+mod subject_scope;
+mod subject_sync;
 mod tag;
 #[cfg(test)]
 mod tag_test;

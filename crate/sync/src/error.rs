@@ -5,7 +5,10 @@ const MISMATCH_HINT: &str = "; see learn sync --help, \"Note type changed\"";
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Error {
 	Anki(anki::Error),
-	Dirty(Vec<String>),
+	Dirty {
+		dir_list: Vec<String>,
+		line_list: Vec<String>,
+	},
 	DuplicateNote {
 		count: usize,
 		id: String,
@@ -36,9 +39,13 @@ impl fmt::Display for Error {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self.clone() {
 			Self::Anki(source) => write!(f, "{source}"),
-			Self::Dirty(line_list) => write!(
+			Self::Dirty {
+				dir_list,
+				line_list,
+			} => write!(
 				f,
-				"chemistry/ or anki/ has uncommitted changes, commit it first:\n{}",
+				"{} has uncommitted changes, commit it first:\n{}",
+				dir_phrase(&dir_list),
 				line_list.join("\n")
 			),
 			Self::DuplicateNote { count, id } => {
@@ -90,5 +97,15 @@ impl From<subject::Error> for Error {
 impl From<store::Error> for Error {
 	fn from(error: store::Error) -> Self {
 		Self::Store(error)
+	}
+}
+
+fn dir_phrase(dir_list: &[String]) -> String {
+	let mut label_list: Vec<String> = dir_list.iter().map(|dir| format!("{dir}/")).collect();
+	let last = label_list.pop().unwrap_or_default();
+	if label_list.is_empty() {
+		last
+	} else {
+		format!("{} or {last}", label_list.join(", "))
 	}
 }

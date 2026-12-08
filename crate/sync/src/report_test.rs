@@ -1,8 +1,8 @@
 use anki::MovedBack;
-use chemistry::Chemistry;
 use subject::Subject as _;
+use test_support::FakeSubject;
 
-use crate::report::{NotAdded, Report, SettingKey, render_report};
+use crate::report::{FsrsOutcome, NotAdded, Report, SettingKey, render_report};
 
 fn id_list(list: &[&str]) -> Vec<String> {
 	list.iter().map(|name| (*name).to_owned()).collect()
@@ -25,14 +25,14 @@ fn renders_each_group() {
 			reason: "no id".to_owned(),
 		}],
 		emptied: Vec::new(),
-		fsrs: None,
+		fsrs: Vec::new(),
 		leech: Vec::new(),
 		moved_back: Vec::new(),
 		note_type_uploaded: false,
 	};
 
 	assert_eq!(
-		render_report(&report, &Chemistry.name()),
+		render_report(&report),
 		"created iron\npushed argon\npulled gold\npulled neon\nrecreated tin\n\
 		zinc added from Anki: add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank\n\
 		Tin not added: no id\n"
@@ -41,10 +41,7 @@ fn renders_each_group() {
 
 #[test]
 fn empty_report_says_nothing_to_do() {
-	assert_eq!(
-		render_report(&Report::default(), &Chemistry.name()),
-		"nothing to do\n"
-	);
+	assert_eq!(render_report(&Report::default()), "nothing to do\n");
 }
 
 #[test]
@@ -55,7 +52,7 @@ fn emptied_picture_line() {
 	};
 
 	assert_eq!(
-		render_report(&report, &Chemistry.name()),
+		render_report(&report),
 		"iron picture 2 removed: in Anki desktop run Tools > Empty Cards before giving slot 2 a new subject\n\
 		gold picture 6 removed: in Anki desktop run Tools > Empty Cards before giving slot 6 a new subject\n"
 	);
@@ -70,7 +67,7 @@ fn render_report_names_upload() {
 	};
 
 	assert_eq!(
-		render_report(&report, &Chemistry.name()),
+		render_report(&report),
 		"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\ncreated iron\n"
 	);
 }
@@ -83,7 +80,7 @@ fn upload_alone_is_not_nothing_to_do() {
 	};
 
 	assert_eq!(
-		render_report(&report, &Chemistry.name()),
+		render_report(&report),
 		"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\n"
 	);
 }
@@ -105,7 +102,7 @@ fn setting_lines() {
 	};
 
 	assert_eq!(
-		render_report(&report, &Chemistry.name()),
+		render_report(&report),
 		"setting pushed collection/scheduling fsrs\nsetting pulled collection/review learn_ahead\nanki/deck/chemistry/lapse.toml: conflict on leech_threshold, resolve and commit\n"
 	);
 }
@@ -122,7 +119,24 @@ fn moved_back_line_comes_before_setting_lines() {
 	};
 
 	assert_eq!(
-		render_report(&report, &Chemistry.name()),
+		render_report(&report),
 		"learn::chemistry moved back to its own preset from Default\nsetting pushed collection/scheduling fsrs\n"
+	);
+}
+
+#[test]
+fn fsrs_line_is_rendered_for_each_deck() {
+	let report = Report {
+		fsrs: vec![
+			(FakeSubject::alpha().name(), FsrsOutcome::Optimized),
+			(FakeSubject::beta().name(), FsrsOutcome::Conflict),
+		],
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"FSRS optimized\n\
+		FSRS optimize skipped: resolve the conflict in anki/deck/beta/fsrs.toml first\n"
 	);
 }

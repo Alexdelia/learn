@@ -13,8 +13,8 @@ use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
 use crate::note_key::note_key;
 use crate::report::{NotAdded, Report};
-use crate::run::World;
 use crate::state::{Seen, State};
+use crate::step::Context;
 
 const REMOVED: &str = "removed from repo; delete the note in Anki or restore the item";
 
@@ -37,16 +37,16 @@ pub(crate) struct Adopted {
 }
 
 pub(crate) fn adopt_unknown(
-	world: &World<'_>,
+	context: &Context<'_>,
 	note_map: &BTreeMap<String, NoteInfo>,
 	loaded_list: &[Loaded],
 	previous: &State,
 	report: &mut Report,
 ) -> Adopted {
 	adopt_all(
-		world.subject,
-		world.collection,
-		world.store,
+		context.subject,
+		context.collection,
+		context.store,
 		&unknown_note_list(note_map, loaded_list),
 		previous,
 		report,

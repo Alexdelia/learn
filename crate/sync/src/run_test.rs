@@ -15,11 +15,13 @@ use serde_json::{Value, json};
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
 use subject::Subject as _;
-use test_support::{FakeClock, FakeCollection, FakeRunner, write_card_fixture};
+use test_support::{FakeClock, FakeCollection, FakeRunner, FakeSubject, write_card_fixture};
 
 use crate::error::Error;
 use crate::report::{FsrsOutcome, NotAdded, Report, SettingKey};
 use crate::run::{Synced, World, run};
+
+const ALPHA_BETA_STATUS: &str = "git status --porcelain --untracked-files=all -- alpha beta anki";
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	gold\telement\tGold\tAu\t79\tGold\n\
@@ -36,6 +38,7 @@ struct Repo {
 	root: PathBuf,
 	setting_store: Store,
 	store: Store,
+	workspace: PathBuf,
 }
 
 fn item_text(id: &str, name: &str, symbol: &str, number: u16) -> String {
@@ -46,7 +49,9 @@ fn item_text(id: &str, name: &str, symbol: &str, number: u16) -> String {
 
 fn repo() -> Repo {
 	let directory = tempfile::tempdir().unwrap();
-	let root = directory.path().to_path_buf();
+	let workspace = directory.path().to_path_buf();
+	let root = workspace.join("chemistry");
+	fs::create_dir_all(&root).unwrap();
 	write_card_fixture(&root.join("card")).unwrap();
 	fs::write(root.join("index.tsv"), INDEX).unwrap();
 	fs::write(root.join("rank.tsv"), RANK).unwrap();
@@ -68,6 +73,7 @@ fn repo() -> Repo {
 		root,
 		setting_store,
 		store,
+		workspace,
 	}
 }
 
@@ -99,11 +105,10 @@ fn synced_on(repo: &Repo, collection: &FakeCollection) -> Result<Synced, Error> 
 	run(&World {
 		clock: &clock,
 		collection,
-		repo_root: &repo.root,
+		repo_root: &repo.workspace,
 		runner: &runner,
 		setting_store: &repo.setting_store,
-		store: &repo.store,
-		subject: &Chemistry,
+		subject_list: &[&Chemistry],
 	})
 }
 
@@ -640,11 +645,10 @@ fn world_debug_is_opaque() {
 	let world = World {
 		clock: &clock,
 		collection: &collection,
-		repo_root: &repo.root,
+		repo_root: &repo.workspace,
 		runner: &runner,
 		setting_store: &repo.setting_store,
-		store: &repo.store,
-		subject: &Chemistry,
+		subject_list: &[&Chemistry],
 	};
 
 	assert_eq!(format!("{world:?}"), "World { .. }");
@@ -1311,17 +1315,19 @@ fn dirty_tree_stops_before_anki() {
 	let result = run(&World {
 		clock: &clock,
 		collection: &collection,
-		repo_root: &repo.root,
+		repo_root: &repo.workspace,
 		runner: &runner,
 		setting_store: &repo.setting_store,
-		store: &repo.store,
-		subject: &Chemistry,
+		subject_list: &[&Chemistry],
 	});
 
-	assert!(matches!(
-		result,
-		Err(Error::Dirty(line_list)) if line_list == [" M chemistry/gold/item.toml"]
-	));
+	assert_eq!(
+		result.unwrap_err(),
+		Error::Dirty {
+			dir_list: id_list(&["chemistry", "anki"]),
+			line_list: id_list(&[" M chemistry/gold/item.toml"]),
+		}
+	);
 	assert_eq!(collection.sync_count(), 0);
 	assert_eq!(read(&repo, "gold/item.toml"), before);
 	assert!(!repo.root.join("sync.tsv").exists());
@@ -1949,7 +1955,7 @@ fn run_optimizes_fsrs_when_due() {
 
 	let report = run_on(&repo, &collection).unwrap();
 
-	assert_eq!(report.fsrs, Some(FsrsOutcome::Optimized));
+	assert_eq!(report.fsrs, [(Chemistry.name(), FsrsOutcome::Optimized)]);
 	assert_eq!(
 		load_base(&repo.setting_store).unwrap().last_fit,
 		Some(date(2026, 11, 29))
@@ -1981,7 +1987,10 @@ fn run_reads_optimize_interval_from_learn_toml() {
 
 	let report = run_on(&repo, &collection).unwrap();
 
-	assert_eq!(report.fsrs, Some(FsrsOutcome::TooFewReviews));
+	assert_eq!(
+		report.fsrs,
+		[(Chemistry.name(), FsrsOutcome::TooFewReviews)]
+	);
 }
 
 #[test]
@@ -2030,4 +2039,126 @@ fn leech_lookup_failure_fails_run() {
 
 	assert!(matches!(result, Err(Error::Anki(_))));
 	assert_eq!(collection.sync_count(), 1);
+}
+
+fn alpha_beta_repo(item_list: &[(&str, &str)]) -> (tempfile::TempDir, tempfile::TempDir) {
+	let directory = tempfile::tempdir().unwrap();
+	for &(dir, id) in item_list {
+		fs::create_dir_all(directory.path().join(dir).join(id)).unwrap();
+		fs::write(directory.path().join(dir).join(id).join("item.toml"), "").unwrap();
+	}
+	(directory, tempfile::tempdir().unwrap())
+}
+
+fn run_alpha_beta(
+	repo_root: &Path,
+	setting_directory: &Path,
+	collection: &FakeCollection,
+) -> Result<Synced, Error> {
+	let runner = FakeRunner::new();
+	runner.respond(
+		ALPHA_BETA_STATUS,
+		Output {
+			success: true,
+			stdout: String::new(),
+			stderr: String::new(),
+		},
+	);
+	let clock = clock();
+	run(&World {
+		clock: &clock,
+		collection,
+		repo_root,
+		runner: &runner,
+		setting_store: &Store::new(setting_directory.to_path_buf()),
+		subject_list: &[&FakeSubject::alpha(), &FakeSubject::beta()],
+	})
+}
+
+#[test]
+fn two_subjects_share_one_round_trip() {
+	let (directory, setting_directory) = alpha_beta_repo(&[("alpha", "one"), ("beta", "two")]);
+	let collection = FakeCollection::new();
+
+	let synced = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
+
+	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(
+		synced.report,
+		Report {
+			created: id_list(&["one", "two"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(collection.find_notes("deck:learn::alpha").unwrap().len(), 1);
+	assert_eq!(collection.find_notes("deck:learn::beta").unwrap().len(), 1);
+	assert_eq!(collection.find_notes("note:learn-alpha").unwrap().len(), 1);
+	assert_eq!(collection.find_notes("note:learn-beta").unwrap().len(), 1);
+	assert_eq!(collection.sync_count(), 2);
+	assert!(directory.path().join("alpha/sync.tsv").is_file());
+	assert!(directory.path().join("beta/sync.tsv").is_file());
+}
+
+#[test]
+fn every_subject_keeps_its_own_state() {
+	let (directory, setting_directory) = alpha_beta_repo(&[("alpha", "one"), ("beta", "two")]);
+	let collection = FakeCollection::new();
+	let _first = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
+
+	let second = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
+
+	assert_eq!(second.report, Report::default());
+	let alpha_state = fs::read_to_string(directory.path().join("alpha/sync.tsv")).unwrap();
+	let beta_state = fs::read_to_string(directory.path().join("beta/sync.tsv")).unwrap();
+	assert!(alpha_state.contains("one\t") && !alpha_state.contains("two\t"));
+	assert!(beta_state.contains("two\t") && !beta_state.contains("one\t"));
+}
+
+#[test]
+fn missing_subject_dir_is_empty() {
+	let (directory, setting_directory) = alpha_beta_repo(&[("beta", "two")]);
+	let collection = FakeCollection::new();
+
+	let synced = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
+
+	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(
+		synced.report,
+		Report {
+			created: id_list(&["two"]),
+			..Report::default()
+		}
+	);
+	assert!(!directory.path().join("alpha").exists());
+	assert_eq!(
+		collection.find_notes("note:learn-alpha").unwrap(),
+		Vec::<u64>::new()
+	);
+}
+
+#[test]
+fn every_subject_missing_is_an_empty_run() {
+	let (directory, setting_directory) = alpha_beta_repo(&[]);
+	let collection = FakeCollection::new();
+
+	let synced = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
+
+	assert_eq!(synced.report, Report::default());
+	assert_eq!(fs::read_dir(directory.path()).unwrap().count(), 0);
+}
+
+#[test]
+fn second_subject_failure_still_records_the_first() {
+	let (directory, setting_directory) = alpha_beta_repo(&[("alpha", "one"), ("beta", "two")]);
+	let collection = FakeCollection::new();
+	let _first = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
+	fs::remove_file(directory.path().join("alpha/sync.tsv")).unwrap();
+	fs::create_dir_all(directory.path().join("beta/three")).unwrap();
+	fs::write(directory.path().join("beta/three/item.toml"), "").unwrap();
+	collection.fail_call("add_note", 0);
+
+	let result = run_alpha_beta(directory.path(), setting_directory.path(), &collection);
+
+	assert!(matches!(result, Err(Error::Anki(_))));
+	assert!(directory.path().join("alpha/sync.tsv").is_file());
 }
