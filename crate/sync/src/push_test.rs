@@ -1,8 +1,10 @@
 use std::fs;
 
 use anki::Collection as _;
+use chemistry::Chemistry;
 use item::{Item, parse_item};
 use store::Store;
+use subject::Subject as _;
 use test_support::FakeCollection;
 
 use crate::error::Error;
@@ -37,7 +39,7 @@ fn pushes_media_per_picture() {
 	let collection = FakeCollection::new();
 	let item = parse_item(&format!("{HEAD}{FIRST}{THIRD}")).unwrap();
 
-	push_media(&collection, &store, &item).unwrap();
+	push_media(&collection, &store, &item, Chemistry.name().model).unwrap();
 
 	assert_eq!(
 		collection.retrieve_media_file(MEDIA).unwrap(),
@@ -58,7 +60,10 @@ fn unchanged_media_not_pushed() {
 	collection.store_media_file(THIRD_MEDIA, b"third").unwrap();
 	collection.fail_call("store_media_file", 0);
 
-	assert_eq!(push_media(&collection, &store, &item), Ok(()));
+	assert_eq!(
+		push_media(&collection, &store, &item, Chemistry.name().model),
+		Ok(())
+	);
 }
 
 #[test]
@@ -69,7 +74,12 @@ fn item_without_picture_pushes_nothing() {
 	collection.set_bridge_down();
 
 	assert_eq!(
-		push_media(&collection, &store, &parse_item(HEAD).unwrap()),
+		push_media(
+			&collection,
+			&store,
+			&parse_item(HEAD).unwrap(),
+			Chemistry.name().model,
+		),
 		Ok(())
 	);
 }
@@ -79,7 +89,7 @@ fn stores_missing_media() {
 	let (_directory, store) = store_with_picture();
 	let collection = FakeCollection::new();
 
-	push_media(&collection, &store, &item()).unwrap();
+	push_media(&collection, &store, &item(), Chemistry.name().model).unwrap();
 
 	assert_eq!(
 		collection.retrieve_media_file(MEDIA).unwrap(),
@@ -94,7 +104,10 @@ fn skips_identical_media() {
 	collection.store_media_file(MEDIA, b"new").unwrap();
 	collection.fail_call("store_media_file", 0);
 
-	assert_eq!(push_media(&collection, &store, &item()), Ok(()));
+	assert_eq!(
+		push_media(&collection, &store, &item(), Chemistry.name().model),
+		Ok(())
+	);
 }
 
 #[test]
@@ -103,7 +116,7 @@ fn replaces_different_media() {
 	let collection = FakeCollection::new();
 	collection.store_media_file(MEDIA, b"old").unwrap();
 
-	push_media(&collection, &store, &item()).unwrap();
+	push_media(&collection, &store, &item(), Chemistry.name().model).unwrap();
 
 	assert_eq!(
 		collection.retrieve_media_file(MEDIA).unwrap(),
@@ -117,7 +130,12 @@ fn missing_picture_file_fails() {
 	let store = Store::new(directory.path().to_path_buf());
 
 	assert_eq!(
-		push_media(&FakeCollection::new(), &store, &item()),
+		push_media(
+			&FakeCollection::new(),
+			&store,
+			&item(),
+			Chemistry.name().model
+		),
 		Err(Error::MissingFile("iron/picture-1.jpg".to_owned()))
 	);
 }
@@ -129,7 +147,7 @@ fn bridge_down_fails() {
 	collection.set_bridge_down();
 
 	assert!(matches!(
-		push_media(&collection, &store, &item()),
+		push_media(&collection, &store, &item(), Chemistry.name().model),
 		Err(Error::Anki(_))
 	));
 }
@@ -141,7 +159,12 @@ fn unreadable_picture_is_store_error() {
 	fs::create_dir_all(directory.path().join("iron/picture-1.jpg")).unwrap();
 
 	assert!(matches!(
-		push_media(&FakeCollection::new(), &store, &item()),
+		push_media(
+			&FakeCollection::new(),
+			&store,
+			&item(),
+			Chemistry.name().model
+		),
 		Err(Error::Store(_))
 	));
 }
@@ -153,7 +176,7 @@ fn failed_store_is_anki_error() {
 	collection.fail_call("store_media_file", 0);
 
 	assert!(matches!(
-		push_media(&collection, &store, &item()),
+		push_media(&collection, &store, &item(), Chemistry.name().model),
 		Err(Error::Anki(_))
 	));
 }

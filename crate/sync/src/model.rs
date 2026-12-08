@@ -1,12 +1,12 @@
 use anki::{Collection, Model, Template};
 use item::SLOT_LIST;
 use store::Store;
+use subject::SubjectName;
 
 use crate::card_file::{expand, read};
 use crate::error::Error;
 use crate::note::FIELD_LIST;
 
-pub(crate) const MODEL_NAME: &str = "learn-chemistry";
 pub(crate) const CARD_LIST: [&str; 11] = [
 	"fact",
 	"picture_1",
@@ -115,7 +115,7 @@ fn name_list(template_list: &[Template]) -> Vec<String> {
 		.collect()
 }
 
-pub(crate) fn load_model(store: &Store) -> Result<Model, Error> {
+pub(crate) fn load_model(store: &Store, name: &SubjectName) -> Result<Model, Error> {
 	Ok(Model {
 		css: CSS_LIST
 			.iter()
@@ -123,10 +123,10 @@ pub(crate) fn load_model(store: &Store) -> Result<Model, Error> {
 			.collect::<Result<Vec<String>, Error>>()?
 			.join("\n"),
 		field_list: FIELD_LIST.iter().map(|field| (*field).to_owned()).collect(),
-		name: MODEL_NAME.to_owned(),
+		name: name.model.to_owned(),
 		template_list: CARD_LIST
 			.iter()
-			.map(|name| load_template(store, name))
+			.map(|card| load_template(store, card))
 			.collect::<Result<_, _>>()?,
 	})
 }

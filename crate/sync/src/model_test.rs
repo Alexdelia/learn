@@ -5,13 +5,17 @@ use std::fs;
 use std::path::Path;
 
 use anki::{Collection as _, Model, NewNote, Review};
+use chemistry::Chemistry;
 use item::SLOT_LIST;
 use store::Store;
+use subject::Subject as _;
 use test_support::FakeCollection;
 
 use crate::error::Error;
-use crate::model::{CARD_LIST, MODEL_NAME, ModelChange, ensure_model, load_model};
+use crate::model::{CARD_LIST, ModelChange, ensure_model, load_model};
 use crate::note::FIELD_LIST;
+
+const MODEL_NAME: &str = "learn-chemistry";
 
 fn committed() -> Store {
 	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../chemistry");
@@ -40,7 +44,7 @@ fn temp_store() -> (tempfile::TempDir, Store) {
 }
 
 fn committed_model() -> Model {
-	load_model(&committed()).unwrap()
+	load_model(&committed(), &Chemistry.name()).unwrap()
 }
 
 fn ensure_ok(collection: &FakeCollection, model: &Model) {
@@ -68,7 +72,7 @@ fn updates_existing_model() {
 	let old = committed_model();
 	ensure_ok(&collection, &old);
 
-	ensure_ok(&collection, &load_model(&store).unwrap());
+	ensure_ok(&collection, &load_model(&store, &Chemistry.name()).unwrap());
 
 	assert_eq!(
 		collection.css_of(MODEL_NAME).unwrap(),
@@ -134,7 +138,7 @@ fn missing_card_file_is_error() {
 	fs::remove_file(directory.path().join("card/style.css")).unwrap();
 
 	assert_eq!(
-		load_model(&store).unwrap_err(),
+		load_model(&store, &Chemistry.name()).unwrap_err(),
 		Error::MissingFile("card/style.css".to_owned())
 	);
 }
@@ -146,7 +150,10 @@ fn unreadable_card_file_is_store_error() {
 	fs::remove_file(&path).unwrap();
 	fs::create_dir_all(&path).unwrap();
 
-	assert!(matches!(load_model(&store).unwrap_err(), Error::Store(_)));
+	assert!(matches!(
+		load_model(&store, &Chemistry.name()).unwrap_err(),
+		Error::Store(_)
+	));
 }
 
 #[test]
@@ -155,7 +162,7 @@ fn missing_template_file_is_error() {
 	fs::remove_file(directory.path().join("card/fact_back.html")).unwrap();
 
 	assert_eq!(
-		load_model(&store).unwrap_err(),
+		load_model(&store, &Chemistry.name()).unwrap_err(),
 		Error::MissingFile("card/fact_back.html".to_owned())
 	);
 }
@@ -246,7 +253,7 @@ fn missing_front_file_is_error() {
 	fs::remove_file(directory.path().join("card/fact_front.html")).unwrap();
 
 	assert_eq!(
-		load_model(&store).unwrap_err(),
+		load_model(&store, &Chemistry.name()).unwrap_err(),
 		Error::MissingFile("card/fact_front.html".to_owned())
 	);
 }
@@ -256,7 +263,7 @@ fn invalid_utf8_card_file_is_error() {
 	let (directory, store) = temp_store();
 	fs::write(directory.path().join("card/style.css"), [0xff_u8, 0xfe]).unwrap();
 
-	let error = load_model(&store).unwrap_err();
+	let error = load_model(&store, &Chemistry.name()).unwrap_err();
 
 	assert_eq!(
 		error,
@@ -316,7 +323,7 @@ fn card_list_order() {
 		]
 	);
 	let (_directory, store) = temp_store();
-	let name_list: Vec<String> = load_model(&store)
+	let name_list: Vec<String> = load_model(&store, &Chemistry.name())
 		.unwrap()
 		.template_list
 		.into_iter()
@@ -328,7 +335,7 @@ fn card_list_order() {
 #[test]
 fn picture_templates_from_one_file() {
 	let (_directory, store) = temp_store();
-	let model = load_model(&store).unwrap();
+	let model = load_model(&store, &Chemistry.name()).unwrap();
 
 	let picture = &model.template_list[4];
 
@@ -342,7 +349,10 @@ fn picture_templates_from_one_file() {
 fn css_joins_files() {
 	let (_directory, store) = temp_store();
 
-	assert_eq!(load_model(&store).unwrap().css, "css\nhead\ntable\ntype");
+	assert_eq!(
+		load_model(&store, &Chemistry.name()).unwrap().css,
+		"css\nhead\ntable\ntype"
+	);
 }
 
 #[test]
@@ -351,7 +361,7 @@ fn missing_include_in_template_is_error() {
 	fs::write(directory.path().join("card/symbol_back.html"), "@absent@\n").unwrap();
 
 	assert_eq!(
-		load_model(&store).unwrap_err(),
+		load_model(&store, &Chemistry.name()).unwrap_err(),
 		Error::MissingFile("card/absent.html".to_owned())
 	);
 }

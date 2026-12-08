@@ -3,10 +3,10 @@ use setting::{
 	Base, Merged, SettingMap, first_run, load_base, load_repo, merge, save_base, write_repo,
 };
 use store::Store;
+use subject::SubjectName;
 
 use crate::error::Error;
 use crate::report::{Report, SettingKey};
-use crate::step::DECK;
 
 pub(crate) struct SettingLoad {
 	base: Base,
@@ -24,16 +24,17 @@ pub(crate) fn sync_setting(
 	store: &Store,
 	loaded: &SettingLoad,
 	report: &mut Report,
+	name: &SubjectName,
 ) -> Result<(), Error> {
 	let SettingRead {
 		moved_back,
 		setting: anki,
-	} = collection.settings(&[DECK])?;
+	} = collection.settings(&[name.deck])?;
 	let merged = loaded.repo.as_ref().map_or_else(
 		|| first_run(&anki),
 		|repo| merge(repo, &loaded.base.setting, &anki),
 	);
-	collection.set_settings(&[DECK], &merged.to_anki)?;
+	collection.set_settings(&[name.deck], &merged.to_anki)?;
 	write_repo(store, &merged.to_repo, &merged.conflict)?;
 	save_base(
 		store,

@@ -4,10 +4,11 @@ use alloc::collections::BTreeMap;
 use core::fmt;
 use std::path::Path;
 
-use anki::{Collection, NoteInfo};
+use anki::{Collection, Model, NoteInfo};
 use clock::Clock;
 use process::Runner;
 use store::Store;
+use subject::{Subject, SubjectName};
 
 use crate::adopt_step::adopt_unknown;
 use crate::anki_web_sync::{final_sync, first_sync};
@@ -26,7 +27,7 @@ use crate::progress_step::{Outcome, review_all};
 use crate::report::Report;
 use crate::setting_step::{SettingLoad, load_setting, sync_setting};
 use crate::state::{State, load_state, save_state};
-use crate::step::{Context, DECK, apply};
+use crate::step::{Context, apply};
 
 pub struct World<'world> {
 	pub clock: &'world dyn Clock,
@@ -35,6 +36,7 @@ pub struct World<'world> {
 	pub runner: &'world dyn Runner,
 	pub setting_store: &'world Store,
 	pub store: &'world Store,
+	pub subject: &'world dyn Subject,
 }
 
 impl fmt::Debug for World<'_> {
@@ -50,25 +52,26 @@ pub struct Synced {
 }
 
 pub fn run(world: &World<'_>) -> Result<Synced, Error> {
-	ensure_clean(world.runner, world.repo_root)?;
+	let name = world.subject.name();
+	ensure_clean(world.runner, world.repo_root, &name)?;
 	let loaded_list = load_all(world.store)?;
 	let rank = rank::load(world.store)?;
 	let previous = load_state(world.store)?;
-	let model = load_model(world.store)?;
+	let model = load_model(world.store, &name)?;
 	let setting = load_setting(world.setting_store)?;
 	let every_days = optimize_every_days(world.setting_store)?;
 	let collection = world.collection;
 	let uploaded_early = first_sync(collection)?;
-	let note_map = note_by_id(collection)?;
-	let appended = ensure_model(collection, &model)? == ModelChange::Appended;
-	collection.create_deck(DECK)?;
+	let note_map = note_by_id(collection, &name)?;
+	let appended = prepare_note_type(collection, &model, &name)?;
 	let context = Context {
 		collection,
+		name,
 		rank: rank.as_ref(),
 		store: world.store,
 	};
 	let mut report = Report::default();
-	settle_setting(world, &setting, every_days, &mut report)?;
+	settle_setting(world, &name, &setting, every_days, &mut report)?;
 	let adopted = adopt_unknown(world, &note_map, &loaded_list, &previous, &mut report);
 	let mut applied = BTreeMap::new();
 	let finished = adopted
@@ -92,7 +95,7 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	state.note.extend(adopted.seen);
 	save_state(world.store, &state)?;
 	finished.map(drop)?;
-	report.leech = leech_list(collection)?;
+	report.leech = leech_list(collection, &name)?;
 	let outcome = final_sync(collection, appended);
 	report.note_type_uploaded = uploaded_early || (appended && outcome.is_ok());
 	Ok(Synced {
@@ -101,19 +104,31 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	})
 }
 
+fn prepare_note_type(
+	collection: &dyn Collection,
+	model: &Model,
+	name: &SubjectName,
+) -> Result<bool, Error> {
+	let appended = ensure_model(collection, model)? == ModelChange::Appended;
+	collection.create_deck(name.deck)?;
+	Ok(appended)
+}
+
 fn settle_setting(
 	world: &World<'_>,
+	name: &SubjectName,
 	setting: &SettingLoad,
 	every_days: u16,
 	report: &mut Report,
 ) -> Result<(), Error> {
-	sync_setting(world.collection, world.setting_store, setting, report)?;
+	sync_setting(world.collection, world.setting_store, setting, report, name)?;
 	optimize_when_due(
 		world.collection,
 		world.setting_store,
 		world.clock.now().date(),
 		every_days,
 		report,
+		name,
 	)
 }
 
@@ -146,7 +161,7 @@ fn review_order_and_flag_emptied(
 	previous: &State,
 	report: &mut Report,
 ) -> Result<BTreeMap<String, Outcome>, Error> {
-	let note_map = note_by_id(context.collection)?;
+	let note_map = note_by_id(context.collection, &context.name)?;
 	let outcome_map = review_all(
 		context,
 		loaded_list,

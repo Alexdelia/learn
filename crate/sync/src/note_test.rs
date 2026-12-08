@@ -1,4 +1,6 @@
+use chemistry::Chemistry;
 use item::{Entry, Item, Kind, parse_item};
+use subject::Subject as _;
 
 use crate::note::{FIELD_LIST, fields, media_name};
 
@@ -61,14 +63,24 @@ fn entry(kind: Kind, symbol: Option<&str>, number: Option<u16>) -> Entry {
 
 fn field_of(text: &str, name: &str) -> String {
 	let item = parse_item(text).unwrap();
-	let map = fields(&item, &entry(item.kind, None, None), "rank");
+	let map = fields(
+		&item,
+		&entry(item.kind, None, None),
+		"rank",
+		Chemistry.name().model,
+	);
 	map[name].clone()
 }
 
 #[test]
 fn fields_hold_every_note_field() {
 	let item: Item = parse_item(FULL).unwrap();
-	let map = fields(&item, &entry(Kind::Element, None, None), "r");
+	let map = fields(
+		&item,
+		&entry(Kind::Element, None, None),
+		"r",
+		Chemistry.name().model,
+	);
 	let mut expected: Vec<&str> = FIELD_LIST.to_vec();
 	expected.sort_unstable();
 
@@ -183,7 +195,12 @@ fn rank_field_is_label() {
 #[test]
 fn symbol_and_number_fall_back_to_index_entry() {
 	let item = parse_item(BARE).unwrap();
-	let map = fields(&item, &entry(Kind::Element, Some("Fe"), Some(26)), "r");
+	let map = fields(
+		&item,
+		&entry(Kind::Element, Some("Fe"), Some(26)),
+		"r",
+		Chemistry.name().model,
+	);
 
 	assert_eq!(&map["symbol"], "Fe");
 	assert_eq!(&map["number"], "26");
@@ -191,13 +208,21 @@ fn symbol_and_number_fall_back_to_index_entry() {
 
 #[test]
 fn media_name_embeds_id_slot_and_extension() {
-	assert_eq!(media_name("iron", 3, "jpg"), "learn-chemistry-iron-3.jpg");
+	assert_eq!(
+		media_name(Chemistry.name().model, "iron", 3, "jpg"),
+		"learn-chemistry-iron-3.jpg"
+	);
 }
 
 #[test]
 fn item_symbol_and_number_win_over_index_entry() {
 	let item = parse_item(FULL).unwrap();
-	let map = fields(&item, &entry(Kind::Element, Some("Fe"), Some(26)), "r");
+	let map = fields(
+		&item,
+		&entry(Kind::Element, Some("Fe"), Some(26)),
+		"r",
+		Chemistry.name().model,
+	);
 
 	assert_eq!(&map["symbol"], "Hg");
 	assert_eq!(&map["number"], "80");

@@ -1,4 +1,5 @@
 use anki::MovedBack;
+use subject::SubjectName;
 
 use crate::fsrs_path::fsrs_file;
 
@@ -47,12 +48,12 @@ pub struct Report {
 }
 
 #[must_use]
-pub fn render_report(report: &Report) -> String {
+pub fn render_report(report: &Report, name: &SubjectName) -> String {
 	let text: String = report
 		.note_type_uploaded
 		.then(|| UPLOAD_LINE.to_owned())
 		.into_iter()
-		.chain(group_line_list(report))
+		.chain(group_line_list(report, name))
 		.collect();
 	if text.is_empty() {
 		"nothing to do\n".to_owned()
@@ -61,7 +62,10 @@ pub fn render_report(report: &Report) -> String {
 	}
 }
 
-fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
+fn group_line_list<'report>(
+	report: &'report Report,
+	name: &SubjectName,
+) -> impl Iterator<Item = String> + 'report {
 	[
 		("created", &report.created),
 		("pushed", &report.pushed),
@@ -89,7 +93,7 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 			.map(|emptied| emptied_line(&emptied.0, emptied.1)),
 	)
 	.chain(setting_line_list(report))
-	.chain(report.fsrs.map(fsrs_line))
+	.chain(report.fsrs.map(|outcome| fsrs_line(outcome, name)))
 	.chain(
 		report
 			.leech
@@ -98,11 +102,11 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 	)
 }
 
-fn fsrs_line(outcome: FsrsOutcome) -> String {
+fn fsrs_line(outcome: FsrsOutcome, name: &SubjectName) -> String {
 	match outcome {
 		FsrsOutcome::Conflict => format!(
 			"FSRS optimize skipped: resolve the conflict in {} first\n",
-			fsrs_file()
+			fsrs_file(name)
 		),
 		FsrsOutcome::Optimized => "FSRS optimized\n".to_owned(),
 		FsrsOutcome::TooFewReviews => "FSRS optimize skipped: too few reviews\n".to_owned(),

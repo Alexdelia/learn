@@ -1,10 +1,12 @@
 use std::fs;
 
 use anki::{Collection as _, MovedBack};
+use chemistry::Chemistry;
 use jiff::civil::date;
 use serde_json::{Value, json};
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
+use subject::Subject as _;
 use test_support::FakeCollection;
 
 use crate::error::Error;
@@ -37,7 +39,7 @@ fn setting<const COUNT: usize>(entry_list: [(&str, &str, Value); COUNT]) -> Sett
 fn run_step(collection: &FakeCollection, store: &Store) -> Result<Report, Error> {
 	let loaded = load_setting(store)?;
 	let mut report = Report::default();
-	sync_setting(collection, store, &loaded, &mut report)?;
+	sync_setting(collection, store, &loaded, &mut report, &Chemistry.name())?;
 	Ok(report)
 }
 
@@ -98,7 +100,7 @@ fn first_run_reports_written_anki_dir() {
 
 	assert!(report.setting_written);
 	assert_eq!(
-		render_report(&report),
+		render_report(&report, &Chemistry.name()),
 		"settings written to anki/ from Anki: review and commit\n"
 	);
 }

@@ -7,8 +7,6 @@ use std::path::Path;
 use html_text::html_from_text;
 use item::{Entry, Item, Picture, SLOT_LIST, TextField};
 
-use crate::model::MODEL_NAME;
-
 pub(crate) const FIELD_LIST: [&str; 35] = [
 	"id",
 	"kind",
@@ -48,7 +46,12 @@ pub(crate) const FIELD_LIST: [&str; 35] = [
 ];
 
 #[must_use]
-pub(crate) fn fields(item: &Item, entry: &Entry, rank_label: &str) -> BTreeMap<String, String> {
+pub(crate) fn fields(
+	item: &Item,
+	entry: &Entry,
+	rank_label: &str,
+	model: &str,
+) -> BTreeMap<String, String> {
 	let mut map = BTreeMap::from([
 		("id".to_owned(), item.id.clone()),
 		("kind".to_owned(), item.kind.to_string()),
@@ -82,18 +85,21 @@ pub(crate) fn fields(item: &Item, entry: &Entry, rank_label: &str) -> BTreeMap<S
 		)]);
 	}
 	for slot in SLOT_LIST {
-		map.extend(picture_fields(item, slot));
+		map.extend(picture_fields(item, slot, model));
 	}
 	map
 }
 
-fn picture_fields(item: &Item, slot: u8) -> [(String, String); 2] {
+fn picture_fields(item: &Item, slot: u8, model: &str) -> [(String, String); 2] {
 	let picture = item.picture(slot);
 	[
 		(
 			format!("picture_{slot}"),
 			picture.map_or_default(|found| {
-				format!("<img src=\"{}\">", picture_media_name(&item.id, found))
+				format!(
+					"<img src=\"{}\">",
+					picture_media_name(model, &item.id, found)
+				)
 			}),
 		),
 		(
@@ -104,15 +110,15 @@ fn picture_fields(item: &Item, slot: u8) -> [(String, String); 2] {
 }
 
 #[must_use]
-pub(crate) fn picture_media_name(id: &str, picture: &Picture) -> String {
+pub(crate) fn picture_media_name(model: &str, id: &str, picture: &Picture) -> String {
 	let extension = Path::new(&picture.file)
 		.extension()
 		.and_then(OsStr::to_str)
 		.unwrap_or_default();
-	media_name(id, picture.slot, extension)
+	media_name(model, id, picture.slot, extension)
 }
 
 #[must_use]
-pub(crate) fn media_name(id: &str, slot: u8, extension: &str) -> String {
-	format!("{MODEL_NAME}-{id}-{slot}.{extension}")
+pub(crate) fn media_name(model: &str, id: &str, slot: u8, extension: &str) -> String {
+	format!("{model}-{id}-{slot}.{extension}")
 }

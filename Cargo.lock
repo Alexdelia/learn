@@ -103,6 +103,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "chemistry"
+version = "0.1.0"
+dependencies = [
+ "subject",
+]
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -359,6 +366,7 @@ name = "learn"
 version = "0.1.0"
 dependencies = [
  "anki",
+ "chemistry",
  "clap",
  "clock",
  "item",
@@ -368,6 +376,7 @@ dependencies = [
  "rank",
  "serde_json",
  "store",
+ "subject",
  "sync",
  "tempfile",
  "terminal",
@@ -727,6 +736,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
 
 [[package]]
+name = "subject"
+version = "0.1.0"
+
+[[package]]
 name = "syn"
 version = "2.0.119"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -753,6 +766,7 @@ name = "sync"
 version = "0.1.0"
 dependencies = [
  "anki",
+ "chemistry",
  "clock",
  "html_text",
  "item",
@@ -762,6 +776,7 @@ dependencies = [
  "serde_json",
  "setting",
  "store",
+ "subject",
  "tempfile",
  "test_support",
  "toml_edit",

@@ -1,10 +1,15 @@
 use std::path::Path;
 
 use process::Runner;
+use subject::SubjectName;
 
 use crate::error::Error;
 
-pub(crate) fn ensure_clean(runner: &dyn Runner, repo_root: &Path) -> Result<(), Error> {
+pub(crate) fn ensure_clean(
+	runner: &dyn Runner,
+	repo_root: &Path,
+	name: &SubjectName,
+) -> Result<(), Error> {
 	let output = runner
 		.run(
 			"git",
@@ -13,7 +18,7 @@ pub(crate) fn ensure_clean(runner: &dyn Runner, repo_root: &Path) -> Result<(), 
 				"--porcelain",
 				"--untracked-files=all",
 				"--",
-				"chemistry",
+				name.dir,
 				"anki",
 			],
 			repo_root,

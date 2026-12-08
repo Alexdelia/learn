@@ -5,12 +5,12 @@ use alloc::collections::BTreeMap;
 use anki::{Collection, NewNote, NoteInfo};
 use rank::RankFile;
 use store::Store;
+use subject::SubjectName;
 
 use crate::decision::{Decision, decide};
 use crate::error::Error;
 use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
-use crate::model::MODEL_NAME;
 use crate::note::fields;
 use crate::pull::pull;
 use crate::push::push_media;
@@ -18,8 +18,6 @@ use crate::rank_label::rank_label;
 use crate::report::Report;
 use crate::state::Seen;
 use crate::tag::{has_tag, is_item_tag};
-
-pub(crate) const DECK: &str = "learn::chemistry";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum Applied {
@@ -30,6 +28,7 @@ enum Applied {
 #[derive(Clone, Copy)]
 pub(crate) struct Context<'context> {
 	pub collection: &'context dyn Collection,
+	pub name: SubjectName,
 	pub rank: Option<&'context RankFile>,
 	pub store: &'context Store,
 }
@@ -45,6 +44,7 @@ pub(crate) fn apply(
 		&loaded.item,
 		&loaded.entry,
 		&rank_label(context.rank, &loaded.item.id, loaded.item.kind),
+		context.name.model,
 	);
 	let applied = match (note, decide(&field, note, seen, &loaded.item.tags)) {
 		(None, decision) => create(context, loaded, field, decision, report),
@@ -66,9 +66,9 @@ fn create(
 	report: &mut Report,
 ) -> Result<Applied, Error> {
 	let created = context.collection.add_note(&NewNote {
-		deck: DECK.to_owned(),
+		deck: context.name.deck.to_owned(),
 		field,
-		model: MODEL_NAME.to_owned(),
+		model: context.name.model.to_owned(),
 		tag_list: loaded
 			.item
 			.tags
@@ -77,7 +77,12 @@ fn create(
 			.cloned()
 			.collect(),
 	})?;
-	push_media(context.collection, context.store, &loaded.item)?;
+	push_media(
+		context.collection,
+		context.store,
+		&loaded.item,
+		context.name.model,
+	)?;
 	let group = if matches!(decision, Decision::Create { recreated: true }) {
 		&mut report.recreated
 	} else {
@@ -98,13 +103,23 @@ fn push(
 		.collection
 		.update_note_fields(found.note_id, field)?;
 	add_missing_tags(context, loaded, found)?;
-	push_media(context.collection, context.store, &loaded.item)?;
+	push_media(
+		context.collection,
+		context.store,
+		&loaded.item,
+		context.name.model,
+	)?;
 	report.pushed.push(loaded.item.id.clone());
 	Ok(Applied::Reread(found.note_id))
 }
 
 fn keep(context: &Context<'_>, loaded: &Loaded, found: &NoteInfo) -> Result<Applied, Error> {
-	push_media(context.collection, context.store, &loaded.item)?;
+	push_media(
+		context.collection,
+		context.store,
+		&loaded.item,
+		context.name.model,
+	)?;
 	Ok(Applied::Unchanged(found.modified))
 }
 

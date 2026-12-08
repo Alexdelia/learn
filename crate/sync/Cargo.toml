@@ -16,10 +16,12 @@ rank = { path = "../rank", version = "0.1.0" }
 serde_json = "1"
 setting = { path = "../setting", version = "0.1.0" }
 store = { path = "../store", version = "0.1.0" }
+subject = { path = "../subject", version = "0.1.0" }
 toml_edit = "0.25"
 tsv = { path = "../tsv", version = "0.1.0" }
 
 [dev-dependencies]
+chemistry = { path = "../chemistry", version = "0.1.0" }
 tempfile = "3"
 test_support = { path = "../test_support", version = "0.1.0" }
 

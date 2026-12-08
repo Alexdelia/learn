@@ -6,6 +6,7 @@ use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
 use anki::{Collection as _, Error as AnkiError, NewNote, NoteInfo, Review};
+use chemistry::Chemistry;
 use item::SLOT_LIST;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
@@ -13,6 +14,7 @@ use process::Output;
 use serde_json::{Value, json};
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
+use subject::Subject as _;
 use test_support::{FakeClock, FakeCollection, FakeRunner, write_card_fixture};
 
 use crate::error::Error;
@@ -102,6 +104,7 @@ fn synced_on(repo: &Repo, collection: &FakeCollection) -> Result<Synced, Error> 
 		runner: &runner,
 		setting_store: &repo.setting_store,
 		store: &repo.store,
+		subject: &Chemistry,
 	})
 }
 
@@ -637,6 +640,7 @@ fn world_debug_is_opaque() {
 		runner: &runner,
 		setting_store: &repo.setting_store,
 		store: &repo.store,
+		subject: &Chemistry,
 	};
 
 	assert_eq!(format!("{world:?}"), "World { .. }");
@@ -1301,6 +1305,7 @@ fn dirty_tree_stops_before_anki() {
 		runner: &runner,
 		setting_store: &repo.setting_store,
 		store: &repo.store,
+		subject: &Chemistry,
 	});
 
 	assert!(matches!(
@@ -1477,7 +1482,7 @@ fn changed_css_updates_model() {
 fn removed_template_fails_naming_it() {
 	let repo = repo();
 	let collection = FakeCollection::new();
-	let mut old_model = load_model(&repo.store).unwrap();
+	let mut old_model = load_model(&repo.store, &Chemistry.name()).unwrap();
 	drop(old_model.template_list.remove(0));
 	collection.create_model(&old_model).unwrap();
 
@@ -1492,7 +1497,7 @@ fn removed_template_fails_naming_it() {
 
 fn stale_collection(repo: &Repo) -> FakeCollection {
 	let collection = FakeCollection::new();
-	let mut old_model = load_model(&repo.store).unwrap();
+	let mut old_model = load_model(&repo.store, &Chemistry.name()).unwrap();
 	drop(old_model.template_list.pop());
 	drop(old_model.field_list.pop());
 	collection.create_model(&old_model).unwrap();

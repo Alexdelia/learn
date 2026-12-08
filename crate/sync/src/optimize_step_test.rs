@@ -3,12 +3,14 @@ use std::os::unix::fs::PermissionsExt as _;
 use std::path::Path;
 
 use anki::Collection as _;
+use chemistry::Chemistry;
 use jiff::civil::{Date, date};
 use jiff::tz::TimeZone;
 use process::Output;
 use serde_json::json;
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
+use subject::Subject as _;
 use test_support::{FakeClock, FakeCollection, FakeRunner};
 
 use crate::error::Error;
@@ -69,7 +71,7 @@ fn fitting_collection() -> FakeCollection {
 }
 
 fn step(collection: &FakeCollection, store: &Store, report: &mut Report) -> Result<(), Error> {
-	optimize_when_due(collection, store, today(), 30, report)
+	optimize_when_due(collection, store, today(), 30, report, &Chemistry.name())
 }
 
 fn fsrs_of(store: &Store) -> Option<FsrsOutcome> {
@@ -113,7 +115,15 @@ fn optimize_follows_given_interval() {
 	seed(&store, true, Some(date(2026, 11, 28)));
 	let mut report = Report::default();
 
-	optimize_when_due(&fitting_collection(), &store, today(), 7, &mut report).unwrap();
+	optimize_when_due(
+		&fitting_collection(),
+		&store,
+		today(),
+		7,
+		&mut report,
+		&Chemistry.name(),
+	)
+	.unwrap();
 
 	assert_eq!(report.fsrs, Some(FsrsOutcome::Optimized));
 }
@@ -209,7 +219,15 @@ fn unchanged_and_declined_are_not_due_next_day() {
 		let tomorrow = today().tomorrow().unwrap();
 		let mut report = Report::default();
 
-		optimize_when_due(&collection, &store, tomorrow, 30, &mut report).unwrap();
+		optimize_when_due(
+			&collection,
+			&store,
+			tomorrow,
+			30,
+			&mut report,
+			&Chemistry.name(),
+		)
+		.unwrap();
 
 		assert_eq!(report.fsrs, None);
 		assert_eq!(collection.optimize_count(), 1);
@@ -285,7 +303,7 @@ fn fsrs_lines_render() {
 			fsrs: Some(outcome),
 			..Report::default()
 		};
-		assert_eq!(render_report(&report), line);
+		assert_eq!(render_report(&report, &Chemistry.name()), line);
 	}
 }
 
@@ -324,6 +342,7 @@ fn optimize_on(
 		runner,
 		setting_store: store,
 		store,
+		subject: &Chemistry,
 	})
 }
 
@@ -570,7 +589,7 @@ fn learn_optimize_reports_deck_moved_back() {
 	let synced = optimize_on(&store, &collection, &runner("")).unwrap();
 
 	assert_eq!(
-		render_report(&synced.report),
+		render_report(&synced.report, &Chemistry.name()),
 		"learn::chemistry moved back to its own preset from Default\nFSRS optimized\n"
 	);
 }

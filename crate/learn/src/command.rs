@@ -1,17 +1,18 @@
 use std::ffi::OsString;
 use std::io::{self, Write};
 
+use chemistry::Chemistry;
 use clap::builder::RangedI64ValueParser;
 use clap::{Parser, Subcommand};
 use item::{Kind, PictureKind, slot_range};
 use store::Store;
+use subject::Subject as _;
 
 use crate::error::Error;
 use crate::optimize_help::{OPTIMIZE_ABOUT, OPTIMIZE_LONG_ABOUT};
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
-const CHEMISTRY_DIR: &str = "chemistry";
 const USERNAME_LABEL: &str = "AnkiWeb username: ";
 const PASSWORD_LABEL: &str = "AnkiWeb password: ";
 
@@ -83,8 +84,12 @@ fn prompt_answer(answer: io::Result<String>) -> Result<String, Error> {
 	answer.map_err(|error| Error::LoginPrompt(error.to_string()))
 }
 
+fn subject_store(world: &World<'_>) -> Store {
+	Store::new(world.root.join(Chemistry.name().dir))
+}
+
 fn rank_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
-	let store = Store::new(world.root.join(CHEMISTRY_DIR));
+	let store = subject_store(world);
 	let file = rank::refresh(&store, world.transport, world.clock, out)?;
 	writeln!(
 		out,
@@ -105,7 +110,7 @@ fn image_command(
 	world: &World<'_>,
 	out: &mut dyn Write,
 ) -> Result<(), Error> {
-	let store = Store::new(world.root.join(CHEMISTRY_DIR));
+	let store = subject_store(world);
 	let fetched = picture::fetch(world.transport, title)?;
 	let file = picture::save(&store, id, slot, kind, &fetched)?;
 	writeln!(out, "saved {id}/{file} by {}", fetched.author)?;
@@ -117,7 +122,7 @@ fn sync_step_command(
 	out: &mut dyn Write,
 	step: fn(&sync::World<'_>) -> Result<sync::Synced, sync::Error>,
 ) -> Result<(), Error> {
-	let store = Store::new(world.root.join(CHEMISTRY_DIR));
+	let store = subject_store(world);
 	let setting_store = Store::new(world.root.clone());
 	let synced = step(&sync::World {
 		clock: world.clock,
@@ -126,7 +131,12 @@ fn sync_step_command(
 		runner: world.runner,
 		setting_store: &setting_store,
 		store: &store,
+		subject: &Chemistry,
 	})?;
-	write!(out, "{}", sync::render_report(&synced.report))?;
+	write!(
+		out,
+		"{}",
+		sync::render_report(&synced.report, &Chemistry.name())
+	)?;
 	Ok(synced.final_sync?)
 }
