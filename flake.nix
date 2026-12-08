@@ -85,7 +85,10 @@
               "^chemistry/.*\\.(toml|tsv)$"
               "^geography/.*\\.(toml|tsv)$"
             ];
-            file-size.excludes = [ "^Cargo\\.lock$" ];
+            file-size.excludes = [
+              "^Cargo\\.lock$"
+              "^LICENSE$"
+            ];
           }
         ];
       };
