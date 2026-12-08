@@ -1,0 +1,41 @@
+id = "denmark"
+kind = "country"
+un = "member"
+hook = "Metropole of the Kingdom of Denmark, which also includes the autonomous Faroe Islands and Greenland."
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
+	"https://en.wikipedia.org/wiki/Denmark",
+	"https://api.worldbank.org/v2/country/DNK/indicator/SP.POP.TOTL?format=json&date=2024",
+]
+
+[name]
+official = "Denmark"
+long = "Kingdom of Denmark"
+
+[[capital]]
+city = "Copenhagen"
+role = "official"
+
+[population]
+value = 5976992
+year = 2024
+source = "https://api.worldbank.org/v2/country/DNK/indicator/SP.POP.TOTL?format=json&date=2024"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = "White Nordic cross on red"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg"
+author = "Madden and others"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = "In the European Union, on a map of Europe"
+source = "https://commons.wikimedia.org/wiki/File:EU-Denmark.svg"
+author = "NuclearVacuum"
+license = "CC BY-SA 3.0"

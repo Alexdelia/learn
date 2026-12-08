@@ -1,0 +1,5 @@
+interday_learning_mix = "mix_with_reviews"
+new_gather_priority = "lowest_position"
+new_review_mix = "mix_with_reviews"
+new_sort_order = "no_sort"
+review_sort_order = "day"

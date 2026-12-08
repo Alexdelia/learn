@@ -58,6 +58,8 @@ mod population_test;
 mod pull;
 #[cfg(test)]
 mod pull_test;
+#[cfg(test)]
+mod real_item_test;
 mod recognition_text;
 #[cfg(test)]
 mod recognition_text_test;

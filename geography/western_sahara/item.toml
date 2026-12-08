@@ -1,0 +1,40 @@
+id = "western_sahara"
+kind = "territory"
+controller = "Morocco"
+host = ["Morocco"]
+hook = "Former Spanish Sahara, a UN non-self-governing territory dubbed Africa's last colony; the UN mission sent after the 1991 ceasefire to hold a referendum ended in 2026 without one."
+sources = [
+	"https://en.wikipedia.org/wiki/Western_Sahara",
+	"https://en.wikipedia.org/wiki/Sahrawi_Arab_Democratic_Republic",
+	"https://aljazeera.com/news/2026/11/1/un-warns-of-security-risks-in-western-sahara-as-peacekeeping-mission-ends",
+	"https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx",
+]
+
+[name]
+official = "Western Sahara"
+
+[population]
+value = 579729
+year = 2023
+source = "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+
+[[claim]]
+claimant = "Morocco"
+scope = "whole"
+state = "disputed"
+since = "1975"
+
+[[claim]]
+claimant = "SADR"
+scope = "whole"
+state = "disputed"
+since = "1976"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = "Disputed territory on the north-west African coast, on a globe"
+source = "https://commons.wikimedia.org/wiki/File:Western_Sahara_(Africa_orthographic_projection).svg"
+author = "Justinkunimune and Martin23230"
+license = "CC BY-SA 4.0"

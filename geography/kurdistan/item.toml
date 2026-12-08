@@ -1,0 +1,30 @@
+id = "kurdistan"
+kind = "movement"
+host = ["Türkiye", "Iraq", "Iran (Islamic Republic of)", "Syrian Arab Republic"]
+hook = "Stateless nation of the Kurds; Iraq's constitution of 2005 recognises the Kurdistan Region as a federal region."
+sources = [
+	"https://en.wikipedia.org/wiki/Kurdistan",
+	"https://www.un.org/en/about-us/member-states",
+]
+
+[name]
+official = "Kurdistan"
+variant = ["Greater Kurdistan"]
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = "Red, white and green bands with a golden sun"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kurdistan.svg"
+author = "Unknown author"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = "Kurdish-inhabited areas across four states, on a globe with inset"
+source = "https://commons.wikimedia.org/wiki/File:Kurdish-inhabited_areas_(orthographic_projection_with_inset).svg"
+author = "Isochrone"
+license = "CC BY-SA 4.0"

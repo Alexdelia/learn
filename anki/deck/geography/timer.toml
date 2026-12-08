@@ -1,0 +1,3 @@
+maximum_answer_secs = 60
+show_timer = false
+stop_timer_on_answer = false

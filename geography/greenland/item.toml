@@ -1,0 +1,38 @@
+id = "greenland"
+kind = "territory"
+controller = "Denmark"
+hook = "Autonomous territory of the Kingdom of Denmark and the world's largest island."
+sources = [
+	"https://en.wikipedia.org/wiki/Greenland",
+	"https://api.worldbank.org/v2/country/GRL/indicator/SP.POP.TOTL?format=json&date=2024",
+]
+
+[name]
+official = "Greenland"
+
+[[capital]]
+city = "Nuuk"
+role = "official"
+
+[population]
+value = 56836
+year = 2024
+source = "https://api.worldbank.org/v2/country/GRL/indicator/SP.POP.TOTL?format=json&date=2024"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = "White and red bands with a counterchanged disc"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Greenland.svg"
+author = "Jeffrey Connell (IceKarma)"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = "Largest island, part of the Kingdom of Denmark, on a globe"
+source = "https://commons.wikimedia.org/wiki/File:Denmark-Greenland_(orthographic_projection).svg"
+author = "Based2134"
+license = "CC BY-SA 4.0"

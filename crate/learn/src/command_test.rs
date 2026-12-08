@@ -592,6 +592,40 @@ fn sync_help_names_each_subject_folder() {
 }
 
 #[test]
+fn sync_help_names_per_subject_files() {
+	for needle in [
+		"anki/deck/<subject>/<section>.toml",
+		"anki/deck/<subject>/fsrs.toml",
+		"<subject>/<id>/progress.toml",
+		"learn::geography",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+	assert!(!SYNC_LONG_ABOUT.contains("anki/deck/chemistry/"));
+}
+
+#[test]
+fn sync_help_explains_geography_judge() {
+	for needle in [
+		"Typed answers, geography:",
+		"variant, official is <name>",
+		"within 15%",
+		"no answer",
+		"<id> not added: geography entries are created in the repo",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+}
+
+#[test]
+fn optimize_help_names_per_subject_files() {
+	for needle in ["anki/deck/<subject>/fsrs.toml", "learn::<subject>"] {
+		assert!(OPTIMIZE_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+	assert!(!OPTIMIZE_LONG_ABOUT.contains("chemistry"));
+}
+
+#[test]
 fn sync_help_explains_phone_unmaster() {
 	assert!(
 		SYNC_LONG_ABOUT.contains("adds it back"),

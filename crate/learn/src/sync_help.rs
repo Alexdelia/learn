@@ -39,16 +39,17 @@ After a run:
 Settings:
   - anki/ holds the settings AnkiWeb syncs, in files named after Anki's
     screens: anki/collection/<section>.toml (Preferences) and
-    anki/deck/chemistry/<section>.toml (the options preset of
-    learn::chemistry). anki/synced.toml is the state at the last sync:
-    commit it as written, never edit it.
+    anki/deck/<subject>/<section>.toml (the options preset of
+    learn::<subject>: learn::chemistry, learn::geography). anki/synced.toml
+    is the state at the last sync: commit it as written, never edit it.
   - First run: sync writes anki/ from Anki's values, changes no setting in
     Anki and reports \"settings written to anki/ from Anki\". With FSRS
     already on in Anki, it may also fit the weights (see FSRS optimize).
-  - learn::chemistry keeps an options preset of its own, named after it.
-    Switched to another preset in Anki, it is moved back on the next run
-    (`learn sync` or `learn optimize`), which reports \"learn::chemistry
-    moved back to its own preset from <preset>\"; <preset> is left unchanged.
+  - Each learn::<subject> deck keeps an options preset of its own, named
+    after it. Switched to another preset in Anki, it is moved back on the
+    next run (`learn sync` or `learn optimize`), which reports
+    \"learn::<subject> moved back to its own preset from <preset>\";
+    <preset> is left unchanged.
   - A value changed in a file reaches Anki, a value changed in Anki reaches
     its file; the report says `setting pushed <section> <key>` or
     `setting pulled <section> <key>`. Deleting a key unsets that setting in
@@ -64,9 +65,9 @@ Settings:
 
 FSRS optimize:
   - When FSRS is on (anki/collection/scheduling.toml, fsrs = true), sync
-    fits the FSRS weights of learn::chemistry to your reviews every
-    optimize_every_days days (anki/learn.toml, default 30; never sent to
-    Anki). It writes them to Anki, anki/deck/chemistry/fsrs.toml (key
+    fits the FSRS weights of each learn::<subject> deck to your reviews
+    every optimize_every_days days (anki/learn.toml, default 30; never sent
+    to Anki). It writes them to Anki, anki/deck/<subject>/fsrs.toml (key
     weight) and anki/synced.toml, and reports \"FSRS optimized\": commit.
   - \"FSRS optimized: weights unchanged\": the fit kept the weights.
     \"FSRS optimize skipped: too few reviews\": Anki declined the fit; the
@@ -79,10 +80,10 @@ Leeches:
   - A card you keep failing becomes a leech: Anki tags its note `leech`
     and keeps it in your reviews. Every run reports
     \"<id> leech: rework its hook, picture or caption\".
-  - Rework the item in chemistry/<id>/, sync, then remove the leech tag
+  - Rework the item in <subject>/<id>/, sync, then remove the leech tag
     from the note in Anki: the line stops.
 
-Typed answers:
+Typed answers, chemistry:
   - Every card asks the answer typed: the name on every card but the
     `name` and `number` cards, the symbol on the `name` card, the atomic
     number on the `number` card (exact digits). The name ignores accents,
@@ -100,14 +101,32 @@ Typed answers:
   - Accepted spellings are name_variant in chemistry/<id>/item.toml, shown
     on the back as \"also accepted: ...\".
 
+Typed answers, geography:
+  - The flag and map cards ask the name typed, the capital card the
+    capitals, the population card the number. Show Answer colours the
+    answer: advice only, the grade stays yours. Case and accents never
+    count. An empty answer is red \"no answer\".
+  - Name: green for the official name; red otherwise, except orange
+    \"variant, official is <name>\" for an accepted variant and orange
+    \"close: <name>\" for 1 or 2 letters off (names of 5 letters or more).
+  - Capitals: comma separated, any order. Green when each matches exactly
+    and none is extra; red when none matches, exactly or 1 or 2 letters
+    off; orange otherwise, listing \"missing:\", \"wrong:\" and \"close:\".
+  - Population: 68M, 68.4 m, 68 400 000, 450k or 1.4B. Shows \"off +3%\":
+    green within 15%, orange within 30%, red above; red \"unreadable\"
+    when it is not a number.
+
 Mastered:
   - In the repo, add `mastered = 2026-11-29` (a bare date, above the first
-    [table]) to chemistry/<id>/progress.toml; sync tags the note `mastered`.
+    [table]) to <subject>/<id>/progress.toml; sync tags the note `mastered`.
   - On the phone, tag the card `mastered`; sync writes the date in the repo.
   - To unmaster, delete the date in progress.toml; sync removes the tag.
     Removing the tag only on the phone does not unmaster: sync adds it back.
 
 Notes added in Anki:
+  - Chemistry only: a learn-geography note made in Anki is never added;
+    sync reports
+    \"<id> not added: geography entries are created in the repo\".
   - A learn-chemistry note added in Anki or AnkiDroid with an id not in
     the repo becomes an item: sync writes chemistry/<id>/item.toml from its
     fields, each picture as picture-<slot>.<ext>, a row in index.tsv and
@@ -145,12 +164,12 @@ Note type changed:
   Before changing the note type, run `learn sync` once, so Anki edits
   reach the repo: the rebuild below deletes the notes in Anki.
   When sync stops with \"note type fields differ\" or \"note type card
-  templates differ\", the repo changed the learn-chemistry note type by
+  templates differ\", the repo changed a learn-<subject> note type by
   more than appending (a field or card removed, renamed or reordered).
   Rebuild it once; the review history of its cards is lost:
   1. Sync AnkiDroid, then leave it unused until step 6.
   2. Sync Anki desktop (or open it: it syncs on open), then
-     Tools > Manage Note Types: delete learn-chemistry. Its notes and
+     Tools > Manage Note Types: delete learn-<subject>. Its notes and
      cards go with it. If the collection is now empty (no other notes),
      add one temporary note (Add, note type Basic): Anki offers only
      Download for an empty collection, and Download here would bring the

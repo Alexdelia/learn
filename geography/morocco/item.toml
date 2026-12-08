@@ -1,0 +1,42 @@
+id = "morocco"
+kind = "country"
+un = "member"
+hook = "Capital Rabat, largest city Casablanca; controls about 70% of Western Sahara, including almost all of its coast."
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
+	"https://en.wikipedia.org/wiki/Morocco",
+	"https://en.wikipedia.org/wiki/Western_Sahara",
+	"https://api.worldbank.org/v2/country/MAR/indicator/SP.POP.TOTL?format=json&date=2024",
+]
+
+[name]
+official = "Morocco"
+long = "Kingdom of Morocco"
+
+[[capital]]
+city = "Rabat"
+role = "official"
+
+[population]
+value = 38081173
+year = 2024
+source = "https://api.worldbank.org/v2/country/MAR/indicator/SP.POP.TOTL?format=json&date=2024"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = "Green pentagram on red"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg"
+author = "Denelson83, Zscout370"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = "North-west Africa, with the claimed Western Sahara in lighter shade, on a globe"
+source = "https://commons.wikimedia.org/wiki/File:Morocco_(orthographic_projection,_WS_claimed).svg"
+author = "Flad and others (see history of original file) Seryo93 (derivative)"
+license = "CC BY-SA 3.0"

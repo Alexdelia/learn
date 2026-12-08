@@ -1,0 +1,42 @@
+id = "switzerland"
+kind = "country"
+un = "member"
+hook = "Federal republic of 26 cantons, armed neutrality since the 16th century, UN member only since 2002."
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
+	"https://en.wikipedia.org/wiki/Switzerland",
+	"https://api.worldbank.org/v2/country/CHE/indicator/SP.POP.TOTL?format=json&date=2024",
+]
+
+[name]
+official = "Switzerland"
+long = "Swiss Confederation"
+
+[[capital]]
+city = "Bern"
+role = "seat of government"
+note = "federal city, no de jure capital"
+
+[population]
+value = 9005582
+year = 2024
+source = "https://api.worldbank.org/v2/country/CHE/indicator/SP.POP.TOTL?format=json&date=2024"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = "Square flag, white cross on red"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland_(Pantone).svg"
+author = "Unknown Vector graphics: Flag_of_Switzerland.svg: User:Marc Mongenet Credits: User:-xfi- User:Zscout370 derivative work: User:Zscout370 (Return fire)"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = "Landlocked in central Europe, on a globe"
+source = "https://commons.wikimedia.org/wiki/File:Switzerland_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "Public domain"
