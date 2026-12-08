@@ -6,6 +6,7 @@ use anki::{Model, NoteInfo};
 use store::Store;
 use subject::{Adoption, CardOrder, Error, ItemView, Subject, SubjectName};
 
+use crate::card_order::card_order;
 use crate::load::load_all;
 use crate::model::{CARD_LIST, load_model};
 use crate::pull::pull;
@@ -53,8 +54,8 @@ impl Subject for Geography {
 		}
 	}
 
-	fn order(&self, _store: &Store, _view_list: &[ItemView]) -> Result<CardOrder, Error> {
-		Ok(CardOrder::ByCard(BTreeMap::new()))
+	fn order(&self, store: &Store, view_list: &[ItemView]) -> Result<CardOrder, Error> {
+		card_order(store, view_list)
 	}
 
 	fn pull(&self, item_text: &str, note: &NoteInfo) -> Result<String, Error> {

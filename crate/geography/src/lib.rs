@@ -9,6 +9,7 @@ mod capital_test;
 mod capital_text;
 #[cfg(test)]
 mod capital_text_test;
+mod card_order;
 mod claim;
 #[cfg(test)]
 mod claim_test;
@@ -24,6 +25,9 @@ mod field_test;
 mod geography;
 #[cfg(test)]
 mod geography_test;
+mod host_map;
+#[cfg(test)]
+mod host_map_test;
 mod item;
 #[cfg(test)]
 mod item_test;
@@ -42,6 +46,12 @@ mod model_test;
 mod name;
 #[cfg(test)]
 mod name_test;
+mod order;
+mod order_file;
+#[cfg(test)]
+mod order_file_test;
+#[cfg(test)]
+mod order_test;
 mod population;
 #[cfg(test)]
 mod population_test;
@@ -51,9 +61,15 @@ mod pull_test;
 mod recognition_text;
 #[cfg(test)]
 mod recognition_text_test;
+mod sparse_order;
+#[cfg(test)]
+mod sparse_order_test;
 mod status;
 #[cfg(test)]
 mod status_test;
+mod tier;
+#[cfg(test)]
+mod tier_test;
 mod validate;
 mod validate_slot;
 #[cfg(test)]

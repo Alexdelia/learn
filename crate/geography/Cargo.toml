@@ -13,6 +13,7 @@ serde = { version = "1", features = ["derive"] }
 store = { path = "../store", version = "0.1.0" }
 subject = { path = "../subject", version = "0.1.0" }
 toml = "1"
+tsv = { path = "../tsv", version = "0.1.0" }
 
 [dev-dependencies]
 tempfile = "3"

@@ -1,10 +1,12 @@
 extern crate alloc;
 
 use alloc::collections::BTreeMap;
+use std::fs::{self, Permissions};
+use std::os::unix::fs::PermissionsExt as _;
 
 use anki::NoteInfo;
 use store::Store;
-use subject::{CardOrder, Subject as _, SubjectName};
+use subject::{CardOrder, Error, ItemView, Subject as _, SubjectName};
 
 use crate::geography::Geography;
 
@@ -71,8 +73,18 @@ fn load_goes_through_the_trait() {
 	assert_eq!(Geography.load(&store).unwrap(), []);
 }
 
+fn france_view() -> ItemView {
+	ItemView {
+		field: BTreeMap::from([("picture_1".to_owned(), "<img>".to_owned())]),
+		id: "france".to_owned(),
+		media_list: Vec::new(),
+		tag_list: Vec::new(),
+		text: "id = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n".to_owned(),
+	}
+}
+
 #[test]
-fn order_is_per_card_and_empty_for_now() {
+fn order_without_card_writes_nothing() {
 	let directory = tempfile::tempdir().unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 
@@ -80,4 +92,94 @@ fn order_is_per_card_and_empty_for_now() {
 		Geography.order(&store, &[]).unwrap(),
 		CardOrder::ByCard(BTreeMap::new())
 	);
+	assert_eq!(store.read_text("order.tsv").unwrap(), None);
+}
+
+#[test]
+fn order_saves_and_returns_card_positions() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+
+	assert_eq!(
+		Geography.order(&store, &[france_view()]).unwrap(),
+		CardOrder::ByCard(BTreeMap::from([(
+			("france".to_owned(), "flag_name".to_owned()),
+			1024
+		)]))
+	);
+	assert_eq!(
+		store.read_text("order.tsv").unwrap().unwrap(),
+		"id\tcard\tposition\nfrance\tflag_name\t1024\n"
+	);
+}
+
+#[test]
+fn order_unchanged_leaves_file_untouched() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	let text = "id\tcard\tposition\nfrance\tflag_name\t0007\n";
+	store.write("order.tsv", text.as_bytes()).unwrap();
+
+	let _order = Geography.order(&store, &[france_view()]).unwrap();
+
+	assert_eq!(store.read_text("order.tsv").unwrap().unwrap(), text);
+}
+
+#[test]
+fn order_rejects_unparsable_item() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	let mut view = france_view();
+	view.text = "not toml".to_owned();
+
+	assert!(
+		Geography
+			.order(&store, &[view])
+			.unwrap_err()
+			.to_string()
+			.starts_with("item: ")
+	);
+}
+
+#[test]
+fn order_rejects_unparsable_file() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	store.write("order.tsv", b"bad").unwrap();
+
+	assert!(
+		Geography
+			.order(&store, &[france_view()])
+			.unwrap_err()
+			.to_string()
+			.starts_with("order.tsv: ")
+	);
+}
+
+#[test]
+fn order_rejects_tab_in_id() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	let mut view = france_view();
+	view.id = "fr\tance".to_owned();
+
+	assert!(
+		Geography
+			.order(&store, &[view])
+			.unwrap_err()
+			.to_string()
+			.starts_with("order.tsv: ")
+	);
+}
+
+#[test]
+fn order_unwritable_is_error() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	fs::set_permissions(directory.path(), Permissions::from_mode(0o555)).unwrap();
+
+	let result = Geography.order(&store, &[france_view()]);
+	fs::set_permissions(directory.path(), Permissions::from_mode(0o755)).unwrap();
+
+	assert!(matches!(result, Err(Error::Store(_))));
 }
