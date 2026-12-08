@@ -1,0 +1,5 @@
+desired_retention = 0.9
+historical_retention = 0.9
+ignore_before_date = ""
+param_search = ""
+weight = []
