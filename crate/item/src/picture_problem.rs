@@ -2,16 +2,16 @@ extern crate alloc;
 
 use alloc::collections::BTreeSet;
 
-use crate::item::Item;
 use crate::picture::{Picture, SLOT_LIST, picture_file_prefix};
 use crate::validate::Problem;
 
 const JPEG: &str = "jpeg";
 
-pub(crate) fn picture_problem_list(item: &Item, file_set: &BTreeSet<String>) -> Vec<Problem> {
+#[must_use]
+pub fn picture_problem_list(picture_list: &[Picture], file_set: &BTreeSet<String>) -> Vec<Problem> {
 	let mut seen = BTreeSet::new();
 	let mut problem_list = Vec::new();
-	for picture in &item.picture_list {
+	for picture in picture_list {
 		let slot = picture.slot;
 		if !SLOT_LIST.contains(&slot) {
 			problem_list.push(Problem::SlotOutOfRange(slot));

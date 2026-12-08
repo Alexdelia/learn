@@ -78,7 +78,7 @@ pub fn validate(
 		Some(entry) => problem_list.extend(mismatch_list(item, entry)),
 		None => problem_list.push(Problem::NotInIndex),
 	}
-	problem_list.extend(picture_problem_list(item, file_set));
+	problem_list.extend(picture_problem_list(&item.picture_list, file_set));
 	problem_list.extend(name_given_list(item));
 	if item.sources.is_empty() {
 		problem_list.push(Problem::NoSource);

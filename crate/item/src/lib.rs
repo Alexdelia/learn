@@ -62,6 +62,7 @@ pub use note_picture::NotePicture;
 pub use picture::{Picture, SLOT_LIST, picture_file_prefix, slot_range};
 pub use picture_form::picture_form_problem;
 pub use picture_kind::PictureKind;
+pub use picture_problem::picture_problem_list;
 pub use text_field::TextField;
 pub use validate::{Problem, validate};
 pub use write::{write_picture, write_text};
