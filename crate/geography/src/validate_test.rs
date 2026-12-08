@@ -18,16 +18,20 @@ fn dated<T>(value: T) -> Dated<T> {
 	}
 }
 
-fn picture() -> item::Picture {
+fn picture_at(slot: u8, kind: item::PictureKind) -> item::Picture {
 	item::Picture {
 		author: "A".to_owned(),
-		caption: "Flag".to_owned(),
-		file: "picture-1.svg".to_owned(),
-		kind: item::PictureKind::Flag,
+		caption: "Caption".to_owned(),
+		file: format!("picture-{slot}.svg"),
+		kind,
 		license: "CC0".to_owned(),
-		slot: 1,
+		slot,
 		source: "https://s".to_owned(),
 	}
+}
+
+fn picture() -> item::Picture {
+	picture_at(1, item::PictureKind::Flag)
 }
 
 fn item() -> Item {
@@ -62,10 +66,15 @@ fn item() -> Item {
 }
 
 fn file_set() -> BTreeSet<String> {
-	["item.toml", "picture-1.svg"]
-		.into_iter()
-		.map(str::to_owned)
-		.collect()
+	[
+		"item.toml",
+		"picture-1.svg",
+		"picture-2.svg",
+		"picture-3.svg",
+	]
+	.into_iter()
+	.map(str::to_owned)
+	.collect()
 }
 
 fn problem_list(item: &Item, dir_id: &str) -> Vec<Problem> {
@@ -185,5 +194,134 @@ fn problem_text_names_the_field() {
 	assert_eq!(
 		Problem::Picture(item::Problem::PictureMissing(2)).to_string(),
 		"picture 2 file is missing"
+	);
+}
+
+#[test]
+fn slot_one_must_be_a_flag() {
+	let mut wrong = item();
+	wrong.picture_list = vec![picture_at(1, item::PictureKind::Landmark)];
+
+	assert_eq!(
+		problem_list(&wrong, "france"),
+		[Problem::WrongPictureKind {
+			slot: 1,
+			expected: item::PictureKind::Flag
+		}]
+	);
+}
+
+#[test]
+fn slot_two_must_be_a_map() {
+	let mut wrong = item();
+	wrong
+		.picture_list
+		.push(picture_at(2, item::PictureKind::Flag));
+
+	assert_eq!(
+		problem_list(&wrong, "france"),
+		[Problem::WrongPictureKind {
+			slot: 2,
+			expected: item::PictureKind::Map
+		}]
+	);
+}
+
+#[test]
+fn flag_then_map_is_valid() {
+	let mut right = item();
+	right
+		.picture_list
+		.push(picture_at(2, item::PictureKind::Map));
+
+	assert_eq!(problem_list(&right, "france"), []);
+}
+
+#[test]
+fn other_slot_takes_any_kind() {
+	let mut free = item();
+	free.picture_list
+		.push(picture_at(3, item::PictureKind::Landmark));
+
+	assert_eq!(problem_list(&free, "france"), []);
+}
+
+#[test]
+fn double_quote_in_official_name_is_reported() {
+	let mut quoted = item();
+	quoted.name.official = "France \"Republic\"".to_owned();
+
+	assert_eq!(
+		problem_list(&quoted, "france"),
+		[Problem::Quote("name.official")]
+	);
+}
+
+#[test]
+fn double_quote_in_long_name_is_reported() {
+	let mut quoted = item();
+	quoted.name.long = Some("The \"Republic\"".to_owned());
+
+	assert_eq!(
+		problem_list(&quoted, "france"),
+		[Problem::Quote("name.long")]
+	);
+}
+
+#[test]
+fn double_quote_in_variant_is_reported() {
+	let mut quoted = item();
+	quoted.name.variant_list = vec!["Fine".to_owned(), "Bad\"".to_owned()];
+
+	assert_eq!(
+		problem_list(&quoted, "france"),
+		[Problem::Quote("name.variant")]
+	);
+}
+
+#[test]
+fn double_quote_in_capital_city_is_reported() {
+	let mut quoted = item();
+	quoted.capital_list[0].city = "Paris \"Centre\"".to_owned();
+
+	assert_eq!(
+		problem_list(&quoted, "france"),
+		[Problem::Quote("capital.city")]
+	);
+}
+
+#[test]
+fn comma_in_capital_city_is_reported() {
+	let mut comma = item();
+	comma.capital_list[0].city = "Washington, D.C.".to_owned();
+
+	assert_eq!(problem_list(&comma, "france"), [Problem::CommaInCapital]);
+}
+
+#[test]
+fn comma_in_name_is_allowed() {
+	let mut comma = item();
+	comma.name.long = Some("Republic of Korea, South".to_owned());
+
+	assert_eq!(problem_list(&comma, "france"), []);
+}
+
+#[test]
+fn new_problem_text_names_the_cause() {
+	assert_eq!(
+		Problem::WrongPictureKind {
+			slot: 1,
+			expected: item::PictureKind::Flag
+		}
+		.to_string(),
+		"picture 1 must be kind flag"
+	);
+	assert_eq!(
+		Problem::Quote("name.long").to_string(),
+		"name.long contains a double quote"
+	);
+	assert_eq!(
+		Problem::CommaInCapital.to_string(),
+		"capital city contains a comma"
 	);
 }

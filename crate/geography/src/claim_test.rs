@@ -26,3 +26,9 @@ fn claim_rejects_unknown_scope() {
 
 	assert!(error.to_string().contains("all"));
 }
+
+#[test]
+fn claim_scope_displays_lowercase() {
+	assert_eq!(ClaimScope::Whole.to_string(), "whole");
+	assert_eq!(ClaimScope::Part.to_string(), "part");
+}

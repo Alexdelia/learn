@@ -1,0 +1,216 @@
+.card {
+  --accent: #0e7490;
+  --capital: #1d4ed8;
+  --claim: #9a3412;
+  --edge: #94a3b8;
+  --hook: #be123c;
+  --kind-chip: #0e7490;
+  --long: #57534e;
+  --population: #15803d;
+  --recognition: #7e22ce;
+  --soft: #57534e;
+  --variant: #0f766e;
+  --verdict-green: #2e7d32;
+  --verdict-orange: #ef6c00;
+  --verdict-red: #c62828;
+  font-family: sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+  text-align: center;
+}
+.card.nightMode,
+.card.night_mode,
+.nightMode .card,
+.night_mode .card {
+  --capital: #60a5fa;
+  --claim: #fb923c;
+  --edge: #64748b;
+  --hook: #fb7185;
+  --kind-chip: #67e8f9;
+  --long: #a8a29e;
+  --population: #4ade80;
+  --recognition: #c084fc;
+  --soft: #a8a29e;
+  --variant: #2dd4bf;
+}
+img {
+  max-width: 100%;
+}
+.photo img {
+  max-height: 55vh;
+}
+.cue-name {
+  font-size: 40px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+.ask {
+  color: var(--soft);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+input#typeans {
+  background: transparent;
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: inherit;
+  margin: 0.8em auto 0.4em;
+  max-width: 20em;
+  padding: 0.3em 0.5em;
+  text-align: center;
+  width: 100%;
+}
+code#typeans {
+  display: none;
+}
+#typearrow {
+  display: none;
+}
+.verdict {
+  border-radius: 6px;
+  color: #ffffff;
+  margin: 0.6em auto;
+  max-width: 20em;
+  padding: 0.4em 0.8em;
+}
+.verdict.green {
+  background: var(--verdict-green);
+}
+.verdict.orange {
+  background: var(--verdict-orange);
+}
+.verdict.red {
+  background: var(--verdict-red);
+}
+.head {
+  margin-bottom: 0.8em;
+  text-align: center;
+}
+.name {
+  font-size: 30px;
+  font-weight: bold;
+}
+.meta {
+  font-size: 14px;
+  margin-top: 0.3em;
+}
+.badge {
+  border: 2px solid var(--kind-chip);
+  border-radius: 999px;
+  color: var(--kind-chip);
+  display: inline-block;
+  font-weight: bold;
+  padding: 0.1em 0.8em;
+}
+.sheet {
+  font-size: 17px;
+  margin: 0 auto;
+  max-width: 34em;
+  text-align: left;
+}
+.sheet section {
+  border-left: 4px solid var(--accent);
+  margin: 0.7em 0;
+  padding: 0.1em 0 0.1em 0.7em;
+}
+.sheet section::before {
+  color: var(--accent);
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.long {
+  --accent: var(--long);
+}
+.long::before {
+  content: "official form";
+}
+.variant {
+  --accent: var(--variant);
+  white-space: pre-line;
+}
+.variant::before {
+  content: "also called";
+}
+.capital {
+  --accent: var(--capital);
+}
+.capital::before {
+  content: "capitals";
+}
+.population {
+  --accent: var(--population);
+}
+.population::before {
+  content: "population";
+}
+.exact {
+  color: var(--soft);
+  font-size: 14px;
+  margin-left: 0.6em;
+}
+.source {
+  color: var(--soft);
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.recognition {
+  --accent: var(--recognition);
+}
+.recognition::before {
+  content: "recognition";
+}
+.claim {
+  --accent: var(--claim);
+}
+.claim::before {
+  content: "claims";
+}
+.hook {
+  --accent: var(--hook);
+}
+.hook::before {
+  content: "fact";
+}
+.shot {
+  border-left: 4px solid var(--accent);
+  margin: 0.7em 0;
+  padding-left: 0.7em;
+}
+.shot img {
+  display: block;
+  max-height: 160px;
+}
+.shot figcaption {
+  font-size: 15px;
+}
+.tag {
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  margin-right: 0.6em;
+  text-transform: uppercase;
+}
+.tag.flag::before {
+  content: "flag";
+}
+.tag.map::before {
+  content: "locator map";
+}
+.tag.outline::before {
+  content: "outline";
+}
+.tag.landmark::before {
+  content: "landmark";
+}
+@media (max-width: 480px) {
+  .cue-name {
+    font-size: 32px;
+  }
+}

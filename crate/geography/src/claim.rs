@@ -1,3 +1,5 @@
+use core::fmt;
+
 use serde::Deserialize;
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
@@ -5,6 +7,15 @@ use serde::Deserialize;
 pub enum ClaimScope {
 	Part,
 	Whole,
+}
+
+impl fmt::Display for ClaimScope {
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+		f.write_str(match *self {
+			Self::Part => "part",
+			Self::Whole => "whole",
+		})
+	}
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]

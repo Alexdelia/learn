@@ -1,33 +1,59 @@
+mod badge;
+#[cfg(test)]
+mod badge_test;
 mod capital;
 #[cfg(test)]
 mod capital_test;
+mod capital_text;
+#[cfg(test)]
+mod capital_text_test;
 mod claim;
 #[cfg(test)]
 mod claim_test;
+mod claim_text;
+#[cfg(test)]
+mod claim_text_test;
 mod dated;
 #[cfg(test)]
 mod dated_test;
+mod field;
+#[cfg(test)]
+mod field_test;
 mod item;
 #[cfg(test)]
 mod item_test;
 mod kind;
 #[cfg(test)]
 mod kind_test;
+mod media;
+#[cfg(test)]
+mod media_test;
 mod name;
 #[cfg(test)]
 mod name_test;
+mod population;
+#[cfg(test)]
+mod population_test;
+mod recognition_text;
+#[cfg(test)]
+mod recognition_text_test;
 mod status;
 #[cfg(test)]
 mod status_test;
 mod validate;
+mod validate_slot;
 #[cfg(test)]
 mod validate_test;
+mod validate_text;
 
+pub use badge::badge;
 pub use capital::Capital;
 pub use claim::{Claim, ClaimScope};
 pub use dated::Dated;
+pub use field::{field_list, fields};
 pub use item::{Item, parse_item};
 pub use kind::Kind;
+pub use media::{media_name, picture_media_name};
 pub use name::Name;
 pub use status::{Recognition, UnStatus};
 pub use validate::{Problem, validate};

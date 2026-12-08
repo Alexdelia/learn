@@ -22,3 +22,10 @@ fn kind_parses_lowercase() {
 fn unknown_kind_is_error() {
 	assert!(parsed("planet").unwrap_err().to_string().contains("planet"));
 }
+
+#[test]
+fn kind_displays_lowercase() {
+	assert_eq!(Kind::Country.to_string(), "country");
+	assert_eq!(Kind::Territory.to_string(), "territory");
+	assert_eq!(Kind::Movement.to_string(), "movement");
+}
