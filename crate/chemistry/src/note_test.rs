@@ -1,8 +1,8 @@
-use item::{Entry, Item, Kind, parse_item};
+use item::{Entry, Item, Kind, media_name, parse_item};
 use subject::Subject as _;
 
 use crate::chemistry::Chemistry;
-use crate::note::{FIELD_LIST, fields, media_name};
+use crate::note::{FIELD_LIST, fields};
 
 const FULL: &str = r#"
 hook = "Liquid metal"

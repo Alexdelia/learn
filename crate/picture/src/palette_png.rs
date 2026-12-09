@@ -9,7 +9,7 @@ const QUALITY_MIN: u8 = 80;
 const QUALITY_TARGET: u8 = 95;
 const SRGB_GAMMA: f64 = 0.0;
 
-pub fn palette_png(bitmap: &Bitmap) -> Result<Option<Vec<u8>>, Error> {
+pub(crate) fn palette_png(bitmap: &Bitmap) -> Result<Option<Vec<u8>>, Error> {
 	let pixel_list = pixel_list_of(&bitmap.rgba);
 	let mut attribute = imagequant::new();
 	let remapped = attribute

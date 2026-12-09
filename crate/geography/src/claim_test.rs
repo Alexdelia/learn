@@ -1,4 +1,5 @@
 use crate::claim::{Claim, ClaimScope};
+use crate::claim_state::ClaimState;
 
 #[test]
 fn claim_parses_whole_and_part() {
@@ -13,16 +14,17 @@ fn claim_parses_whole_and_part() {
 
 	assert_eq!(whole.scope, ClaimScope::Whole);
 	assert_eq!(whole.claimant, "Polisario");
-	assert_eq!(whole.state, "under UN process");
+	assert_eq!(whole.state, ClaimState::UnderUnProcess);
 	assert_eq!(whole.since, "1976");
 	assert_eq!(part.scope, ClaimScope::Part);
 }
 
 #[test]
 fn claim_rejects_unknown_scope() {
-	let error =
-		toml::from_str::<Claim>("claimant = \"A\"\nscope = \"all\"\nstate = \"s\"\nsince = \"1\"")
-			.unwrap_err();
+	let error = toml::from_str::<Claim>(
+		"claimant = \"A\"\nscope = \"all\"\nstate = \"disputed\"\nsince = \"1\"",
+	)
+	.unwrap_err();
 
 	assert!(error.to_string().contains("all"));
 }
@@ -31,4 +33,14 @@ fn claim_rejects_unknown_scope() {
 fn claim_scope_displays_lowercase() {
 	assert_eq!(ClaimScope::Whole.to_string(), "whole");
 	assert_eq!(ClaimScope::Part.to_string(), "part");
+}
+
+#[test]
+fn claim_rejects_unknown_state() {
+	let error = toml::from_str::<Claim>(
+		"claimant = \"A\"\nscope = \"part\"\nstate = \"mostly fine\"\nsince = \"1\"",
+	)
+	.unwrap_err();
+
+	assert!(error.to_string().contains("mostly fine"));
 }

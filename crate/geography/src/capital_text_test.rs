@@ -1,20 +1,25 @@
 use crate::capital::Capital;
+use crate::capital_role::CapitalRole;
 use crate::capital_text::{line_list, typed};
 
-fn capital(city: &str, role: &str, note: Option<&str>) -> Capital {
+fn capital(city: &str, role: CapitalRole, note: Option<&str>) -> Capital {
 	Capital {
 		city: city.to_owned(),
 		note: note.map(str::to_owned),
-		role: role.to_owned(),
+		role,
 	}
 }
 
 fn south_africa() -> Vec<Capital> {
 	vec![
-		capital("Pretoria", "executive", None),
-		capital("Cape Town", "legislative", None),
-		capital("Bloemfontein", "judicial", Some("seat of the court")),
-		capital("Jerusalem", "official", Some("disputed")),
+		capital("Pretoria", CapitalRole::Executive, None),
+		capital("Cape Town", CapitalRole::Legislative, None),
+		capital(
+			"Bloemfontein",
+			CapitalRole::Judicial,
+			Some("seat of the court"),
+		),
+		capital("Jerusalem", CapitalRole::Official, Some("disputed")),
 	]
 }
 
@@ -28,7 +33,10 @@ fn line_list_names_role_and_note() {
 
 #[test]
 fn official_capital_without_note_is_the_bare_city() {
-	assert_eq!(line_list(&[capital("Paris", "official", None)]), "Paris");
+	assert_eq!(
+		line_list(&[capital("Paris", CapitalRole::Official, None)]),
+		"Paris"
+	);
 }
 
 #[test]

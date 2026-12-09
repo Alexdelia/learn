@@ -8,13 +8,13 @@ pub(crate) fn compressed_png(
 	data: &[u8],
 	configure: &dyn Fn(&mut Encoder<'_, &mut Vec<u8>>),
 ) -> Result<Vec<u8>, Error> {
-	let mut byte = Vec::new();
-	let mut encoder = Encoder::new(&mut byte, width, height);
+	let mut output = Vec::new();
+	let mut encoder = Encoder::new(&mut output, width, height);
 	encoder.set_depth(BitDepth::Eight);
 	encoder.set_compression(Compression::High);
 	configure(&mut encoder);
 	let mut writer = encoder.write_header()?;
 	writer.write_image_data(data)?;
 	writer.finish()?;
-	Ok(byte)
+	Ok(output)
 }

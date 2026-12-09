@@ -12,6 +12,9 @@ mod from_item_error;
 mod from_item_error_test;
 mod item_view;
 mod media;
+mod picture_media_list;
+#[cfg(test)]
+mod picture_media_list_test;
 mod subject;
 mod subject_name;
 #[cfg(test)]
@@ -26,5 +29,6 @@ pub use error::Error;
 pub use file_write::FileWrite;
 pub use item_view::ItemView;
 pub use media::Media;
+pub use picture_media_list::picture_media_list;
 pub use subject::Subject;
 pub use subject_name::SubjectName;

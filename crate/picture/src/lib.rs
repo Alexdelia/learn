@@ -32,12 +32,11 @@ mod plain_png_test;
 mod save;
 #[cfg(test)]
 mod save_test;
+mod svg_safety;
+#[cfg(test)]
+mod svg_safety_test;
 
-pub use bitmap::Bitmap;
 pub use commons::{Fetched, fetch, info_url};
 pub use compact::compact;
 pub use error::Error;
-pub use jpeg::jpeg;
-pub use palette_png::palette_png;
-pub use plain_png::plain_png;
 pub use save::save;

@@ -1,11 +1,9 @@
 extern crate alloc;
 
 use alloc::collections::BTreeMap;
-use std::ffi::OsStr;
-use std::path::Path;
 
 use html_text::html_from_text;
-use item::{Entry, Item, Picture, SLOT_LIST, TextField};
+use item::{Entry, Item, SLOT_LIST, TextField, picture_field_pair};
 
 pub(crate) const FIELD_LIST: [&str; 35] = [
 	"id",
@@ -91,34 +89,5 @@ pub(crate) fn fields(
 }
 
 fn picture_fields(item: &Item, slot: u8, model: &str) -> [(String, String); 2] {
-	let picture = item.picture(slot);
-	[
-		(
-			format!("picture_{slot}"),
-			picture.map_or_default(|found| {
-				format!(
-					"<img src=\"{}\">",
-					picture_media_name(model, &item.id, found)
-				)
-			}),
-		),
-		(
-			format!("picture_kind_{slot}"),
-			picture.map_or_default(|found| found.kind.to_string()),
-		),
-	]
-}
-
-#[must_use]
-pub(crate) fn picture_media_name(model: &str, id: &str, picture: &Picture) -> String {
-	let extension = Path::new(&picture.file)
-		.extension()
-		.and_then(OsStr::to_str)
-		.unwrap_or_default();
-	media_name(model, id, picture.slot, extension)
-}
-
-#[must_use]
-pub(crate) fn media_name(model: &str, id: &str, slot: u8, extension: &str) -> String {
-	format!("{model}-{id}-{slot}.{extension}")
+	picture_field_pair(model, &item.id, slot, item.picture(slot))
 }

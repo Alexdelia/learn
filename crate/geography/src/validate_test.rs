@@ -3,6 +3,7 @@ extern crate alloc;
 use alloc::collections::BTreeSet;
 
 use crate::capital::Capital;
+use crate::capital_role::CapitalRole;
 use crate::dated::Dated;
 use crate::item::Item;
 use crate::kind::Kind;
@@ -54,7 +55,7 @@ fn item() -> Item {
 		claim_list: Vec::new(),
 		capital_list: vec![Capital {
 			city: "Paris".to_owned(),
-			role: "official".to_owned(),
+			role: CapitalRole::Official,
 			note: None,
 		}],
 		population: Some(dated(68_000_000)),
@@ -147,6 +148,43 @@ fn movement_without_host_is_reported() {
 		problem_list(&movement, "france"),
 		[Problem::MovementWithoutHost]
 	);
+}
+
+#[test]
+fn territory_without_controller_is_reported() {
+	let mut territory = item();
+	territory.kind = Kind::Territory;
+
+	assert_eq!(
+		problem_list(&territory, "france"),
+		[Problem::TerritoryWithoutController]
+	);
+}
+
+#[test]
+fn territory_with_controller_is_valid() {
+	let mut territory = item();
+	territory.kind = Kind::Territory;
+	territory.controller = Some("Morocco".to_owned());
+
+	assert_eq!(problem_list(&territory, "france"), []);
+}
+
+#[test]
+fn zero_population_is_reported() {
+	let mut empty = item();
+	empty.population = Some(dated(0));
+
+	assert_eq!(problem_list(&empty, "france"), [Problem::ZeroPopulation]);
+}
+
+#[test]
+fn problem_text_names_the_gap() {
+	assert_eq!(
+		Problem::TerritoryWithoutController.to_string(),
+		"territory has no controller"
+	);
+	assert_eq!(Problem::ZeroPopulation.to_string(), "population is zero");
 }
 
 #[test]
@@ -265,6 +303,17 @@ fn double_quote_in_long_name_is_reported() {
 	assert_eq!(
 		problem_list(&quoted, "france"),
 		[Problem::Quote("name.long")]
+	);
+}
+
+#[test]
+fn double_quote_in_former_is_reported() {
+	let mut quoted = item();
+	quoted.name.former_list = vec!["Fine".to_owned(), "Bad\"".to_owned()];
+
+	assert_eq!(
+		problem_list(&quoted, "france"),
+		[Problem::Quote("name.former")]
 	);
 }
 

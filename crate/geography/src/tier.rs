@@ -46,7 +46,13 @@ pub(crate) fn card_tier_map(view_list: &[ItemView]) -> BTreeMap<CardKey, u8> {
 						.get(card_tier.guard)
 						.is_some_and(|value| !value.is_empty())
 				})
-				.map(|card_tier| ((view.id.clone(), card_tier.card.to_owned()), card_tier.tier))
+				.map(|card_tier| {
+					let key = CardKey {
+						id: view.id.clone(),
+						card: card_tier.card.to_owned(),
+					};
+					(key, card_tier.tier)
+				})
 		})
 		.collect()
 }

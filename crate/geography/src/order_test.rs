@@ -5,7 +5,7 @@ use alloc::collections::BTreeMap;
 use subject::ItemView;
 
 use crate::order::order;
-use crate::order_file::OrderFile;
+use crate::order_file::{CardKey, OrderFile};
 
 const SEED: u64 = 42;
 const SEED_COUNT: u64 = 64;
@@ -61,7 +61,7 @@ fn base_host_map() -> BTreeMap<String, Vec<String>> {
 fn position_list(file: &OrderFile, id: &str, card_list: &[&str]) -> Vec<u32> {
 	file.position_map
 		.iter()
-		.filter(|pair| pair.0.0 == id && card_list.contains(&pair.0.1.as_str()))
+		.filter(|pair| pair.0.id == id && card_list.contains(&pair.0.card.as_str()))
 		.map(|(_, position)| *position)
 		.collect()
 }
@@ -69,7 +69,7 @@ fn position_list(file: &OrderFile, id: &str, card_list: &[&str]) -> Vec<u32> {
 fn first(file: &OrderFile, id: &str) -> u32 {
 	file.position_map
 		.iter()
-		.filter(|pair| pair.0.0 == id)
+		.filter(|pair| pair.0.id == id)
 		.map(|(_, position)| *position)
 		.min()
 		.unwrap()
@@ -79,7 +79,13 @@ fn saved_file(row_list: &[(&str, &str, u32)]) -> OrderFile {
 	OrderFile {
 		position_map: row_list
 			.iter()
-			.map(|row| ((row.0.to_owned(), row.1.to_owned()), row.2))
+			.map(|row| {
+				let key = CardKey {
+					id: row.0.to_owned(),
+					card: row.1.to_owned(),
+				};
+				(key, row.2)
+			})
 			.collect(),
 	}
 }

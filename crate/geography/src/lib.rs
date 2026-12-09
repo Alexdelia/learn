@@ -1,9 +1,10 @@
-#[cfg(test)]
-mod adopt_test;
 mod badge;
 #[cfg(test)]
 mod badge_test;
 mod capital;
+mod capital_role;
+#[cfg(test)]
+mod capital_role_test;
 #[cfg(test)]
 mod capital_test;
 mod capital_text;
@@ -11,6 +12,9 @@ mod capital_text;
 mod capital_text_test;
 mod card_order;
 mod claim;
+mod claim_state;
+#[cfg(test)]
+mod claim_state_test;
 #[cfg(test)]
 mod claim_test;
 mod claim_text;
@@ -37,9 +41,6 @@ mod kind_test;
 mod load;
 #[cfg(test)]
 mod load_test;
-mod media;
-#[cfg(test)]
-mod media_test;
 mod model;
 #[cfg(test)]
 mod model_test;
@@ -80,13 +81,14 @@ mod validate_text;
 
 pub use badge::badge;
 pub use capital::Capital;
+pub use capital_role::CapitalRole;
 pub use claim::{Claim, ClaimScope};
+pub use claim_state::ClaimState;
 pub use dated::Dated;
-pub use field::{field_list, fields};
+pub use field::{field_list, field_map};
 pub use geography::Geography;
 pub use item::{Item, parse_item};
 pub use kind::Kind;
-pub use media::{media_name, picture_media_name};
 pub use name::Name;
 pub use status::{Recognition, UnStatus};
 pub use validate::{Problem, validate};

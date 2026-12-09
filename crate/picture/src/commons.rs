@@ -1,3 +1,4 @@
+use item::{JPEG_EXTENSION, JPG_EXTENSION};
 use transport::Transport;
 
 use crate::artist::clean;
@@ -8,8 +9,6 @@ use crate::error::Error;
 const API_URL: &str = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=500&titles=";
 const FILE_PREFIX: &str = "File:";
 const SVG_MIME: &str = "image/svg+xml";
-const JPEG: &str = "jpeg";
-const JPG: &str = "jpg";
 const UNRESERVED: &[u8] = b"-_.~";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -91,8 +90,8 @@ fn extension(thumburl: &str) -> Result<String, Error> {
 }
 
 fn standard_extension(extension: String) -> String {
-	if extension == JPEG {
-		JPG.to_owned()
+	if extension == JPEG_EXTENSION {
+		JPG_EXTENSION.to_owned()
 	} else {
 		extension
 	}

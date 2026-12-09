@@ -24,7 +24,6 @@
 	}
 
 	function track(input) {
-		save("");
 		input.addEventListener("input", () => save(input.value));
 	}
 
@@ -69,7 +68,10 @@
 		const input = document.getElementById("typeans");
 		if (target) {
 			judge(target);
-		} else if (input && input.tagName === "INPUT") {
+			return;
+		}
+		save("");
+		if (input && input.tagName === "INPUT") {
 			track(input);
 		}
 	}

@@ -13,5 +13,11 @@ pub(crate) fn card_order(store: &Store, view_list: &[ItemView]) -> Result<CardOr
 	if ordered != saved {
 		store.write(ORDER_FILE, render(&ordered)?.as_bytes())?;
 	}
-	Ok(CardOrder::ByCard(ordered.position_map))
+	Ok(CardOrder::ByCard(
+		ordered
+			.position_map
+			.into_iter()
+			.map(|(key, position)| ((key.id, key.card), position))
+			.collect(),
+	))
 }

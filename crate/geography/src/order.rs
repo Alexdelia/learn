@@ -29,7 +29,7 @@ pub(crate) fn order(
 			.collect(),
 	);
 	for (key, tier) in new_card_list(&tier_map, saved, host_map, seed) {
-		let host_list = host_map.get(&key.0).map_or(&[][..], Vec::as_slice);
+		let host_list = host_map.get(&key.id).map_or(&[][..], Vec::as_slice);
 		let (start, end) = slot_range(&sequence, &key, tier, &tier_map, host_list);
 		let slot_count = end.saturating_sub(start).saturating_add(1);
 		let slot = pick(card_hash(seed, &key).rotate_left(SLOT_SALT), slot_count);
@@ -54,7 +54,7 @@ fn new_card_list(
 		.collect();
 	card_list.sort_by_cached_key(|card| {
 		(
-			depth_map.get(&card.0.0).copied().unwrap_or_default(),
+			depth_map.get(&card.0.id).copied().unwrap_or_default(),
 			card.1,
 			card_hash(seed, &card.0),
 			card.0.clone(),
@@ -75,14 +75,14 @@ fn slot_range(
 	let mut host_start = 0;
 	let mut higher_tier_index = None;
 	for (index, placed) in sequence.key_list().enumerate() {
-		let placed_tier = tier_map.get(placed).filter(|_| placed.0 == key.0);
+		let placed_tier = tier_map.get(placed).filter(|_| placed.id == key.id);
 		if placed_tier.is_some_and(|found| *found < tier) {
 			tier_start = index.saturating_add(1);
 		}
 		if placed_tier.is_some_and(|found| *found > tier) {
 			higher_tier_index = higher_tier_index.or(Some(index));
 		}
-		if host_list.contains(&placed.0) && seen_host.insert(placed.0.as_str()) {
+		if host_list.contains(&placed.id) && seen_host.insert(placed.id.as_str()) {
 			host_start = index.saturating_add(1);
 		}
 	}
@@ -96,7 +96,7 @@ fn slot_range(
 }
 
 fn card_hash(seed: u64, key: &CardKey) -> u64 {
-	fnv1a(seed, &[&key.0, &key.1])
+	fnv1a(seed, &[&key.id, &key.card])
 }
 
 fn pick(hash: u64, count: usize) -> usize {

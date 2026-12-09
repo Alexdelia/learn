@@ -7,7 +7,7 @@ use crate::error::Error;
 const CHANNEL_COUNT: u64 = 4;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct Bitmap {
+pub(crate) struct Bitmap {
 	pub height: u32,
 	pub rgba: Vec<u8>,
 	pub width: u32,
@@ -15,7 +15,7 @@ pub struct Bitmap {
 
 impl Bitmap {
 	#[must_use]
-	pub fn cropped_to(mut self, height: u32) -> Self {
+	pub(crate) fn cropped_to(mut self, height: u32) -> Self {
 		self.height = self.height.min(height);
 		let byte_count = u64::from(self.width)
 			.saturating_mul(u64::from(self.height))
@@ -25,7 +25,7 @@ impl Bitmap {
 		self
 	}
 
-	pub fn from_png(png: &[u8]) -> Result<Self, Error> {
+	pub(crate) fn from_png(png: &[u8]) -> Result<Self, Error> {
 		let mut decoder = Decoder::new(Cursor::new(png));
 		decoder.set_transformations(Transformations::STRIP_16 | Transformations::ALPHA);
 		let mut reader = decoder.read_info()?;
@@ -44,7 +44,7 @@ impl Bitmap {
 	}
 
 	#[must_use]
-	pub fn is_opaque(&self) -> bool {
+	pub(crate) fn is_opaque(&self) -> bool {
 		self.rgba
 			.as_chunks::<4>()
 			.0

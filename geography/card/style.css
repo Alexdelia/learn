@@ -129,12 +129,16 @@ code#typeans {
 .long::before {
   content: "official form";
 }
-.variant {
+.variant,
+.former {
   --accent: var(--variant);
   white-space: pre-line;
 }
 .variant::before {
   content: "also called";
+}
+.former::before {
+  content: "former";
 }
 .capital {
   --accent: var(--capital);

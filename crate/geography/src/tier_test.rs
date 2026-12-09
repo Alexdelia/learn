@@ -5,6 +5,7 @@ use alloc::collections::{BTreeMap, BTreeSet};
 use subject::ItemView;
 
 use crate::model::CARD_LIST;
+use crate::order_file::CardKey;
 use crate::tier::card_tier_map;
 
 const FULL: [(&str, &str); 4] = [
@@ -27,8 +28,11 @@ fn view(id: &str, field_list: &[(&str, &str)]) -> ItemView {
 	}
 }
 
-fn key(id: &str, card: &str) -> (String, String) {
-	(id.to_owned(), card.to_owned())
+fn key(id: &str, card: &str) -> CardKey {
+	CardKey {
+		id: id.to_owned(),
+		card: card.to_owned(),
+	}
 }
 
 #[test]
@@ -38,7 +42,7 @@ fn table_covers_card_list() {
 	assert_eq!(
 		card_tier_map(&view_list)
 			.into_keys()
-			.map(|(_, card)| card)
+			.map(|key| key.card)
 			.collect::<BTreeSet<_>>(),
 		CARD_LIST.map(str::to_owned).into_iter().collect()
 	);

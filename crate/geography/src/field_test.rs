@@ -1,4 +1,4 @@
-use crate::field::{field_list, fields};
+use crate::field::{field_list, field_map};
 use crate::item::parse_item;
 
 const FRANCE: &str = r#"id = "france"
@@ -10,6 +10,7 @@ hook = "Wine & cheese\nand more"
 official = "France"
 long = "French Republic"
 variant = ["Republic of France", "La France"]
+former = ["Gaul"]
 
 [[capital]]
 city = "Paris"
@@ -103,7 +104,7 @@ source = "https://example.org/rec"
 "#;
 
 fn field_of(text: &str, name: &str) -> String {
-	fields("learn-geography", &parse_item(text).unwrap())[name].clone()
+	field_map("learn-geography", &parse_item(text).unwrap())[name].clone()
 }
 
 #[test]
@@ -137,12 +138,14 @@ fn field_list_order_is_fixed() {
 	assert_eq!(list[31], "caption_6");
 	assert_eq!(list[32], "population_source");
 	assert_eq!(list[33], "recognition_source");
-	assert_eq!(list.len(), 34);
+	assert_eq!(list[34], "name_former");
+	assert_eq!(list[35], "name_accepted");
+	assert_eq!(list.len(), 36);
 }
 
 #[test]
 fn fields_hold_exactly_the_field_list() {
-	let map = fields("learn-geography", &parse_item(FRANCE).unwrap());
+	let map = field_map("learn-geography", &parse_item(FRANCE).unwrap());
 	let mut expected = field_list();
 	expected.sort_unstable();
 
@@ -170,6 +173,21 @@ fn variant_is_newline_separated_for_the_judge() {
 		field_of(FRANCE, "name_variant"),
 		"Republic of France\nLa France"
 	);
+}
+
+#[test]
+fn former_is_newline_separated_for_the_sheet() {
+	assert_eq!(field_of(FRANCE, "name_former"), "Gaul");
+	assert_eq!(field_of(KURDISTAN, "name_former"), "");
+}
+
+#[test]
+fn accepted_joins_variant_then_former_for_the_judge() {
+	assert_eq!(
+		field_of(FRANCE, "name_accepted"),
+		"Republic of France\nLa France\nGaul"
+	);
+	assert_eq!(field_of(KURDISTAN, "name_accepted"), "");
 }
 
 #[test]
@@ -209,6 +227,8 @@ fn kurdistan_is_a_movement_without_figures() {
 	);
 	for name in [
 		"name_variant",
+		"name_former",
+		"name_accepted",
 		"name_long",
 		"recognition",
 		"claim",

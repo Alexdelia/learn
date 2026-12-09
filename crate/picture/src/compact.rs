@@ -1,15 +1,14 @@
 use core::mem;
 
+use item::{JPG_EXTENSION, PNG_EXTENSION, SVG_EXTENSION};
+
 use crate::bitmap::Bitmap;
 use crate::commons::Fetched;
 use crate::error::Error;
 use crate::jpeg::jpeg;
 use crate::palette_png::palette_png;
 use crate::plain_png::plain_png;
-
-const JPG: &str = "jpg";
-const PNG: &str = "png";
-const SVG: &str = "svg";
+use crate::svg_safety::is_plain;
 
 struct Candidate {
 	bytes: Vec<u8>,
@@ -17,7 +16,7 @@ struct Candidate {
 }
 
 pub fn compact(mut fetched: Fetched) -> Result<Fetched, Error> {
-	let (raster, photo) = if fetched.extension == PNG {
+	let (raster, photo) = if fetched.extension == PNG_EXTENSION {
 		png_candidate_pair(&mut fetched)?
 	} else {
 		(kept(&mut fetched), None)
@@ -28,8 +27,8 @@ pub fn compact(mut fetched: Fetched) -> Result<Fetched, Error> {
 	let winner = fetched
 		.original
 		.as_ref()
-		.filter(|svg| svg.len() <= smallest.bytes.len())
-		.map_or(smallest, |svg| candidate(svg.clone(), SVG));
+		.filter(|svg| is_plain(svg) && svg.len() <= smallest.bytes.len())
+		.map_or(smallest, |svg| candidate(svg.clone(), SVG_EXTENSION));
 	Ok(Fetched {
 		bytes: winner.bytes,
 		extension: winner.extension,
@@ -55,8 +54,8 @@ fn png_candidate_pair(fetched: &mut Fetched) -> Result<(Candidate, Option<Candid
 	let decoded = Bitmap::from_png(&fetched.bytes)?;
 	let decoded_height = decoded.height;
 	let bitmap = match fetched.drawn_height {
-		Some(height) => decoded.cropped_to(height),
-		None => decoded,
+		Some(height) if decoded.height.checked_sub(height) == Some(1) => decoded.cropped_to(height),
+		_ => decoded,
 	};
 	let is_cropped = bitmap.height < decoded_height;
 	let fetched_bytes = mem::take(&mut fetched.bytes);
@@ -65,8 +64,8 @@ fn png_candidate_pair(fetched: &mut Fetched) -> Result<(Candidate, Option<Candid
 		.and_then(|png| jpeg(&bitmap).map(|photo| (png, photo)))
 		.map(|(png, photo)| {
 			(
-				candidate(png, PNG),
-				photo.map(|bytes| candidate(bytes, JPG)),
+				candidate(png, PNG_EXTENSION),
+				photo.map(|bytes| candidate(bytes, JPG_EXTENSION)),
 			)
 		})
 }
@@ -77,9 +76,10 @@ fn palette_or_floor(
 	bitmap: &Bitmap,
 	is_cropped: bool,
 ) -> Result<Vec<u8>, Error> {
-	match palette {
-		Some(png) => Ok(png),
-		None if is_cropped => plain_png(bitmap),
-		None => Ok(fetched_bytes),
+	match (palette, is_cropped) {
+		(Some(png), true) => Ok(png),
+		(Some(png), false) if png.len() < fetched_bytes.len() => Ok(png),
+		(None, true) => plain_png(bitmap),
+		(Some(_) | None, false) => Ok(fetched_bytes),
 	}
 }

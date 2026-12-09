@@ -6,11 +6,10 @@ use std::path::Path;
 
 use crate::error::Error;
 use crate::picture::{SLOT_LIST, picture_file_prefix};
+use crate::picture_extension::{JPEG_EXTENSION, JPG_EXTENSION};
 
 const SOURCE_ATTRIBUTE: &str = "src=";
 const QUOTE_LIST: [char; 2] = ['"', '\''];
-const JPEG: &str = "jpeg";
-const JPG: &str = "jpg";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NotePicture {
@@ -63,8 +62,8 @@ fn image_source(html: &str) -> Option<&str> {
 
 fn standard_extension(extension: &str) -> String {
 	let lowercase = extension.to_lowercase();
-	if lowercase == JPEG {
-		JPG.to_owned()
+	if lowercase == JPEG_EXTENSION {
+		JPG_EXTENSION.to_owned()
 	} else {
 		lowercase
 	}

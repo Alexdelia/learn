@@ -2,6 +2,7 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 use alloc::collections::btree_map::Entry;
+use core::cmp::Ordering;
 
 use store::Store;
 use subject::Error;
@@ -13,7 +14,25 @@ const ID: &str = "id";
 const POSITION: &str = "position";
 const HEADER: [&str; 3] = [ID, CARD, POSITION];
 
-pub(crate) type CardKey = (String, String);
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub(crate) struct CardKey {
+	pub card: String,
+	pub id: String,
+}
+
+impl Ord for CardKey {
+	fn cmp(&self, other: &Self) -> Ordering {
+		self.id
+			.cmp(&other.id)
+			.then_with(|| self.card.cmp(&other.card))
+	}
+}
+
+impl PartialOrd for CardKey {
+	fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+		Some(self.cmp(other))
+	}
+}
 
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub(crate) struct OrderFile {
@@ -34,8 +53,8 @@ pub(crate) fn parse(text: &str) -> Result<OrderFile, Error> {
 				return Err(parse_error(&format!(
 					"line {}: duplicate {}/{}",
 					row.line(),
-					duplicate.0,
-					duplicate.1
+					duplicate.id,
+					duplicate.card
 				)));
 			}
 		}
@@ -54,7 +73,13 @@ pub(crate) fn render(file: &OrderFile) -> Result<String, Error> {
 	entry_list.sort_by_key(|entry| (*entry.1, entry.0));
 	let row_list: Vec<Vec<String>> = entry_list
 		.into_iter()
-		.map(|entry| vec![entry.0.0.clone(), entry.0.1.clone(), entry.1.to_string()])
+		.map(|entry| {
+			vec![
+				entry.0.id.clone(),
+				entry.0.card.clone(),
+				entry.1.to_string(),
+			]
+		})
 		.collect();
 	tsv::render(&HEADER, &row_list).map_err(|error| parse_error(&error))
 }
@@ -64,10 +89,11 @@ fn parse_row(row: &Row) -> Result<(CardKey, u32), Error> {
 		.cell(POSITION)
 		.parse()
 		.map_err(|error| parse_error(&format!("line {}: {POSITION}: {error}", row.line())))?;
-	Ok((
-		(row.cell(ID).to_owned(), row.cell(CARD).to_owned()),
-		position,
-	))
+	let key = CardKey {
+		id: row.cell(ID).to_owned(),
+		card: row.cell(CARD).to_owned(),
+	};
+	Ok((key, position))
 }
 
 fn parse_error(message: &dyn ToString) -> Error {

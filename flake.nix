@@ -44,6 +44,16 @@
           || lib.hasInfix "/chemistry/" "${path}/"
           || lib.hasInfix "/geography/" "${path}/";
       };
+      contentRoot = [
+        "${toString ./.}/chemistry/"
+        "${toString ./.}/geography/"
+      ];
+      judgeSrc = lib.cleanSourceWith {
+        src = ./.;
+        filter =
+          path: type:
+          craneLib.filterCargoSources path type && !lib.any (root: lib.hasPrefix root "${path}/") contentRoot;
+      };
       rustCheck = import ./dx/rust/check.nix {
         inherit pkgs craneLib;
         src = rustSrc;
@@ -54,7 +64,7 @@
       };
       judgeWasm = import ./dx/rust/judge-wasm.nix {
         inherit pkgs craneLib;
-        src = rustSrc;
+        src = judgeSrc;
         committed = ./anki/media/_learn-judge.wasm;
       };
       format = treefmt-nix.lib.evalModule pkgs {

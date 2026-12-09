@@ -2,10 +2,14 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
+use crate::order_file::CardKey;
 use crate::sparse_order::SparseOrder;
 
-fn key(id: &str) -> (String, String) {
-	(id.to_owned(), "flag_name".to_owned())
+fn key(id: &str) -> CardKey {
+	CardKey {
+		id: id.to_owned(),
+		card: "flag_name".to_owned(),
+	}
 }
 
 fn sparse(pair_list: &[(&str, u32)]) -> SparseOrder {

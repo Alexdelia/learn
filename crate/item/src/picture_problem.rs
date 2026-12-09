@@ -3,9 +3,8 @@ extern crate alloc;
 use alloc::collections::BTreeSet;
 
 use crate::picture::{Picture, SLOT_LIST, picture_file_prefix};
+use crate::picture_extension::JPEG_EXTENSION;
 use crate::validate::Problem;
-
-const JPEG: &str = "jpeg";
 
 #[must_use]
 pub fn picture_problem_list(picture_list: &[Picture], file_set: &BTreeSet<String>) -> Vec<Problem> {
@@ -39,7 +38,7 @@ fn is_named_by_slot(picture: &Picture) -> bool {
 
 fn is_standard_extension(extension: &str) -> bool {
 	!extension.is_empty()
-		&& extension != JPEG
+		&& extension != JPEG_EXTENSION
 		&& extension
 			.chars()
 			.all(|letter| letter.is_ascii_lowercase() || letter.is_ascii_digit())

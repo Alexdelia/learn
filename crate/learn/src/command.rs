@@ -86,7 +86,7 @@ fn prompt_answer(answer: io::Result<String>) -> Result<String, Error> {
 	answer.map_err(|error| Error::LoginPrompt(error.to_string()))
 }
 
-fn subject_store(world: &World<'_>) -> Store {
+fn chemistry_store(world: &World<'_>) -> Store {
 	Store::new(world.root.join(Chemistry.name().dir))
 }
 
@@ -101,7 +101,7 @@ fn item_store(world: &World<'_>, id: &str) -> Result<Store, Error> {
 }
 
 fn rank_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
-	let store = subject_store(world);
+	let store = chemistry_store(world);
 	let file = rank::refresh(&store, world.transport, world.clock, out)?;
 	writeln!(
 		out,

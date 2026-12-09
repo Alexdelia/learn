@@ -56,3 +56,24 @@ fn drops_combining_mark() {
 	assert_eq!(fold("\u{130}stanbul"), "istanbul");
 	assert_eq!(fold("e\u{301}"), "e");
 }
+
+#[test]
+fn folds_letters_the_old_table_missed() {
+	assert_eq!(fold("Chi\u{219}in\u{103}u"), "chisinau");
+	assert_eq!(
+		fold("\u{105}\u{119}\u{144}\u{10f}\u{148}\u{165}\u{16f}"),
+		"aendntu"
+	);
+	assert_eq!(fold("\u{117}\u{12f}\u{173}\u{13a}\u{155}"), "eiulr");
+}
+
+#[test]
+fn drops_modifier_letter_turned_comma() {
+	assert_eq!(fold("Nuku\u{2bb}alofa"), "nukualofa");
+}
+
+#[test]
+fn spells_letters_without_decomposition() {
+	assert_eq!(fold("Stra\u{df}e"), "strasse");
+	assert_eq!(fold("\u{e6}\u{f8}\u{142}\u{111}\u{131}"), "aeoldi");
+}

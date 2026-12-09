@@ -1,6 +1,5 @@
 use crate::capital::Capital;
-
-const PLAIN_ROLE: &str = "official";
+use crate::capital_role::CapitalRole;
 
 #[must_use]
 pub(crate) fn line_list(capital_list: &[Capital]) -> String {
@@ -21,7 +20,7 @@ pub(crate) fn typed(capital_list: &[Capital]) -> String {
 }
 
 fn line(capital: &Capital) -> String {
-	let role = if capital.role == PLAIN_ROLE {
+	let role = if capital.role == CapitalRole::Official {
 		String::new()
 	} else {
 		format!(" ({})", capital.role)

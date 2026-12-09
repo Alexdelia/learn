@@ -18,6 +18,12 @@ pub(crate) fn text_problem_list(item: &Item) -> Vec<Problem> {
 		.iter()
 		.filter(|variant| variant.contains(QUOTE))
 		.map(|_| Problem::Quote("name.variant"));
+	let former_quote = item
+		.name
+		.former_list
+		.iter()
+		.filter(|former| former.contains(QUOTE))
+		.map(|_| Problem::Quote("name.former"));
 	let city_quote = item
 		.capital_list
 		.iter()
@@ -30,6 +36,7 @@ pub(crate) fn text_problem_list(item: &Item) -> Vec<Problem> {
 		.map(|_| Problem::CommaInCapital);
 	name_quote
 		.chain(variant_quote)
+		.chain(former_quote)
 		.chain(city_quote)
 		.chain(city_comma)
 		.collect()

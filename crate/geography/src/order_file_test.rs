@@ -6,10 +6,13 @@ use std::fs;
 use store::Store;
 use subject::Error;
 
-use crate::order_file::{ORDER_FILE, OrderFile, parse, read, render};
+use crate::order_file::{CardKey, ORDER_FILE, OrderFile, parse, read, render};
 
-fn key(id: &str, card: &str) -> (String, String) {
-	(id.to_owned(), card.to_owned())
+fn key(id: &str, card: &str) -> CardKey {
+	CardKey {
+		id: id.to_owned(),
+		card: card.to_owned(),
+	}
 }
 
 fn sample() -> OrderFile {
@@ -106,4 +109,10 @@ fn read_unreadable_is_error() {
 	let store = Store::new(directory.path().to_path_buf());
 
 	assert!(matches!(read(&store), Err(Error::Store(_))));
+}
+
+#[test]
+fn card_key_orders_by_id_then_card() {
+	assert!(key("a", "z") < key("b", "a"));
+	assert!(key("a", "flag_name") < key("a", "map_name"));
 }

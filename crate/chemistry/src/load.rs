@@ -5,10 +5,10 @@ use alloc::collections::BTreeSet;
 use item::{Entry, Item, parse_item, picture_form_problem, read_index, validate};
 use rank::RankFile;
 use store::Store;
-use subject::{Error, ItemView, Media};
+use subject::{Error, ItemView, picture_media_list};
 
 use crate::load_rank::load_rank;
-use crate::note::{fields, picture_media_name};
+use crate::note::fields;
 use crate::rank_label::rank_label;
 
 struct Loaded {
@@ -61,14 +61,7 @@ fn view_of(loaded: Loaded, rank: Option<&RankFile>, model: &str) -> ItemView {
 	let Loaded { entry, item, text } = loaded;
 	ItemView {
 		field: fields(&item, &entry, &rank_label(rank, &item.id, item.kind), model),
-		media_list: item
-			.picture_list
-			.iter()
-			.map(|picture| Media {
-				anki_name: picture_media_name(model, &item.id, picture),
-				path: format!("{}/{}", item.id, picture.file),
-			})
-			.collect(),
+		media_list: picture_media_list(model, &item.id, &item.picture_list),
 		id: item.id,
 		tag_list: item.tags,
 		text,

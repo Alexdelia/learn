@@ -1,9 +1,10 @@
-use png::{ColorType, Compression, Encoder};
+use png::{BitDepth, ColorType, Compression, Encoder};
 
 use crate::bitmap::Bitmap;
 use crate::commons::Fetched;
 use crate::compact::compact;
 use crate::error::Error;
+use crate::palette_png::palette_png;
 use crate::plain_png::plain_png;
 
 const WIDTH: u32 = 64;
@@ -74,6 +75,26 @@ fn fast_png(bitmap: &Bitmap) -> Vec<u8> {
 	encoder.set_compression(Compression::Fast);
 	let mut writer = encoder.write_header().unwrap();
 	writer.write_image_data(&bitmap.rgba).unwrap();
+	writer.finish().unwrap();
+	bytes
+}
+
+fn two_bit_png(bitmap: &Bitmap) -> Vec<u8> {
+	let palette = [[0, 56, 168], [255, 255, 255], [206, 17, 38], [0, 122, 61]];
+	let row = [0x00, 0x55, 0xAA, 0xFF]
+		.into_iter()
+		.flat_map(|packed| [packed; 4])
+		.collect::<Vec<u8>>();
+	let mut bytes = Vec::new();
+	let mut encoder = Encoder::new(&mut bytes, bitmap.width, bitmap.height);
+	encoder.set_color(ColorType::Indexed);
+	encoder.set_depth(BitDepth::Two);
+	encoder.set_compression(Compression::High);
+	encoder.set_palette(palette.concat());
+	let mut writer = encoder.write_header().unwrap();
+	writer
+		.write_image_data(&row.repeat(usize::try_from(bitmap.height).unwrap()))
+		.unwrap();
 	writer.finish().unwrap();
 	bytes
 }
@@ -177,6 +198,16 @@ fn taller_than_drawn_height_cropped() {
 }
 
 #[test]
+fn two_row_gap_kept_whole() {
+	let mut input = png_fetched(&bitmap_of(500, 284, stripe));
+	input.drawn_height = Some(282);
+
+	let compacted = compact(input).unwrap();
+
+	assert_eq!(height_of(&compacted), 284);
+}
+
+#[test]
 fn drawn_height_equal_kept() {
 	let mut input = png_fetched(&bitmap_of(500, 282, stripe));
 	input.drawn_height = Some(282);
@@ -199,6 +230,30 @@ fn uncropped_below_floor_keeps_fetched_bytes() {
 }
 
 #[test]
+fn uncropped_smaller_fetched_png_beats_palette() {
+	let bitmap = square(stripe);
+	let input = fetched(two_bit_png(&bitmap), "png");
+	assert!(input.bytes.len() < palette_png(&bitmap).unwrap().unwrap().len());
+
+	let compacted = compact(input.clone()).unwrap();
+
+	assert_eq!(compacted.bytes, input.bytes);
+	assert_eq!(compacted.extension, "png");
+}
+
+#[test]
+fn uncropped_smaller_palette_beats_fetched_png() {
+	let bitmap = square(stripe);
+	let input = fetched(fast_png(&bitmap), "png");
+	let palette = palette_png(&bitmap).unwrap().unwrap();
+	assert!(palette.len() < input.bytes.len());
+
+	let compacted = compact(input).unwrap();
+
+	assert_eq!(compacted.bytes, palette);
+}
+
+#[test]
 fn cropped_below_floor_is_plain_png() {
 	let bitmap = square(transparent_gradient);
 	let mut input = fetched(fast_png(&bitmap), "png");
@@ -208,6 +263,16 @@ fn cropped_below_floor_is_plain_png() {
 
 	let cropped = bitmap.cropped_to(WIDTH - 1);
 	assert_eq!(compacted.bytes, plain_png(&cropped).unwrap());
+	assert_eq!(compacted.extension, "png");
+}
+
+#[test]
+fn svg_with_text_is_no_candidate() {
+	let mut input = png_fetched(&square(stripe));
+	input.original = Some(b"<svg><text>x</text></svg>".to_vec());
+
+	let compacted = compact(input).unwrap();
+
 	assert_eq!(compacted.extension, "png");
 }
 

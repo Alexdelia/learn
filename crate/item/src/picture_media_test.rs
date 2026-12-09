@@ -1,6 +1,6 @@
-use item::{Picture, PictureKind};
-
-use crate::media::{media_name, picture_media_name};
+use crate::picture::Picture;
+use crate::picture_kind::PictureKind;
+use crate::picture_media::{media_name, picture_field_pair, picture_media_name};
 
 const MODEL: &str = "learn-geography";
 
@@ -37,5 +37,30 @@ fn picture_media_name_without_extension_ends_with_dot() {
 	assert_eq!(
 		picture_media_name(MODEL, "france", &picture("picture-3", 3)),
 		"learn-geography-france-3."
+	);
+}
+
+#[test]
+fn field_pair_holds_image_and_kind() {
+	assert_eq!(
+		picture_field_pair(MODEL, "france", 2, Some(&picture("picture-2.svg", 2))),
+		[
+			(
+				"picture_2".to_owned(),
+				"<img src=\"learn-geography-france-2.svg\">".to_owned()
+			),
+			("picture_kind_2".to_owned(), "flag".to_owned()),
+		]
+	);
+}
+
+#[test]
+fn field_pair_without_picture_is_empty() {
+	assert_eq!(
+		picture_field_pair(MODEL, "france", 5, None),
+		[
+			("picture_5".to_owned(), String::new()),
+			("picture_kind_5".to_owned(), String::new()),
+		]
 	);
 }

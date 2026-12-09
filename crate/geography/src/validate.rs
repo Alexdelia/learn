@@ -19,7 +19,9 @@ pub enum Problem {
 	NoSource(&'static str),
 	Picture(item::Problem),
 	Quote(&'static str),
+	TerritoryWithoutController,
 	WrongPictureKind { expected: PictureKind, slot: u8 },
+	ZeroPopulation,
 }
 
 impl fmt::Display for Problem {
@@ -32,9 +34,11 @@ impl fmt::Display for Problem {
 			Self::NoSource(field) => write!(f, "{field} has no source"),
 			Self::Picture(problem) => write!(f, "{problem}"),
 			Self::Quote(field) => write!(f, "{field} contains a double quote"),
+			Self::TerritoryWithoutController => f.write_str("territory has no controller"),
 			Self::WrongPictureKind { expected, slot } => {
 				write!(f, "picture {slot} must be kind {expected}")
 			}
+			Self::ZeroPopulation => f.write_str("population is zero"),
 		}
 	}
 }
@@ -48,6 +52,16 @@ pub fn validate(item: &Item, dir_id: &str, file_set: &BTreeSet<String>) -> Vec<P
 	problem_list.extend(source_list(item));
 	if item.kind == Kind::Movement && item.host_list.is_empty() {
 		problem_list.push(Problem::MovementWithoutHost);
+	}
+	if item.kind == Kind::Territory && item.controller.is_none() {
+		problem_list.push(Problem::TerritoryWithoutController);
+	}
+	if item
+		.population
+		.as_ref()
+		.is_some_and(|dated| dated.value == 0)
+	{
+		problem_list.push(Problem::ZeroPopulation);
 	}
 	problem_list.extend(
 		picture_problem_list(&item.picture_list, file_set)

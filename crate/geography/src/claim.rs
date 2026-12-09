@@ -2,6 +2,8 @@ use core::fmt;
 
 use serde::Deserialize;
 
+use crate::claim_state::ClaimState;
+
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum ClaimScope {
@@ -24,5 +26,5 @@ pub struct Claim {
 	pub claimant: String,
 	pub scope: ClaimScope,
 	pub since: String,
-	pub state: String,
+	pub state: ClaimState,
 }
