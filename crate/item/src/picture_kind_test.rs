@@ -19,6 +19,17 @@ fn kind_round_trips_text() {
 }
 
 #[test]
+fn event_and_person_round_trip() {
+	for (kind, text) in [
+		(PictureKind::Event, "event"),
+		(PictureKind::Person, "person"),
+	] {
+		assert_eq!(kind.to_string(), text);
+		assert_eq!(text.parse(), Ok(kind));
+	}
+}
+
+#[test]
 fn unknown_kind_is_error() {
 	assert_eq!(
 		"ore".parse::<PictureKind>(),

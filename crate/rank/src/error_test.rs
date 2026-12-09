@@ -19,28 +19,9 @@ fn display_names_id() {
 }
 
 #[test]
-fn display_parse_item_and_store() {
-	let item = Error::Item(item::Error::Parse {
-		message: "m".to_owned(),
-		what: "w".to_owned(),
-	});
+fn display_parse_and_store() {
 	let store = Error::Store(store::Error::NoItem("iron".to_owned()));
 
 	assert_eq!(Error::parse(&"oops").to_string(), "rank.tsv: oops");
-	assert_eq!(item.to_string(), "w: m");
 	assert_eq!(store.to_string(), "iron: no such item");
-}
-
-#[test]
-fn item_error_converts_by_cause() {
-	let parse = item::Error::Parse {
-		message: "m".to_owned(),
-		what: "w".to_owned(),
-	};
-
-	assert_eq!(Error::from(parse.clone()), Error::Item(parse));
-	assert_eq!(
-		Error::from(item::Error::Store(store::Error::NoItem("iron".to_owned()))),
-		Error::Store(store::Error::NoItem("iron".to_owned()))
-	);
 }

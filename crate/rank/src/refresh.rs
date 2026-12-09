@@ -2,10 +2,10 @@ use core::time::Duration;
 use std::io::Write;
 
 use clock::Clock;
-use item::{Entry, read_index};
 use store::Store;
 use transport::Transport;
 
+use crate::entry::Entry;
 use crate::error::Error;
 use crate::load::RANK_FILE;
 use crate::pageview::fetch_views;
@@ -19,18 +19,18 @@ const RATE_LIMIT_WAIT: Duration = Duration::from_secs(30);
 
 pub fn refresh(
 	store: &Store,
+	entry_list: &[Entry],
 	transport: &dyn Transport,
 	clock: &dyn Clock,
 	out: &mut dyn Write,
 ) -> Result<RankFile, Error> {
-	let entry_list = read_index(store)?;
 	let period = last_twelve_months(clock.now().date());
 	let mut view_list = Vec::new();
-	for entry in &entry_list {
+	for entry in entry_list {
 		let views = fetch_patiently(transport, clock, out, entry, period)?;
 		view_list.push(Views {
 			id: entry.id.clone(),
-			kind: entry.kind,
+			kind: entry.kind.clone(),
 			views,
 		});
 	}

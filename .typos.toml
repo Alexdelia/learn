@@ -1,10 +1,13 @@
 [default.extend-words]
+AFE = "AFE"
 Ba = "Ba"
 BASF = "BASF"
 Choppin = "Choppin"
 Claus = "Claus"
+FO = "FO"
 Nd = "Nd"
 Nealy = "Nealy"
+PN = "PN"
 tung = "tung"
 
 [default.extend-identifiers]

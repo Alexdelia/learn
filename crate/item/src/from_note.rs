@@ -95,7 +95,9 @@ fn picture(field: &BTreeMap<String, String>, found: &NotePicture) -> Result<Pict
 	Ok(Picture {
 		author: String::new(),
 		caption: text_of(field, &format!("caption_{}", found.slot)),
+		description: String::new(),
 		file: found.file.clone(),
+		framing: None,
 		kind: parsed(field, &format!("picture_kind_{}", found.slot))?,
 		license: String::new(),
 		slot: found.slot,

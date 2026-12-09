@@ -1,3 +1,4 @@
+use crate::framing::Framing;
 use crate::item::parse_item;
 use crate::picture::{SLOT_LIST, picture_file_prefix, slot_range};
 use crate::picture_kind::PictureKind;
@@ -86,4 +87,27 @@ fn slot_range_spans_slot_list() {
 
 	assert_eq!(range, 1..=6);
 	assert!(SLOT_LIST.iter().all(|slot| range.contains(slot)));
+}
+
+#[test]
+fn description_and_framing_default_empty() {
+	let item = parse_item(&format!("{HEAD}{TWO_PICTURE}")).unwrap();
+
+	let first = item.picture(1).unwrap();
+	assert_eq!(first.description, "");
+	assert_eq!(first.framing, None);
+}
+
+#[test]
+fn framing_parses_inset() {
+	let text = format!("{HEAD}{TWO_PICTURE}").replace(
+		"slot = 3",
+		"slot = 3\nframing = \"inset\"\ndescription = \"A tram\"",
+	);
+
+	let item = parse_item(&text).unwrap();
+
+	let third = item.picture(3).unwrap();
+	assert_eq!(third.framing, Some(Framing::Inset));
+	assert_eq!(third.description, "A tram");
 }

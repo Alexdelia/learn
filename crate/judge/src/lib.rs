@@ -1,6 +1,9 @@
 mod count;
 #[cfg(test)]
 mod count_test;
+mod exact_verdict;
+#[cfg(test)]
+mod exact_verdict_test;
 mod fold;
 #[cfg(test)]
 mod fold_test;
@@ -21,6 +24,7 @@ mod verdict;
 mod verdict_test;
 
 pub use count::parse_count;
+pub use exact_verdict::judge_exact;
 pub use list_verdict::judge_list;
 pub use name_verdict::judge_name;
 pub use number_verdict::judge_number;

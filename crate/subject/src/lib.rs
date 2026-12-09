@@ -10,6 +10,9 @@ mod file_write;
 mod from_item_error;
 #[cfg(test)]
 mod from_item_error_test;
+mod from_rank_error;
+#[cfg(test)]
+mod from_rank_error_test;
 mod item_view;
 mod media;
 mod picture_media_list;

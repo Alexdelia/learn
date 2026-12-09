@@ -2,6 +2,7 @@ use core::ops::RangeInclusive;
 
 use serde::Deserialize;
 
+use crate::framing::Framing;
 use crate::picture_kind::PictureKind;
 
 pub const SLOT_LIST: [u8; 6] = [1, 2, 3, 4, 5, 6];
@@ -13,7 +14,10 @@ pub struct Picture {
 	pub author: String,
 	#[serde(default)]
 	pub caption: String,
+	#[serde(default)]
+	pub description: String,
 	pub file: String,
+	pub framing: Option<Framing>,
 	pub kind: PictureKind,
 	#[serde(default)]
 	pub license: String,

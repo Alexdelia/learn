@@ -1,14 +1,27 @@
 {{#name_long}}<section class="long">{{name_long}}</section>{{/name_long}}
+{{#name_local}}<section class="local">{{name_local}}</section>{{/name_local}}
 {{#name_variant}}<section class="variant">{{name_variant}}</section>{{/name_variant}}
 {{#name_former}}<section class="former">{{name_former}}</section>{{/name_former}}
 {{#capital}}<section class="capital">{{capital}}</section>{{/capital}}
-{{#population_label}}<section class="population">{{population_label}}<span class="exact">{{population}}</span>{{#population_source}}<span class="source">{{population_source}}</span>{{/population_source}}</section>{{/population_label}}
+{{#population_label}}<section class="population">{{population_label}}<span class="exact">{{population}}</span>{{#world_rank_population}}<span class="rank">#{{world_rank_population}}</span>{{/world_rank_population}}{{#population_source}}<span class="source">{{population_source}}</span>{{/population_source}}</section>{{/population_label}}
+{{#area_label}}<section class="area">{{area_label}}{{#world_rank_area}}<span class="rank">#{{world_rank_area}}</span>{{/world_rank_area}}{{#area_source}}<span class="source">{{area_source}}</span>{{/area_source}}</section>{{/area_label}}
+{{#code_source}}<section class="code">{{#alpha_2}}<span class="part">{{alpha_2}}</span>{{/alpha_2}}{{#alpha_3}}<span class="part">{{alpha_3}}</span>{{/alpha_3}}{{#tld}}<span class="part">{{tld}}</span>{{/tld}}{{#ioc}}<span class="part">IOC {{ioc}}</span>{{/ioc}}{{#phone}}<span class="part">{{phone}}</span>{{/phone}}{{#vehicle}}<span class="part">{{vehicle}}</span>{{/vehicle}}<span class="source">{{code_source}}</span></section>{{/code_source}}
+{{#currency}}<section class="currency">{{currency}}</section>{{/currency}}
+{{#driving}}<section class="driving">{{driving}}</section>{{/driving}}
+{{#script}}<section class="script">{{script}}</section>{{/script}}
+{{#demonym}}<section class="demonym">{{demonym}}</section>{{/demonym}}
+{{#independence}}<section class="independence">{{independence}}</section>{{/independence}}
+{{#language}}<section class="language">{{language}}{{#language_source}}<span class="source">{{language_source}}</span>{{/language_source}}</section>{{/language}}
+{{#religion}}<section class="religion">{{religion}}{{#religion_source}}<span class="source">{{religion_source}}</span>{{/religion_source}}</section>{{/religion}}
 {{#recognition}}<section class="recognition">{{recognition}}{{#recognition_source}}<span class="source">{{recognition_source}}</span>{{/recognition_source}}</section>{{/recognition}}
 {{#claim}}<section class="claim">{{claim}}</section>{{/claim}}
-{{#hook}}<section class="hook">{{hook}}</section>{{/hook}}
-{{#picture_1}}<figure class="shot {{picture_kind_1}}">{{picture_1}}<figcaption><span class="tag {{picture_kind_1}}"></span>{{caption_1}}</figcaption></figure>{{/picture_1}}
-{{#picture_2}}<figure class="shot {{picture_kind_2}}">{{picture_2}}<figcaption><span class="tag {{picture_kind_2}}"></span>{{caption_2}}</figcaption></figure>{{/picture_2}}
-{{#picture_3}}<figure class="shot {{picture_kind_3}}">{{picture_3}}<figcaption><span class="tag {{picture_kind_3}}"></span>{{caption_3}}</figcaption></figure>{{/picture_3}}
-{{#picture_4}}<figure class="shot {{picture_kind_4}}">{{picture_4}}<figcaption><span class="tag {{picture_kind_4}}"></span>{{caption_4}}</figcaption></figure>{{/picture_4}}
-{{#picture_5}}<figure class="shot {{picture_kind_5}}">{{picture_5}}<figcaption><span class="tag {{picture_kind_5}}"></span>{{caption_5}}</figcaption></figure>{{/picture_5}}
-{{#picture_6}}<figure class="shot {{picture_kind_6}}">{{picture_6}}<figcaption><span class="tag {{picture_kind_6}}"></span>{{caption_6}}</figcaption></figure>{{/picture_6}}
+{{#host_share}}<section class="host-share">{{host_share}}{{#host_share_source}}<span class="source">{{host_share_source}}</span>{{/host_share_source}}</section>{{/host_share}}
+{{#referendum}}<section class="referendum">{{referendum}}{{#referendum_source}}<span class="source">{{referendum_source}}</span>{{/referendum_source}}</section>{{/referendum}}
+{{#conflict}}<section class="conflict">{{conflict}}{{#conflict_source}}<span class="source">{{conflict_source}}</span>{{/conflict_source}}</section>{{/conflict}}
+{{#government}}<section class="government">{{government}}{{#government_source}}<span class="source">{{government_source}}</span>{{/government_source}}</section>{{/government}}
+{{#picture_1}}<figure class="shot {{picture_kind_1}}">{{picture_1}}<figcaption><span class="tag {{picture_kind_1}}"></span>{{caption_1}}</figcaption>{{#description_1}}<div class="description">{{description_1}}</div>{{/description_1}}</figure>{{/picture_1}}
+{{#picture_2}}<figure class="shot {{picture_kind_2}}">{{picture_2}}<figcaption><span class="tag {{picture_kind_2}}"></span>{{caption_2}}</figcaption>{{#description_2}}<div class="description">{{description_2}}</div>{{/description_2}}</figure>{{/picture_2}}
+{{#picture_3}}<figure class="shot {{picture_kind_3}}">{{picture_3}}<figcaption><span class="tag {{picture_kind_3}}"></span>{{caption_3}}</figcaption>{{#description_3}}<div class="description">{{description_3}}</div>{{/description_3}}</figure>{{/picture_3}}
+{{#picture_4}}<figure class="shot {{picture_kind_4}}">{{picture_4}}<figcaption><span class="tag {{picture_kind_4}}"></span>{{caption_4}}</figcaption>{{#description_4}}<div class="description">{{description_4}}</div>{{/description_4}}</figure>{{/picture_4}}
+{{#picture_5}}<figure class="shot {{picture_kind_5}}">{{picture_5}}<figcaption><span class="tag {{picture_kind_5}}"></span>{{caption_5}}</figcaption>{{#description_5}}<div class="description">{{description_5}}</div>{{/description_5}}</figure>{{/picture_5}}
+{{#picture_6}}<figure class="shot {{picture_kind_6}}">{{picture_6}}<figcaption><span class="tag {{picture_kind_6}}"></span>{{caption_6}}</figcaption>{{#description_6}}<div class="description">{{description_6}}</div>{{/description_6}}</figure>{{/picture_6}}

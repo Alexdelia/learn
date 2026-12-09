@@ -8,7 +8,9 @@ pub(crate) enum Error {
 	LoginPrompt(String),
 	Picture(picture::Error),
 	Rank(rank::Error),
+	Source(geography_source::Error),
 	Store(store::Error),
+	Subject(subject::Error),
 	Sync(sync::Error),
 	Write(String),
 }
@@ -27,7 +29,9 @@ impl fmt::Display for Error {
 			Self::LoginPrompt(message) => write!(f, "AnkiWeb login prompt: {message}"),
 			Self::Picture(source) => write!(f, "{source}"),
 			Self::Rank(source) => write!(f, "{source}"),
+			Self::Source(source) => write!(f, "{source}"),
 			Self::Store(source) => write!(f, "{source}"),
+			Self::Subject(source) => write!(f, "{source}"),
 			Self::Sync(source) => write!(f, "{source}"),
 		}
 	}
@@ -39,9 +43,25 @@ impl From<anki::Error> for Error {
 	}
 }
 
+impl From<geography_source::Error> for Error {
+	fn from(error: geography_source::Error) -> Self {
+		Self::Source(error)
+	}
+}
+
 impl From<io::Error> for Error {
 	fn from(error: io::Error) -> Self {
 		Self::Write(error.to_string())
+	}
+}
+
+impl From<item::Error> for Error {
+	fn from(error: item::Error) -> Self {
+		if let item::Error::Store(source) = error {
+			Self::Store(source)
+		} else {
+			Self::Command(error.to_string())
+		}
 	}
 }
 
@@ -60,6 +80,12 @@ impl From<picture::Error> for Error {
 impl From<store::Error> for Error {
 	fn from(error: store::Error) -> Self {
 		Self::Store(error)
+	}
+}
+
+impl From<subject::Error> for Error {
+	fn from(error: subject::Error) -> Self {
+		Self::Subject(error)
 	}
 }
 

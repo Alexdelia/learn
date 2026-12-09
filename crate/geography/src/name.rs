@@ -5,6 +5,8 @@ use serde::Deserialize;
 pub struct Name {
 	#[serde(default, rename = "former")]
 	pub former_list: Vec<String>,
+	#[serde(default, rename = "local")]
+	pub local_list: Vec<String>,
 	pub long: Option<String>,
 	#[serde(default)]
 	pub official: String,

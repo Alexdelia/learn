@@ -13,5 +13,6 @@ pub(crate) struct World<'world> {
 	pub prompt: &'world dyn Prompt,
 	pub root: PathBuf,
 	pub runner: &'world dyn Runner,
+	pub source_transport: &'world dyn Transport,
 	pub transport: &'world dyn Transport,
 }

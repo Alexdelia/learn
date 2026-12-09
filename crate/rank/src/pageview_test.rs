@@ -1,8 +1,8 @@
-use item::{Entry, Kind};
 use jiff::civil::date;
 use test_support::FakeTransport;
 use transport::Error as TransportError;
 
+use crate::entry::Entry;
 use crate::error::Error;
 use crate::pageview::{fetch_views, pageview_url};
 use crate::period::Period;
@@ -17,10 +17,7 @@ fn period() -> Period {
 fn entry(wikipedia: &str) -> Entry {
 	Entry {
 		id: "steel".to_owned(),
-		kind: Kind::Alloy,
-		name: "Steel".to_owned(),
-		number: None,
-		symbol: None,
+		kind: "alloy".to_owned(),
 		wikipedia: wikipedia.to_owned(),
 	}
 }

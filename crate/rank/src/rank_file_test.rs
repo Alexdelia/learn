@@ -1,9 +1,10 @@
-use item::Kind;
 use jiff::civil::date;
 
 use crate::period::Period;
 use crate::rank_file::{RankFile, parse, render};
 use crate::ranking::Ranked;
+
+const CHEMISTRY_FILE: &str = include_str!("../../../chemistry/rank.tsv");
 
 const HEADER: &str = "id\tkind\tviews\trank\tfirst\tlast\n";
 
@@ -20,13 +21,13 @@ fn file() -> RankFile {
 		ranked: vec![
 			Ranked {
 				id: "iron".to_owned(),
-				kind: Kind::Element,
+				kind: "element".to_owned(),
 				rank: 12,
 				views: 1_234_567,
 			},
 			Ranked {
 				id: "bronze".to_owned(),
-				kind: Kind::Alloy,
+				kind: "alloy".to_owned(),
 				rank: 3,
 				views: 456_789,
 			},
@@ -55,8 +56,8 @@ fn get_finds_id() {
 
 #[test]
 fn total_counts_kind() {
-	assert_eq!(file().total(Kind::Element), 1);
-	assert_eq!(file().total(Kind::Alloy), 1);
+	assert_eq!(file().total("element"), 1);
+	assert_eq!(file().total("alloy"), 1);
 }
 
 #[test]
@@ -64,19 +65,19 @@ fn top_views_per_kind() {
 	let mut ranked = file();
 	ranked.ranked.push(Ranked {
 		id: "gold".to_owned(),
-		kind: Kind::Element,
+		kind: "element".to_owned(),
 		rank: 1,
 		views: 2_000_000,
 	});
 
-	assert_eq!(ranked.top_views(Kind::Element), 2_000_000);
-	assert_eq!(ranked.top_views(Kind::Alloy), 456_789);
+	assert_eq!(ranked.top_views("element"), 2_000_000);
+	assert_eq!(ranked.top_views("alloy"), 456_789);
 	assert_eq!(
 		RankFile {
 			ranked: Vec::new(),
 			..file()
 		}
-		.top_views(Kind::Alloy),
+		.top_views("alloy"),
 		0
 	);
 }
@@ -110,7 +111,6 @@ fn wrong_header_is_error() {
 #[test]
 fn bad_cell_is_error() {
 	for (row, name) in [
-		("iron\tmetal\t1\t1\t2025-11-01\t2026-10-31", "kind"),
 		("iron\telement\tmany\t1\t2025-11-01\t2026-10-31", "views"),
 		("iron\telement\t1\tfirst\t2025-11-01\t2026-10-31", "rank"),
 		("iron\telement\t1\t1\tsoon\t2026-10-31", "first"),
@@ -131,4 +131,12 @@ fn render_rejects_tab_in_id() {
 	bad.ranked[0].id = "ir\ton".to_owned();
 
 	assert!(render(&bad).unwrap_err().to_string().contains("column 1"));
+}
+
+#[test]
+fn chemistry_file_round_trips_byte_identical() {
+	assert_eq!(
+		render(&parse(CHEMISTRY_FILE).unwrap()).unwrap(),
+		CHEMISTRY_FILE
+	);
 }

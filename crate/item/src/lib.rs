@@ -1,9 +1,18 @@
 mod error;
 #[cfg(test)]
 mod error_test;
+mod file_extension;
+#[cfg(test)]
+mod file_extension_test;
+mod framing;
+#[cfg(test)]
+mod framing_test;
 mod from_note;
 #[cfg(test)]
 mod from_note_test;
+mod image_html;
+#[cfg(test)]
+mod image_html_test;
 mod index;
 mod index_file;
 #[cfg(test)]
@@ -57,7 +66,10 @@ mod write;
 mod write_test;
 
 pub use error::Error;
+pub use file_extension::file_extension;
+pub use framing::Framing;
 pub use from_note::{NoteItem, item_from_note};
+pub use image_html::image_html;
 pub use index::{Entry, parse_index};
 pub use index_file::{INDEX_FILE, index_text};
 pub use index_read::read_index;
@@ -66,7 +78,9 @@ pub use item::{Discovery, Item, parse_item};
 pub use kind::Kind;
 pub use note_picture::NotePicture;
 pub use picture::{Picture, SLOT_LIST, picture_file_prefix, slot_range};
-pub use picture_extension::{JPEG_EXTENSION, JPG_EXTENSION, PNG_EXTENSION, SVG_EXTENSION};
+pub use picture_extension::{
+	JPEG_EXTENSION, JPG_EXTENSION, PNG_EXTENSION, SVG_EXTENSION, is_standard_extension,
+};
 pub use picture_form::picture_form_problem;
 pub use picture_kind::PictureKind;
 pub use picture_media::{media_name, picture_field_pair, picture_media_name};

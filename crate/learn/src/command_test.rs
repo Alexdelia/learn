@@ -3,7 +3,7 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs::{self, Permissions};
-use std::io::{self, Write};
+use std::io::Write;
 use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
@@ -21,6 +21,7 @@ use crate::command::run;
 use crate::error::Error;
 use crate::optimize_help::OPTIMIZE_LONG_ABOUT;
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
+use crate::test_support::ClosedWriter;
 use crate::world::World;
 
 const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemistry geography anki";
@@ -46,18 +47,6 @@ impl Login {
 			account: FakeAccount::new(),
 			prompt: FakePrompt::new(&[], &[]),
 		}
-	}
-}
-
-struct ClosedWriter;
-
-impl Write for ClosedWriter {
-	fn flush(&mut self) -> io::Result<()> {
-		Ok(())
-	}
-
-	fn write(&mut self, _buf: &[u8]) -> io::Result<usize> {
-		Err(io::Error::other("closed"))
 	}
 }
 
@@ -98,39 +87,8 @@ fn world<'world>(
 		collection,
 		runner,
 		root: directory.path().to_path_buf(),
+		source_transport: transport,
 	}
-}
-
-fn fake_with_views() -> FakeTransport {
-	let fake = FakeTransport::new();
-	let period = rank::last_twelve_months(date(2026, 11, 28));
-	for (title, views) in [("Iron", 5_u64), ("Gold", 10_u64), ("Bronze", 7_u64)] {
-		fake.respond(
-			&rank::pageview_url(title, &period),
-			Ok(format!(r#"{{"items":[{{"views":{views}}}]}}"#).into_bytes()),
-		);
-	}
-	fake
-}
-
-#[test]
-fn rank_command_prints_summary() {
-	let directory = repo();
-	let fake = fake_with_views();
-	let clock = clock();
-	let collection = FakeCollection::new();
-	let runner = FakeRunner::new();
-	let login = Login::idle();
-	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
-	let mut out = Vec::new();
-
-	run(argument_list(&["learn", "rank"]), &world, &mut out).unwrap();
-
-	assert_eq!(
-		String::from_utf8(out).unwrap(),
-		"ranked 2 elements, 1 alloys over 2025-11-01..2026-10-31\n"
-	);
-	assert!(directory.path().join("chemistry/rank.tsv").is_file());
 }
 
 #[test]
@@ -165,8 +123,8 @@ fn help_lists_commands() {
 }
 
 #[test]
-fn rank_failure_is_error() {
-	let directory = repo();
+fn rank_runs_the_rank_command() {
+	let directory = tempfile::tempdir().unwrap();
 	let fake = FakeTransport::new();
 	let clock = clock();
 	let collection = FakeCollection::new();
@@ -176,22 +134,12 @@ fn rank_failure_is_error() {
 
 	let result = run(argument_list(&["learn", "rank"]), &world, &mut Vec::new());
 
-	assert!(result.unwrap_err().to_string().starts_with("iron: "));
-}
-
-#[test]
-fn write_failure_is_error() {
-	let directory = repo();
-	let fake = fake_with_views();
-	let clock = clock();
-	let collection = FakeCollection::new();
-	let runner = FakeRunner::new();
-	let login = Login::idle();
-	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
-
-	let result = run(argument_list(&["learn", "rank"]), &world, &mut ClosedWriter);
-
-	assert_eq!(result.unwrap_err().to_string(), "closed");
+	assert!(
+		result
+			.unwrap_err()
+			.to_string()
+			.contains("chemistry/index.tsv")
+	);
 }
 
 #[test]
@@ -449,6 +397,8 @@ fn clean_runner() -> FakeRunner {
 fn write_geography_card(card_dir: &Path) {
 	fs::create_dir_all(card_dir).unwrap();
 	fs::write(card_dir.join("style.css"), "css").unwrap();
+	fs::write(card_dir.join("movement.css"), "css").unwrap();
+	fs::write(card_dir.join("rank.css"), "css").unwrap();
 	for card in GEOGRAPHY_CARD_LIST {
 		fs::write(card_dir.join(format!("{card}_front.html")), "{{name}}").unwrap();
 		fs::write(card_dir.join(format!("{card}_back.html")), card).unwrap();

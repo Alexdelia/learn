@@ -2,17 +2,17 @@ use toml_edit::{DocumentMut, TableLike, Value, table};
 
 use crate::error::Error;
 use crate::picture::Picture;
-use crate::picture_table::{caption_table, write_picture_table};
+use crate::picture_table::{picture_text_table, write_picture_table};
 use crate::set_value::set_value;
 use crate::text_field::{Location, TextField};
 
 pub fn write_text(text: &str, field: TextField, value: &str) -> Result<String, Error> {
 	let mut document = parse_document(text)?;
 	match field.location() {
-		Location::Caption(slot) => {
-			set_or_remove(caption_table(&mut document, slot)?, "caption", value);
-		}
 		Location::Nested(name, key) => write_nested(&mut document, name, key, value)?,
+		Location::Picture(slot, key) => {
+			set_or_remove(picture_text_table(&mut document, slot)?, key, value);
+		}
 		Location::Top(key) => set_or_remove(document.as_table_mut(), key, value),
 	}
 	Ok(document.to_string())

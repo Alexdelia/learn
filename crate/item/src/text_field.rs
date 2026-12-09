@@ -2,6 +2,7 @@
 pub enum TextField {
 	Caption(u8),
 	Composition,
+	Description(u8),
 	DiscoveryWhen,
 	DiscoveryWhere,
 	DiscoveryWho,
@@ -16,8 +17,8 @@ pub enum TextField {
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum Location {
-	Caption(u8),
 	Nested(&'static str, &'static str),
+	Picture(u8, &'static str),
 	Top(&'static str),
 }
 
@@ -44,7 +45,8 @@ impl TextField {
 
 	pub(crate) const fn location(self) -> Location {
 		match self {
-			Self::Caption(slot) => Location::Caption(slot),
+			Self::Caption(slot) => Location::Picture(slot, "caption"),
+			Self::Description(slot) => Location::Picture(slot, "description"),
 			Self::Composition => Location::Top("composition"),
 			Self::DiscoveryWhen => Location::Nested("discovery", "when"),
 			Self::DiscoveryWhere => Location::Nested("discovery", "where"),
@@ -62,8 +64,8 @@ impl TextField {
 	#[must_use]
 	pub fn note_name(self) -> String {
 		match self.location() {
-			Location::Caption(slot) => format!("caption_{slot}"),
 			Location::Nested(table, key) => format!("{table}_{key}"),
+			Location::Picture(slot, key) => format!("{key}_{slot}"),
 			Location::Top(key) => key.to_owned(),
 		}
 	}

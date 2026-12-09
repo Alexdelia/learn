@@ -1,7 +1,6 @@
 use core::fmt::Display;
 use core::str::FromStr;
 
-use item::Kind;
 use tsv::Row;
 
 use crate::error::Error;
@@ -29,7 +28,7 @@ impl RankFile {
 	}
 
 	#[must_use]
-	pub fn top_views(&self, kind: Kind) -> u64 {
+	pub fn top_views(&self, kind: &str) -> u64 {
 		self.ranked
 			.iter()
 			.filter(|ranked| ranked.kind == kind)
@@ -39,7 +38,7 @@ impl RankFile {
 	}
 
 	#[must_use]
-	pub fn total(&self, kind: Kind) -> u16 {
+	pub fn total(&self, kind: &str) -> u16 {
 		let count = self
 			.ranked
 			.iter()
@@ -78,7 +77,7 @@ pub fn render(file: &RankFile) -> Result<String, Error> {
 		.map(|ranked| {
 			vec![
 				ranked.id.clone(),
-				ranked.kind.to_string(),
+				ranked.kind.clone(),
 				ranked.views.to_string(),
 				ranked.rank.to_string(),
 				file.period.first.to_string(),
@@ -103,7 +102,7 @@ fn parse_row(row: &Row) -> Result<(Ranked, Period), String> {
 	Ok((
 		Ranked {
 			id: row.cell(ID).to_owned(),
-			kind: cell(row, KIND)?,
+			kind: row.cell(KIND).to_owned(),
 			rank: cell(row, RANK)?,
 			views: cell(row, VIEWS)?,
 		},

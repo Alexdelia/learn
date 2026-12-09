@@ -1,7 +1,7 @@
-use item::Entry;
 use serde::Deserialize;
 use transport::Transport;
 
+use crate::entry::Entry;
 use crate::error::Error;
 use crate::period::Period;
 

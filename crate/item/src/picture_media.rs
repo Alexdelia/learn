@@ -1,15 +1,10 @@
-use std::ffi::OsStr;
-use std::path::Path;
-
+use crate::file_extension::file_extension;
+use crate::image_html::image_html;
 use crate::picture::Picture;
 
 #[must_use]
 pub fn picture_media_name(model: &str, id: &str, picture: &Picture) -> String {
-	let extension = Path::new(&picture.file)
-		.extension()
-		.and_then(OsStr::to_str)
-		.unwrap_or_default();
-	media_name(model, id, picture.slot, extension)
+	media_name(model, id, picture.slot, file_extension(&picture.file))
 }
 
 #[must_use]
@@ -27,9 +22,7 @@ pub fn picture_field_pair(
 	[
 		(
 			format!("picture_{slot}"),
-			picture.map_or_default(|found| {
-				format!("<img src=\"{}\">", picture_media_name(model, id, found))
-			}),
+			picture.map_or_default(|found| image_html(&picture_media_name(model, id, found))),
 		),
 		(
 			format!("picture_kind_{slot}"),

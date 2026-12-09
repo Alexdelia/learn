@@ -12,7 +12,7 @@ use crate::model::{CARD_LIST, load_model};
 use crate::pull::pull;
 
 const ADOPT_REFUSAL: &str = "geography entries are created in the repo";
-const TEXT_FIELD_LIST: [&str; 7] = [
+const TEXT_FIELD_LIST: [&str; 13] = [
 	"hook",
 	"caption_1",
 	"caption_2",
@@ -20,6 +20,12 @@ const TEXT_FIELD_LIST: [&str; 7] = [
 	"caption_4",
 	"caption_5",
 	"caption_6",
+	"description_1",
+	"description_2",
+	"description_3",
+	"description_4",
+	"description_5",
+	"description_6",
 ];
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]

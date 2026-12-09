@@ -11,15 +11,11 @@ use store::Store;
 use test_support::{FakeClock, FakeTransport};
 use transport::{Error as TransportError, Transport};
 
+use crate::entry::Entry;
 use crate::error::Error;
 use crate::pageview::pageview_url;
 use crate::period::last_twelve_months;
 use crate::refresh::refresh;
-
-const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
-	iron\telement\tIron\tFe\t26\tIron\n\
-	gold\telement\tGold\tAu\t79\tGold\n\
-	bronze\talloy\tBronze\t\t\tBronze\n";
 
 struct ScriptedTransport {
 	get_count: Cell<usize>,
@@ -57,6 +53,26 @@ impl Transport for ScriptedTransport {
 	}
 }
 
+fn entry(id: &str, kind: &str, wikipedia: &str) -> Entry {
+	Entry {
+		id: id.to_owned(),
+		kind: kind.to_owned(),
+		wikipedia: wikipedia.to_owned(),
+	}
+}
+
+fn entry_list() -> Vec<Entry> {
+	vec![
+		entry("iron", "element", "Iron"),
+		entry("gold", "element", "Gold"),
+		entry("bronze", "alloy", "Bronze"),
+	]
+}
+
+fn iron_list() -> Vec<Entry> {
+	vec![entry("iron", "element", "Iron")]
+}
+
 fn clock() -> FakeClock {
 	FakeClock::at(
 		date(2026, 11, 28)
@@ -74,22 +90,21 @@ fn respond_views(fake: &FakeTransport, title: &str, views: u64) {
 	);
 }
 
-fn store_with_index() -> (tempfile::TempDir, Store) {
+fn store() -> (tempfile::TempDir, Store) {
 	let directory = tempfile::tempdir().unwrap();
-	fs::write(directory.path().join("index.tsv"), INDEX).unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 	(directory, store)
 }
 
 #[test]
 fn writes_rank_file() {
-	let (_directory, store) = store_with_index();
+	let (_directory, store) = store();
 	let fake = FakeTransport::new();
 	respond_views(&fake, "Iron", 5);
 	respond_views(&fake, "Gold", 10);
 	respond_views(&fake, "Bronze", 7);
 
-	let file = refresh(&store, &fake, &clock(), &mut Vec::new()).unwrap();
+	let file = refresh(&store, &entry_list(), &fake, &clock(), &mut Vec::new()).unwrap();
 
 	assert_eq!(file.get("gold").map(|ranked| ranked.rank), Some(1));
 	assert_eq!(
@@ -104,7 +119,7 @@ fn writes_rank_file() {
 #[test]
 fn failed_title_leaves_rank_file_untouched() {
 	for code in [404, 429] {
-		let (_directory, store) = store_with_index();
+		let (_directory, store) = store();
 		store.write("rank.tsv", b"old\n").unwrap();
 		let fake = FakeTransport::new();
 		respond_views(&fake, "Iron", 5);
@@ -118,7 +133,7 @@ fn failed_title_leaves_rank_file_untouched() {
 			}),
 		);
 
-		let error = refresh(&store, &fake, &clock(), &mut Vec::new()).unwrap_err();
+		let error = refresh(&store, &entry_list(), &fake, &clock(), &mut Vec::new()).unwrap_err();
 
 		assert!(error.to_string().starts_with("gold: "));
 		assert_eq!(store.read("rank.tsv").unwrap().unwrap(), b"old\n");
@@ -126,38 +141,17 @@ fn failed_title_leaves_rank_file_untouched() {
 }
 
 #[test]
-fn missing_index_is_store_error() {
-	let directory = tempfile::tempdir().unwrap();
-	let store = Store::new(directory.path().to_path_buf());
-
-	let error = refresh(&store, &FakeTransport::new(), &clock(), &mut Vec::new()).unwrap_err();
-
-	assert!(matches!(error, Error::Store(_)));
-}
-
-#[test]
 fn unwritable_rank_file_is_store_error() {
-	let (directory, store) = store_with_index();
+	let (directory, store) = store();
 	fs::create_dir_all(directory.path().join("rank.tsv")).unwrap();
 	let fake = FakeTransport::new();
 	respond_views(&fake, "Iron", 5);
 	respond_views(&fake, "Gold", 10);
 	respond_views(&fake, "Bronze", 7);
 
-	let error = refresh(&store, &fake, &clock(), &mut Vec::new()).unwrap_err();
+	let error = refresh(&store, &entry_list(), &fake, &clock(), &mut Vec::new()).unwrap_err();
 
 	assert!(matches!(error, Error::Store(_)));
-}
-
-fn single_iron_store() -> (tempfile::TempDir, Store) {
-	let directory = tempfile::tempdir().unwrap();
-	fs::write(
-		directory.path().join("index.tsv"),
-		"id\tkind\tname\tsymbol\tnumber\twikipedia\niron\telement\tIron\tFe\t26\tIron\n",
-	)
-	.unwrap();
-	let store = Store::new(directory.path().to_path_buf());
-	(directory, store)
 }
 
 fn rate_limited() -> Result<Vec<u8>, TransportError> {
@@ -169,7 +163,7 @@ fn rate_limited() -> Result<Vec<u8>, TransportError> {
 
 #[test]
 fn rate_limited_title_waits_then_succeeds() {
-	let (_directory, store) = single_iron_store();
+	let (_directory, store) = store();
 	let transport = ScriptedTransport::new(vec![
 		rate_limited(),
 		Ok(br#"{"items":[{"views":5}]}"#.to_vec()),
@@ -177,7 +171,7 @@ fn rate_limited_title_waits_then_succeeds() {
 	let clock = clock();
 	let mut out = Vec::new();
 
-	drop(refresh(&store, &transport, &clock, &mut out).unwrap());
+	drop(refresh(&store, &iron_list(), &transport, &clock, &mut out).unwrap());
 
 	assert_eq!(clock.sleep_list(), [Duration::from_secs(30)]);
 	assert_eq!(
@@ -189,11 +183,11 @@ fn rate_limited_title_waits_then_succeeds() {
 
 #[test]
 fn rate_limit_gives_up_after_ten_attempts() {
-	let (_directory, store) = single_iron_store();
+	let (_directory, store) = store();
 	let transport = ScriptedTransport::new(Vec::new());
 	let clock = clock();
 
-	let error = refresh(&store, &transport, &clock, &mut Vec::new()).unwrap_err();
+	let error = refresh(&store, &iron_list(), &transport, &clock, &mut Vec::new()).unwrap_err();
 
 	assert!(error.to_string().starts_with("iron: "));
 	assert_eq!(transport.get_count.get(), 10);

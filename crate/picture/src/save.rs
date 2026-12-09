@@ -16,7 +16,9 @@ pub fn save(
 	let picture = Picture {
 		author: fetched.author.clone(),
 		caption: String::new(),
+		description: String::new(),
 		file: file.clone(),
+		framing: None,
 		kind,
 		license: fetched.license.clone(),
 		slot,

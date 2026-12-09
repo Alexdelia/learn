@@ -2,8 +2,9 @@
   --accent: #0e7490;
   --capital: #1d4ed8;
   --claim: #9a3412;
+  --culture: #be185d;
   --edge: #94a3b8;
-  --hook: #be123c;
+  --identity: #b45309;
   --kind-chip: #0e7490;
   --long: #57534e;
   --population: #15803d;
@@ -24,8 +25,9 @@
 .night_mode .card {
   --capital: #60a5fa;
   --claim: #fb923c;
+  --culture: #f472b6;
   --edge: #64748b;
-  --hook: #fb7185;
+  --identity: #fbbf24;
   --kind-chip: #67e8f9;
   --long: #a8a29e;
   --population: #4ade80;
@@ -129,6 +131,13 @@ code#typeans {
 .long::before {
   content: "official form";
 }
+.local {
+  --accent: var(--long);
+  white-space: pre-line;
+}
+.local::before {
+  content: "local name";
+}
 .variant,
 .former {
   --accent: var(--variant);
@@ -152,10 +161,61 @@ code#typeans {
 .population::before {
   content: "population";
 }
-.exact {
+.area {
+  --accent: var(--population);
+}
+.area::before {
+  content: "area";
+}
+.exact,
+.rank {
   color: var(--soft);
   font-size: 14px;
   margin-left: 0.6em;
+}
+.code,
+.currency,
+.driving,
+.script,
+.demonym,
+.independence {
+  --accent: var(--identity);
+}
+.code::before {
+  content: "codes";
+}
+.part + .part::before {
+  content: " \00B7 ";
+}
+.currency,
+.script {
+  white-space: pre-line;
+}
+.currency::before {
+  content: "currency";
+}
+.driving::before {
+  content: "drives on the";
+}
+.script::before {
+  content: "script";
+}
+.demonym::before {
+  content: "demonym";
+}
+.independence::before {
+  content: "independence";
+}
+.language,
+.religion {
+  --accent: var(--culture);
+  white-space: pre-line;
+}
+.language::before {
+  content: "languages";
+}
+.religion::before {
+  content: "religions";
 }
 .source {
   color: var(--soft);
@@ -175,12 +235,6 @@ code#typeans {
 .claim::before {
   content: "claims";
 }
-.hook {
-  --accent: var(--hook);
-}
-.hook::before {
-  content: "fact";
-}
 .shot {
   border-left: 4px solid var(--accent);
   margin: 0.7em 0;
@@ -192,6 +246,10 @@ code#typeans {
 }
 .shot figcaption {
   font-size: 15px;
+}
+.shot .description {
+  font-size: 15px;
+  margin-top: 0.3em;
 }
 .tag {
   color: var(--soft);
@@ -212,6 +270,21 @@ code#typeans {
 }
 .tag.landmark::before {
   content: "landmark";
+}
+.tag.nature::before {
+  content: "nature";
+}
+.tag.use::before {
+  content: "use";
+}
+.tag.namesake::before {
+  content: "namesake";
+}
+.tag.event::before {
+  content: "event";
+}
+.tag.person::before {
+  content: "person";
 }
 @media (max-width: 480px) {
   .cue-name {

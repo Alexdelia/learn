@@ -1,6 +1,5 @@
 use std::fs;
 
-use item::Kind;
 use store::Store;
 
 use crate::error::Error;
@@ -29,7 +28,7 @@ fn present_rank_file_is_parsed() {
 
 	let file = load(&store).unwrap().unwrap();
 
-	assert_eq!(file.total(Kind::Element), 1);
+	assert_eq!(file.total("element"), 1);
 	assert_eq!(file.get("gold").unwrap().rank, 1);
 }
 

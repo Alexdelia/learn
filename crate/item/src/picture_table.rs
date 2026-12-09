@@ -6,7 +6,10 @@ use crate::set_value::set_value;
 
 const PICTURE_KEY: &str = "picture";
 
-pub(crate) fn caption_table(document: &mut DocumentMut, slot: u8) -> Result<&mut Table, Error> {
+pub(crate) fn picture_text_table(
+	document: &mut DocumentMut,
+	slot: u8,
+) -> Result<&mut Table, Error> {
 	picture_array(document)?
 		.iter_mut()
 		.find(|table| slot_of(table) == Some(i64::from(slot)))
@@ -48,6 +51,16 @@ fn fill(table: &mut Table, picture: &Picture) {
 	set_value(table, "file", Value::from(picture.file.as_str()));
 	if !picture.caption.is_empty() || !table.contains_key("caption") {
 		set_value(table, "caption", Value::from(picture.caption.as_str()));
+	}
+	if !picture.description.is_empty() {
+		set_value(
+			table,
+			"description",
+			Value::from(picture.description.as_str()),
+		);
+	}
+	if let Some(framing) = picture.framing {
+		set_value(table, "framing", Value::from(framing.to_string()));
 	}
 	set_value(table, "source", Value::from(picture.source.as_str()));
 	set_value(table, "author", Value::from(picture.author.as_str()));

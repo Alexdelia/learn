@@ -8,7 +8,9 @@ fn picture(file: &str, slot: u8) -> Picture {
 	Picture {
 		author: String::new(),
 		caption: String::new(),
+		description: String::new(),
 		file: file.to_owned(),
+		framing: None,
 		kind: PictureKind::Flag,
 		license: String::new(),
 		slot,

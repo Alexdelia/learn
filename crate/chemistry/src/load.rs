@@ -7,9 +7,7 @@ use rank::RankFile;
 use store::Store;
 use subject::{Error, ItemView, picture_media_list};
 
-use crate::load_rank::load_rank;
 use crate::note::fields;
-use crate::rank_label::rank_label;
 
 struct Loaded {
 	entry: Entry,
@@ -24,7 +22,7 @@ pub(crate) fn load_all(store: &Store, model: &str) -> Result<Vec<ItemView>, Erro
 		.iter()
 		.map(|id| load_one(store, &index, id))
 		.collect::<Result<Vec<Loaded>, Error>>()?;
-	let rank = load_rank(store)?;
+	let rank = rank::load(store)?;
 	Ok(loaded_list
 		.into_iter()
 		.map(|loaded| view_of(loaded, rank.as_ref(), model))
@@ -60,7 +58,12 @@ fn load_one(store: &Store, index: &[Entry], id: &str) -> Result<Loaded, Error> {
 fn view_of(loaded: Loaded, rank: Option<&RankFile>, model: &str) -> ItemView {
 	let Loaded { entry, item, text } = loaded;
 	ItemView {
-		field: fields(&item, &entry, &rank_label(rank, &item.id, item.kind), model),
+		field: fields(
+			&item,
+			&entry,
+			&rank::label(rank, &item.id, item.kind),
+			model,
+		),
 		media_list: picture_media_list(model, &item.id, &item.picture_list),
 		id: item.id,
 		tag_list: item.tags,

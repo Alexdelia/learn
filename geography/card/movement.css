@@ -1,0 +1,19 @@
+.host-share,
+.referendum,
+.conflict,
+.government {
+  --accent: var(--claim);
+  white-space: pre-line;
+}
+.host-share::before {
+  content: "share of host";
+}
+.referendum::before {
+  content: "referendums";
+}
+.conflict::before {
+  content: "conflicts";
+}
+.government::before {
+  content: "own government";
+}

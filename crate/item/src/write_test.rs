@@ -1,4 +1,5 @@
 use crate::error::Error;
+use crate::framing::Framing;
 use crate::item::parse_item;
 use crate::picture::Picture;
 use crate::picture_kind::PictureKind;
@@ -31,7 +32,9 @@ fn picture(slot: u8, caption: &str) -> Picture {
 	Picture {
 		author: "A".to_owned(),
 		caption: caption.to_owned(),
+		description: String::new(),
 		file: format!("picture-{slot}.png"),
+		framing: None,
 		kind: PictureKind::Nature,
 		license: "CC0".to_owned(),
 		slot,
@@ -328,4 +331,62 @@ fn tombi_shaped_text_changes_only_discovery_value() {
 	let written = write_text(TOMBI, TextField::DiscoveryWho, "Wohler").unwrap();
 
 	assert_eq!(written, TOMBI.replace("\"Elhuyar\"", "\"Wohler\""));
+}
+
+#[test]
+fn description_written_in_slot_table() {
+	let written = write_text(SAMPLE, TextField::Description(1), "A long rod.").unwrap();
+
+	assert_eq!(
+		written,
+		SAMPLE.replace(
+			"license = \"CC BY 4.0\"\n",
+			"license = \"CC BY 4.0\"\ndescription = \"A long rod.\"\n"
+		)
+	);
+	assert_eq!(
+		parse_item(&written)
+			.unwrap()
+			.picture(1)
+			.unwrap()
+			.description,
+		"A long rod."
+	);
+}
+
+#[test]
+fn empty_description_removed() {
+	let with = write_text(SAMPLE, TextField::Description(1), "A long rod.").unwrap();
+
+	let written = write_text(&with, TextField::Description(1), "").unwrap();
+
+	assert_eq!(written, SAMPLE);
+}
+
+#[test]
+fn description_of_missing_slot_is_error() {
+	let error = write_text(SAMPLE, TextField::Description(4), "x").unwrap_err();
+
+	assert!(error.to_string().contains("no such slot"));
+}
+
+#[test]
+fn write_picture_writes_framing_and_description_when_set() {
+	let mut entry = picture(2, "");
+	entry.description = "Where it is.".to_owned();
+	entry.framing = Some(Framing::Globe);
+
+	let written = write_picture(SAMPLE, &entry).unwrap();
+
+	let parsed = parse_item(&written).unwrap();
+	assert_eq!(parsed.picture(2).unwrap().framing, Some(Framing::Globe));
+	assert_eq!(parsed.picture(2).unwrap().description, "Where it is.");
+}
+
+#[test]
+fn write_picture_omits_empty_description_and_framing() {
+	let written = write_picture(SAMPLE, &picture(2, "")).unwrap();
+
+	assert!(!written.contains("description"));
+	assert!(!written.contains("framing"));
 }

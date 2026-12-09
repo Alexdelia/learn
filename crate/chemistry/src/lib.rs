@@ -5,7 +5,6 @@ mod chemistry;
 #[cfg(test)]
 mod chemistry_test;
 mod load;
-mod load_rank;
 #[cfg(test)]
 mod load_test;
 mod model;
@@ -23,14 +22,12 @@ mod order_test;
 mod pull;
 #[cfg(test)]
 mod pull_test;
-mod rank_label;
+mod rank_entry;
 #[cfg(test)]
-mod rank_label_test;
+mod rank_entry_test;
 mod view_kind;
 #[cfg(test)]
 mod view_kind_test;
-mod views_share;
-#[cfg(test)]
-mod views_share_test;
 
 pub use chemistry::Chemistry;
+pub use rank_entry::rank_entry_list;

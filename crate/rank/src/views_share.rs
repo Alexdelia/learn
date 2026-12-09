@@ -3,7 +3,8 @@ const PERMILLE: u128 = 1000;
 const PERCENT: u128 = 100;
 const WHOLE_FROM_TENTHS: u128 = 100;
 
-pub(crate) fn views_share(item_views: u64, top_views: u64) -> String {
+#[must_use]
+pub fn views_share(item_views: u64, top_views: u64) -> String {
 	let views = u128::from(item_views);
 	let top = u128::from(top_views);
 	if views.saturating_mul(PERMILLE) < top {

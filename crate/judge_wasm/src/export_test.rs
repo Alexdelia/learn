@@ -5,6 +5,7 @@ use crate::test_support::{fill, output_bytes};
 const NAME: u32 = 0;
 const LIST: u32 = 1;
 const NUMBER: u32 = 2;
+const EXACT: u32 = 3;
 
 fn verdict(kind: u32) -> String {
 	let len = judge(kind);
@@ -130,4 +131,13 @@ fn invalid_utf8_input_is_read_lossily() {
 	fill(2, b"");
 
 	assert_eq!(verdict(NAME), "red\t");
+}
+
+#[test]
+fn kind_three_is_exact() {
+	load("fr", "FR", "");
+	assert_eq!(verdict(EXACT), "green\t");
+
+	load("FE", "FR", "");
+	assert_eq!(verdict(EXACT), "red\tFR");
 }

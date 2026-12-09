@@ -55,6 +55,9 @@ impl Item {
 	pub fn text(&self, field: TextField) -> Option<&str> {
 		match field {
 			TextField::Caption(slot) => self.picture(slot).map(|picture| picture.caption.as_str()),
+			TextField::Description(slot) => self
+				.picture(slot)
+				.map(|picture| picture.description.as_str()),
 			TextField::Composition => self.composition.as_deref(),
 			TextField::DiscoveryWhen => self.discovery_text(|discovery| discovery.when.as_ref()),
 			TextField::DiscoveryWhere => self.discovery_text(|discovery| discovery.place.as_ref()),

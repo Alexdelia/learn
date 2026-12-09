@@ -5,12 +5,16 @@ use chemistry::Chemistry;
 use clap::builder::RangedI64ValueParser;
 use clap::{Parser, Subcommand};
 use geography::Geography;
-use item::{Kind, PictureKind, slot_range};
+use item::{PictureKind, slot_range};
 use store::Store;
 use subject::Subject;
 
+use crate::check_command::check_command;
 use crate::error::Error;
 use crate::optimize_help::{OPTIMIZE_ABOUT, OPTIMIZE_LONG_ABOUT};
+use crate::rank_command::rank_command;
+use crate::review_command::review_command;
+use crate::source_command::{SourceCommand, source_command};
 use crate::sync_help::{SYNC_ABOUT, SYNC_LONG_ABOUT};
 use crate::world::World;
 
@@ -27,6 +31,10 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+	#[command(
+		about = "Validate geography items, print problems and warnings, exit non-zero on problems"
+	)]
+	Check,
 	#[command(about = "Fetch a Commons image and its attribution into a picture slot of an item")]
 	Image {
 		id: String,
@@ -43,6 +51,15 @@ enum Command {
 	Optimize,
 	#[command(about = "Refresh the fame rank from Wikipedia pageviews")]
 	Rank,
+	#[command(about = "Write .cache/geography-review.html for the given ids, or every entry")]
+	Review { id: Vec<String> },
+	#[command(
+		about = "Fetch geography data: snapshots into geography/source/, Natural Earth into .cache/"
+	)]
+	Source {
+		#[command(subcommand)]
+		source: SourceCommand,
+	},
 	#[command(about = SYNC_ABOUT, long_about = SYNC_LONG_ABOUT)]
 	Sync,
 }
@@ -53,6 +70,7 @@ where
 {
 	match Cli::try_parse_from(argument_list) {
 		Ok(cli) => match cli.command {
+			Command::Check => check_command(world, out),
 			Command::Image {
 				id,
 				slot,
@@ -62,6 +80,8 @@ where
 			Command::Login => login_command(world, out),
 			Command::Optimize => sync_step_command(world, out, sync::optimize),
 			Command::Rank => rank_command(world, out),
+			Command::Review { id } => review_command(&id, world, out),
+			Command::Source { source } => source_command(source, world, out),
 			Command::Sync => sync_step_command(world, out, sync::run),
 		},
 		Err(error) if error.use_stderr() => Err(Error::Command(error.to_string())),
@@ -86,10 +106,6 @@ fn prompt_answer(answer: io::Result<String>) -> Result<String, Error> {
 	answer.map_err(|error| Error::LoginPrompt(error.to_string()))
 }
 
-fn chemistry_store(world: &World<'_>) -> Store {
-	Store::new(world.root.join(Chemistry.name().dir))
-}
-
 fn item_store(world: &World<'_>, id: &str) -> Result<Store, Error> {
 	for subject in SUBJECT_LIST {
 		let store = Store::new(world.root.join(subject.name().dir));
@@ -98,20 +114,6 @@ fn item_store(world: &World<'_>, id: &str) -> Result<Store, Error> {
 		}
 	}
 	Err(Error::Command(format!("no item {id} in any subject")))
-}
-
-fn rank_command(world: &World<'_>, out: &mut dyn Write) -> Result<(), Error> {
-	let store = chemistry_store(world);
-	let file = rank::refresh(&store, world.transport, world.clock, out)?;
-	writeln!(
-		out,
-		"ranked {} elements, {} alloys over {}..{}",
-		file.total(Kind::Element),
-		file.total(Kind::Alloy),
-		file.period.first,
-		file.period.last,
-	)?;
-	Ok(())
 }
 
 fn image_command(

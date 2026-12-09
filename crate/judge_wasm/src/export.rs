@@ -1,10 +1,11 @@
-use judge::{Color, Verdict, judge_list, judge_name, judge_number};
+use judge::{Color, Verdict, judge_exact, judge_list, judge_name, judge_number};
 
 use crate::buffer::{allocate, output_len, output_pointer, set_output, slot_bytes};
 
 const KIND_NAME: u32 = 0;
 const KIND_LIST: u32 = 1;
 const KIND_NUMBER: u32 = 2;
+const KIND_EXACT: u32 = 3;
 const TYPED: u32 = 0;
 const EXPECTED: u32 = 1;
 const VARIANT: u32 = 2;
@@ -41,6 +42,7 @@ fn verdict_of(kind: u32) -> Verdict {
 			|_invalid| Verdict::new(Color::Red, "unreadable"),
 			|real| judge_number(&typed, real),
 		),
+		KIND_EXACT => judge_exact(&typed, &expected),
 		_ => Verdict::new(Color::Red, "unreadable"),
 	}
 }

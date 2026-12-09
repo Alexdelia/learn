@@ -25,6 +25,16 @@ fn rank_error_converts() {
 }
 
 #[test]
+fn subject_error_converts() {
+	let error = Error::from(subject::Error::Item {
+		id: "france".to_owned(),
+		message: "bad".to_owned(),
+	});
+
+	assert_eq!(error.to_string(), "france: bad");
+}
+
+#[test]
 fn picture_error_converts() {
 	let error = Error::from(picture::Error::NotFound("X.jpg".to_owned()));
 
@@ -53,8 +63,27 @@ fn prompt_error_names_login() {
 }
 
 #[test]
+fn source_error_converts() {
+	let error = Error::from(geography_source::Error::Pew("no Year column".to_owned()));
+
+	assert_eq!(error.to_string(), "Pew CSV: no Year column");
+}
+
+#[test]
 fn store_error_converts() {
 	let error = Error::from(store::Error::NoItem("iron".to_owned()));
 
 	assert_eq!(error.to_string(), "iron: no such item");
+}
+
+#[test]
+fn item_error_converts() {
+	let store = Error::from(item::Error::Store(store::Error::NoItem("iron".to_owned())));
+	let parse = Error::from(item::Error::Parse {
+		message: "m".to_owned(),
+		what: "w".to_owned(),
+	});
+
+	assert_eq!(store.to_string(), "iron: no such item");
+	assert_eq!(parse.to_string(), "w: m");
 }

@@ -24,7 +24,9 @@ fn picture(slot: u8) -> Picture {
 	Picture {
 		author: "A".to_owned(),
 		caption: "Red ore".to_owned(),
+		description: String::new(),
 		file: format!("picture-{slot}.jpg"),
+		framing: None,
 		kind: PictureKind::Nature,
 		license: "CC0".to_owned(),
 		slot,

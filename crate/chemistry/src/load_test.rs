@@ -58,7 +58,10 @@ fn view_has_rank_field_and_media() {
 
 	let view = view_of(&load_all(&store, MODEL).unwrap(), "iron");
 
-	assert_ne!(view.field["rank"], "");
+	assert_eq!(
+		view.field["rank"],
+		"<span class=\"least\">1</span><span class=\"of\">2</span><span class=\"views\">50%</span>"
+	);
 	assert_eq!(
 		view.media_list,
 		[Media {

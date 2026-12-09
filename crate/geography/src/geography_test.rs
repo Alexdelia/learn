@@ -31,7 +31,7 @@ fn card_list_is_the_four_cards() {
 }
 
 #[test]
-fn text_field_list_is_hook_and_captions() {
+fn text_field_list_is_hook_captions_and_descriptions() {
 	assert_eq!(
 		Geography.text_field_list(),
 		[
@@ -41,7 +41,13 @@ fn text_field_list_is_hook_and_captions() {
 			"caption_3",
 			"caption_4",
 			"caption_5",
-			"caption_6"
+			"caption_6",
+			"description_1",
+			"description_2",
+			"description_3",
+			"description_4",
+			"description_5",
+			"description_6"
 		]
 	);
 }
@@ -50,14 +56,13 @@ fn text_field_list_is_hook_and_captions() {
 fn pull_goes_through_the_trait() {
 	let note = NoteInfo {
 		card_list: Vec::new(),
-		field: BTreeMap::from([("hook".to_owned(), "New".to_owned())]),
+		field: BTreeMap::from([("caption_3".to_owned(), "New".to_owned())]),
 		model_name: "learn-geography".to_owned(),
 		modified: 1,
 		note_id: 1,
 		tag_list: Vec::new(),
 	};
-	let text =
-		"hook = \"Old\"\nid = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n";
+	let text = "id = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n\n[[picture]]\nslot = 3\nkind = \"landmark\"\nfile = \"picture-3.jpg\"\ncaption = \"Old\"\n";
 
 	assert_eq!(
 		Geography.pull(text, &note).unwrap(),

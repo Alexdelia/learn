@@ -7,7 +7,7 @@ use subject::Error;
 
 use crate::pull::pull;
 
-const ITEM: &str = "hook = \"Old\"\nid = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n\n[population]\nvalue = 68000000\nyear = 2024\nsource = \"https://s\"\n\n[[picture]]\nslot = 1\nkind = \"flag\"\nfile = \"picture-1.svg\"\ncaption = \"Flag\"\n";
+const ITEM: &str = "id = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n\n[population]\nvalue = 68000000\nyear = 2024\nsource = \"https://s\"\n\n[[picture]]\nslot = 1\nkind = \"flag\"\nfile = \"picture-1.svg\"\ncaption = \"Flag\"\n\n[[picture]]\nslot = 3\nkind = \"landmark\"\nfile = \"picture-3.jpg\"\ncaption = \"Tram\"\ndescription = \"Old tram.\"\n";
 
 fn note(pair_list: &[(&str, &str)]) -> NoteInfo {
 	NoteInfo {
@@ -24,49 +24,69 @@ fn note(pair_list: &[(&str, &str)]) -> NoteInfo {
 }
 
 #[test]
-fn pulls_hook_ignores_population() {
+fn population_is_not_pulled() {
+	let pulled = pull(
+		ITEM,
+		&note(&[("population_label", "999 (2030)"), ("population", "1")]),
+	)
+	.unwrap();
+
+	assert_eq!(pulled, ITEM);
+}
+
+#[test]
+fn hook_not_pulled() {
+	assert_eq!(
+		pull(ITEM, &note(&[("hook", "<div>New</div>")])).unwrap(),
+		ITEM
+	);
+}
+
+#[test]
+fn description_pulled_back() {
 	let pulled = pull(
 		ITEM,
 		&note(&[
-			("hook", "<div>New</div>"),
-			("population_label", "999 (2030)"),
-			("population", "1"),
+			("description_3", "Yellow <b>tram</b>"),
+			("description_5", "Ghost"),
 		]),
 	)
 	.unwrap();
 
-	assert_eq!(pulled, ITEM.replace("Old", "New"));
+	assert_eq!(pulled, ITEM.replace("Old tram.", "Yellow tram"));
+}
+
+#[test]
+fn emptied_description_keeps_repo_value() {
+	assert_eq!(pull(ITEM, &note(&[("description_3", "")])).unwrap(), ITEM);
 }
 
 #[test]
 fn pulls_caption_of_existing_slot_only() {
 	let pulled = pull(
 		ITEM,
-		&note(&[("caption_1", "Blue <b>flag</b>"), ("caption_4", "Ghost")]),
+		&note(&[("caption_3", "Blue <b>tram</b>"), ("caption_4", "Ghost")]),
 	)
 	.unwrap();
 
-	assert_eq!(pulled, ITEM.replace("\"Flag\"", "\"Blue flag\""));
+	assert_eq!(pulled, ITEM.replace("\"Tram\"", "\"Blue tram\""));
 }
 
 #[test]
 fn unchanged_text_leaves_item_untouched() {
 	assert_eq!(
-		pull(ITEM, &note(&[("hook", "Old"), ("caption_1", "Flag")])).unwrap(),
+		pull(
+			ITEM,
+			&note(&[("caption_3", "Tram"), ("description_3", "Old tram.")])
+		)
+		.unwrap(),
 		ITEM
 	);
 }
 
 #[test]
-fn emptied_hook_removes_key() {
-	let pulled = pull(ITEM, &note(&[("hook", "<br>")])).unwrap();
-
-	assert_eq!(pulled, ITEM.replace("hook = \"Old\"\n", ""));
-}
-
-#[test]
 fn emptied_caption_keeps_repo_value() {
-	assert_eq!(pull(ITEM, &note(&[("caption_1", "")])).unwrap(), ITEM);
+	assert_eq!(pull(ITEM, &note(&[("caption_3", "")])).unwrap(), ITEM);
 }
 
 #[test]
@@ -77,17 +97,29 @@ fn missing_note_field_is_left() {
 #[test]
 fn invalid_item_text_fails() {
 	assert!(matches!(
-		pull("hook = [", &note(&[("hook", "x")])),
+		pull("hook = [", &note(&[("caption_1", "x")])),
 		Err(Error::Parse { file, message }) if file == "item" && !message.is_empty()
 	));
 }
 
 #[test]
 fn inline_picture_array_cannot_be_written() {
-	let text = "id = \"france\"\nkind = \"country\"\npicture = [{ slot = 1, kind = \"flag\", file = \"picture-1.svg\", caption = \"Flag\", source = \"s\", author = \"a\", license = \"l\" }]\n\n[name]\nofficial = \"France\"\n";
+	let text = "id = \"france\"\nkind = \"country\"\npicture = [{ slot = 3, kind = \"landmark\", file = \"picture-3.jpg\", caption = \"Flag\", source = \"s\", author = \"a\", license = \"l\" }]\n\n[name]\nofficial = \"France\"\n";
 
 	assert!(matches!(
-		pull(text, &note(&[("caption_1", "Other")])),
+		pull(text, &note(&[("caption_3", "Other")])),
 		Err(Error::Parse { file, message }) if file == "picture" && !message.is_empty()
 	));
+}
+
+#[test]
+fn flag_caption_not_pulled() {
+	assert_eq!(
+		pull(
+			ITEM,
+			&note(&[("caption_1", "Stale"), ("description_1", "Stale")])
+		)
+		.unwrap(),
+		ITEM
+	);
 }

@@ -6,6 +6,7 @@ use crate::error::Error;
 use crate::transport::Transport;
 
 const STATUS_ERROR_FLOOR: u16 = 400;
+const BODY_BYTE_LIMIT: u64 = 64 * 1024 * 1024;
 
 #[derive(Clone, Debug)]
 pub struct Ureq {
@@ -32,6 +33,8 @@ impl Ureq {
 impl Transport for Ureq {
 	fn get(&self, url: &str) -> Result<Vec<u8>, Error> {
 		checked(url, self.agent.get(url).call())?
+			.with_config()
+			.limit(BODY_BYTE_LIMIT)
 			.read_to_vec()
 			.map_err(body_error(url))
 	}

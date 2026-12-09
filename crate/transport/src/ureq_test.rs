@@ -46,12 +46,16 @@ fn read_request(stream: &mut TcpStream) -> String {
 }
 
 fn serve(response: &'static str) -> (String, JoinHandle<String>) {
+	serve_byte_list(response.as_bytes().to_vec())
+}
+
+fn serve_byte_list(response: Vec<u8>) -> (String, JoinHandle<String>) {
 	let listener = TcpListener::bind("127.0.0.1:0").unwrap();
 	let url = format!("http://{}/path", listener.local_addr().unwrap());
 	let handle = thread::spawn(move || {
 		let (mut stream, _address) = listener.accept().unwrap();
 		let request = read_request(&mut stream);
-		stream.write_all(response.as_bytes()).unwrap();
+		stream.write_all(&response).unwrap();
 		request
 	});
 	(url, handle)
@@ -70,6 +74,20 @@ fn get_returns_body() {
 
 	assert_eq!(body, b"hi");
 	assert!(server.join().unwrap().starts_with("GET /path"));
+}
+
+#[test]
+fn get_reads_body_larger_than_ureq_default_limit() {
+	let size = 11 * 1024 * 1024;
+	let mut response =
+		format!("HTTP/1.1 200 OK\r\nContent-Length: {size}\r\nConnection: close\r\n\r\n")
+			.into_bytes();
+	response.resize(response.len() + size, b'x');
+	let (url, _server) = serve_byte_list(response);
+
+	let body = client().get(&url).unwrap();
+
+	assert_eq!(body.len(), size);
 }
 
 #[test]

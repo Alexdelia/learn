@@ -3,7 +3,7 @@ extern crate alloc;
 use alloc::collections::BTreeSet;
 
 use crate::picture::{Picture, SLOT_LIST, picture_file_prefix};
-use crate::picture_extension::JPEG_EXTENSION;
+use crate::picture_extension::is_standard_extension;
 use crate::validate::Problem;
 
 #[must_use]
@@ -34,14 +34,6 @@ fn is_named_by_slot(picture: &Picture) -> bool {
 		.file
 		.strip_prefix(&picture_file_prefix(picture.slot))
 		.is_some_and(is_standard_extension)
-}
-
-fn is_standard_extension(extension: &str) -> bool {
-	!extension.is_empty()
-		&& extension != JPEG_EXTENSION
-		&& extension
-			.chars()
-			.all(|letter| letter.is_ascii_lowercase() || letter.is_ascii_digit())
 }
 
 fn missing_field_list(picture: &Picture) -> Vec<Problem> {

@@ -30,6 +30,81 @@ fn model_reads_the_real_repo() {
 }
 
 #[test]
+fn model_css_joins_style_then_movement() {
+	let css = Geography.model(&real_store()).unwrap().css;
+
+	assert!(css.find(".sheet").unwrap() < css.find(".government").unwrap());
+}
+
+#[test]
+fn model_without_movement_css_is_an_error() {
+	let directory = tempfile::tempdir().unwrap();
+	fs::create_dir_all(directory.path().join("card")).unwrap();
+	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+
+	assert!(matches!(
+		Geography.model(&store),
+		Err(Error::MissingFile(file)) if file == "card/movement.css"
+	));
+}
+
+#[test]
+fn model_head_shows_rank_span() {
+	let model = Geography.model(&real_store()).unwrap();
+
+	for template in &model.template_list {
+		assert!(
+			template
+				.back
+				.contains("{{#rank}}<span class=\"rank\">{{rank}}</span>{{/rank}}"),
+			"{}",
+			template.name
+		);
+	}
+}
+
+fn real_rank_css() -> String {
+	fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../geography/card/rank.css"))
+		.unwrap()
+}
+
+#[test]
+fn model_css_ends_with_rank() {
+	let css = Geography.model(&real_store()).unwrap().css;
+
+	assert!(css.ends_with(&real_rank_css()));
+}
+
+#[test]
+fn rank_css_rules_stay_inside_the_head_rank() {
+	let selector_list: Vec<String> = real_rank_css()
+		.lines()
+		.filter(|line| line.starts_with('.') && !line.contains("card"))
+		.map(str::to_owned)
+		.collect();
+
+	assert_ne!(selector_list, Vec::<String>::new());
+	for selector in selector_list {
+		assert!(selector.starts_with(".meta .rank"), "{selector}");
+	}
+}
+
+#[test]
+fn model_without_rank_css_is_an_error() {
+	let directory = tempfile::tempdir().unwrap();
+	fs::create_dir_all(directory.path().join("card")).unwrap();
+	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	fs::write(directory.path().join("card/movement.css"), "css").unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+
+	assert!(matches!(
+		Geography.model(&store),
+		Err(Error::MissingFile(file)) if file == "card/rank.css"
+	));
+}
+
+#[test]
 fn model_without_card_folder_is_an_error() {
 	let directory = tempfile::tempdir().unwrap();
 	let store = Store::new(directory.path().to_path_buf());
@@ -45,6 +120,8 @@ fn model_without_template_is_an_error() {
 	let directory = tempfile::tempdir().unwrap();
 	fs::create_dir_all(directory.path().join("card")).unwrap();
 	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	fs::write(directory.path().join("card/movement.css"), "css").unwrap();
+	fs::write(directory.path().join("card/rank.css"), "css").unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 
 	assert!(matches!(
@@ -58,6 +135,8 @@ fn model_without_front_is_an_error() {
 	let directory = tempfile::tempdir().unwrap();
 	fs::create_dir_all(directory.path().join("card")).unwrap();
 	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	fs::write(directory.path().join("card/movement.css"), "css").unwrap();
+	fs::write(directory.path().join("card/rank.css"), "css").unwrap();
 	fs::write(directory.path().join("card/flag_name_back.html"), "back").unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 

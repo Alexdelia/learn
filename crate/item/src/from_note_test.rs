@@ -123,7 +123,9 @@ fn item_from_note_writes_picture_entry() {
 		[Picture {
 			author: String::new(),
 			caption: "Roof sheet".to_owned(),
+			description: String::new(),
 			file: "picture-2.jpg".to_owned(),
+			framing: None,
 			kind: PictureKind::Use,
 			license: String::new(),
 			slot: 2,

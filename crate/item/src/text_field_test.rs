@@ -97,3 +97,18 @@ fn name_variant_is_optional_text_field() {
 	assert!(!TextField::NameVariant.required());
 	assert_eq!(TextField::ALL[1], TextField::NameVariant);
 }
+
+#[test]
+fn description_note_name_and_text() {
+	assert_eq!(TextField::Description(3).note_name(), "description_3");
+	assert!(!TextField::Description(3).required());
+	assert!(!TextField::ALL.contains(&TextField::Description(3)));
+}
+
+#[test]
+fn description_text_by_slot() {
+	let item = parse_item(&format!("{ITEM}description = \"A rail line\"\n")).unwrap();
+
+	assert_eq!(item.text(TextField::Description(3)), Some("A rail line"));
+	assert_eq!(item.text(TextField::Description(2)), None);
+}

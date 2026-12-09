@@ -4,12 +4,26 @@ use alloc::collections::BTreeSet;
 
 use crate::capital::Capital;
 use crate::capital_role::CapitalRole;
+use crate::code::Code;
+use crate::conflict::Conflict;
+use crate::currency::Currency;
 use crate::dated::Dated;
+use crate::government::Government;
+use crate::host_share::HostShare;
 use crate::item::Item;
 use crate::kind::Kind;
+use crate::language::Language;
 use crate::name::Name;
+use crate::outline::Outline;
+use crate::referendum::Referendum;
+use crate::religion::Religion;
+use crate::religion_group::ReligionGroup;
+use crate::share::Share;
+use crate::spoken_language::SpokenLanguage;
 use crate::status::{Recognition, UnStatus};
+use crate::tenth::Tenth;
 use crate::validate::{Problem, validate};
+use crate::world_rank::WorldRank;
 
 fn dated<T>(value: T) -> Dated<T> {
 	Dated {
@@ -22,8 +36,14 @@ fn dated<T>(value: T) -> Dated<T> {
 fn picture_at(slot: u8, kind: item::PictureKind) -> item::Picture {
 	item::Picture {
 		author: "A".to_owned(),
-		caption: "Caption".to_owned(),
+		caption: if kind == item::PictureKind::Landmark {
+			"Caption".to_owned()
+		} else {
+			String::new()
+		},
+		description: String::new(),
 		file: format!("picture-{slot}.svg"),
+		framing: None,
 		kind,
 		license: "CC0".to_owned(),
 		slot,
@@ -44,6 +64,7 @@ fn item() -> Item {
 			long: None,
 			variant_list: Vec::new(),
 			former_list: Vec::new(),
+			local_list: Vec::new(),
 		},
 		un: UnStatus::Member,
 		recognition: Some(Recognition {
@@ -51,7 +72,11 @@ fn item() -> Item {
 			not_recognized_by: Vec::new(),
 		}),
 		controller: None,
+		conflict_list: Vec::new(),
+		government: None,
 		host_list: Vec::new(),
+		host_share_list: Vec::new(),
+		referendum_list: Vec::new(),
 		claim_list: Vec::new(),
 		capital_list: vec![Capital {
 			city: "Paris".to_owned(),
@@ -60,9 +85,32 @@ fn item() -> Item {
 		}],
 		population: Some(dated(68_000_000)),
 		picture_list: vec![picture()],
-		hook: None,
 		tag_list: Vec::new(),
 		source_list: Vec::new(),
+		area: Some(dated(Tenth(5_516_950))),
+		code: Some(code("https://s")),
+		currency_list: Vec::new(),
+		demonym: None,
+		driving: None,
+		independence: None,
+		language: Language::default(),
+		religion_list: Vec::new(),
+		script_list: Vec::new(),
+		wikipedia: None,
+		world_rank: WorldRank::default(),
+		outline: None,
+	}
+}
+
+fn code(source: &str) -> Code {
+	Code {
+		alpha_2: Some("FR".to_owned()),
+		alpha_3: None,
+		ioc: None,
+		phone: None,
+		source: source.to_owned(),
+		tld_list: Vec::new(),
+		vehicle: None,
 	}
 }
 
@@ -99,6 +147,27 @@ fn missing_official_name_is_reported() {
 }
 
 #[test]
+fn blank_wikipedia_is_missing() {
+	for title in ["", "  "] {
+		let mut blank = item();
+		blank.wikipedia = Some(title.to_owned());
+
+		assert_eq!(
+			problem_list(&blank, "france"),
+			[Problem::Missing("wikipedia")]
+		);
+	}
+}
+
+#[test]
+fn titled_or_untitled_wikipedia_is_valid() {
+	let mut titled = item();
+	titled.wikipedia = Some("France".to_owned());
+
+	assert_eq!(problem_list(&titled, "france"), []);
+}
+
+#[test]
 fn empty_id_is_missing() {
 	let mut empty = item();
 	empty.id.clear();
@@ -119,6 +188,41 @@ fn population_without_source_is_reported() {
 		problem_list(&unsourced, "france"),
 		[Problem::NoSource("population")]
 	);
+}
+
+#[test]
+fn area_without_source_refused() {
+	let mut unsourced = item();
+	unsourced.area = Some(Dated {
+		value: Tenth(5_516_950),
+		year: 2024,
+		source: String::new(),
+	});
+
+	assert_eq!(
+		problem_list(&unsourced, "france"),
+		[Problem::NoSource("area")]
+	);
+}
+
+#[test]
+fn code_without_source_refused() {
+	let mut unsourced = item();
+	unsourced.code = Some(code(""));
+
+	assert_eq!(
+		problem_list(&unsourced, "france"),
+		[Problem::NoSource("code")]
+	);
+}
+
+#[test]
+fn absent_area_and_code_need_no_source() {
+	let mut bare = item();
+	bare.area = None;
+	bare.code = None;
+
+	assert_eq!(problem_list(&bare, "france"), []);
 }
 
 #[test]
@@ -347,6 +451,61 @@ fn comma_in_capital_city_is_reported() {
 	assert_eq!(problem_list(&comma, "france"), [Problem::CommaInCapital]);
 }
 
+fn currency(name: &str) -> Currency {
+	Currency {
+		code: None,
+		name: name.to_owned(),
+		symbol: None,
+	}
+}
+
+#[test]
+fn comma_in_currency_refused() {
+	let mut comma = item();
+	comma.currency_list = vec![currency("Euro"), currency("Franc, CFP")];
+
+	assert_eq!(problem_list(&comma, "france"), [Problem::CommaInCurrency]);
+}
+
+#[test]
+fn comma_in_script_refused() {
+	let mut comma = item();
+	comma.script_list = vec!["Latin".to_owned(), "Arabic, Persian".to_owned()];
+
+	assert_eq!(problem_list(&comma, "france"), [Problem::CommaInScript]);
+}
+
+#[test]
+fn double_quote_in_currency_refused() {
+	let mut quoted = item();
+	quoted.currency_list = vec![currency("\"Euro\"")];
+
+	assert_eq!(
+		problem_list(&quoted, "france"),
+		[Problem::Quote("currency.name")]
+	);
+}
+
+#[test]
+fn double_quote_in_script_refused() {
+	let mut quoted = item();
+	quoted.script_list = vec!["Latin \"Roman\"".to_owned()];
+
+	assert_eq!(problem_list(&quoted, "france"), [Problem::Quote("script")]);
+}
+
+#[test]
+fn list_comma_problem_text_names_the_list() {
+	assert_eq!(
+		Problem::CommaInCurrency.to_string(),
+		"currency name contains a comma"
+	);
+	assert_eq!(
+		Problem::CommaInScript.to_string(),
+		"script contains a comma"
+	);
+}
+
 #[test]
 fn comma_in_name_is_allowed() {
 	let mut comma = item();
@@ -372,5 +531,552 @@ fn new_problem_text_names_the_cause() {
 	assert_eq!(
 		Problem::CommaInCapital.to_string(),
 		"capital city contains a comma"
+	);
+}
+
+fn with_picture(picture: item::Picture) -> Item {
+	let mut changed = item();
+	changed.picture_list = vec![picture];
+	changed
+}
+
+#[test]
+fn caption_on_flag_refused() {
+	let mut flag = picture();
+	flag.caption = "Flag".to_owned();
+
+	assert_eq!(
+		problem_list(&with_picture(flag), "france"),
+		[Problem::TextOnPlain {
+			field: "caption",
+			slot: 1
+		}]
+	);
+}
+
+#[test]
+fn caption_on_map_refused() {
+	let mut map = picture_at(2, item::PictureKind::Map);
+	map.caption = "Map".to_owned();
+	let mut changed = item();
+	changed.picture_list.push(map);
+
+	assert_eq!(
+		problem_list(&changed, "france"),
+		[Problem::TextOnPlain {
+			field: "caption",
+			slot: 2
+		}]
+	);
+}
+
+#[test]
+fn caption_on_memorable_is_allowed() {
+	let mut landmark = picture_at(3, item::PictureKind::Landmark);
+	landmark.caption = "Matterhorn".to_owned();
+	let mut changed = item();
+	changed.picture_list.push(landmark);
+
+	assert_eq!(problem_list(&changed, "france"), []);
+}
+
+#[test]
+fn framing_on_flag_refused() {
+	let mut flag = picture();
+	flag.framing = Some(item::Framing::Globe);
+
+	assert_eq!(
+		problem_list(&with_picture(flag), "france"),
+		[Problem::FramingOnNonMap(1)]
+	);
+}
+
+#[test]
+fn framing_on_map_is_allowed() {
+	let mut map = picture_at(2, item::PictureKind::Map);
+	map.framing = Some(item::Framing::Region);
+	let mut changed = item();
+	changed.picture_list.push(map);
+
+	assert_eq!(problem_list(&changed, "france"), []);
+}
+
+#[test]
+fn plain_problem_text_names_the_slot() {
+	assert_eq!(
+		Problem::TextOnPlain {
+			field: "caption",
+			slot: 1
+		}
+		.to_string(),
+		"picture 1 is a flag, map or outline and takes no caption"
+	);
+	assert_eq!(
+		Problem::FramingOnNonMap(1).to_string(),
+		"picture 1 is not a map and takes no framing"
+	);
+}
+
+#[test]
+fn description_on_flag_refused() {
+	let mut flag = picture();
+	flag.description = "Bands".to_owned();
+
+	assert_eq!(
+		problem_list(&with_picture(flag), "france"),
+		[Problem::TextOnPlain {
+			field: "description",
+			slot: 1
+		}]
+	);
+}
+
+fn religion(group: ReligionGroup, tenth: u16, source: &str) -> Religion {
+	Religion {
+		group,
+		share: Share::from_tenth(tenth),
+		source: source.to_owned(),
+		year: 2020,
+	}
+}
+
+fn spoken(name: &str, source: &str) -> SpokenLanguage {
+	SpokenLanguage {
+		name: name.to_owned(),
+		share: Share::from_tenth(875),
+		source: source.to_owned(),
+		year: 2021,
+	}
+}
+
+fn with_religion(religion_list: Vec<Religion>) -> Item {
+	Item {
+		religion_list,
+		..item()
+	}
+}
+
+fn with_language(language: Language) -> Item {
+	Item { language, ..item() }
+}
+
+#[test]
+fn religion_total_over_hundred_refused() {
+	let over = with_religion(vec![
+		religion(ReligionGroup::Christian, 600, "https://pew"),
+		religion(ReligionGroup::Unaffiliated, 401, "https://pew"),
+	]);
+
+	assert_eq!(
+		problem_list(&over, "france"),
+		[Problem::ShareOverHundred("religion")]
+	);
+}
+
+#[test]
+fn religion_total_of_hundred_is_valid() {
+	let full = with_religion(vec![
+		religion(ReligionGroup::Christian, 600, "https://pew"),
+		religion(ReligionGroup::Other, 400, "https://pew"),
+	]);
+
+	assert_eq!(problem_list(&full, "france"), []);
+}
+
+#[test]
+fn religion_without_source_refused_once() {
+	let unsourced = with_religion(vec![
+		religion(ReligionGroup::Christian, 600, ""),
+		religion(ReligionGroup::Other, 100, ""),
+	]);
+
+	assert_eq!(
+		problem_list(&unsourced, "france"),
+		[Problem::NoSource("religion")]
+	);
+}
+
+#[test]
+fn official_language_without_source_refused() {
+	let unsourced = with_language(Language {
+		official_list: vec!["French".to_owned()],
+		..Language::default()
+	});
+
+	assert_eq!(
+		problem_list(&unsourced, "france"),
+		[Problem::NoSource("language")]
+	);
+}
+
+#[test]
+fn minority_language_without_source_refused() {
+	let unsourced = with_language(Language {
+		minority_list: vec!["Breton".to_owned()],
+		..Language::default()
+	});
+
+	assert_eq!(
+		problem_list(&unsourced, "france"),
+		[Problem::NoSource("language")]
+	);
+}
+
+#[test]
+fn spoken_language_without_source_refused_once() {
+	let unsourced = with_language(Language {
+		spoken_list: vec![spoken("French", ""), spoken("Arabic", "")],
+		..Language::default()
+	});
+
+	assert_eq!(
+		problem_list(&unsourced, "france"),
+		[Problem::NoSource("language.spoken")]
+	);
+}
+
+#[test]
+fn sourced_language_is_valid() {
+	let sourced = with_language(Language {
+		minority_list: vec!["Breton".to_owned()],
+		official_list: vec!["French".to_owned()],
+		second_list: vec!["English".to_owned()],
+		source: "https://law".to_owned(),
+		spoken_list: vec![spoken("French", "https://census")],
+	});
+
+	assert_eq!(problem_list(&sourced, "france"), []);
+}
+
+#[test]
+fn comma_in_language_refused() {
+	for language in [
+		Language {
+			official_list: vec!["French, Old".to_owned()],
+			source: "https://law".to_owned(),
+			..Language::default()
+		},
+		Language {
+			second_list: vec!["French, Old".to_owned()],
+			..Language::default()
+		},
+		Language {
+			minority_list: vec!["French, Old".to_owned()],
+			source: "https://law".to_owned(),
+			..Language::default()
+		},
+		Language {
+			spoken_list: vec![spoken("French, Old", "https://census")],
+			..Language::default()
+		},
+	] {
+		assert_eq!(
+			problem_list(&with_language(language), "france"),
+			[Problem::CommaInLanguage]
+		);
+	}
+}
+
+#[test]
+fn double_quote_in_language_refused() {
+	let quoted = with_language(Language {
+		spoken_list: vec![spoken("\"French\"", "https://census")],
+		..Language::default()
+	});
+
+	assert_eq!(
+		problem_list(&quoted, "france"),
+		[Problem::Quote("language")]
+	);
+}
+
+#[test]
+fn share_problem_text_names_the_cause() {
+	assert_eq!(
+		Problem::ShareOverHundred("religion").to_string(),
+		"religion shares add up to over 100%"
+	);
+	assert_eq!(
+		Problem::Duplicate("religion.group").to_string(),
+		"religion.group lists the same entry twice"
+	);
+	assert_eq!(
+		Problem::CommaInLanguage.to_string(),
+		"language name contains a comma"
+	);
+}
+
+#[test]
+fn duplicate_religion_group_refused() {
+	let twice = with_religion(vec![
+		religion(ReligionGroup::Christian, 300, "https://pew"),
+		religion(ReligionGroup::Muslim, 100, "https://pew"),
+		religion(ReligionGroup::Christian, 200, "https://pew"),
+	]);
+
+	assert_eq!(
+		problem_list(&twice, "france"),
+		[Problem::Duplicate("religion.group")]
+	);
+}
+
+#[test]
+fn duplicate_spoken_language_refused() {
+	let twice = with_language(Language {
+		spoken_list: vec![
+			spoken("French", "https://census"),
+			spoken("French", "https://census"),
+		],
+		..Language::default()
+	});
+
+	assert_eq!(
+		problem_list(&twice, "france"),
+		[Problem::Duplicate("language.spoken")]
+	);
+}
+
+fn movement_of(host_list: &[&str]) -> Item {
+	Item {
+		kind: Kind::Movement,
+		host_list: host_list.iter().map(|&host| host.to_owned()).collect(),
+		..item()
+	}
+}
+
+fn host_share(host: &str, source: &str) -> HostShare {
+	HostShare {
+		area: Share::from_tenth(63),
+		host: host.to_owned(),
+		population: Share::from_tenth(164),
+		source: source.to_owned(),
+		year: 2024,
+	}
+}
+
+fn referendum(source: &str) -> Referendum {
+	Referendum {
+		date: "2017-10-01".to_owned(),
+		question: "Independence?".to_owned(),
+		recognized: false,
+		source: source.to_owned(),
+		turnout: Share::from_tenth(430),
+		yes: Share::from_tenth(920),
+	}
+}
+
+fn conflict(source: &str) -> Conflict {
+	Conflict {
+		end: None,
+		outcome: "insurgency".to_owned(),
+		side_list: vec!["PKK".to_owned(), "Turkey".to_owned()],
+		source: source.to_owned(),
+		start: "1984".to_owned(),
+	}
+}
+
+fn government(source: &str) -> Government {
+	Government {
+		control_list: vec!["Erbil".to_owned()],
+		name: "Kurdistan Regional Government".to_owned(),
+		since: "1992".to_owned(),
+		source: source.to_owned(),
+	}
+}
+
+fn sourced_movement(source: &str) -> Item {
+	Item {
+		host_share_list: vec![host_share("Spain", source)],
+		referendum_list: vec![referendum(source)],
+		conflict_list: vec![conflict(source)],
+		government: Some(government(source)),
+		..movement_of(&["Spain"])
+	}
+}
+
+#[test]
+fn sourced_movement_data_is_valid() {
+	assert_eq!(problem_list(&sourced_movement("https://s"), "france"), []);
+}
+
+#[test]
+fn host_share_of_unknown_host_refused() {
+	let unknown = Item {
+		host_share_list: vec![
+			host_share("Spain", "https://s"),
+			host_share("France", "https://s"),
+		],
+		..movement_of(&["Spain"])
+	};
+
+	assert_eq!(
+		problem_list(&unknown, "france"),
+		[Problem::HostShareUnknownHost("France".to_owned())]
+	);
+}
+
+#[test]
+fn movement_data_without_source_refused() {
+	assert_eq!(
+		problem_list(&sourced_movement(""), "france"),
+		[
+			Problem::NoSource("host_share"),
+			Problem::NoSource("referendum"),
+			Problem::NoSource("conflict"),
+			Problem::NoSource("government"),
+		]
+	);
+}
+
+#[test]
+fn comma_in_host_refused() {
+	assert_eq!(
+		problem_list(&movement_of(&["Spain", "Korea, Republic of"]), "france"),
+		[Problem::CommaInHost]
+	);
+}
+
+#[test]
+fn double_quote_in_host_refused() {
+	assert_eq!(
+		problem_list(&movement_of(&["Spain \"ES\""]), "france"),
+		[Problem::Quote("host")]
+	);
+}
+
+#[test]
+fn movement_problem_text_names_the_host() {
+	assert_eq!(
+		Problem::HostShareUnknownHost("France".to_owned()).to_string(),
+		"host_share names France, which is not a host"
+	);
+	assert_eq!(Problem::CommaInHost.to_string(), "host contains a comma");
+}
+
+#[test]
+fn conflict_without_side_refused() {
+	let mut movement = sourced_movement("https://s");
+	movement.conflict_list[0].side_list = Vec::new();
+
+	assert_eq!(
+		problem_list(&movement, "france"),
+		[Problem::Missing("conflict.side")]
+	);
+}
+
+#[test]
+fn empty_movement_label_refused() {
+	let mut movement = sourced_movement("https://s");
+	movement.referendum_list[0].date = String::new();
+	movement.referendum_list[0].question = String::new();
+	movement.conflict_list[0].start = String::new();
+	movement.conflict_list[0].outcome = String::new();
+	movement.conflict_list[0].side_list[1] = String::new();
+	movement.conflict_list.push(conflict("https://s"));
+	movement.conflict_list[1].outcome = String::new();
+	let government = movement.government.as_mut().unwrap();
+	government.name = String::new();
+	government.since = String::new();
+	government.control_list.push(String::new());
+
+	assert_eq!(
+		problem_list(&movement, "france"),
+		[
+			Problem::Missing("referendum.date"),
+			Problem::Missing("referendum.question"),
+			Problem::Missing("conflict.start"),
+			Problem::Missing("conflict.outcome"),
+			Problem::Missing("conflict.side"),
+			Problem::Missing("government.name"),
+			Problem::Missing("government.since"),
+			Problem::Missing("government.control"),
+		]
+	);
+}
+
+fn with_outline(source: &str) -> Item {
+	Item {
+		outline: Some(Outline {
+			file: "outline.svg".to_owned(),
+			source: source.to_owned(),
+		}),
+		..item()
+	}
+}
+
+fn outline_file_set() -> BTreeSet<String> {
+	file_set_with("outline.svg")
+}
+
+#[test]
+fn outline_file_missing_refused() {
+	assert_eq!(
+		problem_list(&with_outline("https://s"), "france"),
+		[Problem::OutlineFileMissing("outline.svg".to_owned())]
+	);
+}
+
+#[test]
+fn outline_file_present_is_valid() {
+	assert_eq!(
+		validate(&with_outline("https://s"), "france", &outline_file_set()),
+		[]
+	);
+}
+
+#[test]
+fn outline_without_source_refused() {
+	assert_eq!(
+		validate(&with_outline(""), "france", &outline_file_set()),
+		[Problem::NoSource("outline")]
+	);
+}
+
+fn outline_named(file: &str) -> Item {
+	Item {
+		outline: Some(Outline {
+			file: file.to_owned(),
+			source: "https://s".to_owned(),
+		}),
+		..item()
+	}
+}
+
+fn file_set_with(file: &str) -> BTreeSet<String> {
+	file_set().into_iter().chain([file.to_owned()]).collect()
+}
+
+#[test]
+fn outline_file_without_picture_extension_refused() {
+	for file in ["outline.jpeg", "outline.SVG", "outline"] {
+		assert_eq!(
+			validate(&outline_named(file), "france", &file_set_with(file)),
+			[Problem::OutlineFileNotPicture(file.to_owned())],
+			"{file}"
+		);
+	}
+}
+
+#[test]
+fn outline_png_is_valid() {
+	assert_eq!(
+		validate(
+			&outline_named("outline.png"),
+			"france",
+			&file_set_with("outline.png")
+		),
+		[]
+	);
+}
+
+#[test]
+fn outline_problem_text_names_the_file() {
+	assert_eq!(
+		Problem::OutlineFileNotPicture("outline.jpeg".to_owned()).to_string(),
+		"outline file outline.jpeg must end in .<ext>, ext lowercase, jpg for JPEG"
+	);
+	assert_eq!(
+		Problem::OutlineFileMissing("outline.svg".to_owned()).to_string(),
+		"outline file outline.svg is missing"
 	);
 }
