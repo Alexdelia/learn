@@ -8,6 +8,9 @@ mod commons;
 mod commons_response;
 #[cfg(test)]
 mod commons_test;
+mod compact;
+#[cfg(test)]
+mod compact_test;
 mod compressed_png;
 #[cfg(test)]
 mod compressed_png_test;
@@ -32,6 +35,7 @@ mod save_test;
 
 pub use bitmap::Bitmap;
 pub use commons::{Fetched, fetch, info_url};
+pub use compact::compact;
 pub use error::Error;
 pub use jpeg::jpeg;
 pub use palette_png::palette_png;

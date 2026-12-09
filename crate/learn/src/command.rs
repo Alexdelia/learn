@@ -123,7 +123,7 @@ fn image_command(
 	out: &mut dyn Write,
 ) -> Result<(), Error> {
 	let store = item_store(world, id)?;
-	let fetched = picture::fetch(world.transport, title)?;
+	let fetched = picture::compact(picture::fetch(world.transport, title)?)?;
 	let file = picture::save(&store, id, slot, kind, &fetched)?;
 	writeln!(out, "saved {id}/{file} by {}", fetched.author)?;
 	Ok(())

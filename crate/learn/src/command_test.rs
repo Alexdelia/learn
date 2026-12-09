@@ -212,6 +212,20 @@ fn fake_with_image() -> FakeTransport {
 	fake
 }
 
+fn fake_with_bad_png() -> FakeTransport {
+	let thumb = THUMB.replace(".jpg", ".png");
+	let fake = FakeTransport::new();
+	fake.respond(
+		&picture::info_url("File:X.jpg"),
+		Ok(format!(
+			r#"{{"query":{{"pages":[{{"imageinfo":[{{"url":"u","mime":"image/png","width":500,"height":500,"thumbwidth":500,"thumburl":"{thumb}","descriptionurl":"https://d","extmetadata":{{"Artist":{{"value":"A"}},"LicenseShortName":{{"value":"CC0"}}}}}}]}}]}}}}"#
+		)
+		.into_bytes()),
+	);
+	fake.respond(&thumb, Ok(vec![7]));
+	fake
+}
+
 fn add_iron(directory: &tempfile::TempDir) -> PathBuf {
 	let item_dir = directory.path().join("chemistry/iron");
 	fs::create_dir_all(&item_dir).unwrap();
@@ -249,6 +263,22 @@ fn image_takes_slot_and_kind() {
 	let text = fs::read_to_string(item_dir.join("item.toml")).unwrap();
 	assert!(text.contains("[[picture]]\nslot = 2\nkind = \"use\"\nfile = \"picture-2.jpg\""));
 	assert!(text.contains("author = \"A\""));
+}
+
+#[test]
+fn image_compact_failure_is_error() {
+	let directory = repo();
+	let _item_dir = add_iron(&directory);
+	let fake = fake_with_bad_png();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = FakeRunner::new();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+
+	let result = run(image_arguments(), &world, &mut Vec::new());
+
+	assert!(result.unwrap_err().to_string().starts_with("bad image"));
 }
 
 #[test]
