@@ -25,7 +25,7 @@ source = "https://api.worldbank.org/v2/country/DNK/indicator/SP.POP.TOTL?format=
 [[picture]]
 slot = 1
 kind = "flag"
-file = "picture-1.png"
+file = "picture-1.svg"
 caption = "White Nordic cross on red"
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg"
 author = "Madden and others"

@@ -25,7 +25,7 @@ source = "https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=
 [[picture]]
 slot = 1
 kind = "flag"
-file = "picture-1.png"
+file = "picture-1.svg"
 caption = "Tricolour of blue, white and red vertical bands"
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
 author = "Original: Unknown Vector: SKopp"

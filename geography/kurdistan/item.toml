@@ -14,7 +14,7 @@ variant = ["Greater Kurdistan"]
 [[picture]]
 slot = 1
 kind = "flag"
-file = "picture-1.png"
+file = "picture-1.svg"
 caption = "Red, white and green bands with a golden sun"
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kurdistan.svg"
 author = "Unknown author"

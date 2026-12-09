@@ -22,7 +22,7 @@ source = "https://api.worldbank.org/v2/country/GRL/indicator/SP.POP.TOTL?format=
 [[picture]]
 slot = 1
 kind = "flag"
-file = "picture-1.png"
+file = "picture-1.svg"
 caption = "White and red bands with a counterchanged disc"
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Greenland.svg"
 author = "Jeffrey Connell (IceKarma)"
