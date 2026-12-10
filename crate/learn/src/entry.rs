@@ -4,7 +4,7 @@ use anki::{BRIDGE_COMMAND, Client};
 use clock::SystemClock;
 use process::{Pipe, SystemRunner};
 use terminal::{Keyboard, Screen};
-use transport::Ureq;
+use transport::{Retry, SystemSleep, Ureq};
 
 use crate::command::run;
 use crate::error::Error;
@@ -16,8 +16,11 @@ pub(crate) const SOURCE_USER_AGENT: &str = "learn-geography/0.1";
 
 pub(crate) fn main() -> Result<(), Error> {
 	let root = current_dir().unwrap_or_default();
-	let transport = Ureq::new(USER_AGENT);
-	let source_transport = Ureq::new(SOURCE_USER_AGENT);
+	let ureq = Ureq::new(USER_AGENT);
+	let source_ureq = Ureq::new(SOURCE_USER_AGENT);
+	let sleeper = SystemSleep;
+	let transport = Retry::new(&ureq, &sleeper);
+	let source_transport = Retry::new(&source_ureq, &sleeper);
 	let bridge = Pipe::new(BRIDGE_COMMAND.program, &BRIDGE_COMMAND.argument_list, &root);
 	let client = Client::new(&bridge);
 	let world = World {
