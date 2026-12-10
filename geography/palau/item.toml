@@ -1,0 +1,48 @@
+id = "palau"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Palau"
+
+[name]
+official = "Palau"
+
+[code]
+alpha_2 = "PW"
+alpha_3 = "PLW"
+tld = [".pw"]
+ioc = "PLW"
+phone = "+680"
+source = "https://www.wikidata.org/wiki/Q695"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 17663
+year = 2025
+source = "https://api.worldbank.org/v2/country/PLW/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 460.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/PLW/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 225
+area = 203
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Palau.svg"
+author = "Original: John Blau Skebong Vector: Nightstallion"
+license = "Public domain"

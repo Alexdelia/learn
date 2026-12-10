@@ -1,0 +1,77 @@
+id = "bosnia_and_herzegovina"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Bosnia and Herzegovina"
+
+[name]
+official = "Bosnia and Herzegovina"
+
+[code]
+alpha_2 = "BA"
+alpha_3 = "BIH"
+tld = [".ba"]
+ioc = "BIH"
+phone = "+387"
+vehicle = "BIH"
+source = "https://www.wikidata.org/wiki/Q225"
+
+[[currency]]
+name = "convertible mark"
+code = "BAM"
+symbol = "KM"
+
+[[currency]]
+name = "Bosnia and Herzegovina dinar"
+code = "BAD"
+
+[population]
+value = 3140095
+year = 2025
+source = "https://api.worldbank.org/v2/country/BIH/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 51210.0
+year = 2023
+source = "https://api.worldbank.org/v2/country/BIH/indicator/AG.SRF.TOTL.K2?format=json&date=2023"
+
+[[religion]]
+group = "christian"
+share = 44.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 53.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 136
+area = 131
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina.svg"
+author = "Mladen Kolobarić"
+license = "Public domain"

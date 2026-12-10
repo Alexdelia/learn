@@ -1,0 +1,117 @@
+id = "zimbabwe"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Zimbabwe"
+
+[name]
+official = "Zimbabwe"
+
+[code]
+alpha_2 = "ZW"
+alpha_3 = "ZWE"
+tld = [".zw"]
+ioc = "ZIM"
+phone = "+263"
+vehicle = "ZW"
+source = "https://www.wikidata.org/wiki/Q954"
+
+[[currency]]
+name = "Zimbabwe ZiG"
+code = "ZWG"
+
+[[currency]]
+name = "rand"
+code = "ZAR"
+symbol = "R"
+
+[[currency]]
+name = "Zimbabwean dollar"
+code = "ZWD"
+symbol = "Z$"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
+symbol = "£"
+
+[[currency]]
+name = "Australian dollar"
+code = "AUD"
+symbol = "A$"
+
+[[currency]]
+name = "renminbi"
+code = "CNY"
+symbol = "¥"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[[currency]]
+name = "Indian rupee"
+code = "INR"
+symbol = "₹"
+
+[[currency]]
+name = "yen"
+code = "JPY"
+symbol = "¥"
+
+[population]
+value = 16950795
+year = 2025
+source = "https://api.worldbank.org/v2/country/ZWE/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 390760.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/ZWE/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 87.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 10.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 74
+area = 63
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg"
+author = "See File history below for details."
+license = "Public domain"

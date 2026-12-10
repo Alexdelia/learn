@@ -1,0 +1,85 @@
+id = "fiji"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Fiji"
+
+[name]
+official = "Fiji"
+
+[code]
+alpha_2 = "FJ"
+alpha_3 = "FJI"
+tld = [".fj"]
+ioc = "FIJ"
+phone = "+679"
+vehicle = "FJI"
+source = "https://www.wikidata.org/wiki/Q712"
+
+[[currency]]
+name = "Fijian dollar"
+code = "FJD"
+symbol = "F$"
+
+[population]
+value = 933154
+year = 2025
+source = "https://api.worldbank.org/v2/country/FJI/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 18333.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/FJI/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 69.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 24.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 5.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 162
+area = 158
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Fiji.svg"
+author = "Tessa Mackenzie"
+license = "Public domain"

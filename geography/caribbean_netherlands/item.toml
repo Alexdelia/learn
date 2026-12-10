@@ -1,0 +1,38 @@
+id = "caribbean_netherlands"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Caribbean Netherlands"
+
+[name]
+official = "Caribbean Netherlands"
+
+[code]
+alpha_2 = "BQ"
+alpha_3 = "BES"
+tld = [".bq", ".nl"]
+phone = "+599"
+source = "https://www.wikidata.org/wiki/Q27561"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 29418
+year = 2023
+source = "https://www.wikidata.org/wiki/Q27561"
+
+[area]
+value = 322.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q27561"
+
+[world_rank]
+population = 223
+area = 215
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"

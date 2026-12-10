@@ -1,0 +1,47 @@
+id = "saint_pierre_and_miquelon"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Saint Pierre and Miquelon"
+
+[name]
+official = "Saint Pierre and Miquelon"
+
+[code]
+alpha_2 = "PM"
+alpha_3 = "SPM"
+tld = [".fr", ".pm"]
+phone = "+508"
+source = "https://www.wikidata.org/wiki/Q34617"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 5974
+year = 2019
+source = "https://www.wikidata.org/wiki/Q34617"
+
+[area]
+value = 242.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q34617"
+
+[world_rank]
+population = 232
+area = 221
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saint-Pierre_and_Miquelon.svg"
+author = "André Paturel"
+license = "Public domain"

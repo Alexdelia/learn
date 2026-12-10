@@ -1,0 +1,79 @@
+id = "malawi"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Malawi"
+
+[name]
+official = "Malawi"
+
+[code]
+alpha_2 = "MW"
+alpha_3 = "MWI"
+tld = [".mw"]
+ioc = "MAW"
+phone = "+265"
+vehicle = "MW"
+source = "https://www.wikidata.org/wiki/Q1020"
+
+[[currency]]
+name = "Malawian kwacha"
+code = "MWK"
+symbol = "MK"
+
+[population]
+value = 22216120
+year = 2025
+source = "https://api.worldbank.org/v2/country/MWI/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 118484.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MWI/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 87.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 11.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 61
+area = 103
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Malawi.svg"
+author = "Original: Unknown author Vector: Achim1999"
+license = "Public domain"

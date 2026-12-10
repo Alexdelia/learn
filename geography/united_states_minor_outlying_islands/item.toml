@@ -1,0 +1,42 @@
+id = "united_states_minor_outlying_islands"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "United States Minor Outlying Islands"
+
+[name]
+official = "United States Minor Outlying Islands"
+
+[code]
+alpha_2 = "UM"
+alpha_3 = "UMI"
+tld = [".um"]
+source = "https://www.wikidata.org/wiki/Q16645"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 190
+year = 2010
+source = "https://www.wikidata.org/wiki/Q16645"
+
+[area]
+value = 34.2
+year = 2026
+source = "https://www.wikidata.org/wiki/Q16645"
+
+[world_rank]
+population = 245
+area = 241
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg"
+author = "Uploaded by Dbenbenn; edited by users such as Zscout370, Jacobolus, Indolences, and Technion."
+license = "Public domain"

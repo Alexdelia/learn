@@ -1,0 +1,84 @@
+id = "oman"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Oman"
+
+[name]
+official = "Oman"
+
+[code]
+alpha_2 = "OM"
+alpha_3 = "OMN"
+tld = [".om"]
+ioc = "OMA"
+phone = "+968"
+source = "https://www.wikidata.org/wiki/Q842"
+
+[[currency]]
+name = "Omani rial"
+code = "OMR"
+symbol = "ر.ع."
+
+[population]
+value = 5494691
+year = 2025
+source = "https://api.worldbank.org/v2/country/OMN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 309500.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/OMN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 8.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 9.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 81.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 121
+area = 72
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg"
+author = "See File history below for details."
+license = "OGL-om 1.0"

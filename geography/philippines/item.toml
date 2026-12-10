@@ -1,0 +1,67 @@
+id = "philippines"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Philippines"
+
+[name]
+official = "Philippines"
+
+[code]
+alpha_2 = "PH"
+alpha_3 = "PHL"
+tld = [".ph"]
+ioc = "PHI"
+phone = "+63"
+vehicle = "RP"
+source = "https://www.wikidata.org/wiki/Q928"
+
+[[currency]]
+name = "Philippine peso"
+code = "PHP"
+symbol = "₱"
+
+[population]
+value = 116786962
+year = 2025
+source = "https://api.worldbank.org/v2/country/PHL/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 300000.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/PHL/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 91.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 6.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 14
+area = 74
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines.svg"
+author = "See File history below for details."
+license = "Public domain"

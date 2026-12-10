@@ -1,0 +1,85 @@
+id = "israel"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Israel"
+
+[name]
+official = "Israel"
+
+[code]
+alpha_2 = "IL"
+alpha_3 = "ISR"
+tld = [".il", "ישראל."]
+ioc = "ISR"
+phone = "+972"
+vehicle = "IL"
+source = "https://www.wikidata.org/wiki/Q801"
+
+[[currency]]
+name = "new shekel"
+code = "ILS"
+symbol = "₪"
+
+[population]
+value = 10122800
+year = 2025
+source = "https://api.worldbank.org/v2/country/ISR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 22070.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/ISR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 1.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 77.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 14.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 4.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 96
+area = 154
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg"
+author = "Israel Belkind and Fanny Abramovitch (original) “The Provisional Council of State Proclamation of the Flag of the State of Israel” of 25 Tishrei 5709 (28 October 1948) provides the official specification for the design of the Israeli flag. The color of the Magen David and the stripes of the Israeli flag is not precisely specified by the above legislation. The color depicted in the current version of the image is typical of flags used in Israel today, although individual flags can and do vary. The flag legislation officially specifies dimensions of 220 cm × 160 cm. However, the sizes of actual flags vary (although the aspect ratio is usually retained)."
+license = "Public domain"

@@ -1,0 +1,72 @@
+id = "mayotte"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Mayotte"
+
+[name]
+official = "Mayotte"
+
+[code]
+alpha_2 = "YT"
+alpha_3 = "MYT"
+tld = [".yt"]
+phone = "+262"
+vehicle = "976"
+source = "https://www.wikidata.org/wiki/Q17063"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 320901
+year = 2024
+source = "https://www.wikidata.org/wiki/Q17063"
+
+[area]
+value = 374.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q17063"
+
+[[religion]]
+group = "christian"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 98.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 183
+area = 211
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mayotte_(Local).svg"
+author = "Germenfer"
+license = "CC0"

@@ -1,0 +1,72 @@
+id = "cape_verde"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Cape Verde"
+
+[name]
+official = "Cape Verde"
+
+[code]
+alpha_2 = "CV"
+alpha_3 = "CPV"
+tld = [".cv"]
+ioc = "CPV"
+phone = "+238"
+vehicle = "CV"
+source = "https://www.wikidata.org/wiki/Q1011"
+
+[[currency]]
+name = "Cape Verdean escudo"
+code = "CVE"
+
+[population]
+value = 527326
+year = 2025
+source = "https://api.worldbank.org/v2/country/CPV/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 4030.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/CPV/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 78.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 20.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 175
+area = 180
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cape_Verde_(10-17).svg"
+author = "Original: Pedro Gregório Vector: SKopp"
+license = "Public domain"

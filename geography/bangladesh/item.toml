@@ -1,0 +1,79 @@
+id = "bangladesh"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Bangladesh"
+
+[name]
+official = "Bangladesh"
+
+[code]
+alpha_2 = "BD"
+alpha_3 = "BGD"
+tld = [".bd", ".বাংলা"]
+ioc = "BAN"
+phone = "+880"
+vehicle = "BD"
+source = "https://www.wikidata.org/wiki/Q902"
+
+[[currency]]
+name = "Bangladeshi taka"
+code = "BDT"
+symbol = "৳"
+
+[population]
+value = 175686899
+year = 2025
+source = "https://api.worldbank.org/v2/country/BGD/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 147570.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BGD/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 7.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 91.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 8
+area = 95
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh.svg"
+author = "See File history below for details."
+license = "Public domain"

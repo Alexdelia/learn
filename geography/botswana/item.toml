@@ -1,0 +1,85 @@
+id = "botswana"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Botswana"
+
+[name]
+official = "Botswana"
+
+[code]
+alpha_2 = "BW"
+alpha_3 = "BWA"
+tld = [".bw"]
+ioc = "BOT"
+phone = "+267"
+vehicle = "BW"
+source = "https://www.wikidata.org/wiki/Q963"
+
+[[currency]]
+name = "Botswana pula"
+code = "BWP"
+symbol = "P"
+
+[population]
+value = 2562122
+year = 2025
+source = "https://api.worldbank.org/v2/country/BWA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 581730.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BWA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 82.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 14.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 144
+area = 50
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Botswana.svg"
+author = "SKopp, Gabbe, Madden"
+license = "Public domain"

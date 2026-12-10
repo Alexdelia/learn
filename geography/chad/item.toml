@@ -1,0 +1,72 @@
+id = "chad"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Chad"
+
+[name]
+official = "Chad"
+
+[code]
+alpha_2 = "TD"
+alpha_3 = "TCD"
+tld = [".td"]
+ioc = "CHA"
+phone = "+235"
+vehicle = "TCH"
+source = "https://www.wikidata.org/wiki/Q657"
+
+[[currency]]
+name = "Central African CFA franc"
+code = "XAF"
+
+[population]
+value = 21003705
+year = 2025
+source = "https://api.worldbank.org/v2/country/TCD/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 1284000.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/TCD/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 38.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 56.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 3.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 64
+area = 21
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Chad.svg"
+author = "SKopp & others (see upload log)"
+license = "Public domain"

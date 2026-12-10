@@ -1,0 +1,47 @@
+id = "south_georgia_and_the_south_sandwich_islands"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "South Georgia and the South Sandwich Islands"
+
+[name]
+official = "South Georgia and the South Sandwich Islands"
+
+[code]
+alpha_2 = "GS"
+alpha_3 = "SGS"
+tld = [".gs"]
+phone = "+500"
+source = "https://www.wikidata.org/wiki/Q35086"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
+symbol = "£"
+
+[population]
+value = 35
+year = 2019
+source = "https://www.wikidata.org/wiki/Q35086"
+
+[area]
+value = 4066.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q35086"
+
+[world_rank]
+population = 247
+area = 179
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Georgia_and_the_South_Sandwich_Islands.svg"
+author = ""
+license = "CC0"

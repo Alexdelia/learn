@@ -6,6 +6,7 @@ sources = [
 	"https://api.worldbank.org/v2/country/GRL/indicator/SP.POP.TOTL?format=json&date=2024",
 ]
 wikipedia = "Greenland"
+driving = "right"
 
 [name]
 official = "Greenland"
@@ -15,9 +16,9 @@ city = "Nuuk"
 role = "official"
 
 [population]
-value = 56836
-year = 2024
-source = "https://api.worldbank.org/v2/country/GRL/indicator/SP.POP.TOTL?format=json&date=2024"
+value = 56831
+year = 2025
+source = "https://api.worldbank.org/v2/country/GRL/indicator/SP.POP.TOTL?format=json&date=2025"
 
 [[picture]]
 slot = 1
@@ -34,3 +35,29 @@ file = "picture-2.png"
 source = "https://commons.wikimedia.org/wiki/File:Denmark-Greenland_(orthographic_projection).svg"
 author = "Based2134"
 license = "CC BY-SA 4.0"
+
+[code]
+alpha_2 = "GL"
+alpha_3 = "GRL"
+tld = [".gl"]
+phone = "+299"
+vehicle = "KN"
+source = "https://www.wikidata.org/wiki/Q223"
+
+[[currency]]
+name = "Danish krone"
+code = "DKK"
+symbol = "kr"
+
+[area]
+value = 410449.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/GRL/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 209
+area = 61
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"

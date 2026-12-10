@@ -1,0 +1,79 @@
+id = "uruguay"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Uruguay"
+
+[name]
+official = "Uruguay"
+
+[code]
+alpha_2 = "UY"
+alpha_3 = "URY"
+tld = [".uy"]
+ioc = "URU"
+phone = "+598"
+vehicle = "UY"
+source = "https://www.wikidata.org/wiki/Q77"
+
+[[currency]]
+name = "Uruguayan peso"
+code = "UYU"
+symbol = "$U"
+
+[population]
+value = 3384688
+year = 2025
+source = "https://api.worldbank.org/v2/country/URY/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 176215.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/URY/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 44.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 52.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 134
+area = 92
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg"
+author = "See File history below for details."
+license = "Public domain"

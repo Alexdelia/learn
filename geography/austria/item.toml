@@ -1,0 +1,91 @@
+id = "austria"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Austria"
+
+[name]
+official = "Austria"
+
+[code]
+alpha_2 = "AT"
+alpha_3 = "AUT"
+tld = [".at"]
+ioc = "AUT"
+phone = "+43"
+vehicle = "A"
+source = "https://www.wikidata.org/wiki/Q40"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 9208163
+year = 2025
+source = "https://api.worldbank.org/v2/country/AUT/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 83879.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/AUT/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 68.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 8.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 22.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 98
+area = 119
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Austria.svg"
+author = "Bundesministerium für Landesverteidigung"
+license = "Public domain"

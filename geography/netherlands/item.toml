@@ -1,0 +1,104 @@
+id = "netherlands"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Netherlands"
+
+[name]
+official = "Netherlands"
+
+[code]
+alpha_2 = "NL"
+alpha_3 = "NLD"
+tld = [".nl"]
+phone = "+31"
+source = "https://www.wikidata.org/wiki/Q29999"
+
+[[currency]]
+name = "Aruban florin"
+code = "AWG"
+symbol = "ƒ"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[[currency]]
+name = "Caribbean guilder"
+code = "XCG"
+symbol = "XCG"
+
+[population]
+value = 18087633
+year = 2025
+source = "https://api.worldbank.org/v2/country/NLD/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 41540.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/NLD/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 35.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 5.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 4.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 54.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 72
+area = 136
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg"
+author = "Zscout370"
+license = "Public domain"

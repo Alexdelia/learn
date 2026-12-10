@@ -1,0 +1,91 @@
+id = "australia"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Australia"
+
+[name]
+official = "Australia"
+
+[code]
+alpha_2 = "AU"
+alpha_3 = "AUS"
+tld = [".au"]
+ioc = "AUS"
+phone = "+61"
+vehicle = "AUS"
+source = "https://www.wikidata.org/wiki/Q408"
+
+[[currency]]
+name = "Australian dollar"
+code = "AUD"
+symbol = "A$"
+
+[population]
+value = 27614411
+year = 2025
+source = "https://api.worldbank.org/v2/country/AUS/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 7741220.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/AUS/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 2.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 46.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 3.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 3.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 42.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 55
+area = 7
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg"
+author = "Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)"
+license = "Public domain"

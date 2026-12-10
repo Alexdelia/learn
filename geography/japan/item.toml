@@ -1,0 +1,79 @@
+id = "japan"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Japan"
+
+[name]
+official = "Japan"
+
+[code]
+alpha_2 = "JP"
+alpha_3 = "JPN"
+tld = [".jp"]
+ioc = "JPN"
+phone = "+81"
+vehicle = "J"
+source = "https://www.wikidata.org/wiki/Q17"
+
+[[currency]]
+name = "yen"
+code = "JPY"
+symbol = "¥"
+
+[population]
+value = 123366734
+year = 2025
+source = "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 377974.7
+year = 2024
+source = "https://api.worldbank.org/v2/country/JPN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 37.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 2.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 57.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 12
+area = 64
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg"
+author = "Various"
+license = "Public domain"

@@ -1,0 +1,6054 @@
+{
+	"fetched": "2026-12-10",
+	"row_list": [
+		{
+			"alpha_2": "AW",
+			"alpha_3": "ABW",
+			"area_tenth": 1930,
+			"currency": [
+				{
+					"code": "AWG",
+					"name": "Aruban florin",
+					"symbol": "\u0192"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Aruba.svg",
+			"ioc": "ARU",
+			"label": "Aruba",
+			"map": "Aruba in its region.svg",
+			"phone": "+297",
+			"population": 106739,
+			"population_year": 2022,
+			"qid": "Q21203",
+			"tld": [".aw"],
+			"wikipedia": "Aruba"
+		},
+		{
+			"alpha_2": "AF",
+			"alpha_3": "AFG",
+			"area_tenth": 6522300,
+			"currency": [
+				{
+					"code": "AFN",
+					"name": "afghani",
+					"symbol": "Afs"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Taliban.svg",
+			"ioc": "AFG",
+			"label": "Afghanistan",
+			"map": "Afghanistan (orthographic projection).svg",
+			"phone": "+93",
+			"population": 41454761,
+			"population_year": 2023,
+			"qid": "Q889",
+			"tld": [".af"],
+			"vehicle": "AFG",
+			"wikipedia": "Afghanistan"
+		},
+		{
+			"alpha_2": "AO",
+			"alpha_3": "AGO",
+			"area_tenth": 12467000,
+			"currency": [
+				{
+					"code": "AOA",
+					"name": "kwanza",
+					"symbol": "Kz"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Angola.svg",
+			"ioc": "ANG",
+			"label": "Angola",
+			"map": "Angola (orthographic projection).svg",
+			"phone": "+244",
+			"population": 36749906,
+			"population_year": 2023,
+			"qid": "Q916",
+			"tld": [".ao"],
+			"vehicle": "ANG",
+			"wikipedia": "Angola"
+		},
+		{
+			"alpha_2": "AI",
+			"alpha_3": "AIA",
+			"ambiguous": ["map"],
+			"area_tenth": 976,
+			"currency": [
+				{
+					"code": "XCD",
+					"name": "Eastern Caribbean dollar",
+					"symbol": "EC$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Anguilla.svg",
+			"label": "Anguilla",
+			"map": "Anguilla on the globe (Americas centered).svg",
+			"phone": "+1264",
+			"population": 16293,
+			"population_year": 2025,
+			"qid": "Q25228",
+			"tld": [".ai"],
+			"wikipedia": "Anguilla"
+		},
+		{
+			"alpha_2": "AX",
+			"alpha_3": "ALA",
+			"area_tenth": 15829,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of \u00c5land.svg",
+			"label": "\u00c5land",
+			"map": "Ahvenanmaa sijainti Suomi.svg",
+			"population": 30836,
+			"population_year": 2025,
+			"qid": "Q5689",
+			"tld": [".ax"],
+			"vehicle": "AX",
+			"wikipedia": "\u00c5land"
+		},
+		{
+			"alpha_2": "AL",
+			"alpha_3": "ALB",
+			"area_tenth": 287480,
+			"currency": [
+				{
+					"code": "ALL",
+					"name": "Albanian lek",
+					"symbol": "L"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Albania.svg",
+			"ioc": "ALB",
+			"label": "Albania",
+			"map": "Albania (orthographic projection).svg",
+			"phone": "+355",
+			"population": 2811655,
+			"population_year": 2023,
+			"qid": "Q222",
+			"tld": [".al"],
+			"vehicle": "AL",
+			"wikipedia": "Albania"
+		},
+		{
+			"alpha_2": "AD",
+			"alpha_3": "AND",
+			"area_tenth": 4680,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Andorra.svg",
+			"ioc": "AND",
+			"label": "Andorra",
+			"map": "Andorra on the globe (Europe centered).svg",
+			"phone": "+376",
+			"population": 89752,
+			"population_year": 2026,
+			"qid": "Q228",
+			"tld": [".ad"],
+			"vehicle": "AND",
+			"wikipedia": "Andorra"
+		},
+		{
+			"alpha_2": "AE",
+			"alpha_3": "ARE",
+			"area_tenth": 836000,
+			"currency": [
+				{
+					"code": "AED",
+					"name": "United Arab Emirates dirham",
+					"symbol": "DH"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the United Arab Emirates.svg",
+			"ioc": "UAE",
+			"label": "United Arab Emirates",
+			"map": "United Arab Emirates (orthographic projection).svg",
+			"phone": "+971",
+			"population": 9890400,
+			"population_year": 2020,
+			"qid": "Q878",
+			"tld": [".ae", ".\u0627\u0645\u0627\u0631\u0627\u062a"],
+			"vehicle": "UAE",
+			"wikipedia": "United Arab Emirates"
+		},
+		{
+			"alpha_2": "AR",
+			"alpha_3": "ARG",
+			"ambiguous": ["driving"],
+			"area_tenth": 27800850,
+			"currency": [
+				{
+					"code": "ARS",
+					"name": "Argentine convertible peso",
+					"symbol": "$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Argentina.svg",
+			"ioc": "ARG",
+			"label": "Argentina",
+			"map": "ARG orthographic.svg",
+			"phone": "+54",
+			"population": 47327407,
+			"population_year": 2022,
+			"qid": "Q414",
+			"tld": [".ar"],
+			"vehicle": "RA",
+			"wikipedia": "Argentina"
+		},
+		{
+			"alpha_2": "AM",
+			"alpha_3": "ARM",
+			"area_tenth": 297434,
+			"currency": [
+				{
+					"code": "AMD",
+					"name": "Armenian dram",
+					"symbol": "\u058f"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Armenia.svg",
+			"ioc": "ARM",
+			"label": "Armenia",
+			"map": "Armenia (orthographic projection).svg",
+			"phone": "+374",
+			"population": 2930450,
+			"population_year": 2017,
+			"qid": "Q399",
+			"tld": [".am", ".\u0570\u0561\u0575"],
+			"vehicle": "AM",
+			"wikipedia": "Armenia"
+		},
+		{
+			"alpha_2": "AS",
+			"alpha_3": "ASM",
+			"area_tenth": 1990,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of American Samoa.svg",
+			"ioc": "ASA",
+			"label": "American Samoa",
+			"map": "American Samoa on the globe (Polynesia centered).svg",
+			"phone": "+1684",
+			"population": 49710,
+			"population_year": 2020,
+			"qid": "Q16641",
+			"tld": [".as"],
+			"wikipedia": "American Samoa"
+		},
+		{
+			"alpha_2": "AQ",
+			"alpha_3": "ATA",
+			"area_tenth": 141069000,
+			"label": "Antarctica",
+			"map": "Antarctica (orthographic projection).svg",
+			"phone": "+672",
+			"qid": "Q51",
+			"tld": [".aq"],
+			"wikipedia": "Antarctica"
+		},
+		{
+			"alpha_2": "TF",
+			"alpha_3": "ATF",
+			"area_tenth": 78290,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the French Southern and Antarctic Lands.svg",
+			"label": "French Southern and Antarctic Lands",
+			"map": "French Southern and Antarctic Lands in France (zoomed).svg",
+			"population": 196,
+			"population_year": 2012,
+			"qid": "Q129003",
+			"tld": [".tf"],
+			"wikipedia": "French Southern and Antarctic Lands"
+		},
+		{
+			"alpha_2": "AG",
+			"alpha_3": "ATG",
+			"ambiguous": ["map"],
+			"area_tenth": 4403,
+			"currency": [
+				{
+					"code": "XCD",
+					"name": "Eastern Caribbean dollar",
+					"symbol": "EC$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Antigua and Barbuda.svg",
+			"ioc": "ANT",
+			"label": "Antigua and Barbuda",
+			"map": "ATG orthographic.svg",
+			"phone": "+1268",
+			"population": 101489,
+			"population_year": 2023,
+			"qid": "Q781",
+			"tld": [".ag"],
+			"wikipedia": "Antigua and Barbuda"
+		},
+		{
+			"alpha_2": "AU",
+			"alpha_3": "AUS",
+			"area_tenth": 76882870,
+			"currency": [
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Australia (converted).svg",
+			"ioc": "AUS",
+			"label": "Australia",
+			"map": "AUS orthographic.svg",
+			"phone": "+61",
+			"population": 27614411,
+			"population_year": 2025,
+			"qid": "Q408",
+			"tld": [".au"],
+			"vehicle": "AUS",
+			"wikipedia": "Australia"
+		},
+		{
+			"alpha_2": "AT",
+			"alpha_3": "AUT",
+			"area_tenth": 838790,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Austria.svg",
+			"ioc": "AUT",
+			"label": "Austria",
+			"map": "EU-Austria.svg",
+			"phone": "+43",
+			"population": 8979894,
+			"population_year": 2022,
+			"qid": "Q40",
+			"tld": [".at"],
+			"vehicle": "A",
+			"wikipedia": "Austria"
+		},
+		{
+			"alpha_2": "AZ",
+			"alpha_3": "AZE",
+			"area_tenth": 866000,
+			"currency": [
+				{
+					"code": "AZN",
+					"name": "Azerbaijani manat",
+					"symbol": "A.M."
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Azerbaijan.svg",
+			"ioc": "AZE",
+			"label": "Azerbaijan",
+			"map": "Azerbaijan orthographic projection.svg",
+			"phone": "+994",
+			"population": 10180770,
+			"population_year": 2023,
+			"qid": "Q227",
+			"tld": [".az"],
+			"vehicle": "AZ",
+			"wikipedia": "Azerbaijan"
+		},
+		{
+			"alpha_2": "BI",
+			"alpha_3": "BDI",
+			"area_tenth": 278340,
+			"currency": [
+				{
+					"code": "BIF",
+					"name": "Burundian franc",
+					"symbol": "FBu"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Burundi.svg",
+			"ioc": "BDI",
+			"label": "Burundi",
+			"map": "Burundi (orthographic projection).svg",
+			"phone": "+257",
+			"population": 13689450,
+			"population_year": 2023,
+			"qid": "Q967",
+			"tld": [".bi"],
+			"vehicle": "RU",
+			"wikipedia": "Burundi"
+		},
+		{
+			"alpha_2": "BE",
+			"alpha_3": "BEL",
+			"area_tenth": 306880,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Belgium.svg",
+			"ioc": "BEL",
+			"label": "Belgium",
+			"map": "EU-Belgium.svg",
+			"phone": "+32",
+			"population": 11825551,
+			"population_year": 2025,
+			"qid": "Q31",
+			"tld": [".be"],
+			"vehicle": "B",
+			"wikipedia": "Belgium"
+		},
+		{
+			"alpha_2": "BJ",
+			"alpha_3": "BEN",
+			"area_tenth": 1147630,
+			"currency": [
+				{
+					"code": "XOF",
+					"name": "West African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Benin.svg",
+			"ioc": "BEN",
+			"label": "Benin",
+			"map": "Benin (orthographic projection with inset).svg",
+			"phone": "+229",
+			"population": 14111034,
+			"population_year": 2023,
+			"qid": "Q962",
+			"tld": [".bj"],
+			"vehicle": "DY",
+			"wikipedia": "Benin"
+		},
+		{
+			"alpha_2": "BQ",
+			"alpha_3": "BES",
+			"area_tenth": 3220,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"label": "Caribbean Netherlands",
+			"map": "BES islands location map.svg",
+			"phone": "+599",
+			"population": 29418,
+			"population_year": 2023,
+			"qid": "Q27561",
+			"tld": [".bq", ".nl"],
+			"wikipedia": "Caribbean Netherlands"
+		},
+		{
+			"alpha_2": "BF",
+			"alpha_3": "BFA",
+			"area_tenth": 2742000,
+			"currency": [
+				{
+					"code": "XOF",
+					"name": "West African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Burkina Faso.svg",
+			"ioc": "BUR",
+			"label": "Burkina Faso",
+			"map": "BFA orthographic.svg",
+			"phone": "+226",
+			"population": 23025776,
+			"population_year": 2023,
+			"qid": "Q965",
+			"tld": [".bf"],
+			"vehicle": "BF",
+			"wikipedia": "Burkina Faso"
+		},
+		{
+			"alpha_2": "BD",
+			"alpha_3": "BGD",
+			"area_tenth": 1475700,
+			"currency": [
+				{
+					"code": "BDT",
+					"name": "Bangladeshi taka",
+					"symbol": "\u09f3"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Bangladesh.svg",
+			"ioc": "BAN",
+			"label": "Bangladesh",
+			"map": "Bangladesh (orthographic projection).svg",
+			"phone": "+880",
+			"population": 171466990,
+			"population_year": 2023,
+			"qid": "Q902",
+			"tld": [".bd", ".\u09ac\u09be\u0982\u09b2\u09be"],
+			"vehicle": "BD",
+			"wikipedia": "Bangladesh"
+		},
+		{
+			"alpha_2": "BG",
+			"alpha_3": "BGR",
+			"area_tenth": 1109936,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Bulgaria.svg",
+			"ioc": "BUL",
+			"label": "Bulgaria",
+			"map": "Bulgaria (orthographic projection).svg",
+			"phone": "+359",
+			"population": 6423207,
+			"population_year": 2025,
+			"qid": "Q219",
+			"tld": [".bg", ".\u0431\u0433"],
+			"vehicle": "BG",
+			"wikipedia": "Bulgaria"
+		},
+		{
+			"alpha_2": "BH",
+			"alpha_3": "BHR",
+			"area_tenth": 7865,
+			"currency": [
+				{
+					"code": "BHD",
+					"name": "Bahraini dinar",
+					"symbol": "BD"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Bahrain.svg",
+			"ioc": "BRN",
+			"label": "Bahrain",
+			"map": "Map of Bahrain.svg",
+			"phone": "+973",
+			"population": 1569666,
+			"population_year": 2023,
+			"qid": "Q398",
+			"tld": [".bh"],
+			"vehicle": "BRN",
+			"wikipedia": "Bahrain"
+		},
+		{
+			"alpha_2": "BS",
+			"alpha_3": "BHS",
+			"ambiguous": ["map"],
+			"area_tenth": 138780,
+			"currency": [
+				{
+					"code": "BSD",
+					"name": "Bahamian dollar",
+					"symbol": "B$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the Bahamas.svg",
+			"ioc": "BAH",
+			"label": "The Bahamas",
+			"map": "Bahamas in its region.svg",
+			"phone": "+1242",
+			"population": 399440,
+			"population_year": 2023,
+			"qid": "Q778",
+			"tld": [".bs"],
+			"vehicle": "BS",
+			"wikipedia": "The Bahamas"
+		},
+		{
+			"alpha_2": "BA",
+			"alpha_3": "BIH",
+			"ambiguous": ["area_tenth"],
+			"area_tenth": 512092,
+			"currency": [
+				{
+					"code": "BAM",
+					"name": "convertible mark",
+					"symbol": "KM"
+				},
+				{
+					"code": "BAD",
+					"name": "Bosnia and Herzegovina dinar"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Bosnia and Herzegovina.svg",
+			"ioc": "BIH",
+			"label": "Bosnia and Herzegovina",
+			"map": "Bosnia and Herzegovina (orthographic projection).svg",
+			"phone": "+387",
+			"population": 3816459,
+			"population_year": 2022,
+			"qid": "Q225",
+			"tld": [".ba"],
+			"vehicle": "BIH",
+			"wikipedia": "Bosnia and Herzegovina"
+		},
+		{
+			"alpha_2": "BL",
+			"alpha_3": "BLM",
+			"area_tenth": 250,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Saint Barth\u00e9lemy (local).svg",
+			"label": "Saint Barth\u00e9lemy",
+			"map": "Saint Barthelemy in France.svg",
+			"phone": "+590",
+			"population": 10124,
+			"population_year": 2018,
+			"qid": "Q25362",
+			"tld": [".bl"],
+			"wikipedia": "Saint Barth\u00e9lemy"
+		},
+		{
+			"alpha_2": "BY",
+			"alpha_3": "BLR",
+			"area_tenth": 2075968,
+			"currency": [
+				{
+					"code": "BYN",
+					"name": "Belarusian ruble"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Belarus.svg",
+			"ioc": "BLR",
+			"label": "Belarus",
+			"map": "Belarus on the globe (Europe centered).svg",
+			"phone": "+375",
+			"population": 9056080,
+			"population_year": 2026,
+			"qid": "Q184",
+			"tld": [".by", ".\u0431\u0435\u043b"],
+			"vehicle": "BLR",
+			"wikipedia": "Belarus"
+		},
+		{
+			"alpha_2": "BZ",
+			"alpha_3": "BLZ",
+			"ambiguous": ["map"],
+			"area_tenth": 229660,
+			"currency": [
+				{
+					"code": "BZD",
+					"name": "Belize dollar",
+					"symbol": "Bz$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Belize.svg",
+			"ioc": "BIZ",
+			"label": "Belize",
+			"map": "BLZ orthographic.svg",
+			"phone": "+501",
+			"population": 411106,
+			"population_year": 2023,
+			"qid": "Q242",
+			"tld": [".bz"],
+			"vehicle": "BH",
+			"wikipedia": "Belize"
+		},
+		{
+			"alpha_2": "BM",
+			"alpha_3": "BMU",
+			"area_tenth": 530,
+			"currency": [
+				{
+					"code": "BMD",
+					"name": "Bermudian dollar",
+					"symbol": "BD$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Bermuda.svg",
+			"ioc": "BER",
+			"label": "Bermuda",
+			"map": "United Kingdom on the globe (Bermuda special) (Americas centered).svg",
+			"phone": "+1441",
+			"population": 63179,
+			"population_year": 2024,
+			"qid": "Q23635",
+			"tld": [".bm"],
+			"wikipedia": "Bermuda"
+		},
+		{
+			"alpha_2": "BO",
+			"alpha_3": "BOL",
+			"area_tenth": 10985810,
+			"currency": [
+				{
+					"code": "BOB",
+					"name": "boliviano",
+					"symbol": "Bs"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Bolivia.svg",
+			"ioc": "BOL",
+			"label": "Bolivia",
+			"map": "BOL orthographic.svg",
+			"phone": "+591",
+			"population": 12244159,
+			"population_year": 2023,
+			"qid": "Q750",
+			"tld": [".bo"],
+			"vehicle": "BOL",
+			"wikipedia": "Bolivia"
+		},
+		{
+			"alpha_2": "BR",
+			"alpha_3": "BRA",
+			"area_tenth": 85093609,
+			"currency": [
+				{
+					"code": "BRL",
+					"name": "Brazilian real",
+					"symbol": "R$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Brazil.svg",
+			"ioc": "BRA",
+			"label": "Brazil",
+			"map": "BRA orthographic.svg",
+			"phone": "+55",
+			"population": 214211951,
+			"population_year": 2026,
+			"qid": "Q155",
+			"tld": [".br"],
+			"vehicle": "BR",
+			"wikipedia": "Brazil"
+		},
+		{
+			"alpha_2": "BB",
+			"alpha_3": "BRB",
+			"area_tenth": 4390,
+			"currency": [
+				{
+					"code": "BBD",
+					"name": "Barbadian dollar",
+					"symbol": "BBD$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Barbados.svg",
+			"ioc": "BAR",
+			"label": "Barbados",
+			"map": "BRB orthographic.svg",
+			"phone": "+1246",
+			"population": 303431,
+			"population_year": 2023,
+			"qid": "Q244",
+			"tld": [".bb"],
+			"vehicle": "BDS",
+			"wikipedia": "Barbados"
+		},
+		{
+			"alpha_2": "BN",
+			"alpha_3": "BRN",
+			"area_tenth": 57653,
+			"currency": [
+				{
+					"code": "BND",
+					"name": "Brunei dollar",
+					"symbol": "B$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Brunei.svg",
+			"ioc": "BRU",
+			"label": "Brunei",
+			"map": "Brunei on the globe (Southeast Asia centered).svg",
+			"phone": "+673",
+			"population": 458949,
+			"population_year": 2023,
+			"qid": "Q921",
+			"tld": [".bn"],
+			"vehicle": "BRU",
+			"wikipedia": "Brunei"
+		},
+		{
+			"alpha_2": "BT",
+			"alpha_3": "BTN",
+			"area_tenth": 383940,
+			"currency": [
+				{
+					"code": "BTN",
+					"name": "ngultrum",
+					"symbol": "Nu"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Bhutan.svg",
+			"ioc": "BHU",
+			"label": "Bhutan",
+			"map": "Bhutan (orthographic projection).svg",
+			"phone": "+975",
+			"population": 787424,
+			"population_year": 2023,
+			"qid": "Q917",
+			"tld": [".bt"],
+			"vehicle": "BHT",
+			"wikipedia": "Bhutan"
+		},
+		{
+			"alpha_2": "BV",
+			"alpha_3": "BVT",
+			"area_tenth": 490,
+			"currency": [
+				{
+					"code": "NOK",
+					"name": "Norwegian krone",
+					"symbol": "kr"
+				}
+			],
+			"flag": "Flag of Norway.svg",
+			"label": "Bouvet Island",
+			"map": "PAT - Bouvet.gif",
+			"qid": "Q23408",
+			"tld": [".bv"],
+			"wikipedia": "Bouvet Island"
+		},
+		{
+			"alpha_2": "BW",
+			"alpha_3": "BWA",
+			"area_tenth": 5817370,
+			"currency": [
+				{
+					"code": "BWP",
+					"name": "Botswana pula",
+					"symbol": "P"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Botswana.svg",
+			"ioc": "BOT",
+			"label": "Botswana",
+			"map": "Botswana (orthographic projection).svg",
+			"phone": "+267",
+			"population": 2480244,
+			"population_year": 2023,
+			"qid": "Q963",
+			"tld": [".bw"],
+			"vehicle": "BW",
+			"wikipedia": "Botswana"
+		},
+		{
+			"alpha_2": "CF",
+			"alpha_3": "CAF",
+			"ambiguous": ["map"],
+			"area_tenth": 6229840,
+			"currency": [
+				{
+					"code": "XAF",
+					"name": "Central African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Central African Republic.svg",
+			"ioc": "CAF",
+			"label": "Central African Republic",
+			"map": "CAF orthographic.svg",
+			"phone": "+236",
+			"population": 5152421,
+			"population_year": 2023,
+			"qid": "Q929",
+			"tld": [".cf"],
+			"vehicle": "RCA",
+			"wikipedia": "Central African Republic"
+		},
+		{
+			"alpha_2": "CA",
+			"alpha_3": "CAN",
+			"area_tenth": 99846700,
+			"currency": [
+				{
+					"code": "CAD",
+					"name": "Canadian dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Canada (Pantone).svg",
+			"ioc": "CAN",
+			"label": "Canada",
+			"map": "CAN orthographic.svg",
+			"phone": "+1",
+			"population": 36991981,
+			"population_year": 2021,
+			"qid": "Q16",
+			"tld": [".ca"],
+			"vehicle": "CDN",
+			"wikipedia": "Canada"
+		},
+		{
+			"alpha_2": "CC",
+			"alpha_3": "CCK",
+			"area_tenth": 140,
+			"currency": [
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Australia (converted).svg",
+			"label": "Cocos (Keeling) Islands",
+			"map": "Cocos (Keeling) Islands on the globe (Southeast Asia centered).svg",
+			"phone": "+61891",
+			"population": 602,
+			"population_year": 2021,
+			"qid": "Q36004",
+			"tld": [".cc"],
+			"wikipedia": "Cocos (Keeling) Islands"
+		},
+		{
+			"alpha_2": "CH",
+			"alpha_3": "CHE",
+			"area_tenth": 412910,
+			"currency": [
+				{
+					"code": "CHF",
+					"name": "Swiss franc",
+					"symbol": "Fr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Switzerland.svg",
+			"ioc": "SUI",
+			"label": "Switzerland",
+			"map": "Switzerland on the globe (Europe centered).svg",
+			"phone": "+41",
+			"population": 9104063,
+			"population_year": 2025,
+			"qid": "Q39",
+			"tld": [".ch", ".swiss"],
+			"vehicle": "CH",
+			"wikipedia": "Switzerland"
+		},
+		{
+			"alpha_2": "CL",
+			"alpha_3": "CHL",
+			"area_tenth": 7561020,
+			"currency": [
+				{
+					"code": "CLP",
+					"name": "Chilean peso",
+					"symbol": "CLP$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Chile.svg",
+			"ioc": "CHI",
+			"label": "Chile",
+			"map": "CHL orthographic (+all claims).svg",
+			"phone": "+56",
+			"population": 19458000,
+			"population_year": 2021,
+			"qid": "Q298",
+			"tld": [".cl"],
+			"vehicle": "RCH",
+			"wikipedia": "Chile"
+		},
+		{
+			"alpha_2": "CN",
+			"alpha_3": "CHN",
+			"area_tenth": 95629100,
+			"currency": [
+				{
+					"code": "CNY",
+					"name": "renminbi",
+					"symbol": "\u00a5"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the People's Republic of China.svg",
+			"ioc": "CHN",
+			"label": "People's Republic of China",
+			"map": "CHN orthographic.svg",
+			"phone": "+86",
+			"population": 1404890000,
+			"population_year": 2025,
+			"qid": "Q148",
+			"tld": [".cn", ".\u4e2d\u56fd", ".\u4e2d\u570b", ".\u516c\u53f8"],
+			"vehicle": "RC",
+			"wikipedia": "China"
+		},
+		{
+			"alpha_2": "CI",
+			"alpha_3": "CIV",
+			"ambiguous": ["map"],
+			"area_tenth": 3224630,
+			"currency": [
+				{
+					"code": "XOF",
+					"name": "West African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of C\u00f4te d'Ivoire.svg",
+			"ioc": "CIV",
+			"label": "Ivory Coast",
+			"map": "CIV orthographic.svg",
+			"phone": "+225",
+			"population": 31165654,
+			"population_year": 2023,
+			"qid": "Q1008",
+			"tld": [".ci"],
+			"vehicle": "CI",
+			"wikipedia": "Ivory Coast"
+		},
+		{
+			"alpha_2": "CM",
+			"alpha_3": "CMR",
+			"area_tenth": 4754420,
+			"currency": [
+				{
+					"code": "XAF",
+					"name": "Central African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Cameroon.svg",
+			"ioc": "CMR",
+			"label": "Cameroon",
+			"map": "CMR orthographic.svg",
+			"phone": "+237",
+			"population": 28372687,
+			"population_year": 2023,
+			"qid": "Q1009",
+			"tld": [".cm"],
+			"vehicle": "CAM",
+			"wikipedia": "Cameroon"
+		},
+		{
+			"alpha_2": "CD",
+			"alpha_3": "COD",
+			"area_tenth": 23454100,
+			"currency": [
+				{
+					"code": "CDF",
+					"name": "Congolese franc",
+					"symbol": "CF"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Democratic Republic of the Congo.svg",
+			"ioc": "COD",
+			"label": "Democratic Republic of the Congo",
+			"map": "COD orthographic.svg",
+			"phone": "+243",
+			"population": 105789731,
+			"population_year": 2023,
+			"qid": "Q974",
+			"tld": [".cd"],
+			"vehicle": "CGO",
+			"wikipedia": "Democratic Republic of the Congo"
+		},
+		{
+			"alpha_2": "CG",
+			"alpha_3": "COG",
+			"ambiguous": ["map"],
+			"area_tenth": 3420000,
+			"currency": [
+				{
+					"code": "XAF",
+					"name": "Central African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Republic of the Congo.svg",
+			"ioc": "CGO",
+			"label": "Republic of the Congo",
+			"map": "LocationRepublicoftheCongo.svg",
+			"phone": "+242",
+			"population": 6142180,
+			"population_year": 2023,
+			"qid": "Q971",
+			"tld": [".cg"],
+			"vehicle": "RCB",
+			"wikipedia": "Republic of the Congo"
+		},
+		{
+			"alpha_2": "CK",
+			"alpha_3": "COK",
+			"area_tenth": 2400,
+			"currency": [
+				{
+					"code": "NZD",
+					"name": "New Zealand dollar",
+					"symbol": "NZ$"
+				},
+				{
+					"name": "Cook Islands dollar"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the Cook Islands.svg",
+			"ioc": "COK",
+			"label": "Cook Islands",
+			"map": "Cook Islands on the globe (small islands magnified) (Polynesia centered).svg",
+			"phone": "+682",
+			"population": 14222,
+			"population_year": 2023,
+			"qid": "Q26988",
+			"tld": [".ck"],
+			"wikipedia": "Cook Islands"
+		},
+		{
+			"alpha_2": "CO",
+			"alpha_3": "COL",
+			"area_tenth": 11417480,
+			"currency": [
+				{
+					"code": "COP",
+					"name": "Colombian peso",
+					"symbol": "COL$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Colombia.svg",
+			"ioc": "COL",
+			"label": "Colombia",
+			"map": "COL orthographic (San Andr\u00e9s and Providencia special).svg",
+			"phone": "+57",
+			"population": 52321152,
+			"population_year": 2023,
+			"qid": "Q739",
+			"tld": [".co"],
+			"vehicle": "CO",
+			"wikipedia": "Colombia"
+		},
+		{
+			"alpha_2": "KM",
+			"alpha_3": "COM",
+			"area_tenth": 20340,
+			"currency": [
+				{
+					"code": "KMF",
+					"name": "Comorian franc",
+					"symbol": "CF"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Comoros.svg",
+			"ioc": "COM",
+			"label": "Comoros",
+			"map": "Comoros (orthographic projection).svg",
+			"phone": "+269",
+			"population": 902348,
+			"population_year": 2022,
+			"qid": "Q970",
+			"tld": [".km"],
+			"wikipedia": "Comoros"
+		},
+		{
+			"alpha_2": "CV",
+			"alpha_3": "CPV",
+			"area_tenth": 40330,
+			"currency": [
+				{
+					"code": "CVE",
+					"name": "Cape Verdean escudo"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Cape Verde (10-17).svg",
+			"ioc": "CPV",
+			"label": "Cape Verde",
+			"map": "CPV orthographic NaturalEarth.svg",
+			"phone": "+238",
+			"population": 555988,
+			"population_year": 2020,
+			"qid": "Q1011",
+			"tld": [".cv"],
+			"vehicle": "CV",
+			"wikipedia": "Cape Verde"
+		},
+		{
+			"alpha_2": "CR",
+			"alpha_3": "CRI",
+			"area_tenth": 511799,
+			"currency": [
+				{
+					"code": "CRC",
+					"name": "Costa Rican col\u00f3n",
+					"symbol": "\u20a1"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Costa Rica.svg",
+			"ioc": "CRC",
+			"label": "Costa Rica",
+			"map": "Costa Rica (orthographic projection).svg",
+			"phone": "+506",
+			"population": 5265575,
+			"population_year": 2024,
+			"qid": "Q800",
+			"tld": [".cr"],
+			"vehicle": "CR",
+			"wikipedia": "Costa Rica"
+		},
+		{
+			"alpha_2": "CU",
+			"alpha_3": "CUB",
+			"area_tenth": 1098840,
+			"currency": [
+				{
+					"code": "CUP",
+					"name": "Cuban peso",
+					"symbol": "$MN"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Cuba.svg",
+			"ioc": "CUB",
+			"label": "Cuba",
+			"map": "Cuba (orthographic projection).svg",
+			"phone": "+53",
+			"population": 10985974,
+			"population_year": 2023,
+			"qid": "Q241",
+			"tld": [".cu"],
+			"vehicle": "C",
+			"wikipedia": "Cuba"
+		},
+		{
+			"alpha_2": "CW",
+			"alpha_3": "CUW",
+			"area_tenth": 4440,
+			"currency": [
+				{
+					"code": "XCG",
+					"name": "Caribbean guilder",
+					"symbol": "XCG"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Cura\u00e7ao.svg",
+			"label": "Cura\u00e7ao",
+			"map": "Curacao in its region.svg",
+			"phone": "+5999",
+			"population": 152849,
+			"population_year": 2023,
+			"qid": "Q25279",
+			"tld": [".cw"],
+			"vehicle": "NA",
+			"wikipedia": "Cura\u00e7ao"
+		},
+		{
+			"alpha_2": "CX",
+			"alpha_3": "CXR",
+			"area_tenth": 1350,
+			"currency": [
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Christmas Island.svg",
+			"label": "Christmas Island",
+			"map": "Christmas Island on globe (Southeast Asia centered).svg",
+			"population": 1692,
+			"population_year": 2021,
+			"qid": "Q31063",
+			"tld": [".cx"],
+			"wikipedia": "Christmas Island"
+		},
+		{
+			"alpha_2": "KY",
+			"alpha_3": "CYM",
+			"area_tenth": 2620,
+			"currency": [
+				{
+					"code": "KYD",
+					"name": "Cayman Islands dollar",
+					"symbol": "CI$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the Cayman Islands.svg",
+			"ioc": "CAY",
+			"label": "Cayman Islands",
+			"map": "Cayman Islands in United Kingdom.svg",
+			"phone": "+1345",
+			"population": 88833,
+			"population_year": 2024,
+			"qid": "Q5785",
+			"tld": [".ky"],
+			"wikipedia": "Cayman Islands"
+		},
+		{
+			"alpha_2": "CY",
+			"alpha_3": "CYP",
+			"area_tenth": 92425,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Cyprus.svg",
+			"ioc": "CYP",
+			"label": "Cyprus",
+			"map": "EU-Cyprus highlighted.svg",
+			"phone": "+357",
+			"population": 1344976,
+			"population_year": 2023,
+			"qid": "Q229",
+			"tld": [".cy"],
+			"vehicle": "CY",
+			"wikipedia": "Cyprus"
+		},
+		{
+			"alpha_2": "CZ",
+			"alpha_3": "CZE",
+			"area_tenth": 788710,
+			"currency": [
+				{
+					"code": "203",
+					"name": "Czech koruna"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Czech Republic.svg",
+			"ioc": "CZE",
+			"label": "Czech Republic",
+			"map": "EU-Czech Republic.svg",
+			"phone": "+420",
+			"population": 10909500,
+			"population_year": 2025,
+			"qid": "Q213",
+			"tld": [".cz"],
+			"vehicle": "CZ",
+			"wikipedia": "Czech Republic"
+		},
+		{
+			"alpha_2": "DE",
+			"alpha_3": "DEU",
+			"area_tenth": 3575878,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Germany.svg",
+			"ioc": "GER",
+			"label": "Germany",
+			"map": "Germany (orthographic projection).svg",
+			"phone": "+49",
+			"population": 83467117,
+			"population_year": 2025,
+			"qid": "Q183",
+			"tld": [".de"],
+			"vehicle": "D",
+			"wikipedia": "Germany"
+		},
+		{
+			"alpha_2": "DJ",
+			"alpha_3": "DJI",
+			"area_tenth": 232000,
+			"currency": [
+				{
+					"code": "DJF",
+					"name": "Djiboutian franc",
+					"symbol": "Fdj"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Djibouti.svg",
+			"ioc": "DJI",
+			"label": "Djibouti",
+			"map": "Djibouti (orthographic projection).svg",
+			"phone": "+253",
+			"population": 1152944,
+			"population_year": 2023,
+			"qid": "Q977",
+			"tld": [".dj"],
+			"wikipedia": "Djibouti"
+		},
+		{
+			"alpha_2": "DM",
+			"alpha_3": "DMA",
+			"ambiguous": ["map"],
+			"area_tenth": 7511,
+			"currency": [
+				{
+					"code": "XCD",
+					"name": "Eastern Caribbean dollar",
+					"symbol": "EC$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Dominica.svg",
+			"ioc": "DMA",
+			"label": "Dominica",
+			"map": "Dominica on the globe (Americas centered).svg",
+			"phone": "+1767",
+			"population": 74656,
+			"population_year": 2023,
+			"qid": "Q784",
+			"tld": [".dm"],
+			"vehicle": "WD",
+			"wikipedia": "Dominica"
+		},
+		{
+			"alpha_2": "DK",
+			"alpha_3": "DNK",
+			"area_tenth": 429255,
+			"currency": [
+				{
+					"code": "DKK",
+					"name": "Danish krone",
+					"symbol": "kr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Denmark.svg",
+			"ioc": "DEN",
+			"label": "Denmark",
+			"map": "Denmark (orthographic projection).svg",
+			"phone": "+45",
+			"population": 5822863,
+			"population_year": 2020,
+			"qid": "Q35",
+			"tld": [".dk"],
+			"vehicle": "DK",
+			"wikipedia": "Denmark"
+		},
+		{
+			"alpha_2": "DO",
+			"alpha_3": "DOM",
+			"ambiguous": ["map", "phone"],
+			"area_tenth": 486708,
+			"currency": [
+				{
+					"code": "DOP",
+					"name": "Dominican peso",
+					"symbol": "RD$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Dominican Republic.svg",
+			"ioc": "DOM",
+			"label": "Dominican Republic",
+			"map": "Dominican Republic (orthographic projection).svg",
+			"phone": "+1809",
+			"population": 10760028,
+			"population_year": 2022,
+			"qid": "Q786",
+			"tld": [".do"],
+			"vehicle": "DOM",
+			"wikipedia": "Dominican Republic"
+		},
+		{
+			"alpha_2": "DZ",
+			"alpha_3": "DZA",
+			"area_tenth": 23817410,
+			"currency": [
+				{
+					"code": "DZD",
+					"name": "Algerian dinar",
+					"symbol": "DA"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Algeria.svg",
+			"ioc": "ALG",
+			"label": "Algeria",
+			"map": "Algeria (centered orthographic projection).svg",
+			"phone": "+213",
+			"population": 46164219,
+			"population_year": 2023,
+			"qid": "Q262",
+			"tld": [".dz"],
+			"vehicle": "DZ",
+			"wikipedia": "Algeria"
+		},
+		{
+			"alpha_2": "EC",
+			"alpha_3": "ECU",
+			"ambiguous": ["map"],
+			"area_tenth": 2572043,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Ecuador.svg",
+			"ioc": "ECU",
+			"label": "Ecuador",
+			"map": "ECU orthographic.svg",
+			"phone": "+593",
+			"population": 16938986,
+			"population_year": 2022,
+			"qid": "Q736",
+			"tld": [".ec"],
+			"vehicle": "EC",
+			"wikipedia": "Ecuador"
+		},
+		{
+			"alpha_2": "EG",
+			"alpha_3": "EGY",
+			"area_tenth": 10104079,
+			"currency": [
+				{
+					"code": "EGP",
+					"name": "Egyptian pound",
+					"symbol": "LE"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Egypt.svg",
+			"ioc": "EGY",
+			"label": "Egypt",
+			"map": "EGY orthographic.svg",
+			"phone": "+20",
+			"population": 114535772,
+			"population_year": 2023,
+			"qid": "Q79",
+			"tld": [".eg", ".\u0645\u0635\u0631"],
+			"vehicle": "ET",
+			"wikipedia": "Egypt"
+		},
+		{
+			"alpha_2": "ER",
+			"alpha_3": "ERI",
+			"ambiguous": ["map"],
+			"area_tenth": 1176000,
+			"currency": [
+				{
+					"code": "ERN",
+					"name": "nakfa",
+					"symbol": "Nfk"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Eritrea.svg",
+			"ioc": "ERI",
+			"label": "Eritrea",
+			"map": "Eritrea (Africa orthographic projection).svg",
+			"phone": "+291",
+			"population": 3497000,
+			"population_year": 2019,
+			"qid": "Q986",
+			"tld": [".er"],
+			"vehicle": "ER",
+			"wikipedia": "Eritrea"
+		},
+		{
+			"alpha_2": "EH",
+			"alpha_3": "ESH",
+			"ambiguous": ["map"],
+			"area_tenth": 2660000,
+			"currency": [
+				{
+					"code": "MAD",
+					"name": "Moroccan dirham",
+					"symbol": "DH"
+				},
+				{
+					"name": "\u0627\u0644\u062f\u0631\u0627\u0647\u0645 \u0627\u0644\u0645\u063a\u0631\u0628\u064a"
+				}
+			],
+			"driving": "right",
+			"label": "Western Sahara",
+			"map": "Location Western Sahara AU Africa.svg",
+			"phone": "+212",
+			"population": 612000,
+			"population_year": 2021,
+			"qid": "Q6250",
+			"wikipedia": "Western Sahara"
+		},
+		{
+			"alpha_2": "ES",
+			"alpha_3": "ESP",
+			"ambiguous": ["ioc"],
+			"area_tenth": 5059900,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Spain.svg",
+			"ioc": "ESP",
+			"label": "Spain",
+			"map": "Spain on the globe (Europe centered).svg",
+			"phone": "+34",
+			"population": 48592909,
+			"population_year": 2024,
+			"qid": "Q29",
+			"tld": [".es"],
+			"vehicle": "E",
+			"wikipedia": "Spain"
+		},
+		{
+			"alpha_2": "EE",
+			"alpha_3": "EST",
+			"area_tenth": 453350,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Estonia.svg",
+			"ioc": "EST",
+			"label": "Estonia",
+			"map": "EU-Estonia.svg",
+			"phone": "+372",
+			"population": 1369995,
+			"population_year": 2025,
+			"qid": "Q191",
+			"tld": [".ee"],
+			"vehicle": "EST",
+			"wikipedia": "Estonia"
+		},
+		{
+			"alpha_2": "ET",
+			"alpha_3": "ETH",
+			"area_tenth": 11298190,
+			"currency": [
+				{
+					"code": "ETB",
+					"name": "bir",
+					"symbol": "Br"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Ethiopia.svg",
+			"ioc": "ETH",
+			"label": "Ethiopia",
+			"map": "Ethiopia (Africa orthographic projection).svg",
+			"phone": "+251",
+			"population": 128691692,
+			"population_year": 2023,
+			"qid": "Q115",
+			"tld": [".et"],
+			"vehicle": "ETH",
+			"wikipedia": "Ethiopia"
+		},
+		{
+			"alpha_2": "FI",
+			"alpha_3": "FIN",
+			"area_tenth": 3384783,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Finland.svg",
+			"ioc": "FIN",
+			"label": "Finland",
+			"map": "Finland on the globe (Europe centered).svg",
+			"phone": "+358",
+			"population": 5652881,
+			"population_year": 2025,
+			"qid": "Q33",
+			"tld": [".fi"],
+			"vehicle": "FIN",
+			"wikipedia": "Finland"
+		},
+		{
+			"alpha_2": "FJ",
+			"alpha_3": "FJI",
+			"area_tenth": 182740,
+			"currency": [
+				{
+					"code": "FJD",
+					"name": "Fijian dollar",
+					"symbol": "F$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Fiji.svg",
+			"ioc": "FIJ",
+			"label": "Fiji",
+			"map": "Fiji (orthographic projection).svg",
+			"phone": "+679",
+			"population": 926276,
+			"population_year": 2018,
+			"qid": "Q712",
+			"tld": [".fj"],
+			"vehicle": "FJI",
+			"wikipedia": "Fiji"
+		},
+		{
+			"alpha_2": "FK",
+			"alpha_3": "FLK",
+			"area_tenth": 121730,
+			"currency": [
+				{
+					"code": "FKP",
+					"name": "Falkland Islands pound",
+					"symbol": "FK\u00a3"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the Falkland Islands.svg",
+			"ioc": "FLK",
+			"label": "Falkland Islands",
+			"map": "Location map of the Falklands \u2013 Alternative version 4.svg",
+			"phone": "+500",
+			"population": 3662,
+			"population_year": 2021,
+			"qid": "Q9648",
+			"tld": [".fk"],
+			"vehicle": "FX",
+			"wikipedia": "Falkland Islands"
+		},
+		{
+			"alpha_2": "FR",
+			"alpha_3": "FRA",
+			"area_tenth": 6438010,
+			"currency": [
+				{
+					"code": "XPF",
+					"name": "CFP Franc",
+					"symbol": "\u20a3"
+				},
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of France.svg",
+			"ioc": "FRA",
+			"label": "France",
+			"map": "EU-France (orthographic projection).svg",
+			"phone": "+33",
+			"population": 68605616,
+			"population_year": 2025,
+			"qid": "Q142",
+			"tld": [".fr"],
+			"vehicle": "F",
+			"wikipedia": "France"
+		},
+		{
+			"alpha_2": "FO",
+			"alpha_3": "FRO",
+			"area_tenth": 13990,
+			"currency": [
+				{
+					"name": "Faroese kr\u00f3na"
+				},
+				{
+					"code": "DKK",
+					"name": "Danish krone",
+					"symbol": "kr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Faroe Islands.svg",
+			"ioc": "FRO",
+			"label": "Faroe Islands",
+			"map": "Europe-Faroe Islands.svg",
+			"phone": "+298",
+			"population": 54149,
+			"population_year": 2023,
+			"qid": "Q4628",
+			"tld": [".fo"],
+			"vehicle": "FO",
+			"wikipedia": "Faroe Islands"
+		},
+		{
+			"alpha_2": "FM",
+			"alpha_3": "FSM",
+			"area_tenth": 7020,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Federated States of Micronesia.svg",
+			"ioc": "FSM",
+			"label": "Federated States of Micronesia",
+			"map": "Micronesia on the globe (Micronesia centered).svg",
+			"phone": "+691",
+			"population": 75817,
+			"population_year": 2023,
+			"qid": "Q702",
+			"tld": [".fm"],
+			"wikipedia": "Federated States of Micronesia"
+		},
+		{
+			"alpha_2": "GA",
+			"alpha_3": "GAB",
+			"ambiguous": ["map"],
+			"area_tenth": 2676670,
+			"currency": [
+				{
+					"code": "XAF",
+					"name": "Central African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Gabon.svg",
+			"ioc": "GAB",
+			"label": "Gabon",
+			"map": "Gabon (orthographic projection).svg",
+			"phone": "+241",
+			"population": 2025137,
+			"population_year": 2017,
+			"qid": "Q1000",
+			"tld": [".ga"],
+			"vehicle": "G",
+			"wikipedia": "Gabon"
+		},
+		{
+			"alpha_2": "GB",
+			"alpha_3": "GBR",
+			"area_tenth": 2424950,
+			"currency": [
+				{
+					"code": "GBP",
+					"name": "pound sterling",
+					"symbol": "\u00a3"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the United Kingdom (3-5).svg",
+			"ioc": "GBR",
+			"label": "United Kingdom",
+			"map": "Europe-UK.svg",
+			"phone": "+44",
+			"population": 67326569,
+			"population_year": 2021,
+			"qid": "Q145",
+			"tld": [".uk"],
+			"vehicle": "UK",
+			"wikipedia": "United Kingdom"
+		},
+		{
+			"alpha_2": "GE",
+			"alpha_3": "GEO",
+			"area_tenth": 697000,
+			"currency": [
+				{
+					"code": "GEL",
+					"name": "Georgian lari",
+					"symbol": "\u20be"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Georgia.svg",
+			"ioc": "GEO",
+			"label": "Georgia",
+			"map": "Europe-Georgia.svg",
+			"phone": "+995",
+			"population": 3929581,
+			"population_year": 2024,
+			"qid": "Q230",
+			"tld": [".ge"],
+			"vehicle": "GE",
+			"wikipedia": "Georgia (country)"
+		},
+		{
+			"alpha_2": "GG",
+			"alpha_3": "GGY",
+			"area_tenth": 780,
+			"currency": [
+				{
+					"code": "GBP",
+					"name": "pound sterling",
+					"symbol": "\u00a3"
+				},
+				{
+					"name": "Guernsey pound"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Guernsey.svg",
+			"label": "Guernsey",
+			"map": "Europe-Guernsey.svg",
+			"phone": "+44",
+			"population": 67787,
+			"population_year": 2024,
+			"qid": "Q25230",
+			"tld": [".gg"],
+			"vehicle": "GBG",
+			"wikipedia": "Bailiwick of Guernsey"
+		},
+		{
+			"alpha_2": "GH",
+			"alpha_3": "GHA",
+			"area_tenth": 2385350,
+			"currency": [
+				{
+					"code": "GHS",
+					"name": "Ghana cedi",
+					"symbol": "\u20b5"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Ghana.svg",
+			"ioc": "GHA",
+			"label": "Ghana",
+			"map": "Ghana (orthographic projection).svg",
+			"phone": "+233",
+			"population": 32833031,
+			"population_year": 2021,
+			"qid": "Q117",
+			"tld": [".gh"],
+			"vehicle": "GH",
+			"wikipedia": "Ghana"
+		},
+		{
+			"alpha_2": "GI",
+			"alpha_3": "GIB",
+			"area_tenth": 68,
+			"currency": [
+				{
+					"code": "GIP",
+					"name": "Gibraltar pound",
+					"symbol": "\u00a3"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Gibraltar.svg",
+			"label": "Gibraltar",
+			"map": "Gibraltar location in Europe.svg",
+			"phone": "+350",
+			"population": 34003,
+			"population_year": 2020,
+			"qid": "Q1410",
+			"tld": [".gi"],
+			"vehicle": "G",
+			"wikipedia": "Gibraltar"
+		},
+		{
+			"alpha_2": "GN",
+			"alpha_3": "GIN",
+			"ambiguous": ["map"],
+			"area_tenth": 2458570,
+			"currency": [
+				{
+					"code": "GNF",
+					"name": "Guinean franc",
+					"symbol": "FG"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Guinea.svg",
+			"ioc": "GUI",
+			"label": "Guinea",
+			"map": "Guinea (orthographic projection).svg",
+			"phone": "+224",
+			"population": 17521167,
+			"population_year": 2025,
+			"qid": "Q1006",
+			"tld": [".gn"],
+			"vehicle": "RG",
+			"wikipedia": "Guinea"
+		},
+		{
+			"alpha_2": "GP",
+			"alpha_3": "GLP",
+			"ambiguous": ["flag"],
+			"area_tenth": 16280,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of France.svg",
+			"label": "Guadeloupe",
+			"map": "Guadeloupe in France 2016.svg",
+			"phone": "+590",
+			"population": 384160,
+			"population_year": 2023,
+			"qid": "Q17012",
+			"tld": [".gp"],
+			"wikipedia": "Guadeloupe"
+		},
+		{
+			"alpha_2": "GM",
+			"alpha_3": "GMB",
+			"area_tenth": 113000,
+			"currency": [
+				{
+					"code": "GMD",
+					"name": "dalasi",
+					"symbol": "D"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of The Gambia.svg",
+			"ioc": "GAM",
+			"label": "The Gambia",
+			"map": "Gambia (orthographic projection with inset).svg",
+			"phone": "+220",
+			"population": 2639916,
+			"population_year": 2021,
+			"qid": "Q1005",
+			"tld": [".gm"],
+			"vehicle": "WAG",
+			"wikipedia": "The Gambia"
+		},
+		{
+			"alpha_2": "GW",
+			"alpha_3": "GNB",
+			"area_tenth": 361250,
+			"currency": [
+				{
+					"code": "XOF",
+					"name": "West African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Guinea-Bissau.svg",
+			"ioc": "GBS",
+			"label": "Guinea-Bissau",
+			"map": "Guinea-Bissau on the globe (Africa centered).svg",
+			"phone": "+245",
+			"population": 1861283,
+			"population_year": 2017,
+			"qid": "Q1007",
+			"tld": [".gw"],
+			"wikipedia": "Guinea-Bissau"
+		},
+		{
+			"alpha_2": "GQ",
+			"alpha_3": "GNQ",
+			"ambiguous": ["map"],
+			"area_tenth": 280510,
+			"currency": [
+				{
+					"code": "XAF",
+					"name": "Central African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Equatorial Guinea.svg",
+			"ioc": "GEQ",
+			"label": "Equatorial Guinea",
+			"map": "GNQ orthographic.svg",
+			"phone": "+240",
+			"population": 1847549,
+			"population_year": 2023,
+			"qid": "Q983",
+			"tld": [".gq"],
+			"wikipedia": "Equatorial Guinea"
+		},
+		{
+			"alpha_2": "GR",
+			"alpha_3": "GRC",
+			"area_tenth": 1319570,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Greece.svg",
+			"ioc": "GRE",
+			"label": "Greece",
+			"map": "Greece on the globe (Europe centered).svg",
+			"phone": "+30",
+			"population": 10482487,
+			"population_year": 2021,
+			"qid": "Q41",
+			"tld": [".gr", ".\u03b5\u03bb"],
+			"vehicle": "GR",
+			"wikipedia": "Greece"
+		},
+		{
+			"alpha_2": "GD",
+			"alpha_3": "GRD",
+			"ambiguous": ["map"],
+			"area_tenth": 3485,
+			"currency": [
+				{
+					"code": "XCD",
+					"name": "Eastern Caribbean dollar",
+					"symbol": "EC$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Grenada.svg",
+			"ioc": "GRN",
+			"label": "Grenada",
+			"map": "Grenada in its region.svg",
+			"phone": "+1473",
+			"population": 114299,
+			"population_year": 2023,
+			"qid": "Q769",
+			"tld": [".gd"],
+			"vehicle": "WG",
+			"wikipedia": "Grenada"
+		},
+		{
+			"alpha_2": "GL",
+			"alpha_3": "GRL",
+			"area_tenth": 21660860,
+			"currency": [
+				{
+					"code": "DKK",
+					"name": "Danish krone",
+					"symbol": "kr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Greenland.svg",
+			"label": "Greenland",
+			"map": "Greenland (orthographic projection).svg",
+			"phone": "+299",
+			"population": 56609,
+			"population_year": 2023,
+			"qid": "Q223",
+			"tld": [".gl"],
+			"vehicle": "KN",
+			"wikipedia": "Greenland"
+		},
+		{
+			"alpha_2": "GT",
+			"alpha_3": "GTM",
+			"area_tenth": 1088890,
+			"currency": [
+				{
+					"code": "GTQ",
+					"name": "quetzal",
+					"symbol": "Q"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Guatemala.svg",
+			"ioc": "GUA",
+			"label": "Guatemala",
+			"map": "Guatemala on the globe (Americas centered).svg",
+			"phone": "+502",
+			"population": 17263239,
+			"population_year": 2018,
+			"qid": "Q774",
+			"tld": [".gt"],
+			"vehicle": "GCA",
+			"wikipedia": "Guatemala"
+		},
+		{
+			"alpha_2": "GF",
+			"alpha_3": "GUF",
+			"area_tenth": 835340,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of France.svg",
+			"label": "French Guiana",
+			"map": "French Guiana (orthographic projection).svg",
+			"phone": "+594",
+			"population": 293996,
+			"population_year": 2023,
+			"qid": "Q3769",
+			"tld": [".gf"],
+			"wikipedia": "French Guiana"
+		},
+		{
+			"alpha_2": "GU",
+			"alpha_3": "GUM",
+			"area_tenth": 5440,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Guam.svg",
+			"ioc": "GUM",
+			"label": "Guam",
+			"map": "Guam on the globe (small islands magnified) (Polynesia centered).svg",
+			"phone": "+1671",
+			"population": 153836,
+			"population_year": 2020,
+			"qid": "Q16635",
+			"tld": [".gu"],
+			"wikipedia": "Guam"
+		},
+		{
+			"alpha_2": "GY",
+			"alpha_3": "GUY",
+			"ambiguous": ["map"],
+			"area_tenth": 2149700,
+			"currency": [
+				{
+					"code": "GYD",
+					"name": "Guyanese dollar",
+					"symbol": "G$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Guyana.svg",
+			"ioc": "GUY",
+			"label": "Guyana",
+			"map": "GUY orthographic.svg",
+			"phone": "+592",
+			"population": 878674,
+			"population_year": 2022,
+			"qid": "Q734",
+			"tld": [".gy"],
+			"vehicle": "GUY",
+			"wikipedia": "Guyana"
+		},
+		{
+			"alpha_2": "HK",
+			"alpha_3": "HKG",
+			"ambiguous": ["area_tenth"],
+			"area_tenth": 27550,
+			"currency": [
+				{
+					"code": "HKD",
+					"name": "Hong Kong dollar",
+					"symbol": "HK$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Hong Kong.svg",
+			"ioc": "HKG",
+			"label": "Hong Kong",
+			"map": "Hong Kong in China (zoomed) (+all claims hatched).svg",
+			"phone": "+852",
+			"population": 7413070,
+			"population_year": 2021,
+			"qid": "Q8646",
+			"tld": [".hk"],
+			"wikipedia": "Hong Kong"
+		},
+		{
+			"alpha_2": "HM",
+			"alpha_3": "HMD",
+			"area_tenth": 3680,
+			"currency": [
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				}
+			],
+			"flag": "Flag of Australia (converted).svg",
+			"label": "Heard Island and McDonald Islands",
+			"map": "Heard Island and McDonald Islands on the globe (Antarctica centered).svg",
+			"qid": "Q131198",
+			"tld": [".hm"],
+			"wikipedia": "Heard Island and McDonald Islands"
+		},
+		{
+			"alpha_2": "HN",
+			"alpha_3": "HND",
+			"area_tenth": 1124920,
+			"currency": [
+				{
+					"code": "HNL",
+					"name": "Honduran lempira",
+					"symbol": "L"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Honduras (1949\u20132022, 2026\u2013present).svg",
+			"ioc": "HON",
+			"label": "Honduras",
+			"map": "Honduras (orthographic projection).svg",
+			"phone": "+504",
+			"population": 8303771,
+			"population_year": 2013,
+			"qid": "Q783",
+			"tld": [".hn"],
+			"wikipedia": "Honduras"
+		},
+		{
+			"alpha_2": "HR",
+			"alpha_3": "HRV",
+			"area_tenth": 565940,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Croatia.svg",
+			"ioc": "CRO",
+			"label": "Croatia",
+			"map": "EU-Croatia (orthographic projection).png",
+			"phone": "+385",
+			"population": 3871833,
+			"population_year": 2021,
+			"qid": "Q224",
+			"tld": [".hr"],
+			"vehicle": "HR",
+			"wikipedia": "Croatia"
+		},
+		{
+			"alpha_2": "HT",
+			"alpha_3": "HTI",
+			"area_tenth": 277500,
+			"currency": [
+				{
+					"code": "HTG",
+					"name": "gourde",
+					"symbol": "G"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Haiti.svg",
+			"ioc": "HAI",
+			"label": "Haiti",
+			"map": "Haiti (orthographic projection).svg",
+			"phone": "+509",
+			"population": 10981229,
+			"population_year": 2017,
+			"qid": "Q790",
+			"tld": [".ht"],
+			"vehicle": "RH",
+			"wikipedia": "Haiti"
+		},
+		{
+			"alpha_2": "HU",
+			"alpha_3": "HUN",
+			"area_tenth": 930114,
+			"currency": [
+				{
+					"code": "HUF",
+					"name": "forint",
+					"symbol": "Ft"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Hungary.svg",
+			"ioc": "HUN",
+			"label": "Hungary",
+			"map": "EU-Hungary.svg",
+			"phone": "+36",
+			"population": 9603634,
+			"population_year": 2022,
+			"qid": "Q28",
+			"tld": [".hu"],
+			"vehicle": "H",
+			"wikipedia": "Hungary"
+		},
+		{
+			"alpha_2": "ID",
+			"alpha_3": "IDN",
+			"area_tenth": 19169070,
+			"currency": [
+				{
+					"code": "IDR",
+					"name": "rupiah",
+					"symbol": "Rp"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Indonesia.svg",
+			"ioc": "INA",
+			"label": "Indonesia",
+			"map": "Indonesia (orthographic projection).svg",
+			"phone": "+62",
+			"population": 275439000,
+			"population_year": 2021,
+			"qid": "Q252",
+			"tld": [".id"],
+			"vehicle": "RI",
+			"wikipedia": "Indonesia"
+		},
+		{
+			"alpha_2": "IM",
+			"alpha_3": "IMN",
+			"area_tenth": 5720,
+			"currency": [
+				{
+					"name": "Manx pound",
+					"symbol": "IM\u00a3"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the Isle of Man.svg",
+			"label": "Isle of Man",
+			"map": "Europe-Isle of Man.svg",
+			"phone": "+44",
+			"population": 84523,
+			"population_year": 2024,
+			"qid": "Q9676",
+			"tld": [".im"],
+			"vehicle": "GBM",
+			"wikipedia": "Isle of Man"
+		},
+		{
+			"alpha_2": "IN",
+			"alpha_3": "IND",
+			"area_tenth": 32875930,
+			"currency": [
+				{
+					"code": "INR",
+					"name": "Indian rupee",
+					"symbol": "\u20b9"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of India.svg",
+			"ioc": "IND",
+			"label": "India",
+			"map": "India (orthographic projection).svg",
+			"phone": "+91",
+			"population": 1326093247,
+			"population_year": 2020,
+			"qid": "Q668",
+			"tld": [
+				".in",
+				".\u0628\u06be\u0627\u0631\u062a",
+				".\u092d\u093e\u0930\u0924",
+				".\u09ad\u09be\u09b0\u09a4",
+				".\u09ad\u09be\u09f0\u09a4",
+				".\u0a2d\u0a3e\u0a30\u0a24",
+				".\u0aad\u0abe\u0ab0\u0aa4",
+				".\u0b2d\u0b3e\u0b30\u0b24",
+				".\u0b87\u0ba8\u0bcd\u0ba4\u0bbf\u0baf\u0bbe",
+				".\u0c2d\u0c3e\u0c30\u0c24\u0c4d",
+				".\u0cad\u0cbe\u0cb0\u0ca4",
+				".\u0d2d\u0d3e\u0d30\u0d24\u0d02"
+			],
+			"vehicle": "IND",
+			"wikipedia": "India"
+		},
+		{
+			"alpha_2": "IO",
+			"alpha_3": "IOT",
+			"area_tenth": 600,
+			"currency": [
+				{
+					"code": "GBP",
+					"name": "pound sterling",
+					"symbol": "\u00a3"
+				},
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Commissioner of the British Indian Ocean Territory.svg",
+			"label": "British Indian Ocean Territory",
+			"map": "British Indian Ocean Territory on the globe (Afro-Eurasia centered).svg",
+			"phone": "+246",
+			"population": 3000,
+			"population_year": 2018,
+			"qid": "Q43448",
+			"tld": [".io"],
+			"wikipedia": "British Indian Ocean Territory"
+		},
+		{
+			"alpha_2": "IE",
+			"alpha_3": "IRL",
+			"area_tenth": 697970,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Ireland.svg",
+			"ioc": "IRL",
+			"label": "Ireland",
+			"map": "EU-Ireland.svg",
+			"phone": "+353",
+			"population": 5149139,
+			"population_year": 2022,
+			"qid": "Q27",
+			"tld": [".ie"],
+			"vehicle": "IRL",
+			"wikipedia": "Republic of Ireland"
+		},
+		{
+			"alpha_2": "IR",
+			"alpha_3": "IRN",
+			"area_tenth": 16481950,
+			"currency": [
+				{
+					"code": "IRR",
+					"name": "Iranian rial",
+					"symbol": "\ufdfc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Iran.svg",
+			"ioc": "IRI",
+			"label": "Iran",
+			"map": "Iran (orthographic projection).svg",
+			"phone": "+98",
+			"population": 92417700,
+			"population_year": 2025,
+			"qid": "Q794",
+			"tld": [".ir", "\u0627\u06cc\u0631\u0627\u0646."],
+			"vehicle": "IR",
+			"wikipedia": "Iran"
+		},
+		{
+			"alpha_2": "IQ",
+			"alpha_3": "IRQ",
+			"area_tenth": 4370720,
+			"currency": [
+				{
+					"code": "IQD",
+					"name": "Iraqi dinar",
+					"symbol": "ID"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Iraq.svg",
+			"ioc": "IRQ",
+			"label": "Iraq",
+			"map": "Iraq (orthographic-projection).svg",
+			"phone": "+964",
+			"population": 38274618,
+			"population_year": 2017,
+			"qid": "Q796",
+			"tld": [".iq"],
+			"vehicle": "IRQ",
+			"wikipedia": "Iraq"
+		},
+		{
+			"alpha_2": "IS",
+			"alpha_3": "ISL",
+			"area_tenth": 1030040,
+			"currency": [
+				{
+					"code": "ISK",
+					"name": "Icelandic kr\u00f3na",
+					"symbol": "kr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Iceland.svg",
+			"ioc": "ISL",
+			"label": "Iceland",
+			"map": "Iceland (orthographic projection).svg",
+			"phone": "+354",
+			"population": 364260,
+			"population_year": 2019,
+			"qid": "Q189",
+			"tld": [".is"],
+			"vehicle": "IS",
+			"wikipedia": "Iceland"
+		},
+		{
+			"alpha_2": "IL",
+			"alpha_3": "ISR",
+			"area_tenth": 207700,
+			"currency": [
+				{
+					"code": "ILS",
+					"name": "new shekel",
+					"symbol": "\u20aa"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Israel.svg",
+			"ioc": "ISR",
+			"label": "Israel",
+			"map": "Israel (orthographic projection) with disputed territories.svg",
+			"phone": "+972",
+			"population": 9840000,
+			"population_year": 2023,
+			"qid": "Q801",
+			"tld": [".il", "\u05d9\u05e9\u05e8\u05d0\u05dc."],
+			"vehicle": "IL",
+			"wikipedia": "Israel"
+		},
+		{
+			"alpha_2": "IT",
+			"alpha_3": "ITA",
+			"area_tenth": 3020680,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Italy.svg",
+			"ioc": "ITA",
+			"label": "Italy",
+			"map": "Italy on the globe (Europe centered).svg",
+			"phone": "+39",
+			"population": 58850717,
+			"population_year": 2023,
+			"qid": "Q38",
+			"tld": [".it"],
+			"vehicle": "I",
+			"wikipedia": "Italy"
+		},
+		{
+			"alpha_2": "JM",
+			"alpha_3": "JAM",
+			"ambiguous": ["map"],
+			"area_tenth": 109919,
+			"currency": [
+				{
+					"code": "JMD",
+					"name": "Jamaican dollar",
+					"symbol": "J$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Jamaica.svg",
+			"ioc": "JAM",
+			"label": "Jamaica",
+			"map": "Jamaica (orthographic projection).svg",
+			"phone": "+1876",
+			"population": 2697983,
+			"population_year": 2011,
+			"qid": "Q766",
+			"tld": [".jm"],
+			"vehicle": "JA",
+			"wikipedia": "Jamaica"
+		},
+		{
+			"alpha_2": "JE",
+			"alpha_3": "JEY",
+			"area_tenth": 1182,
+			"currency": [
+				{
+					"code": "GBP",
+					"name": "pound sterling",
+					"symbol": "\u00a3"
+				},
+				{
+					"name": "Jersey pound",
+					"symbol": "JE\u00a3"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Jersey.svg",
+			"label": "Jersey",
+			"map": "Europe-Jersey.svg",
+			"phone": "+44",
+			"population": 103267,
+			"population_year": 2021,
+			"qid": "Q785",
+			"tld": [".je"],
+			"vehicle": "GBJ",
+			"wikipedia": "Jersey"
+		},
+		{
+			"alpha_2": "JO",
+			"alpha_3": "JOR",
+			"area_tenth": 893410,
+			"currency": [
+				{
+					"code": "JOD",
+					"name": "Jordanian dinar",
+					"symbol": "JD"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Jordan.svg",
+			"ioc": "JOR",
+			"label": "Jordan",
+			"map": "Jordan on the globe (Afro-Eurasia centered).svg",
+			"phone": "+962",
+			"population": 10428241,
+			"population_year": 2019,
+			"qid": "Q810",
+			"tld": [".jo", ".\u0627\u0644\u0627\u0631\u062f\u0646"],
+			"vehicle": "HKJ",
+			"wikipedia": "Jordan"
+		},
+		{
+			"alpha_2": "JP",
+			"alpha_3": "JPN",
+			"area_tenth": 3779737,
+			"currency": [
+				{
+					"code": "JPY",
+					"name": "yen",
+					"symbol": "\u00a5"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Japan.svg",
+			"ioc": "JPN",
+			"label": "Japan",
+			"map": "Japan on the globe (de-facto) (Japan centered).svg",
+			"phone": "+81",
+			"population": 123802000,
+			"population_year": 2024,
+			"qid": "Q17",
+			"tld": [".jp"],
+			"vehicle": "J",
+			"wikipedia": "Japan"
+		},
+		{
+			"alpha_2": "KZ",
+			"alpha_3": "KAZ",
+			"area_tenth": 27249100,
+			"currency": [
+				{
+					"code": "KZT",
+					"name": "Kazakhstani tenge",
+					"symbol": "\u20b8"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Kazakhstan.svg",
+			"ioc": "KAZ",
+			"label": "Kazakhstan",
+			"map": "Kazakhstan (orthographic projection).svg",
+			"phone": "+7",
+			"population": 20139914,
+			"population_year": 2024,
+			"qid": "Q232",
+			"tld": [".kz", ".\u049b\u0430\u0437"],
+			"vehicle": "KZ",
+			"wikipedia": "Kazakhstan"
+		},
+		{
+			"alpha_2": "KE",
+			"alpha_3": "KEN",
+			"ambiguous": ["map"],
+			"area_tenth": 5813090,
+			"currency": [
+				{
+					"code": "KES",
+					"name": "Kenyan shilling",
+					"symbol": "Ksh"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Kenya.svg",
+			"ioc": "KEN",
+			"label": "Kenya",
+			"map": "Kenya (orthographic projection).svg",
+			"phone": "+254",
+			"population": 48468138,
+			"population_year": 2017,
+			"qid": "Q114",
+			"tld": [".ke"],
+			"vehicle": "EAK",
+			"wikipedia": "Kenya"
+		},
+		{
+			"alpha_2": "KG",
+			"alpha_3": "KGZ",
+			"area_tenth": 1999510,
+			"currency": [
+				{
+					"code": "KGS",
+					"name": "Kyrgyz som",
+					"symbol": "\u20c0"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Kyrgyzstan.svg",
+			"ioc": "KGZ",
+			"label": "Kyrgyzstan",
+			"map": "Kyrgyzstan on the globe (Eurasia centered).svg",
+			"phone": "+996",
+			"population": 7281800,
+			"population_year": 2025,
+			"qid": "Q813",
+			"tld": [".kg"],
+			"vehicle": "KS",
+			"wikipedia": "Kyrgyzstan"
+		},
+		{
+			"alpha_2": "KH",
+			"alpha_3": "KHM",
+			"area_tenth": 1810350,
+			"currency": [
+				{
+					"code": "KHR",
+					"name": "riel",
+					"symbol": "\u17db"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Cambodia.svg",
+			"ioc": "CAM",
+			"label": "Cambodia",
+			"map": "Cambodia on the globe (Asia centered).svg",
+			"phone": "+855",
+			"population": 17423880,
+			"population_year": 2023,
+			"qid": "Q424",
+			"tld": [".kh"],
+			"vehicle": "K",
+			"wikipedia": "Cambodia"
+		},
+		{
+			"alpha_2": "KI",
+			"alpha_3": "KIR",
+			"area_tenth": 8110,
+			"currency": [
+				{
+					"name": "Kiribati dollar",
+					"symbol": "$"
+				},
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Kiribati.svg",
+			"ioc": "KIR",
+			"label": "Kiribati",
+			"map": "Kiribati on the globe (Polynesia centered).svg",
+			"phone": "+686",
+			"population": 134518,
+			"population_year": 2024,
+			"qid": "Q710",
+			"tld": [".ki"],
+			"wikipedia": "Kiribati"
+		},
+		{
+			"alpha_2": "KN",
+			"alpha_3": "KNA",
+			"area_tenth": 2720,
+			"currency": [
+				{
+					"code": "XCD",
+					"name": "Eastern Caribbean dollar",
+					"symbol": "EC$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Saint Kitts and Nevis.svg",
+			"ioc": "SKN",
+			"label": "Saint Kitts and Nevis",
+			"map": "KNA orthographic.svg",
+			"phone": "+1869",
+			"population": 46922,
+			"population_year": 2025,
+			"qid": "Q763",
+			"tld": [".kn"],
+			"wikipedia": "Saint Kitts and Nevis"
+		},
+		{
+			"alpha_2": "KR",
+			"alpha_3": "KOR",
+			"area_tenth": 1002950,
+			"currency": [
+				{
+					"code": "KRW",
+					"name": "won",
+					"symbol": "\u20a9"
+				},
+				{
+					"name": "Korean mun"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of South Korea.svg",
+			"ioc": "KOR",
+			"label": "South Korea",
+			"map": "South Korea (orthographic projection).svg",
+			"phone": "+82",
+			"population": 51466201,
+			"population_year": 2017,
+			"qid": "Q884",
+			"tld": [".kr", ".\ud55c\uad6d"],
+			"vehicle": "ROK",
+			"wikipedia": "South Korea"
+		},
+		{
+			"alpha_2": "KW",
+			"alpha_3": "KWT",
+			"area_tenth": 178180,
+			"currency": [
+				{
+					"code": "KWD",
+					"name": "Kuwaiti dinar",
+					"symbol": "KD"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Kuwait.svg",
+			"ioc": "KUW",
+			"label": "Kuwait",
+			"map": "KWT orthographic.svg",
+			"phone": "+965",
+			"population": 4464000,
+			"population_year": 2020,
+			"qid": "Q817",
+			"tld": [".kw"],
+			"vehicle": "KWT",
+			"wikipedia": "Kuwait"
+		},
+		{
+			"alpha_2": "LA",
+			"alpha_3": "LAO",
+			"area_tenth": 2368000,
+			"currency": [
+				{
+					"code": "LAK",
+					"name": "Lao kip",
+					"symbol": "\u20ad"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Laos.svg",
+			"ioc": "LAO",
+			"label": "Laos",
+			"map": "Laos on the globe (Asia centered).svg",
+			"phone": "+856",
+			"population": 6858160,
+			"population_year": 2017,
+			"qid": "Q819",
+			"tld": [".la"],
+			"vehicle": "LAO",
+			"wikipedia": "Laos"
+		},
+		{
+			"alpha_2": "LB",
+			"alpha_3": "LBN",
+			"area_tenth": 104520,
+			"currency": [
+				{
+					"code": "LBP",
+					"name": "Lebanese pound",
+					"symbol": "LL"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Lebanon.svg",
+			"ioc": "LBN",
+			"label": "Lebanon",
+			"map": "Lebanon (orthographic projection).svg",
+			"phone": "+961",
+			"population": 6100075,
+			"population_year": 2018,
+			"qid": "Q822",
+			"tld": [".lb"],
+			"vehicle": "RL",
+			"wikipedia": "Lebanon"
+		},
+		{
+			"alpha_2": "LR",
+			"alpha_3": "LBR",
+			"ambiguous": ["map"],
+			"area_tenth": 1113690,
+			"currency": [
+				{
+					"code": "LRD",
+					"name": "Liberian dollar",
+					"symbol": "L$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Liberia.svg",
+			"ioc": "LBR",
+			"label": "Liberia",
+			"map": "Liberia (orthographic projection).svg",
+			"phone": "+231",
+			"population": 5214030,
+			"population_year": 2021,
+			"qid": "Q1014",
+			"tld": [".lr"],
+			"vehicle": "LB",
+			"wikipedia": "Liberia"
+		},
+		{
+			"alpha_2": "LY",
+			"alpha_3": "LBY",
+			"area_tenth": 17595400,
+			"currency": [
+				{
+					"code": "LYD",
+					"name": "Libyan dinar",
+					"symbol": "LD"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Libya.svg",
+			"ioc": "LBA",
+			"label": "Libya",
+			"map": "Libya (orthographic projection).svg",
+			"phone": "+218",
+			"population": 7381023,
+			"population_year": 2024,
+			"qid": "Q1016",
+			"tld": [".ly"],
+			"vehicle": "LAR",
+			"wikipedia": "Libya"
+		},
+		{
+			"alpha_2": "LC",
+			"alpha_3": "LCA",
+			"area_tenth": 6170,
+			"currency": [
+				{
+					"code": "XCD",
+					"name": "Eastern Caribbean dollar",
+					"symbol": "EC$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Saint Lucia.svg",
+			"ioc": "LCA",
+			"label": "Saint Lucia",
+			"map": "Saint Lucia on the globe (Americas centered).svg",
+			"phone": "+1758",
+			"population": 167591,
+			"population_year": 2023,
+			"qid": "Q760",
+			"tld": [".lc"],
+			"vehicle": "WL",
+			"wikipedia": "Saint Lucia"
+		},
+		{
+			"alpha_2": "LI",
+			"alpha_3": "LIE",
+			"area_tenth": 1605,
+			"currency": [
+				{
+					"code": "CHF",
+					"name": "Swiss franc",
+					"symbol": "Fr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Liechtenstein.svg",
+			"ioc": "LIE",
+			"label": "Liechtenstein",
+			"map": "Liechtenstein on the globe (Europe centered).svg",
+			"phone": "+423",
+			"population": 37922,
+			"population_year": 2017,
+			"qid": "Q347",
+			"tld": [".li"],
+			"vehicle": "FL",
+			"wikipedia": "Liechtenstein"
+		},
+		{
+			"alpha_2": "LK",
+			"alpha_3": "LKA",
+			"area_tenth": 656100,
+			"currency": [
+				{
+					"code": "LKR",
+					"name": "Sri Lankan rupee",
+					"symbol": "Rs"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Sri Lanka.svg",
+			"ioc": "SRI",
+			"label": "Sri Lanka",
+			"map": "Sri Lanka (orthographic projection).svg",
+			"phone": "+94",
+			"population": 21444000,
+			"population_year": 2017,
+			"qid": "Q854",
+			"tld": [".lk", ".\u0b87\u0bb2\u0b99\u0bcd\u0b95\u0bc8"],
+			"vehicle": "CL",
+			"wikipedia": "Sri Lanka"
+		},
+		{
+			"alpha_2": "LS",
+			"alpha_3": "LSO",
+			"area_tenth": 303550,
+			"currency": [
+				{
+					"code": "ZAR",
+					"name": "rand",
+					"symbol": "R"
+				},
+				{
+					"code": "LSL",
+					"name": "loti",
+					"symbol": "M"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Lesotho.svg",
+			"ioc": "LES",
+			"label": "Lesotho",
+			"map": "Lesotho (orthographic projection with inset).svg",
+			"phone": "+266",
+			"population": 2007201,
+			"population_year": 2016,
+			"qid": "Q1013",
+			"tld": [".ls"],
+			"vehicle": "LS",
+			"wikipedia": "Lesotho"
+		},
+		{
+			"alpha_2": "LT",
+			"alpha_3": "LTU",
+			"area_tenth": 653000,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Lithuania.svg",
+			"ioc": "LTU",
+			"label": "Lithuania",
+			"map": "Lithuania on the globe (Europe centered).svg",
+			"phone": "+370",
+			"population": 2860002,
+			"population_year": 2023,
+			"qid": "Q37",
+			"tld": [".lt"],
+			"vehicle": "LT",
+			"wikipedia": "Lithuania"
+		},
+		{
+			"alpha_2": "LU",
+			"alpha_3": "LUX",
+			"area_tenth": 25931,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Luxembourg.svg",
+			"ioc": "LUX",
+			"label": "Luxembourg",
+			"map": "EU-Luxembourg.svg",
+			"phone": "+352",
+			"population": 690959,
+			"population_year": 2026,
+			"qid": "Q32",
+			"tld": [".lu"],
+			"vehicle": "L",
+			"wikipedia": "Luxembourg"
+		},
+		{
+			"alpha_2": "LV",
+			"alpha_3": "LVA",
+			"ambiguous": ["area_tenth"],
+			"area_tenth": 645938,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Latvia.svg",
+			"ioc": "LAT",
+			"label": "Latvia",
+			"map": "Latvia on the globe (Europe centered).svg",
+			"phone": "+371",
+			"population": 1845096,
+			"population_year": 2026,
+			"qid": "Q211",
+			"tld": [".lv"],
+			"vehicle": "LV",
+			"wikipedia": "Latvia"
+		},
+		{
+			"alpha_2": "MO",
+			"alpha_3": "MAC",
+			"area_tenth": 1184,
+			"currency": [
+				{
+					"code": "MOP",
+					"name": "Macanese pataca",
+					"symbol": "MOP$"
+				},
+				{
+					"code": "HKD",
+					"name": "Hong Kong dollar",
+					"symbol": "HK$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Macau.svg",
+			"ioc": "MAC",
+			"label": "Macau",
+			"map": "Macau locator map.svg",
+			"phone": "+853",
+			"population": 682100,
+			"population_year": 2021,
+			"qid": "Q14773",
+			"tld": [".mo"],
+			"wikipedia": "Macau"
+		},
+		{
+			"alpha_2": "MF",
+			"alpha_3": "MAF",
+			"area_tenth": 560,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of France.svg",
+			"label": "Saint-Martin",
+			"map": "Saint Martin in its region (zoom).svg",
+			"phone": "+590",
+			"population": 32358,
+			"population_year": 2020,
+			"qid": "Q126125",
+			"tld": [".mf"],
+			"wikipedia": "Collectivity of Saint Martin"
+		},
+		{
+			"alpha_2": "MA",
+			"alpha_3": "MAR",
+			"area_tenth": 4465500,
+			"currency": [
+				{
+					"code": "MAD",
+					"name": "Moroccan dirham",
+					"symbol": "DH"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Morocco.svg",
+			"ioc": "MAR",
+			"label": "Morocco",
+			"map": "Morocco WS-included (orthographic projection).svg",
+			"phone": "+212",
+			"population": 36828330,
+			"population_year": 2024,
+			"qid": "Q1028",
+			"tld": [".ma"],
+			"vehicle": "MA",
+			"wikipedia": "Morocco"
+		},
+		{
+			"alpha_2": "MC",
+			"alpha_3": "MCO",
+			"area_tenth": 21,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Monaco.svg",
+			"ioc": "MON",
+			"label": "Monaco",
+			"map": "Monaco on the globe (Europe centered).svg",
+			"phone": "+377",
+			"population": 38857,
+			"population_year": 2025,
+			"qid": "Q235",
+			"tld": [".mc"],
+			"vehicle": "MC",
+			"wikipedia": "Monaco"
+		},
+		{
+			"alpha_2": "MD",
+			"alpha_3": "MDA",
+			"area_tenth": 338435,
+			"currency": [
+				{
+					"code": "MDL",
+					"name": "Moldovan leu",
+					"symbol": "L"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Moldova.svg",
+			"ioc": "MDA",
+			"label": "Moldova",
+			"map": "Location Moldova Europe.svg",
+			"phone": "+373",
+			"population": 2409207,
+			"population_year": 2024,
+			"qid": "Q217",
+			"tld": [".md"],
+			"vehicle": "MD",
+			"wikipedia": "Moldova"
+		},
+		{
+			"alpha_2": "MG",
+			"alpha_3": "MDG",
+			"area_tenth": 5872950,
+			"currency": [
+				{
+					"code": "MGA",
+					"name": "ariary",
+					"symbol": "Ar"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Madagascar.svg",
+			"ioc": "MAD",
+			"label": "Madagascar",
+			"map": "MDG orthographic.svg",
+			"phone": "+261",
+			"population": 31964956,
+			"population_year": 2024,
+			"qid": "Q1019",
+			"tld": [".mg"],
+			"vehicle": "RM",
+			"wikipedia": "Madagascar"
+		},
+		{
+			"alpha_2": "MV",
+			"alpha_3": "MDV",
+			"area_tenth": 2980,
+			"currency": [
+				{
+					"code": "MVR",
+					"name": "Maldivian rufiyaa",
+					"symbol": "MRF"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Maldives.svg",
+			"ioc": "MDV",
+			"label": "Maldives",
+			"map": "Maldives (orthographic projection).svg",
+			"phone": "+960",
+			"population": 436330,
+			"population_year": 2017,
+			"qid": "Q826",
+			"tld": [".mv"],
+			"wikipedia": "Maldives"
+		},
+		{
+			"alpha_2": "MX",
+			"alpha_3": "MEX",
+			"area_tenth": 19606470,
+			"currency": [
+				{
+					"code": "MXN",
+					"name": "peso",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Mexico.svg",
+			"ioc": "MEX",
+			"label": "Mexico",
+			"map": "MEX orthographic.svg",
+			"phone": "+52",
+			"population": 132274416,
+			"population_year": 2024,
+			"qid": "Q96",
+			"tld": [".mx"],
+			"vehicle": "MEX",
+			"wikipedia": "Mexico"
+		},
+		{
+			"alpha_2": "MH",
+			"alpha_3": "MHL",
+			"area_tenth": 1810,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				},
+				{
+					"name": "SOV"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Marshall Islands.svg",
+			"ioc": "MHL",
+			"label": "Marshall Islands",
+			"map": "Marshall Islands on the globe (small islands magnified) (Polynesia centered).svg",
+			"phone": "+692",
+			"population": 53127,
+			"population_year": 2017,
+			"qid": "Q709",
+			"tld": [".mh"],
+			"wikipedia": "Marshall Islands"
+		},
+		{
+			"alpha_2": "MK",
+			"alpha_3": "MKD",
+			"area_tenth": 257130,
+			"currency": [
+				{
+					"code": "MKD",
+					"name": "Macedonian denar",
+					"symbol": "DEN"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of North Macedonia.svg",
+			"ioc": "MKD",
+			"label": "North Macedonia",
+			"map": "North Macedonia on the globe (Europe centered).svg",
+			"phone": "+389",
+			"population": 1836713,
+			"population_year": 2021,
+			"qid": "Q221",
+			"tld": [".mk"],
+			"vehicle": "MK",
+			"wikipedia": "North Macedonia"
+		},
+		{
+			"alpha_2": "ML",
+			"alpha_3": "MLI",
+			"area_tenth": 12412310,
+			"currency": [
+				{
+					"code": "XOF",
+					"name": "West African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Mali.svg",
+			"ioc": "MLI",
+			"label": "Mali",
+			"map": "Mali (orthographic projection).svg",
+			"phone": "+223",
+			"population": 22395489,
+			"population_year": 2022,
+			"qid": "Q912",
+			"tld": [".ml"],
+			"vehicle": "RMM",
+			"wikipedia": "Mali"
+		},
+		{
+			"alpha_2": "MT",
+			"alpha_3": "MLT",
+			"area_tenth": 3160,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Malta.svg",
+			"ioc": "MLT",
+			"label": "Malta",
+			"map": "EU-Malta.svg",
+			"phone": "+356",
+			"population": 553214,
+			"population_year": 2023,
+			"qid": "Q233",
+			"tld": [".mt"],
+			"vehicle": "M",
+			"wikipedia": "Malta"
+		},
+		{
+			"alpha_2": "MM",
+			"alpha_3": "MMR",
+			"area_tenth": 6765772,
+			"currency": [
+				{
+					"code": "MMK",
+					"name": "kyat",
+					"symbol": "K"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Myanmar.svg",
+			"ioc": "MYA",
+			"label": "Myanmar",
+			"map": "Myanmar on the globe (Myanmar centered).svg",
+			"phone": "+95",
+			"population": 53370609,
+			"population_year": 2017,
+			"qid": "Q836",
+			"tld": [".mm"],
+			"vehicle": "BUR",
+			"wikipedia": "Myanmar"
+		},
+		{
+			"alpha_2": "ME",
+			"alpha_3": "MNE",
+			"area_tenth": 138830,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Montenegro.svg",
+			"ioc": "MNE",
+			"label": "Montenegro",
+			"map": "LocationMontenegro.svg",
+			"phone": "+382",
+			"population": 617213,
+			"population_year": 2022,
+			"qid": "Q236",
+			"tld": [".me"],
+			"vehicle": "MNE",
+			"wikipedia": "Montenegro"
+		},
+		{
+			"alpha_2": "MN",
+			"alpha_3": "MNG",
+			"area_tenth": 15641160,
+			"currency": [
+				{
+					"code": "MNT",
+					"name": "Mongolian t\u00f6gr\u00f6g",
+					"symbol": "\u20ae"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Mongolia.svg",
+			"ioc": "MGL",
+			"label": "Mongolia",
+			"map": "Mongolia (orthographic projection).svg",
+			"phone": "+976",
+			"population": 3409939,
+			"population_year": 2021,
+			"qid": "Q711",
+			"tld": [".mn"],
+			"vehicle": "MGL",
+			"wikipedia": "Mongolia"
+		},
+		{
+			"alpha_2": "MP",
+			"alpha_3": "MNP",
+			"ambiguous": ["map"],
+			"area_tenth": 4640,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Northern Mariana Islands.svg",
+			"label": "Northern Mariana Islands",
+			"map": "Northern Mariana Islands in Oceania (small islands magnified).svg",
+			"phone": "+1670",
+			"population": 47329,
+			"population_year": 2020,
+			"qid": "Q16644",
+			"tld": [".mp"],
+			"wikipedia": "Northern Mariana Islands"
+		},
+		{
+			"alpha_2": "MZ",
+			"alpha_3": "MOZ",
+			"area_tenth": 8015900,
+			"currency": [
+				{
+					"code": "MZN",
+					"name": "Mozambican metical",
+					"symbol": "MT"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Mozambique.svg",
+			"ioc": "MOZ",
+			"label": "Mozambique",
+			"map": "Mozambique (orthographic projection).svg",
+			"phone": "+258",
+			"population": 29668834,
+			"population_year": 2017,
+			"qid": "Q1029",
+			"tld": [".mz"],
+			"vehicle": "MOC",
+			"wikipedia": "Mozambique"
+		},
+		{
+			"alpha_2": "MR",
+			"alpha_3": "MRT",
+			"ambiguous": ["map"],
+			"area_tenth": 10307000,
+			"currency": [
+				{
+					"code": "MRU",
+					"name": "Mauritanian ouguiya",
+					"symbol": "UM"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Mauritania.svg",
+			"ioc": "MTN",
+			"label": "Mauritania",
+			"map": "LocationMauritania.svg",
+			"phone": "+222",
+			"population": 4736139,
+			"population_year": 2022,
+			"qid": "Q1025",
+			"tld": [".mr"],
+			"vehicle": "RIM",
+			"wikipedia": "Mauritania"
+		},
+		{
+			"alpha_2": "MS",
+			"alpha_3": "MSR",
+			"area_tenth": 1020,
+			"currency": [
+				{
+					"code": "XCD",
+					"name": "Eastern Caribbean dollar",
+					"symbol": "EC$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Montserrat.svg",
+			"label": "Montserrat",
+			"map": "Montserrat in its region.svg",
+			"phone": "+1664",
+			"population": 5440,
+			"population_year": 2023,
+			"qid": "Q13353",
+			"tld": [".ms"],
+			"wikipedia": "Montserrat"
+		},
+		{
+			"alpha_2": "MQ",
+			"alpha_3": "MTQ",
+			"area_tenth": 11280,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag-of-Martinique.svg",
+			"label": "Martinique",
+			"map": "Martinique-CIA WFB Map.png",
+			"phone": "+596",
+			"population": 360630,
+			"population_year": 2023,
+			"qid": "Q17054",
+			"tld": [".mq"],
+			"vehicle": "972",
+			"wikipedia": "Martinique"
+		},
+		{
+			"alpha_2": "MU",
+			"alpha_3": "MUS",
+			"ambiguous": ["map"],
+			"area_tenth": 20400,
+			"currency": [
+				{
+					"code": "MUR",
+					"name": "Mauritian rupee",
+					"symbol": "\u20a8"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Mauritius.svg",
+			"ioc": "MRI",
+			"label": "Mauritius",
+			"map": "Mauritius (orthographic projection with inset).svg",
+			"phone": "+230",
+			"population": 1264613,
+			"population_year": 2017,
+			"qid": "Q1027",
+			"tld": [".mu"],
+			"vehicle": "MS",
+			"wikipedia": "Mauritius"
+		},
+		{
+			"alpha_2": "MW",
+			"alpha_3": "MWI",
+			"area_tenth": 1184840,
+			"currency": [
+				{
+					"code": "MWK",
+					"name": "Malawian kwacha",
+					"symbol": "MK"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Malawi.svg",
+			"ioc": "MAW",
+			"label": "Malawi",
+			"map": "Malawi (orthographic projection).svg",
+			"phone": "+265",
+			"population": 17563749,
+			"population_year": 2018,
+			"qid": "Q1020",
+			"tld": [".mw"],
+			"vehicle": "MW",
+			"wikipedia": "Malawi"
+		},
+		{
+			"alpha_2": "MY",
+			"alpha_3": "MYS",
+			"area_tenth": 3308030,
+			"currency": [
+				{
+					"code": "MYR",
+					"name": "Malaysian ringgit",
+					"symbol": "RM"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Malaysia.svg",
+			"ioc": "MAS",
+			"label": "Malaysia",
+			"map": "Malaysia (orthographic projection).svg",
+			"phone": "+60",
+			"population": 34231700,
+			"population_year": 2025,
+			"qid": "Q833",
+			"tld": [".my"],
+			"vehicle": "MAL",
+			"wikipedia": "Malaysia"
+		},
+		{
+			"alpha_2": "YT",
+			"alpha_3": "MYT",
+			"area_tenth": 3740,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Mayotte (Local).svg",
+			"label": "Mayotte",
+			"map": "Mayotte (orthographic projection).svg",
+			"phone": "+262",
+			"population": 320901,
+			"population_year": 2024,
+			"qid": "Q17063",
+			"tld": [".yt"],
+			"vehicle": "976",
+			"wikipedia": "Mayotte"
+		},
+		{
+			"alpha_2": "NA",
+			"alpha_3": "NAM",
+			"ambiguous": ["map"],
+			"area_tenth": 8256150,
+			"currency": [
+				{
+					"code": "ZAR",
+					"name": "rand",
+					"symbol": "R"
+				},
+				{
+					"code": "NAD",
+					"name": "Namibian dollar",
+					"symbol": "N$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Namibia.svg",
+			"ioc": "NAM",
+			"label": "Namibia",
+			"map": "LocationNamibia.svg",
+			"phone": "+264",
+			"population": 2533794,
+			"population_year": 2017,
+			"qid": "Q1030",
+			"tld": [".na"],
+			"vehicle": "NAM",
+			"wikipedia": "Namibia"
+		},
+		{
+			"alpha_2": "NC",
+			"alpha_3": "NCL",
+			"area_tenth": 185760,
+			"currency": [
+				{
+					"code": "XPF",
+					"name": "CFP Franc",
+					"symbol": "\u20a3"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of FLNKS.svg",
+			"label": "New Caledonia",
+			"map": "New Caledonia in France (zoomed).svg",
+			"phone": "+687",
+			"population": 278500,
+			"population_year": 2017,
+			"qid": "Q33788",
+			"tld": [".nc"],
+			"wikipedia": "New Caledonia"
+		},
+		{
+			"alpha_2": "NE",
+			"alpha_3": "NER",
+			"ambiguous": ["map"],
+			"area_tenth": 12670000,
+			"currency": [
+				{
+					"code": "XOF",
+					"name": "West African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Niger.svg",
+			"ioc": "NIG",
+			"label": "Niger",
+			"map": "LocationNiger.svg",
+			"phone": "+227",
+			"population": 21477348,
+			"population_year": 2017,
+			"qid": "Q1032",
+			"tld": [".ne"],
+			"vehicle": "RN",
+			"wikipedia": "Niger"
+		},
+		{
+			"alpha_2": "NF",
+			"alpha_3": "NFK",
+			"ambiguous": ["map"],
+			"area_tenth": 346,
+			"currency": [
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Norfolk Island.svg",
+			"label": "Norfolk Island",
+			"map": "Australia in its region (Norfolk Island special).svg",
+			"phone": "+6723",
+			"population": 2188,
+			"population_year": 2021,
+			"qid": "Q31057",
+			"tld": [".nf"],
+			"wikipedia": "Norfolk Island"
+		},
+		{
+			"alpha_2": "NG",
+			"alpha_3": "NGA",
+			"ambiguous": ["map"],
+			"area_tenth": 9237680,
+			"currency": [
+				{
+					"code": "NGN",
+					"name": "naira",
+					"symbol": "\u20a6"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Nigeria.svg",
+			"ioc": "NGR",
+			"label": "Nigeria",
+			"map": "LocationNigeria.svg",
+			"phone": "+234",
+			"population": 211400708,
+			"population_year": 2021,
+			"qid": "Q1033",
+			"tld": [".ng"],
+			"vehicle": "WAN",
+			"wikipedia": "Nigeria"
+		},
+		{
+			"alpha_2": "NI",
+			"alpha_3": "NIC",
+			"area_tenth": 1203400,
+			"currency": [
+				{
+					"code": "NIO",
+					"name": "Nicaraguan c\u00f3rdoba",
+					"symbol": "C$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Nicaragua.svg",
+			"ioc": "NCA",
+			"label": "Nicaragua",
+			"map": "Nicaragua (orthographic projection).svg",
+			"phone": "+505",
+			"population": 5142098,
+			"population_year": 2005,
+			"qid": "Q811",
+			"tld": [".ni"],
+			"vehicle": "NIC",
+			"wikipedia": "Nicaragua"
+		},
+		{
+			"alpha_2": "NU",
+			"alpha_3": "NIU",
+			"area_tenth": 2600,
+			"currency": [
+				{
+					"code": "NZD",
+					"name": "New Zealand dollar",
+					"symbol": "NZ$"
+				},
+				{
+					"name": "Niue dollar"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Niue.svg",
+			"label": "Niue",
+			"map": "Niue on the globe (small islands magnified) (Polynesia centered).svg",
+			"phone": "+683",
+			"population": 1821,
+			"population_year": 2025,
+			"qid": "Q34020",
+			"tld": [".nu"],
+			"wikipedia": "Niue"
+		},
+		{
+			"alpha_2": "NL",
+			"alpha_3": "NLD",
+			"area_tenth": 422010,
+			"currency": [
+				{
+					"code": "AWG",
+					"name": "Aruban florin",
+					"symbol": "\u0192"
+				},
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				},
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				},
+				{
+					"code": "XCG",
+					"name": "Caribbean guilder",
+					"symbol": "XCG"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Netherlands.svg",
+			"label": "Kingdom of the Netherlands",
+			"map": "Kingdom of the Netherlands in its region (special marker).svg",
+			"phone": "+31",
+			"population": 17100715,
+			"population_year": 2013,
+			"qid": "Q29999",
+			"tld": [".nl"],
+			"wikipedia": "Kingdom of the Netherlands"
+		},
+		{
+			"alpha_2": "NO",
+			"alpha_3": "NOR",
+			"area_tenth": 3852070,
+			"currency": [
+				{
+					"code": "NOK",
+					"name": "Norwegian krone",
+					"symbol": "kr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Norway.svg",
+			"ioc": "NOR",
+			"label": "Norway",
+			"map": "Europe-Norway.svg",
+			"phone": "+47",
+			"population": 5627400,
+			"population_year": 2026,
+			"qid": "Q20",
+			"tld": [".no"],
+			"vehicle": "N",
+			"wikipedia": "Norway"
+		},
+		{
+			"alpha_2": "NP",
+			"alpha_3": "NPL",
+			"area_tenth": 1471813,
+			"currency": [
+				{
+					"code": "NPR",
+					"name": "Nepalese rupee",
+					"symbol": "N\u20a8"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Nepal.svg",
+			"ioc": "NEP",
+			"label": "Nepal",
+			"map": "Nepal (orthographic projection).svg",
+			"phone": "+977",
+			"population": 29164578,
+			"population_year": 2021,
+			"qid": "Q837",
+			"tld": [".np"],
+			"vehicle": "NEP",
+			"wikipedia": "Nepal"
+		},
+		{
+			"alpha_2": "NR",
+			"alpha_3": "NRU",
+			"area_tenth": 212,
+			"currency": [
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Nauru.svg",
+			"ioc": "NRU",
+			"label": "Nauru",
+			"map": "Nauru on the globe (small islands magnified) (Polynesia centered).svg",
+			"phone": "+674",
+			"population": 13650,
+			"population_year": 2017,
+			"qid": "Q697",
+			"tld": [".nr"],
+			"vehicle": "NAU",
+			"wikipedia": "Nauru"
+		},
+		{
+			"alpha_2": "NZ",
+			"alpha_3": "NZL",
+			"area_tenth": 2680210,
+			"currency": [
+				{
+					"code": "NZD",
+					"name": "New Zealand dollar",
+					"symbol": "NZ$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of New Zealand.svg",
+			"ioc": "NZL",
+			"label": "New Zealand",
+			"map": "NZL orthographic.svg",
+			"phone": "+64",
+			"population": 5307800,
+			"population_year": 2024,
+			"qid": "Q664",
+			"tld": [".nz"],
+			"vehicle": "NZ",
+			"wikipedia": "New Zealand"
+		},
+		{
+			"alpha_2": "OM",
+			"alpha_3": "OMN",
+			"area_tenth": 3095000,
+			"currency": [
+				{
+					"code": "OMR",
+					"name": "Omani rial",
+					"symbol": "\u0631.\u0639."
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Oman.svg",
+			"ioc": "OMA",
+			"label": "Oman",
+			"map": "Oman (better) (orthographic projection).svg",
+			"phone": "+968",
+			"population": 4829480,
+			"population_year": 2018,
+			"qid": "Q842",
+			"tld": [".om"],
+			"wikipedia": "Oman"
+		},
+		{
+			"alpha_2": "PK",
+			"alpha_3": "PAK",
+			"area_tenth": 8819130,
+			"currency": [
+				{
+					"code": "PKR",
+					"name": "Pakistani rupee",
+					"symbol": "\u20a8"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Pakistan.svg",
+			"ioc": "PAK",
+			"label": "Pakistan",
+			"map": "Pakistan on the globe (de-facto and claimed hatched) (Afro-Eurasia centered).svg",
+			"phone": "+92",
+			"population": 255219554,
+			"population_year": 2025,
+			"qid": "Q843",
+			"tld": [".pk"],
+			"vehicle": "PK",
+			"wikipedia": "Pakistan"
+		},
+		{
+			"alpha_2": "PA",
+			"alpha_3": "PAN",
+			"area_tenth": 741773,
+			"currency": [
+				{
+					"code": "PAB",
+					"name": "Panamanian balboa",
+					"symbol": "B/."
+				},
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Panama.svg",
+			"ioc": "PAN",
+			"label": "Panama",
+			"map": "PAN orthographic.svg",
+			"phone": "+507",
+			"population": 4570133,
+			"population_year": 2025,
+			"qid": "Q804",
+			"tld": [".pa"],
+			"vehicle": "PA",
+			"wikipedia": "Panama"
+		},
+		{
+			"alpha_2": "PN",
+			"alpha_3": "PCN",
+			"area_tenth": 465,
+			"currency": [
+				{
+					"code": "NZD",
+					"name": "New Zealand dollar",
+					"symbol": "NZ$"
+				},
+				{
+					"name": "Pitcairn Islands dollar"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the Pitcairn Islands.svg",
+			"label": "Pitcairn Islands",
+			"map": "Pitcairn Islands on the globe (French Polynesia centered).svg",
+			"phone": "+64",
+			"population": 50,
+			"population_year": 2019,
+			"qid": "Q35672",
+			"tld": [".pn"],
+			"wikipedia": "Pitcairn Islands"
+		},
+		{
+			"alpha_2": "PE",
+			"alpha_3": "PER",
+			"area_tenth": 12852156,
+			"currency": [
+				{
+					"code": "PEN",
+					"name": "Nuevo sol",
+					"symbol": "S/"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Peru.svg",
+			"ioc": "PER",
+			"label": "Peru",
+			"map": "Peru (orthographic projection).svg",
+			"phone": "+51",
+			"population": 34157732,
+			"population_year": 2025,
+			"qid": "Q419",
+			"tld": [".pe"],
+			"vehicle": "PE",
+			"wikipedia": "Peru"
+		},
+		{
+			"alpha_2": "PH",
+			"alpha_3": "PHL",
+			"area_tenth": 3434480,
+			"currency": [
+				{
+					"code": "PHP",
+					"name": "Philippine peso",
+					"symbol": "\u20b1"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Philippines.svg",
+			"ioc": "PHI",
+			"label": "Philippines",
+			"map": "Philippines on the globe (Philippines centered).svg",
+			"phone": "+63",
+			"population": 112729484,
+			"population_year": 2024,
+			"qid": "Q928",
+			"tld": [".ph"],
+			"vehicle": "RP",
+			"wikipedia": "Philippines"
+		},
+		{
+			"alpha_2": "PW",
+			"alpha_3": "PLW",
+			"area_tenth": 4656,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Palau.svg",
+			"ioc": "PLW",
+			"label": "Palau",
+			"map": "Palau on the globe (Southeast Asia centered) (small islands magnified).svg",
+			"phone": "+680",
+			"population": 21729,
+			"population_year": 2017,
+			"qid": "Q695",
+			"tld": [".pw"],
+			"wikipedia": "Palau"
+		},
+		{
+			"alpha_2": "PG",
+			"alpha_3": "PNG",
+			"area_tenth": 4628400,
+			"currency": [
+				{
+					"code": "PGK",
+					"name": "kina",
+					"symbol": "K"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Papua New Guinea.svg",
+			"ioc": "PNG",
+			"label": "Papua New Guinea",
+			"map": "Papua New Guinea (orthographic projection).svg",
+			"phone": "+675",
+			"population": 8935000,
+			"population_year": 2020,
+			"qid": "Q691",
+			"tld": [".pg"],
+			"vehicle": "PNG",
+			"wikipedia": "Papua New Guinea"
+		},
+		{
+			"alpha_2": "PL",
+			"alpha_3": "POL",
+			"area_tenth": 3126830,
+			"currency": [
+				{
+					"code": "PLN",
+					"name": "z\u0142oty",
+					"symbol": "z\u0142"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Poland.svg",
+			"ioc": "POL",
+			"label": "Poland",
+			"map": "Poland on the globe (Europe centered).svg",
+			"phone": "+48",
+			"population": 37563071,
+			"population_year": 2024,
+			"qid": "Q36",
+			"tld": [".pl"],
+			"vehicle": "PL",
+			"wikipedia": "Poland"
+		},
+		{
+			"alpha_2": "PR",
+			"alpha_3": "PRI",
+			"ambiguous": ["map", "phone"],
+			"area_tenth": 91040,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Puerto Rico.svg",
+			"ioc": "PUR",
+			"label": "Puerto Rico",
+			"map": "LocationPuertoRico.svg",
+			"phone": "+1787",
+			"population": 3285874,
+			"population_year": 2020,
+			"qid": "Q1183",
+			"tld": [".pr"],
+			"wikipedia": "Puerto Rico"
+		},
+		{
+			"alpha_2": "KP",
+			"alpha_3": "PRK",
+			"ambiguous": ["map"],
+			"area_tenth": 1205400,
+			"currency": [
+				{
+					"code": "KPW",
+					"name": "North Korean won",
+					"symbol": "\u20a9"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of North Korea (Naenara Oct 2026).svg",
+			"ioc": "PRK",
+			"label": "North Korea",
+			"map": "LocationNorthKorea.svg",
+			"phone": "+850",
+			"population": 26418204,
+			"population_year": 2023,
+			"qid": "Q423",
+			"tld": [".kp"],
+			"vehicle": "KP",
+			"wikipedia": "North Korea"
+		},
+		{
+			"alpha_2": "PT",
+			"alpha_3": "PRT",
+			"area_tenth": 922250,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Portugal (official).svg",
+			"ioc": "POR",
+			"label": "Portugal",
+			"map": "Portugal on the globe (Europe centered).svg",
+			"phone": "+351",
+			"population": 10347892,
+			"population_year": 2021,
+			"qid": "Q45",
+			"tld": [".pt"],
+			"vehicle": "P",
+			"wikipedia": "Portugal"
+		},
+		{
+			"alpha_2": "PY",
+			"alpha_3": "PRY",
+			"area_tenth": 4067560,
+			"currency": [
+				{
+					"code": "PYG",
+					"name": "Paraguayan guaran\u00ed",
+					"symbol": "\u20b2"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Paraguay.svg",
+			"ioc": "PAR",
+			"label": "Paraguay",
+			"map": "PRY orthographic.svg",
+			"phone": "+595",
+			"population": 6811297,
+			"population_year": 2017,
+			"qid": "Q733",
+			"tld": [".py"],
+			"vehicle": "PY",
+			"wikipedia": "Paraguay"
+		},
+		{
+			"alpha_2": "PS",
+			"alpha_3": "PSE",
+			"area_tenth": 60200,
+			"currency": [
+				{
+					"code": "ILS",
+					"name": "new shekel",
+					"symbol": "\u20aa"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Palestine.svg",
+			"ioc": "PLE",
+			"label": "Palestine",
+			"map": "State of Palestine (orthographic projection).svg",
+			"phone": "+970",
+			"population": 5227193,
+			"population_year": 2021,
+			"qid": "Q219060",
+			"tld": [".ps"],
+			"vehicle": "PS",
+			"wikipedia": "Palestine"
+		},
+		{
+			"alpha_2": "PF",
+			"alpha_3": "PYF",
+			"area_tenth": 41670,
+			"currency": [
+				{
+					"code": "XPF",
+					"name": "CFP Franc",
+					"symbol": "\u20a3"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of French Polynesia.svg",
+			"label": "French Polynesia",
+			"map": "French Polynesia on the globe (French Polynesia centered).svg",
+			"phone": "+689",
+			"population": 278786,
+			"population_year": 2022,
+			"qid": "Q30971",
+			"tld": [".pf"],
+			"wikipedia": "French Polynesia"
+		},
+		{
+			"alpha_2": "QA",
+			"alpha_3": "QAT",
+			"area_tenth": 114370,
+			"currency": [
+				{
+					"code": "QAR",
+					"name": "Qatari riyal",
+					"symbol": "QR"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Qatar.svg",
+			"ioc": "QAT",
+			"label": "Qatar",
+			"map": "QAT orthographic.svg",
+			"phone": "+974",
+			"population": 2639211,
+			"population_year": 2017,
+			"qid": "Q846",
+			"tld": [".qa"],
+			"vehicle": "Q",
+			"wikipedia": "Qatar"
+		},
+		{
+			"alpha_2": "RE",
+			"alpha_3": "REU",
+			"area_tenth": 25120,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of France.svg",
+			"label": "R\u00e9union",
+			"map": "D\u00e9partement 974 in France.svg",
+			"phone": "+262",
+			"population": 889679,
+			"population_year": 2023,
+			"qid": "Q17070",
+			"tld": [".re"],
+			"vehicle": "974",
+			"wikipedia": "R\u00e9union"
+		},
+		{
+			"alpha_2": "RO",
+			"alpha_3": "ROU",
+			"area_tenth": 2383970,
+			"currency": [
+				{
+					"code": "RON",
+					"name": "Romanian leu",
+					"symbol": "lei"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Romania.svg",
+			"ioc": "ROU",
+			"label": "Romania",
+			"map": "Romania on the globe (Europe centered).svg",
+			"phone": "+40",
+			"population": 19053815,
+			"population_year": 2022,
+			"qid": "Q218",
+			"tld": [".ro"],
+			"vehicle": "RO",
+			"wikipedia": "Romania"
+		},
+		{
+			"alpha_2": "RU",
+			"alpha_3": "RUS",
+			"area_tenth": 170982460,
+			"currency": [
+				{
+					"code": "RUB",
+					"name": "Russian ruble",
+					"symbol": "\u20bd"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Russia.svg",
+			"ioc": "RUS",
+			"label": "Russia",
+			"map": "LocationRussia.svg",
+			"phone": "+7",
+			"population": 146119928,
+			"population_year": 2025,
+			"qid": "Q159",
+			"tld": [".ru", ".su", ".\u0440\u0443\u0441", ".\u0440\u0444"],
+			"vehicle": "RUS",
+			"wikipedia": "Russia"
+		},
+		{
+			"alpha_2": "RW",
+			"alpha_3": "RWA",
+			"ambiguous": ["map"],
+			"area_tenth": 263380,
+			"currency": [
+				{
+					"code": "RWF",
+					"name": "Rwandan franc",
+					"symbol": "RF"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Rwanda.svg",
+			"ioc": "RWA",
+			"label": "Rwanda",
+			"map": "LocationRwanda.svg",
+			"phone": "+250",
+			"population": 14569341,
+			"population_year": 2025,
+			"qid": "Q1037",
+			"tld": [".rw"],
+			"vehicle": "RWA",
+			"wikipedia": "Rwanda"
+		},
+		{
+			"alpha_2": "SA",
+			"alpha_3": "SAU",
+			"area_tenth": 22500000,
+			"currency": [
+				{
+					"code": "SAR",
+					"name": "Saudi riyal",
+					"symbol": "SR"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Saudi Arabia.svg",
+			"ioc": "KSA",
+			"label": "Saudi Arabia",
+			"map": "Saudi Arabia (orthographic projection).svg",
+			"phone": "+966",
+			"population": 33000000,
+			"population_year": 2018,
+			"qid": "Q851",
+			"tld": [".sa", "AlSaudiah"],
+			"vehicle": "KSA",
+			"wikipedia": "Saudi Arabia"
+		},
+		{
+			"alpha_2": "SD",
+			"alpha_3": "SDN",
+			"area_tenth": 18780000,
+			"currency": [
+				{
+					"code": "SDG",
+					"name": "Sudanese pound",
+					"symbol": "sud\u00a3"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Sudan.svg",
+			"ioc": "SUD",
+			"label": "Sudan",
+			"map": "Sudan (orthographic projection).svg",
+			"phone": "+249",
+			"population": 40533330,
+			"population_year": 2017,
+			"qid": "Q1049",
+			"tld": [".sd"],
+			"wikipedia": "Sudan"
+		},
+		{
+			"alpha_2": "SN",
+			"alpha_3": "SEN",
+			"ambiguous": ["map"],
+			"area_tenth": 1967220,
+			"currency": [
+				{
+					"code": "XOF",
+					"name": "West African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Senegal.svg",
+			"ioc": "SEN",
+			"label": "Senegal",
+			"map": "LocationSenegal.svg",
+			"phone": "+221",
+			"population": 16876720,
+			"population_year": 2021,
+			"qid": "Q1041",
+			"tld": [".sn"],
+			"vehicle": "SN",
+			"wikipedia": "Senegal"
+		},
+		{
+			"alpha_2": "SG",
+			"alpha_3": "SGP",
+			"area_tenth": 7191,
+			"currency": [
+				{
+					"code": "SGD",
+					"name": "Singapore dollar",
+					"symbol": "S$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Singapore.svg",
+			"ioc": "SGP",
+			"label": "Singapore",
+			"map": "Singapore on the globe (Southeast Asia centered) zoom.svg",
+			"phone": "+65",
+			"population": 5866139,
+			"population_year": 2021,
+			"qid": "Q334",
+			"tld": [".sg"],
+			"vehicle": "SGP",
+			"wikipedia": "Singapore"
+		},
+		{
+			"alpha_2": "GS",
+			"alpha_3": "SGS",
+			"area_tenth": 40660,
+			"currency": [
+				{
+					"code": "GBP",
+					"name": "pound sterling",
+					"symbol": "\u00a3"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of South Georgia and the South Sandwich Islands.svg",
+			"label": "South Georgia and the South Sandwich Islands",
+			"map": "South Georgia and the South Sandwich Islands in United Kingdom.svg",
+			"phone": "+500",
+			"population": 35,
+			"population_year": 2019,
+			"qid": "Q35086",
+			"tld": [".gs"],
+			"wikipedia": "South Georgia and the South Sandwich Islands"
+		},
+		{
+			"alpha_2": "SH",
+			"alpha_3": "SHN",
+			"ambiguous": ["map", "phone"],
+			"area_tenth": 3940,
+			"currency": [
+				{
+					"code": "GBP",
+					"name": "pound sterling",
+					"symbol": "\u00a3"
+				},
+				{
+					"code": "SHP",
+					"name": "Saint Helena pound",
+					"symbol": "\u00a3"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the United Kingdom (1-2).svg",
+			"label": "Saint Helena, Ascension and Tristan da Cunha",
+			"map": "Saint Helena, Ascension and Tristan da Cunha in its region.svg",
+			"phone": "+247",
+			"population": 5633,
+			"population_year": 2016,
+			"qid": "Q192184",
+			"wikipedia": "Saint Helena, Ascension and Tristan da Cunha"
+		},
+		{
+			"alpha_2": "SJ",
+			"alpha_3": "SJM",
+			"area_tenth": 613990,
+			"currency": [
+				{
+					"code": "NOK",
+					"name": "Norwegian krone",
+					"symbol": "kr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Norway.svg",
+			"label": "Svalbard and Jan Mayen",
+			"map": "Svalbard and Jan Mayen in the world (W3).svg",
+			"population": 2905,
+			"population_year": 2022,
+			"qid": "Q842829",
+			"tld": [".sj"],
+			"wikipedia": "Svalbard and Jan Mayen"
+		},
+		{
+			"alpha_2": "SB",
+			"alpha_3": "SLB",
+			"area_tenth": 284000,
+			"currency": [
+				{
+					"code": "SBD",
+					"name": "Solomon Islands dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the Solomon Islands.svg",
+			"ioc": "SOL",
+			"label": "Solomon Islands",
+			"map": "Solomon Islands on the globe (Oceania centered).svg",
+			"phone": "+677",
+			"population": 611343,
+			"population_year": 2017,
+			"qid": "Q685",
+			"tld": [".sb"],
+			"wikipedia": "Solomon Islands"
+		},
+		{
+			"alpha_2": "SL",
+			"alpha_3": "SLE",
+			"area_tenth": 717400,
+			"currency": [
+				{
+					"code": "SLE",
+					"name": "leone",
+					"symbol": "Le"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Sierra Leone.svg",
+			"ioc": "SLE",
+			"label": "Sierra Leone",
+			"map": "Sierra Leone (orthographic projection).svg",
+			"phone": "+232",
+			"population": 7557212,
+			"population_year": 2017,
+			"qid": "Q1044",
+			"tld": [".sl"],
+			"vehicle": "WAL",
+			"wikipedia": "Sierra Leone"
+		},
+		{
+			"alpha_2": "SV",
+			"alpha_3": "SLV",
+			"area_tenth": 210410,
+			"currency": [
+				{
+					"name": "Bitcoin",
+					"symbol": "\u20bf"
+				},
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of El Salvador.svg",
+			"ioc": "ESA",
+			"label": "El Salvador",
+			"map": "Orthographic Map of El Salvador.svg",
+			"phone": "+503",
+			"population": 6029976,
+			"population_year": 2024,
+			"qid": "Q792",
+			"tld": [".sv"],
+			"vehicle": "ES",
+			"wikipedia": "El Salvador"
+		},
+		{
+			"alpha_2": "SM",
+			"alpha_3": "SMR",
+			"area_tenth": 612,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of San Marino.svg",
+			"ioc": "SMR",
+			"label": "San Marino",
+			"map": "Location San Marino Europe.svg",
+			"phone": "+378",
+			"population": 34167,
+			"population_year": 2026,
+			"qid": "Q238",
+			"tld": [".sm"],
+			"vehicle": "RSM",
+			"wikipedia": "San Marino"
+		},
+		{
+			"alpha_2": "SO",
+			"alpha_3": "SOM",
+			"area_tenth": 6376570,
+			"currency": [
+				{
+					"code": "SOS",
+					"name": "Somali shilling",
+					"symbol": "Sh.So."
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Somalia.svg",
+			"ioc": "SOM",
+			"label": "Somalia",
+			"map": "Somalia (orthographic projection)2.svg",
+			"phone": "+252",
+			"population": 11031386,
+			"population_year": 2017,
+			"qid": "Q1045",
+			"tld": [".so"],
+			"vehicle": "SO",
+			"wikipedia": "Somalia"
+		},
+		{
+			"alpha_2": "PM",
+			"alpha_3": "SPM",
+			"area_tenth": 2420,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Saint-Pierre and Miquelon.svg",
+			"label": "Saint Pierre and Miquelon",
+			"map": "Saint Pierre and Miquelon in France.svg",
+			"phone": "+508",
+			"population": 5974,
+			"population_year": 2019,
+			"qid": "Q34617",
+			"tld": [".fr", ".pm"],
+			"wikipedia": "Saint Pierre and Miquelon"
+		},
+		{
+			"alpha_2": "RS",
+			"alpha_3": "SRB",
+			"area_tenth": 884990,
+			"currency": [
+				{
+					"code": "RSD",
+					"name": "Serbian dinar",
+					"symbol": "din"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Serbia.svg",
+			"ioc": "SRB",
+			"label": "Serbia",
+			"map": "Europe-Serbia (2006\u20132008).svg",
+			"phone": "+381",
+			"population": 6605168,
+			"population_year": 2024,
+			"qid": "Q403",
+			"tld": [".rs", ".\u0441\u0440\u0431"],
+			"vehicle": "SRB",
+			"wikipedia": "Serbia"
+		},
+		{
+			"alpha_2": "SS",
+			"alpha_3": "SSD",
+			"ambiguous": ["map"],
+			"area_tenth": 6443290,
+			"currency": [
+				{
+					"code": "SSP",
+					"name": "South Sudanese pound",
+					"symbol": "Db"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of South Sudan.svg",
+			"ioc": "SSD",
+			"label": "South Sudan",
+			"map": "LocationSouthSudan.svg",
+			"phone": "+211",
+			"population": 12575714,
+			"population_year": 2017,
+			"qid": "Q958",
+			"tld": [".ss"],
+			"wikipedia": "South Sudan"
+		},
+		{
+			"alpha_2": "ST",
+			"alpha_3": "STP",
+			"area_tenth": 10010,
+			"currency": [
+				{
+					"code": "STN",
+					"name": "S\u00e3o Tom\u00e9 and Pr\u00edncipe dobra",
+					"symbol": "\u20a1"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of S\u00e3o Tom\u00e9 and Pr\u00edncipe.svg",
+			"ioc": "STP",
+			"label": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+			"map": "Sao Tome and Principe on the globe (Africa centered).svg",
+			"phone": "+239",
+			"population": 204327,
+			"population_year": 2017,
+			"qid": "Q1039",
+			"tld": [".st"],
+			"wikipedia": "S\u00e3o Tom\u00e9 and Pr\u00edncipe"
+		},
+		{
+			"alpha_2": "SR",
+			"alpha_3": "SUR",
+			"ambiguous": ["map"],
+			"area_tenth": 1632700,
+			"currency": [
+				{
+					"code": "SRD",
+					"name": "Surinamese dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Suriname.svg",
+			"ioc": "SUR",
+			"label": "Suriname",
+			"map": "SURINAME orthographic.svg",
+			"phone": "+597",
+			"population": 563402,
+			"population_year": 2017,
+			"qid": "Q730",
+			"tld": [".sr"],
+			"vehicle": "SME",
+			"wikipedia": "Suriname"
+		},
+		{
+			"alpha_2": "SK",
+			"alpha_3": "SVK",
+			"area_tenth": 490337,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Slovakia.svg",
+			"ioc": "SVK",
+			"label": "Slovakia",
+			"map": "EU-Slovakia.svg",
+			"phone": "+421",
+			"population": 5409407,
+			"population_year": 2025,
+			"qid": "Q214",
+			"tld": [".sk"],
+			"vehicle": "SK",
+			"wikipedia": "Slovakia"
+		},
+		{
+			"alpha_2": "SI",
+			"alpha_3": "SVN",
+			"area_tenth": 202710,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Slovenia.svg",
+			"ioc": "SLO",
+			"label": "Slovenia",
+			"map": "EU-Slovenia.svg",
+			"phone": "+386",
+			"population": 2066880,
+			"population_year": 2018,
+			"qid": "Q215",
+			"tld": [".si"],
+			"vehicle": "SLO",
+			"wikipedia": "Slovenia"
+		},
+		{
+			"alpha_2": "SE",
+			"alpha_3": "SWE",
+			"area_tenth": 4474252,
+			"currency": [
+				{
+					"code": "SEK",
+					"name": "Swedish krona",
+					"symbol": "kr"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Sweden.svg",
+			"ioc": "SWE",
+			"label": "Sweden",
+			"map": "Sweden on the globe (Europe centered).svg",
+			"phone": "+46",
+			"population": 10609460,
+			"population_year": 2025,
+			"qid": "Q34",
+			"tld": [".se"],
+			"vehicle": "S",
+			"wikipedia": "Sweden"
+		},
+		{
+			"alpha_2": "SZ",
+			"alpha_3": "SWZ",
+			"ambiguous": ["map"],
+			"area_tenth": 173640,
+			"currency": [
+				{
+					"code": "SZL",
+					"name": "lilangeni",
+					"symbol": "E"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Eswatini.svg",
+			"ioc": "SWZ",
+			"label": "Eswatini",
+			"map": "Location Eswatini.png",
+			"phone": "+268",
+			"population": 1230506,
+			"population_year": 2023,
+			"qid": "Q1050",
+			"tld": [".sz"],
+			"vehicle": "SD",
+			"wikipedia": "Eswatini"
+		},
+		{
+			"alpha_2": "SX",
+			"alpha_3": "SXM",
+			"area_tenth": 340,
+			"currency": [
+				{
+					"code": "XCG",
+					"name": "Caribbean guilder",
+					"symbol": "XCG"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Sint Maarten.svg",
+			"label": "Sint Maarten",
+			"map": "Sint Maarten on the globe (Americas centered).svg",
+			"phone": "+1721",
+			"population": 43847,
+			"population_year": 2020,
+			"qid": "Q26273",
+			"tld": [".sx"],
+			"wikipedia": "Sint Maarten"
+		},
+		{
+			"alpha_2": "SC",
+			"alpha_3": "SYC",
+			"area_tenth": 4590,
+			"currency": [
+				{
+					"code": "SCR",
+					"name": "Seychellois rupee",
+					"symbol": "SRe"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Seychelles.svg",
+			"ioc": "SEY",
+			"label": "Seychelles",
+			"map": "SYC orthographic.svg",
+			"phone": "+248",
+			"population": 119773,
+			"population_year": 2023,
+			"qid": "Q1042",
+			"tld": [".sc"],
+			"vehicle": "SY",
+			"wikipedia": "Seychelles"
+		},
+		{
+			"alpha_2": "SY",
+			"alpha_3": "SYR",
+			"area_tenth": 1851800,
+			"currency": [
+				{
+					"code": "SYP",
+					"name": "Syrian pound",
+					"symbol": "LS"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Syria (2025-).svg",
+			"ioc": "SYR",
+			"label": "Syria",
+			"map": "Syria (orthographic projection).svg",
+			"phone": "+963",
+			"population": 23865423,
+			"population_year": 2024,
+			"qid": "Q858",
+			"tld": [".sy"],
+			"vehicle": "SYR",
+			"wikipedia": "Syria"
+		},
+		{
+			"alpha_2": "TC",
+			"alpha_3": "TCA",
+			"area_tenth": 4170,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the Turks and Caicos Islands.svg",
+			"label": "Turks and Caicos Islands",
+			"map": "Turks and Caicos Islands in its region.svg",
+			"phone": "+1649",
+			"population": 44542,
+			"population_year": 2020,
+			"qid": "Q18221",
+			"tld": [".tc"],
+			"wikipedia": "Turks and Caicos Islands"
+		},
+		{
+			"alpha_2": "TD",
+			"alpha_3": "TCD",
+			"ambiguous": ["vehicle"],
+			"area_tenth": 12840000,
+			"currency": [
+				{
+					"code": "XAF",
+					"name": "Central African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Chad.svg",
+			"ioc": "CHA",
+			"label": "Chad",
+			"map": "TCD orthographic.svg",
+			"phone": "+235",
+			"population": 19319064,
+			"population_year": 2023,
+			"qid": "Q657",
+			"tld": [".td"],
+			"vehicle": "TCH",
+			"wikipedia": "Chad"
+		},
+		{
+			"alpha_2": "TG",
+			"alpha_3": "TGO",
+			"area_tenth": 567850,
+			"currency": [
+				{
+					"code": "XOF",
+					"name": "West African CFA franc"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Togo (3-2).svg",
+			"ioc": "TOG",
+			"label": "Togo",
+			"map": "Togo on the globe (Africa centered).svg",
+			"phone": "+228",
+			"population": 7797694,
+			"population_year": 2017,
+			"qid": "Q945",
+			"tld": [".tg"],
+			"vehicle": "TG",
+			"wikipedia": "Togo"
+		},
+		{
+			"alpha_2": "TH",
+			"alpha_3": "THA",
+			"area_tenth": 5131195,
+			"currency": [
+				{
+					"code": "THB",
+					"name": "baht",
+					"symbol": "\u0e3f"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Thailand.svg",
+			"ioc": "THA",
+			"label": "Thailand",
+			"map": "Thailand (orthographic projection).svg",
+			"phone": "+66",
+			"population": 66188503,
+			"population_year": 2017,
+			"qid": "Q869",
+			"tld": [".th"],
+			"vehicle": "T",
+			"wikipedia": "Thailand"
+		},
+		{
+			"alpha_2": "TJ",
+			"alpha_3": "TJK",
+			"area_tenth": 1431000,
+			"currency": [
+				{
+					"code": "TJS",
+					"name": "Tajikistani somoni",
+					"symbol": "SM"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Tajikistan.svg",
+			"ioc": "TJK",
+			"label": "Tajikistan",
+			"map": "Tajikistan (orthographic projection).svg",
+			"phone": "+992",
+			"population": 9504000,
+			"population_year": 2021,
+			"qid": "Q863",
+			"tld": [".tj"],
+			"vehicle": "TJ",
+			"wikipedia": "Tajikistan"
+		},
+		{
+			"alpha_2": "TK",
+			"alpha_3": "TKL",
+			"area_tenth": 122,
+			"currency": [
+				{
+					"code": "NZD",
+					"name": "New Zealand dollar",
+					"symbol": "NZ$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Tokelau.svg",
+			"label": "Tokelau",
+			"map": "LocationTokelau.png",
+			"phone": "+690",
+			"population": 1499,
+			"population_year": 2016,
+			"qid": "Q36823",
+			"tld": [".tk"],
+			"wikipedia": "Tokelau"
+		},
+		{
+			"alpha_2": "TM",
+			"alpha_3": "TKM",
+			"area_tenth": 4912100,
+			"currency": [
+				{
+					"code": "TMT",
+					"name": "Turkmenistan new manat",
+					"symbol": "TMT"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Turkmenistan.svg",
+			"ioc": "TKM",
+			"label": "Turkmenistan",
+			"map": "Turkmenistan on the globe (Turkmenistan centered).svg",
+			"phone": "+993",
+			"population": 6117933,
+			"population_year": 2021,
+			"qid": "Q874",
+			"tld": [".tm"],
+			"vehicle": "TM",
+			"wikipedia": "Turkmenistan"
+		},
+		{
+			"alpha_2": "TL",
+			"alpha_3": "TLS",
+			"area_tenth": 149187,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				},
+				{
+					"name": "East Timor centavo coins"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of East Timor.svg",
+			"ioc": "TLS",
+			"label": "Timor-Leste",
+			"map": "Timor Leste (orthographic projection).svg",
+			"phone": "+670",
+			"population": 1400638,
+			"population_year": 2024,
+			"qid": "Q574",
+			"tld": [".tl"],
+			"vehicle": "TL",
+			"wikipedia": "Timor-Leste"
+		},
+		{
+			"alpha_2": "TO",
+			"alpha_3": "TON",
+			"area_tenth": 7485,
+			"currency": [
+				{
+					"code": "TOP",
+					"name": "Tongan pa\u02bbanga",
+					"symbol": "T$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Tonga.svg",
+			"ioc": "TGA",
+			"label": "Tonga",
+			"map": "Tonga on the globe (small islands magnified) (Polynesia centered).svg",
+			"phone": "+676",
+			"population": 108020,
+			"population_year": 2017,
+			"qid": "Q678",
+			"tld": [".to"],
+			"wikipedia": "Tonga"
+		},
+		{
+			"alpha_2": "TT",
+			"alpha_3": "TTO",
+			"area_tenth": 51280,
+			"currency": [
+				{
+					"code": "TTD",
+					"name": "Trinidad and Tobago dollar",
+					"symbol": "TT$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Trinidad and Tobago.svg",
+			"ioc": "TTO",
+			"label": "Trinidad and Tobago",
+			"map": "Trinidad and Tobago (orthographic projection).svg",
+			"phone": "+1868",
+			"population": 1369125,
+			"population_year": 2017,
+			"qid": "Q754",
+			"tld": [".tt"],
+			"vehicle": "TT",
+			"wikipedia": "Trinidad and Tobago"
+		},
+		{
+			"alpha_2": "TN",
+			"alpha_3": "TUN",
+			"area_tenth": 1636100,
+			"currency": [
+				{
+					"code": "TND",
+					"name": "Tunisian dinar",
+					"symbol": "DT"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Tunisia.svg",
+			"ioc": "TUN",
+			"label": "Tunisia",
+			"map": "Tunisia (orthographic projection).svg",
+			"phone": "+216",
+			"population": 11565204,
+			"population_year": 2018,
+			"qid": "Q948",
+			"tld": [".tn"],
+			"vehicle": "TN",
+			"wikipedia": "Tunisia"
+		},
+		{
+			"alpha_2": "TR",
+			"alpha_3": "TUR",
+			"ambiguous": ["phone"],
+			"area_tenth": 7835620,
+			"currency": [
+				{
+					"code": "TRY",
+					"name": "Turkish lira",
+					"symbol": "\u20ba"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Turkey.svg",
+			"ioc": "TUR",
+			"label": "Turkey",
+			"map": "Turkey (orthographic projection).svg",
+			"phone": "+36",
+			"population": 85372377,
+			"population_year": 2023,
+			"qid": "Q43",
+			"tld": [".tr"],
+			"vehicle": "TR",
+			"wikipedia": "Turkey"
+		},
+		{
+			"alpha_2": "TV",
+			"alpha_3": "TUV",
+			"ambiguous": ["map"],
+			"area_tenth": 256,
+			"currency": [
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				},
+				{
+					"name": "Tuvaluan dollar",
+					"symbol": "$T"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Tuvalu.svg",
+			"ioc": "TUV",
+			"label": "Tuvalu",
+			"map": "Tuvalu in its region.svg",
+			"phone": "+688",
+			"population": 10643,
+			"population_year": 2022,
+			"qid": "Q672",
+			"tld": [".tv"],
+			"wikipedia": "Tuvalu"
+		},
+		{
+			"alpha_2": "TW",
+			"alpha_3": "TWN",
+			"area_tenth": 361970,
+			"currency": [
+				{
+					"code": "TWD",
+					"name": "New Taiwan dollar",
+					"symbol": "NT$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the Republic of China.svg",
+			"ioc": "TPE",
+			"label": "Taiwan",
+			"map": "Locator map of the ROC Taiwan.svg",
+			"phone": "+886",
+			"population": 23262544,
+			"population_year": 2026,
+			"qid": "Q865",
+			"tld": [".tw"],
+			"wikipedia": "Taiwan"
+		},
+		{
+			"alpha_2": "TZ",
+			"alpha_3": "TZA",
+			"area_tenth": 9473030,
+			"currency": [
+				{
+					"code": "TZS",
+					"name": "Tanzanian shilling",
+					"symbol": "TSh"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Tanzania.svg",
+			"ioc": "TAN",
+			"label": "Tanzania",
+			"map": "Tanzania (orthographic projection).svg",
+			"phone": "+255",
+			"population": 57310019,
+			"population_year": 2017,
+			"qid": "Q924",
+			"tld": [".tz"],
+			"vehicle": "EAT",
+			"wikipedia": "Tanzania"
+		},
+		{
+			"alpha_2": "UG",
+			"alpha_3": "UGA",
+			"area_tenth": 2410380,
+			"currency": [
+				{
+					"code": "UGX",
+					"name": "Ugandan shilling",
+					"symbol": "UGX"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Uganda.svg",
+			"ioc": "UGA",
+			"label": "Uganda",
+			"map": "Uganda (orthographic projection).svg",
+			"phone": "+256",
+			"population": 47123531,
+			"population_year": 2021,
+			"qid": "Q1036",
+			"tld": [".ug"],
+			"vehicle": "EAU",
+			"wikipedia": "Uganda"
+		},
+		{
+			"alpha_2": "UA",
+			"alpha_3": "UKR",
+			"area_tenth": 6035500,
+			"currency": [
+				{
+					"code": "UAH",
+					"name": "hryvnia",
+					"symbol": "\u20b4"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Ukraine.svg",
+			"ioc": "UKR",
+			"label": "Ukraine",
+			"map": "Ukraine (orthographic projection).svg",
+			"phone": "+380",
+			"population": 41167335,
+			"population_year": 2022,
+			"qid": "Q212",
+			"tld": [".ua"],
+			"vehicle": "UA",
+			"wikipedia": "Ukraine"
+		},
+		{
+			"alpha_2": "UM",
+			"alpha_3": "UMI",
+			"ambiguous": ["map"],
+			"area_tenth": 342,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the United States.svg",
+			"label": "United States Minor Outlying Islands",
+			"map": "United States Minor Outlying Island in Oceania (small islands magnified).svg",
+			"population": 190,
+			"population_year": 2010,
+			"qid": "Q16645",
+			"tld": [".um"],
+			"wikipedia": "United States Minor Outlying Islands"
+		},
+		{
+			"alpha_2": "UY",
+			"alpha_3": "URY",
+			"area_tenth": 1762150,
+			"currency": [
+				{
+					"code": "UYU",
+					"name": "Uruguayan peso",
+					"symbol": "$U"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Uruguay.svg",
+			"ioc": "URU",
+			"label": "Uruguay",
+			"map": "URY orthographic.svg",
+			"phone": "+598",
+			"population": 3444263,
+			"population_year": 2023,
+			"qid": "Q77",
+			"tld": [".uy"],
+			"vehicle": "UY",
+			"wikipedia": "Uruguay"
+		},
+		{
+			"alpha_2": "US",
+			"alpha_3": "USA",
+			"area_tenth": 98335170,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of the United States (DDD-F-416E specifications).svg",
+			"ioc": "USA",
+			"label": "United States",
+			"map": "United States - Location Map (2013) - USA - UNOCHA.svg",
+			"phone": "+1",
+			"population": 340110988,
+			"population_year": 2024,
+			"qid": "Q30",
+			"tld": [".us"],
+			"vehicle": "USA",
+			"wikipedia": "United States"
+		},
+		{
+			"alpha_2": "UZ",
+			"alpha_3": "UZB",
+			"area_tenth": 4489780,
+			"currency": [
+				{
+					"code": "UZS",
+					"name": "Uzbek som",
+					"symbol": "So\u02bbm"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Uzbekistan.svg",
+			"ioc": "UZB",
+			"label": "Uzbekistan",
+			"map": "UZB orthographic.svg",
+			"phone": "+998",
+			"population": 34915100,
+			"population_year": 2021,
+			"qid": "Q265",
+			"tld": [".uz"],
+			"vehicle": "UZ",
+			"wikipedia": "Uzbekistan"
+		},
+		{
+			"alpha_2": "VA",
+			"alpha_3": "VAT",
+			"area_tenth": 4,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Vatican City (2023\u2013present).svg",
+			"label": "Vatican City",
+			"map": "Location of the Vatican City in Europe.svg",
+			"phone": "+379",
+			"population": 949,
+			"population_year": 2024,
+			"qid": "Q237",
+			"tld": [".va"],
+			"vehicle": "V",
+			"wikipedia": "Vatican City"
+		},
+		{
+			"alpha_2": "VC",
+			"alpha_3": "VCT",
+			"area_tenth": 3890,
+			"currency": [
+				{
+					"code": "XCD",
+					"name": "Eastern Caribbean dollar",
+					"symbol": "EC$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Saint Vincent and the Grenadines.svg",
+			"ioc": "VIN",
+			"label": "Saint Vincent and the Grenadines",
+			"map": "VCT orthographic.svg",
+			"phone": "+1784",
+			"population": 109296,
+			"population_year": 2023,
+			"qid": "Q757",
+			"tld": [".vc"],
+			"vehicle": "WV",
+			"wikipedia": "Saint Vincent and the Grenadines"
+		},
+		{
+			"alpha_2": "VE",
+			"alpha_3": "VEN",
+			"area_tenth": 9120500,
+			"currency": [
+				{
+					"code": "VES",
+					"name": "sovereign bolivar",
+					"symbol": "Bs.S"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Venezuela.svg",
+			"ioc": "VEN",
+			"label": "Venezuela",
+			"map": "VEN orthographic.svg",
+			"phone": "+58",
+			"population": 31250306,
+			"population_year": 2024,
+			"qid": "Q717",
+			"tld": [".ve"],
+			"vehicle": "YV",
+			"wikipedia": "Venezuela"
+		},
+		{
+			"alpha_2": "VG",
+			"alpha_3": "VGB",
+			"area_tenth": 1530,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the British Virgin Islands.svg",
+			"ioc": "IVB",
+			"label": "British Virgin Islands",
+			"map": "British Virgin Islands on the globe (Americas centered).svg",
+			"phone": "+1284",
+			"population": 39369,
+			"population_year": 2023,
+			"qid": "Q25305",
+			"tld": [".vg"],
+			"wikipedia": "British Virgin Islands"
+		},
+		{
+			"alpha_2": "VI",
+			"alpha_3": "VIR",
+			"area_tenth": 3464,
+			"currency": [
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of the United States Virgin Islands.svg",
+			"ioc": "ISV",
+			"label": "United States Virgin Islands",
+			"map": "United States Virgin Islands on the globe (Americas centered).svg",
+			"phone": "+1340",
+			"population": 87146,
+			"population_year": 2020,
+			"qid": "Q11703",
+			"tld": [".vi"],
+			"wikipedia": "United States Virgin Islands"
+		},
+		{
+			"alpha_2": "VN",
+			"alpha_3": "VNM",
+			"area_tenth": 3316900,
+			"currency": [
+				{
+					"code": "VND",
+					"name": "Vietnamese \u0111\u1ed3ng",
+					"symbol": "\u20ab"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Vietnam.svg",
+			"ioc": "VIE",
+			"label": "Vietnam",
+			"map": "Vietnam on the globe (Asia centered).svg",
+			"phone": "+84",
+			"population": 96208984,
+			"population_year": 2019,
+			"qid": "Q881",
+			"tld": [".vn"],
+			"vehicle": "VN",
+			"wikipedia": "Vietnam"
+		},
+		{
+			"alpha_2": "VU",
+			"alpha_3": "VUT",
+			"area_tenth": 121900,
+			"currency": [
+				{
+					"code": "VUV",
+					"name": "Vanuatu vatus",
+					"symbol": "VT"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Vanuatu.svg",
+			"ioc": "VAN",
+			"label": "Vanuatu",
+			"map": "Vanuatu on the globe (Polynesia centered).svg",
+			"phone": "+678",
+			"population": 300019,
+			"population_year": 2020,
+			"qid": "Q686",
+			"tld": [".vu"],
+			"wikipedia": "Vanuatu"
+		},
+		{
+			"alpha_2": "WF",
+			"alpha_3": "WLF",
+			"area_tenth": 1420,
+			"currency": [
+				{
+					"code": "XPF",
+					"name": "CFP Franc",
+					"symbol": "\u20a3"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Wallis and Futuna.svg",
+			"label": "Wallis and Futuna",
+			"map": "Wallis and Futuna in France (zoomed).svg",
+			"phone": "+681",
+			"population": 11558,
+			"population_year": 2018,
+			"qid": "Q35555",
+			"tld": [".wf"],
+			"wikipedia": "Wallis and Futuna"
+		},
+		{
+			"alpha_2": "WS",
+			"alpha_3": "WSM",
+			"area_tenth": 28420,
+			"currency": [
+				{
+					"code": "WST",
+					"name": "Samoan t\u0101l\u0101",
+					"symbol": "WS$"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Samoa.svg",
+			"ioc": "SAM",
+			"label": "Samoa",
+			"map": "Samoa on the globe (small islands magnified) (Polynesia centered).svg",
+			"phone": "+685",
+			"population": 200010,
+			"population_year": 2021,
+			"qid": "Q683",
+			"tld": [".ws"],
+			"vehicle": "WS",
+			"wikipedia": "Samoa"
+		},
+		{
+			"alpha_2": "XK",
+			"alpha_3": "XKS",
+			"area_tenth": 109090,
+			"currency": [
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Kosovo.svg",
+			"ioc": "KOS",
+			"label": "Kosovo",
+			"map": "Europe-Republic of Kosovo.svg",
+			"phone": "+383",
+			"population": 1586659,
+			"population_year": 2024,
+			"qid": "Q1246",
+			"tld": [".xk"],
+			"wikipedia": "Kosovo"
+		},
+		{
+			"alpha_2": "YE",
+			"alpha_3": "YEM",
+			"area_tenth": 4555030,
+			"currency": [
+				{
+					"code": "YER",
+					"name": "Yemeni rial",
+					"symbol": "\ufdfc'"
+				}
+			],
+			"driving": "right",
+			"flag": "Flag of Yemen.svg",
+			"ioc": "YEM",
+			"label": "Yemen",
+			"map": "Yemen orthographic.svg",
+			"phone": "+967",
+			"population": 28250420,
+			"population_year": 2017,
+			"qid": "Q805",
+			"tld": [".ye"],
+			"vehicle": "YAR",
+			"wikipedia": "Yemen"
+		},
+		{
+			"alpha_2": "ZA",
+			"alpha_3": "ZAF",
+			"ambiguous": ["map"],
+			"area_tenth": 12208130,
+			"currency": [
+				{
+					"code": "ZAR",
+					"name": "rand",
+					"symbol": "R"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of South Africa.svg",
+			"ioc": "RSA",
+			"label": "South Africa",
+			"map": "LocationSouthAfrica.svg",
+			"phone": "+27",
+			"population": 62027503,
+			"population_year": 2022,
+			"qid": "Q258",
+			"tld": [".za"],
+			"vehicle": "ZA",
+			"wikipedia": "South Africa"
+		},
+		{
+			"alpha_2": "ZM",
+			"alpha_3": "ZMB",
+			"area_tenth": 7526180,
+			"currency": [
+				{
+					"code": "ZMW",
+					"name": "Zambian Kwacha",
+					"symbol": "K"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Zambia.svg",
+			"ioc": "ZAM",
+			"label": "Zambia",
+			"map": "Zambia (orthographic projection).svg",
+			"phone": "+260",
+			"population": 19610769,
+			"population_year": 2022,
+			"qid": "Q953",
+			"tld": [".zm"],
+			"vehicle": "Z",
+			"wikipedia": "Zambia"
+		},
+		{
+			"alpha_2": "ZW",
+			"alpha_3": "ZWE",
+			"area_tenth": 3907570,
+			"currency": [
+				{
+					"code": "ZWG",
+					"name": "Zimbabwe ZiG"
+				},
+				{
+					"code": "ZAR",
+					"name": "rand",
+					"symbol": "R"
+				},
+				{
+					"code": "ZWD",
+					"name": "Zimbabwean dollar",
+					"symbol": "Z$"
+				},
+				{
+					"code": "GBP",
+					"name": "pound sterling",
+					"symbol": "\u00a3"
+				},
+				{
+					"code": "AUD",
+					"name": "Australian dollar",
+					"symbol": "A$"
+				},
+				{
+					"code": "CNY",
+					"name": "renminbi",
+					"symbol": "\u00a5"
+				},
+				{
+					"code": "EUR",
+					"name": "euro",
+					"symbol": "\u20ac"
+				},
+				{
+					"code": "USD",
+					"name": "United States dollar",
+					"symbol": "$"
+				},
+				{
+					"code": "INR",
+					"name": "Indian rupee",
+					"symbol": "\u20b9"
+				},
+				{
+					"code": "JPY",
+					"name": "yen",
+					"symbol": "\u00a5"
+				}
+			],
+			"driving": "left",
+			"flag": "Flag of Zimbabwe.svg",
+			"ioc": "ZIM",
+			"label": "Zimbabwe",
+			"map": "Zimbabwe (orthographic projection).svg",
+			"phone": "+263",
+			"population": 15178979,
+			"population_year": 2022,
+			"qid": "Q954",
+			"tld": [".zw"],
+			"vehicle": "ZW",
+			"wikipedia": "Zimbabwe"
+		}
+	],
+	"source": "https://query.wikidata.org/sparql"
+}

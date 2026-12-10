@@ -8,6 +8,7 @@ sources = [
 	"https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=json&date=2024",
 ]
 wikipedia = "France"
+driving = "right"
 
 [name]
 official = "France"
@@ -18,9 +19,9 @@ city = "Paris"
 role = "official"
 
 [population]
-value = 68551653
-year = 2024
-source = "https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=json&date=2024"
+value = 68720337
+year = 2025
+source = "https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=json&date=2025"
 
 [[picture]]
 slot = 1
@@ -37,3 +38,77 @@ file = "picture-2.png"
 source = "https://commons.wikimedia.org/wiki/File:EU-France_(orthographic_projection).svg"
 author = "Rob984"
 license = "CC BY-SA 3.0"
+
+[code]
+alpha_2 = "FR"
+alpha_3 = "FRA"
+tld = [".fr"]
+ioc = "FRA"
+phone = "+33"
+vehicle = "F"
+source = "https://www.wikidata.org/wiki/Q142"
+
+[[currency]]
+name = "CFP Franc"
+code = "XPF"
+symbol = "₣"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[area]
+value = 606410.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/FRA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 46.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 9.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 42.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 23
+area = 46
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"

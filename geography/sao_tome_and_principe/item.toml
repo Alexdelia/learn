@@ -1,0 +1,72 @@
+id = "sao_tome_and_principe"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "São Tomé and Príncipe"
+
+[name]
+official = "São Tomé and Príncipe"
+
+[code]
+alpha_2 = "ST"
+alpha_3 = "STP"
+tld = [".st"]
+ioc = "STP"
+phone = "+239"
+source = "https://www.wikidata.org/wiki/Q1039"
+
+[[currency]]
+name = "São Tomé and Príncipe dobra"
+code = "STN"
+symbol = "₡"
+
+[population]
+value = 240254
+year = 2025
+source = "https://api.worldbank.org/v2/country/STP/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 960.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/STP/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 84.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 5.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 9.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 188
+area = 191
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe.svg"
+author = "See File history below for details."
+license = "Public domain"

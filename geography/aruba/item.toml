@@ -1,0 +1,90 @@
+id = "aruba"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Aruba"
+
+[name]
+official = "Aruba"
+
+[code]
+alpha_2 = "AW"
+alpha_3 = "ABW"
+tld = [".aw"]
+ioc = "ARU"
+phone = "+297"
+source = "https://www.wikidata.org/wiki/Q21203"
+
+[[currency]]
+name = "Aruban florin"
+code = "AWG"
+symbol = "ƒ"
+
+[population]
+value = 108785
+year = 2025
+source = "https://api.worldbank.org/v2/country/ABW/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 180.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/ABW/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 81.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 11.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 5.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 197
+area = 225
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Aruba.svg"
+author = "Original: Whitney Smith Vector: Wester"
+license = "Public domain"

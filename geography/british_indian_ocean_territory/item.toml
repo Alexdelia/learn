@@ -1,0 +1,52 @@
+id = "british_indian_ocean_territory"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "British Indian Ocean Territory"
+
+[name]
+official = "British Indian Ocean Territory"
+
+[code]
+alpha_2 = "IO"
+alpha_3 = "IOT"
+tld = [".io"]
+phone = "+246"
+source = "https://www.wikidata.org/wiki/Q43448"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
+symbol = "£"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 3000
+year = 2018
+source = "https://www.wikidata.org/wiki/Q43448"
+
+[area]
+value = 60.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q43448"
+
+[world_rank]
+population = 236
+area = 236
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Commissioner_of_the_British_Indian_Ocean_Territory.svg"
+author = "Unknown author"
+license = "CC0"

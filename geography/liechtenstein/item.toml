@@ -1,0 +1,49 @@
+id = "liechtenstein"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Liechtenstein"
+
+[name]
+official = "Liechtenstein"
+
+[code]
+alpha_2 = "LI"
+alpha_3 = "LIE"
+tld = [".li"]
+ioc = "LIE"
+phone = "+423"
+vehicle = "FL"
+source = "https://www.wikidata.org/wiki/Q347"
+
+[[currency]]
+name = "Swiss franc"
+code = "CHF"
+symbol = "Fr"
+
+[population]
+value = 41024
+year = 2025
+source = "https://api.worldbank.org/v2/country/LIE/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 160.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/LIE/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 216
+area = 226
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Liechtenstein.svg"
+author = "Mnmazur and others"
+license = "Public domain"

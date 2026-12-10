@@ -1,0 +1,84 @@
+id = "hong_kong"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Hong Kong"
+
+[name]
+official = "Hong Kong"
+
+[code]
+alpha_2 = "HK"
+alpha_3 = "HKG"
+tld = [".hk"]
+ioc = "HKG"
+phone = "+852"
+source = "https://www.wikidata.org/wiki/Q8646"
+
+[[currency]]
+name = "Hong Kong dollar"
+code = "HKD"
+symbol = "HK$"
+
+[population]
+value = 7498900
+year = 2025
+source = "https://api.worldbank.org/v2/country/HKG/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 1110.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/HKG/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 8.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 18.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 71.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 105
+area = 190
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Hong_Kong.svg"
+author = "Designed by Tao Ho SVG code of 24 November 2005 version copied from Open Clip Art SVG code of 20 August 2011 version by Alkari SVG code of 6 September 2021 version by Mike Rohsopht"
+license = "Public domain"

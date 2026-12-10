@@ -1,0 +1,47 @@
+id = "northern_mariana_islands"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Northern Mariana Islands"
+
+[name]
+official = "Northern Mariana Islands"
+
+[code]
+alpha_2 = "MP"
+alpha_3 = "MNP"
+tld = [".mp"]
+phone = "+1670"
+source = "https://www.wikidata.org/wiki/Q16644"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 43541
+year = 2025
+source = "https://api.worldbank.org/v2/country/MNP/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 457.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MNP/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 215
+area = 204
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Northern_Mariana_Islands.svg"
+author = ""
+license = "Public domain"

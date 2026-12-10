@@ -1,0 +1,79 @@
+id = "sri_lanka"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Sri Lanka"
+
+[name]
+official = "Sri Lanka"
+
+[code]
+alpha_2 = "LK"
+alpha_3 = "LKA"
+tld = [".lk", ".இலங்கை"]
+ioc = "SRI"
+phone = "+94"
+vehicle = "CL"
+source = "https://www.wikidata.org/wiki/Q854"
+
+[[currency]]
+name = "Sri Lankan rupee"
+code = "LKR"
+symbol = "Rs"
+
+[population]
+value = 21756000
+year = 2025
+source = "https://api.worldbank.org/v2/country/LKA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 65610.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/LKA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 69.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 5.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 14.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 10.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 63
+area = 126
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Sri_Lanka.svg"
+author = "Original: Sri Lanka Vectorization: Zscout370, Mike Rohsopht"
+license = "Public domain"

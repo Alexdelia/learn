@@ -1,0 +1,73 @@
+id = "lithuania"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Lithuania"
+
+[name]
+official = "Lithuania"
+
+[code]
+alpha_2 = "LT"
+alpha_3 = "LTU"
+tld = [".lt"]
+ioc = "LTU"
+phone = "+370"
+vehicle = "LT"
+source = "https://www.wikidata.org/wiki/Q37"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 2888774
+year = 2025
+source = "https://api.worldbank.org/v2/country/LTU/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 65290.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/LTU/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 92.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 7.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 140
+area = 127
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania.svg"
+author = "Original: Jonas Basanavičius, Tadas Daugirdas and Antanas Žmuidzinavičius Vector: SKopp The SVG code is valid. This flag was created with a text editor. Previous version had been created with Inkscape (1930 bytes) f now 14.15% of previous size Please do not replace the simplified code of this file with a version created with Inkscape or any other graphical vector graphics editor"
+license = "Public domain"

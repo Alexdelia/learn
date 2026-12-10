@@ -1,0 +1,47 @@
+id = "norfolk_island"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Norfolk Island"
+
+[name]
+official = "Norfolk Island"
+
+[code]
+alpha_2 = "NF"
+alpha_3 = "NFK"
+tld = [".nf"]
+phone = "+6723"
+source = "https://www.wikidata.org/wiki/Q31057"
+
+[[currency]]
+name = "Australian dollar"
+code = "AUD"
+symbol = "A$"
+
+[population]
+value = 2188
+year = 2021
+source = "https://www.wikidata.org/wiki/Q31057"
+
+[area]
+value = 34.6
+year = 2026
+source = "https://www.wikidata.org/wiki/Q31057"
+
+[world_rank]
+population = 238
+area = 240
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Norfolk_Island.svg"
+author = ""
+license = "CC0"

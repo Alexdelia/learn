@@ -1,0 +1,78 @@
+id = "taiwan"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Taiwan"
+
+[name]
+official = "Taiwan"
+
+[code]
+alpha_2 = "TW"
+alpha_3 = "TWN"
+tld = [".tw"]
+ioc = "TPE"
+phone = "+886"
+source = "https://www.wikidata.org/wiki/Q865"
+
+[[currency]]
+name = "New Taiwan dollar"
+code = "TWD"
+symbol = "NT$"
+
+[population]
+value = 23262544
+year = 2026
+source = "https://www.wikidata.org/wiki/Q865"
+
+[area]
+value = 36197.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q865"
+
+[[religion]]
+group = "buddhist"
+share = 19.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 5.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 51.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 23.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 60
+area = 139
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_China.svg"
+author = "Sun Yat-sen"
+license = "Public domain"

@@ -1,0 +1,91 @@
+id = "norway"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Norway"
+
+[name]
+official = "Norway"
+
+[code]
+alpha_2 = "NO"
+alpha_3 = "NOR"
+tld = [".no"]
+ioc = "NOR"
+phone = "+47"
+vehicle = "N"
+source = "https://www.wikidata.org/wiki/Q20"
+
+[[currency]]
+name = "Norwegian krone"
+code = "NOK"
+symbol = "kr"
+
+[population]
+value = 5610870
+year = 2025
+source = "https://api.worldbank.org/v2/country/NOR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 624500.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/NOR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 71.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 4.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 22.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 119
+area = 44
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
+author = "Original: Fredrik Meltzer Vector: Gutten på Hemsen"
+license = "Public domain"

@@ -1,0 +1,62 @@
+id = "kosovo"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Kosovo"
+
+[name]
+official = "Kosovo"
+
+[code]
+alpha_2 = "XK"
+alpha_3 = "XKS"
+tld = [".xk"]
+ioc = "KOS"
+phone = "+383"
+source = "https://www.wikidata.org/wiki/Q1246"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 1586659
+year = 2024
+source = "https://www.wikidata.org/wiki/Q1246"
+
+[area]
+value = 10909.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q1246"
+
+[[religion]]
+group = "christian"
+share = 5.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 94.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 154
+area = 170
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kosovo.svg"
+author = "Cradel (current version), earlier version by Ningyou"
+license = "Public domain"

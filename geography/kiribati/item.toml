@@ -1,0 +1,72 @@
+id = "kiribati"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Kiribati"
+
+[name]
+official = "Kiribati"
+
+[code]
+alpha_2 = "KI"
+alpha_3 = "KIR"
+tld = [".ki"]
+ioc = "KIR"
+phone = "+686"
+source = "https://www.wikidata.org/wiki/Q710"
+
+[[currency]]
+name = "Kiribati dollar"
+symbol = "$"
+
+[[currency]]
+name = "Australian dollar"
+code = "AUD"
+symbol = "A$"
+
+[population]
+value = 136488
+year = 2025
+source = "https://api.worldbank.org/v2/country/KIR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 811.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/KIR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 97.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 193
+area = 193
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kiribati.svg"
+author = "User:Hanzlan"
+license = "Public domain"

@@ -1,0 +1,91 @@
+id = "luxembourg"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Luxembourg"
+
+[name]
+official = "Luxembourg"
+
+[code]
+alpha_2 = "LU"
+alpha_3 = "LUX"
+tld = [".lu"]
+ioc = "LUX"
+phone = "+352"
+vehicle = "L"
+source = "https://www.wikidata.org/wiki/Q32"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 686970
+year = 2025
+source = "https://api.worldbank.org/v2/country/LUX/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 2590.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/LUX/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 65.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 1.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 5.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 25.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 168
+area = 183
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Luxembourg.svg"
+author = "Drawn by User:SKopp"
+license = "Public domain"

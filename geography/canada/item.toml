@@ -1,0 +1,91 @@
+id = "canada"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Canada"
+
+[name]
+official = "Canada"
+
+[code]
+alpha_2 = "CA"
+alpha_3 = "CAN"
+tld = [".ca"]
+ioc = "CAN"
+phone = "+1"
+vehicle = "CDN"
+source = "https://www.wikidata.org/wiki/Q16"
+
+[[currency]]
+name = "Canadian dollar"
+code = "CAD"
+symbol = "$"
+
+[population]
+value = 41651653
+year = 2025
+source = "https://api.worldbank.org/v2/country/CAN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 15634410.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/CAN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 1.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 53.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 1.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 4.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 3.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 34.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 38
+area = 2
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(Pantone).svg"
+author = "Original: George F. G. Stanley Modified by: The original uploader was Illegitimate Barrister at Wikimedia Commons. The current SVG encoding is a rewrite performed by MapGrid."
+license = "Public domain"

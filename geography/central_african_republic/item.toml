@@ -1,0 +1,72 @@
+id = "central_african_republic"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Central African Republic"
+
+[name]
+official = "Central African Republic"
+
+[code]
+alpha_2 = "CF"
+alpha_3 = "CAF"
+tld = [".cf"]
+ioc = "CAF"
+phone = "+236"
+vehicle = "RCA"
+source = "https://www.wikidata.org/wiki/Q929"
+
+[[currency]]
+name = "Central African CFA franc"
+code = "XAF"
+
+[population]
+value = 5513282
+year = 2025
+source = "https://api.worldbank.org/v2/country/CAF/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 622980.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/CAF/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 90.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 6.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 120
+area = 45
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Central_African_Republic.svg"
+author = "Barthélemy Boganda"
+license = "Public domain"

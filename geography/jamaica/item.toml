@@ -1,0 +1,67 @@
+id = "jamaica"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Jamaica"
+
+[name]
+official = "Jamaica"
+
+[code]
+alpha_2 = "JM"
+alpha_3 = "JAM"
+tld = [".jm"]
+ioc = "JAM"
+phone = "+1876"
+vehicle = "JA"
+source = "https://www.wikidata.org/wiki/Q766"
+
+[[currency]]
+name = "Jamaican dollar"
+code = "JMD"
+symbol = "J$"
+
+[population]
+value = 2837077
+year = 2025
+source = "https://api.worldbank.org/v2/country/JAM/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 10991.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/JAM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 68.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 7.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 23.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 141
+area = 169
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Jamaica.svg"
+author = "The SVG code is valid. This vector image was created with Inkscape by SKopp, and then manually edited by Zscout370, Madden and others."
+license = "Public domain"

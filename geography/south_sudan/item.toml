@@ -1,0 +1,72 @@
+id = "south_sudan"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "South Sudan"
+
+[name]
+official = "South Sudan"
+
+[code]
+alpha_2 = "SS"
+alpha_3 = "SSD"
+tld = [".ss"]
+ioc = "SSD"
+phone = "+211"
+source = "https://www.wikidata.org/wiki/Q958"
+
+[[currency]]
+name = "South Sudanese pound"
+code = "SSP"
+symbol = "Db"
+
+[population]
+value = 12188788
+year = 2025
+source = "https://api.worldbank.org/v2/country/SSD/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 646883.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/SSD/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 60.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 6.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 32.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 81
+area = 42
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan.svg"
+author = "Achim1999"
+license = "Public domain"

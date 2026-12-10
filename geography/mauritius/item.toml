@@ -1,0 +1,85 @@
+id = "mauritius"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Mauritius"
+
+[name]
+official = "Mauritius"
+
+[code]
+alpha_2 = "MU"
+alpha_3 = "MUS"
+tld = [".mu"]
+ioc = "MRI"
+phone = "+230"
+vehicle = "MS"
+source = "https://www.wikidata.org/wiki/Q1027"
+
+[[currency]]
+name = "Mauritian rupee"
+code = "MUR"
+symbol = "₨"
+
+[population]
+value = 1243741
+year = 2025
+source = "https://api.worldbank.org/v2/country/MUS/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 2010.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MUS/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 32.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 48.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 17.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 160
+area = 185
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritius.svg"
+author = "Zscout370"
+license = "Public domain"

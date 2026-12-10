@@ -1,0 +1,51 @@
+id = "cook_islands"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Cook Islands"
+
+[name]
+official = "Cook Islands"
+
+[code]
+alpha_2 = "CK"
+alpha_3 = "COK"
+tld = [".ck"]
+ioc = "COK"
+phone = "+682"
+source = "https://www.wikidata.org/wiki/Q26988"
+
+[[currency]]
+name = "New Zealand dollar"
+code = "NZD"
+symbol = "NZ$"
+
+[[currency]]
+name = "Cook Islands dollar"
+
+[population]
+value = 14222
+year = 2023
+source = "https://www.wikidata.org/wiki/Q26988"
+
+[area]
+value = 240.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q26988"
+
+[world_rank]
+population = 227
+area = 222
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Cook_Islands.svg"
+author = ""
+license = "Public domain"

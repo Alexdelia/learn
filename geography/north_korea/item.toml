@@ -1,0 +1,73 @@
+id = "north_korea"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "North Korea"
+
+[name]
+official = "North Korea"
+
+[code]
+alpha_2 = "KP"
+alpha_3 = "PRK"
+tld = [".kp"]
+ioc = "PRK"
+phone = "+850"
+vehicle = "KP"
+source = "https://www.wikidata.org/wiki/Q423"
+
+[[currency]]
+name = "North Korean won"
+code = "KPW"
+symbol = "₩"
+
+[population]
+value = 26571036
+year = 2025
+source = "https://api.worldbank.org/v2/country/PRK/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 120540.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/PRK/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 1.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 25.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 72.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 56
+area = 102
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea_(Naenara_Oct_2026).svg"
+author = "Original: Government of North Korea Vector: Victor Bing"
+license = "Public domain"

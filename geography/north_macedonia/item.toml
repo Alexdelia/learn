@@ -1,0 +1,73 @@
+id = "north_macedonia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "North Macedonia"
+
+[name]
+official = "North Macedonia"
+
+[code]
+alpha_2 = "MK"
+alpha_3 = "MKD"
+tld = [".mk"]
+ioc = "MKD"
+phone = "+389"
+vehicle = "MK"
+source = "https://www.wikidata.org/wiki/Q221"
+
+[[currency]]
+name = "Macedonian denar"
+code = "MKD"
+symbol = "DEN"
+
+[population]
+value = 1820909
+year = 2025
+source = "https://api.worldbank.org/v2/country/MKD/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 25713.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MKD/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 64.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 34.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 152
+area = 151
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg"
+author = "User:SKopp, redrawn by User:Gabbe"
+license = "Public domain"

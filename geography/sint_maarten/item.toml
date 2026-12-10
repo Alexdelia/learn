@@ -1,0 +1,47 @@
+id = "sint_maarten"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Sint Maarten"
+
+[name]
+official = "Sint Maarten"
+
+[code]
+alpha_2 = "SX"
+alpha_3 = "SXM"
+tld = [".sx"]
+phone = "+1721"
+source = "https://www.wikidata.org/wiki/Q26273"
+
+[[currency]]
+name = "Caribbean guilder"
+code = "XCG"
+symbol = "XCG"
+
+[population]
+value = 43923
+year = 2025
+source = "https://api.worldbank.org/v2/country/SXM/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 34.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/SXM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 214
+area = 242
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Maarten.svg"
+author = "User:Shervinafshar, based on work of User:Washiucho. Earlier non-PD versions by User:SiBr4, User:Fry1989, and User:Andrwsc."
+license = "Public domain"

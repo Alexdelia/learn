@@ -1,0 +1,85 @@
+id = "singapore"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Singapore"
+
+[name]
+official = "Singapore"
+
+[code]
+alpha_2 = "SG"
+alpha_3 = "SGP"
+tld = [".sg"]
+ioc = "SGP"
+phone = "+65"
+vehicle = "SGP"
+source = "https://www.wikidata.org/wiki/Q334"
+
+[[currency]]
+name = "Singapore dollar"
+code = "SGD"
+symbol = "S$"
+
+[population]
+value = 6111175
+year = 2025
+source = "https://api.worldbank.org/v2/country/SGP/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 735.6
+year = 2024
+source = "https://api.worldbank.org/v2/country/SGP/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 30.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 18.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 5.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 16.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 9.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 19.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 114
+area = 197
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg"
+author = "Original: Government of Singapore Vector: Zscout370"
+license = "Public domain"

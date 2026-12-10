@@ -1,0 +1,79 @@
+id = "saint_vincent_and_the_grenadines"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Saint Vincent and the Grenadines"
+
+[name]
+official = "Saint Vincent and the Grenadines"
+
+[code]
+alpha_2 = "VC"
+alpha_3 = "VCT"
+tld = [".vc"]
+ioc = "VIN"
+phone = "+1784"
+vehicle = "WV"
+source = "https://www.wikidata.org/wiki/Q757"
+
+[[currency]]
+name = "Eastern Caribbean dollar"
+code = "XCD"
+symbol = "EC$"
+
+[population]
+value = 99924
+year = 2025
+source = "https://api.worldbank.org/v2/country/VCT/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 389.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/VCT/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 86.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 5.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 7.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 201
+area = 210
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Vincent_and_the_Grenadines.svg"
+author = "No machine-readable author provided. SKopp assumed (based on copyright claims)."
+license = "Public domain"

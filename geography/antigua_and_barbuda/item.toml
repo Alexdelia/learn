@@ -1,0 +1,48 @@
+id = "antigua_and_barbuda"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Antigua and Barbuda"
+
+[name]
+official = "Antigua and Barbuda"
+
+[code]
+alpha_2 = "AG"
+alpha_3 = "ATG"
+tld = [".ag"]
+ioc = "ANT"
+phone = "+1268"
+source = "https://www.wikidata.org/wiki/Q781"
+
+[[currency]]
+name = "Eastern Caribbean dollar"
+code = "XCD"
+symbol = "EC$"
+
+[population]
+value = 94209
+year = 2025
+source = "https://api.worldbank.org/v2/country/ATG/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 440.3
+year = 2024
+source = "https://api.worldbank.org/v2/country/ATG/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 202
+area = 207
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Antigua_and_Barbuda.svg"
+author = "Original: Sir Reginald Samuel Vector: David Benbennick"
+license = "Public domain"

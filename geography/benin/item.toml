@@ -1,0 +1,72 @@
+id = "benin"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Benin"
+
+[name]
+official = "Benin"
+
+[code]
+alpha_2 = "BJ"
+alpha_3 = "BEN"
+tld = [".bj"]
+ioc = "BEN"
+phone = "+229"
+vehicle = "DY"
+source = "https://www.wikidata.org/wiki/Q962"
+
+[[currency]]
+name = "West African CFA franc"
+code = "XOF"
+
+[population]
+value = 14814460
+year = 2025
+source = "https://api.worldbank.org/v2/country/BEN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 114760.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BEN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 53.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 31.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 10.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 4.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 76
+area = 104
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Benin.svg"
+author = "Drawn by User:SKopp, rewritten by User:Gabbe"
+license = "Public domain"

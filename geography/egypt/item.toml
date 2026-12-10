@@ -1,0 +1,61 @@
+id = "egypt"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Egypt"
+
+[name]
+official = "Egypt"
+
+[code]
+alpha_2 = "EG"
+alpha_3 = "EGY"
+tld = [".eg", ".مصر"]
+ioc = "EGY"
+phone = "+20"
+vehicle = "ET"
+source = "https://www.wikidata.org/wiki/Q79"
+
+[[currency]]
+name = "Egyptian pound"
+code = "EGP"
+symbol = "LE"
+
+[population]
+value = 118365995
+year = 2025
+source = "https://api.worldbank.org/v2/country/EGY/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 1001450.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/EGY/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 4.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 95.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 13
+area = 30
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg"
+author = "See File history below for details."
+license = "Public domain"

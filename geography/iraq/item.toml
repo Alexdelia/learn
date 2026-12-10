@@ -1,0 +1,67 @@
+id = "iraq"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Iraq"
+
+[name]
+official = "Iraq"
+
+[code]
+alpha_2 = "IQ"
+alpha_3 = "IRQ"
+tld = [".iq"]
+ioc = "IRQ"
+phone = "+964"
+vehicle = "IRQ"
+source = "https://www.wikidata.org/wiki/Q796"
+
+[[currency]]
+name = "Iraqi dinar"
+code = "IQD"
+symbol = "ID"
+
+[population]
+value = 47020774
+year = 2025
+source = "https://api.worldbank.org/v2/country/IRQ/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 435050.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/IRQ/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 99.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 34
+area = 60
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Iraq.svg"
+author = "See File history below for details."
+license = "Public domain"

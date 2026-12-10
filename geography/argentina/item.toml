@@ -1,0 +1,79 @@
+id = "argentina"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Argentina"
+
+[name]
+official = "Argentina"
+
+[code]
+alpha_2 = "AR"
+alpha_3 = "ARG"
+tld = [".ar"]
+ioc = "ARG"
+phone = "+54"
+vehicle = "RA"
+source = "https://www.wikidata.org/wiki/Q414"
+
+[[currency]]
+name = "Argentine convertible peso"
+code = "ARS"
+symbol = "$"
+
+[population]
+value = 45851378
+year = 2025
+source = "https://api.worldbank.org/v2/country/ARG/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 2780400.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/ARG/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 88.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 9.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 35
+area = 9
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Argentina.svg"
+author = "Manuel Belgrano"
+license = "Public domain"

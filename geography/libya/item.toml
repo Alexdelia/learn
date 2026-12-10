@@ -1,0 +1,79 @@
+id = "libya"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Libya"
+
+[name]
+official = "Libya"
+
+[code]
+alpha_2 = "LY"
+alpha_3 = "LBY"
+tld = [".ly"]
+ioc = "LBA"
+phone = "+218"
+vehicle = "LAR"
+source = "https://www.wikidata.org/wiki/Q1016"
+
+[[currency]]
+name = "Libyan dinar"
+code = "LYD"
+symbol = "LD"
+
+[population]
+value = 7458555
+year = 2025
+source = "https://api.worldbank.org/v2/country/LBY/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 1759540.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/LBY/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 99.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 106
+area = 17
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Libya.svg"
+author = "Various The SVG code is valid. This vector image was created with a text editor."
+license = "Public domain"

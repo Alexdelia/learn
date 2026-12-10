@@ -1,0 +1,89 @@
+id = "guadeloupe"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Guadeloupe"
+
+[name]
+official = "Guadeloupe"
+
+[code]
+alpha_2 = "GP"
+alpha_3 = "GLP"
+tld = [".gp"]
+phone = "+590"
+source = "https://www.wikidata.org/wiki/Q17012"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 384160
+year = 2023
+source = "https://www.wikidata.org/wiki/Q17012"
+
+[area]
+value = 1628.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q17012"
+
+[[religion]]
+group = "buddhist"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 95.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 2.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 180
+area = 187
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
+author = "Original: Unknown Vector: SKopp"
+license = "Public domain"

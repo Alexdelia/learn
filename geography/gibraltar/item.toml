@@ -1,0 +1,48 @@
+id = "gibraltar"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Gibraltar"
+
+[name]
+official = "Gibraltar"
+
+[code]
+alpha_2 = "GI"
+alpha_3 = "GIB"
+tld = [".gi"]
+phone = "+350"
+vehicle = "G"
+source = "https://www.wikidata.org/wiki/Q1410"
+
+[[currency]]
+name = "Gibraltar pound"
+code = "GIP"
+symbol = "£"
+
+[population]
+value = 40126
+year = 2025
+source = "https://api.worldbank.org/v2/country/GIB/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 10.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/GIB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 217
+area = 249
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Gibraltar.svg"
+author = "Created on behalf of Isabella I of Castile in 1502; this version uploaded by Denelson83"
+license = "Public domain"

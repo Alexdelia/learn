@@ -1,0 +1,91 @@
+id = "belize"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Belize"
+
+[name]
+official = "Belize"
+
+[code]
+alpha_2 = "BZ"
+alpha_3 = "BLZ"
+tld = [".bz"]
+ioc = "BIZ"
+phone = "+501"
+vehicle = "BH"
+source = "https://www.wikidata.org/wiki/Q242"
+
+[[currency]]
+name = "Belize dollar"
+code = "BZD"
+symbol = "Bz$"
+
+[population]
+value = 422924
+year = 2025
+source = "https://api.worldbank.org/v2/country/BLZ/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 22966.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BLZ/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 74.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 9.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 15.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 177
+area = 153
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Belize.svg"
+author = "Caleb Moore"
+license = "Public domain"

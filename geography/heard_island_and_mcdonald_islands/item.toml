@@ -1,0 +1,39 @@
+id = "heard_island_and_mcdonald_islands"
+kind = "country"
+tags = ["todo"]
+wikipedia = "Heard Island and McDonald Islands"
+
+[name]
+official = "Heard Island and McDonald Islands"
+
+[code]
+alpha_2 = "HM"
+alpha_3 = "HMD"
+tld = [".hm"]
+source = "https://www.wikidata.org/wiki/Q131198"
+
+[[currency]]
+name = "Australian dollar"
+code = "AUD"
+symbol = "A$"
+
+[area]
+value = 368.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q131198"
+
+[world_rank]
+area = 212
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg"
+author = "Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)"
+license = "Public domain"

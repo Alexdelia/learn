@@ -1,0 +1,67 @@
+id = "jordan"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Jordan"
+
+[name]
+official = "Jordan"
+
+[code]
+alpha_2 = "JO"
+alpha_3 = "JOR"
+tld = [".jo", ".الاردن"]
+ioc = "JOR"
+phone = "+962"
+vehicle = "HKJ"
+source = "https://www.wikidata.org/wiki/Q810"
+
+[[currency]]
+name = "Jordanian dinar"
+code = "JOD"
+symbol = "JD"
+
+[population]
+value = 11520684
+year = 2025
+source = "https://api.worldbank.org/v2/country/JOR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 89318.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/JOR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 2.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 97.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 84
+area = 115
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Jordan.svg"
+author = "Unknown"
+license = "Public domain"

@@ -1,0 +1,73 @@
+id = "angola"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Angola"
+
+[name]
+official = "Angola"
+
+[code]
+alpha_2 = "AO"
+alpha_3 = "AGO"
+tld = [".ao"]
+ioc = "ANG"
+phone = "+244"
+vehicle = "ANG"
+source = "https://www.wikidata.org/wiki/Q916"
+
+[[currency]]
+name = "kwanza"
+code = "AOA"
+symbol = "Kz"
+
+[population]
+value = 39040039
+year = 2025
+source = "https://api.worldbank.org/v2/country/AGO/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 1246700.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/AGO/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 93.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 6.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 39
+area = 23
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg"
+author = "Original: Henrique de Carvalho Santos Vector: SKopp"
+license = "Public domain"

@@ -1,0 +1,46 @@
+id = "christmas_island"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Christmas Island"
+
+[name]
+official = "Christmas Island"
+
+[code]
+alpha_2 = "CX"
+alpha_3 = "CXR"
+tld = [".cx"]
+source = "https://www.wikidata.org/wiki/Q31063"
+
+[[currency]]
+name = "Australian dollar"
+code = "AUD"
+symbol = "A$"
+
+[population]
+value = 1692
+year = 2021
+source = "https://www.wikidata.org/wiki/Q31063"
+
+[area]
+value = 135.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q31063"
+
+[world_rank]
+population = 240
+area = 229
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Christmas_Island.svg"
+author = "Tony Couch"
+license = "Public domain"

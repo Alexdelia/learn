@@ -1,0 +1,47 @@
+id = "aland"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Åland"
+
+[name]
+official = "Åland"
+
+[code]
+alpha_2 = "AX"
+alpha_3 = "ALA"
+tld = [".ax"]
+vehicle = "AX"
+source = "https://www.wikidata.org/wiki/Q5689"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 30836
+year = 2025
+source = "https://www.wikidata.org/wiki/Q5689"
+
+[area]
+value = 1582.9
+year = 2026
+source = "https://www.wikidata.org/wiki/Q5689"
+
+[world_rank]
+population = 222
+area = 188
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_%C3%85land.svg"
+author = "created by Zscout370"
+license = "Public domain"

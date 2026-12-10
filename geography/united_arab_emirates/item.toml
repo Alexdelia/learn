@@ -1,0 +1,85 @@
+id = "united_arab_emirates"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "United Arab Emirates"
+
+[name]
+official = "United Arab Emirates"
+
+[code]
+alpha_2 = "AE"
+alpha_3 = "ARE"
+tld = [".ae", ".امارات"]
+ioc = "UAE"
+phone = "+971"
+vehicle = "UAE"
+source = "https://www.wikidata.org/wiki/Q878"
+
+[[currency]]
+name = "United Arab Emirates dirham"
+code = "AED"
+symbol = "DH"
+
+[population]
+value = 11513149
+year = 2025
+source = "https://api.worldbank.org/v2/country/ARE/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 98647.9
+year = 2024
+source = "https://api.worldbank.org/v2/country/ARE/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 14.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 11.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 72.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 86
+area = 112
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg"
+author = "Abdulla Mohammed Al Maainah"
+license = "Public domain"

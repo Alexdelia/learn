@@ -1,0 +1,71 @@
+id = "el_salvador"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "El Salvador"
+
+[name]
+official = "El Salvador"
+
+[code]
+alpha_2 = "SV"
+alpha_3 = "SLV"
+tld = [".sv"]
+ioc = "ESA"
+phone = "+503"
+vehicle = "ES"
+source = "https://www.wikidata.org/wiki/Q792"
+
+[[currency]]
+name = "Bitcoin"
+symbol = "₿"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 6365503
+year = 2025
+source = "https://api.worldbank.org/v2/country/SLV/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 21040.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/SLV/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 87.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 11.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 113
+area = 155
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_El_Salvador.svg"
+author = "See File history below for details."
+license = "Public domain"

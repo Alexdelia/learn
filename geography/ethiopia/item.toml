@@ -1,0 +1,73 @@
+id = "ethiopia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Ethiopia"
+
+[name]
+official = "Ethiopia"
+
+[code]
+alpha_2 = "ET"
+alpha_3 = "ETH"
+tld = [".et"]
+ioc = "ETH"
+phone = "+251"
+vehicle = "ETH"
+source = "https://www.wikidata.org/wiki/Q115"
+
+[[currency]]
+name = "bir"
+code = "ETB"
+symbol = "Br"
+
+[population]
+value = 135472051
+year = 2025
+source = "https://api.worldbank.org/v2/country/ETH/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 1129818.8
+year = 2024
+source = "https://api.worldbank.org/v2/country/ETH/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 61.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 36.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 10
+area = 27
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia.svg"
+author = "Drawn by User:SKopp"
+license = "Public domain"

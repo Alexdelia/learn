@@ -1,0 +1,79 @@
+id = "slovenia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Slovenia"
+
+[name]
+official = "Slovenia"
+
+[code]
+alpha_2 = "SI"
+alpha_3 = "SVN"
+tld = [".si"]
+ioc = "SLO"
+phone = "+386"
+vehicle = "SLO"
+source = "https://www.wikidata.org/wiki/Q215"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 2130986
+year = 2025
+source = "https://api.worldbank.org/v2/country/SVN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 20480.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/SVN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 65.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 1.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 32.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 149
+area = 156
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg"
+author = "Original: Marko Pogačnik Vector: Achim1999"
+license = "Public domain"

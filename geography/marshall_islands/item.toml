@@ -1,0 +1,51 @@
+id = "marshall_islands"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Marshall Islands"
+
+[name]
+official = "Marshall Islands"
+
+[code]
+alpha_2 = "MH"
+alpha_3 = "MHL"
+tld = [".mh"]
+ioc = "MHL"
+phone = "+692"
+source = "https://www.wikidata.org/wiki/Q709"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[[currency]]
+name = "SOV"
+
+[population]
+value = 36282
+year = 2025
+source = "https://api.worldbank.org/v2/country/MHL/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 181.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MHL/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 220
+area = 224
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Marshall_Islands.svg"
+author = "No machine-readable author provided. SKopp assumed (based on copyright claims)."
+license = "Public domain"

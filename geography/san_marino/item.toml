@@ -1,0 +1,49 @@
+id = "san_marino"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "San Marino"
+
+[name]
+official = "San Marino"
+
+[code]
+alpha_2 = "SM"
+alpha_3 = "SMR"
+tld = [".sm"]
+ioc = "SMR"
+phone = "+378"
+vehicle = "RSM"
+source = "https://www.wikidata.org/wiki/Q238"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 34109
+year = 2025
+source = "https://api.worldbank.org/v2/country/SMR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 61.2
+year = 2024
+source = "https://api.worldbank.org/v2/country/SMR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 221
+area = 235
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_San_Marino.svg"
+author = "Zscout370"
+license = "Public domain"

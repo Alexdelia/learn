@@ -1,0 +1,90 @@
+id = "reunion"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Réunion"
+
+[name]
+official = "Réunion"
+
+[code]
+alpha_2 = "RE"
+alpha_3 = "REU"
+tld = [".re"]
+phone = "+262"
+vehicle = "974"
+source = "https://www.wikidata.org/wiki/Q17070"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 889679
+year = 2023
+source = "https://www.wikidata.org/wiki/Q17070"
+
+[area]
+value = 2512.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q17070"
+
+[[religion]]
+group = "buddhist"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 87.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 4.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 4.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 2.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 163
+area = 184
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
+author = "Original: Unknown Vector: SKopp"
+license = "Public domain"

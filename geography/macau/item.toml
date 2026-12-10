@@ -1,0 +1,83 @@
+id = "macau"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Macau"
+
+[name]
+official = "Macau"
+
+[code]
+alpha_2 = "MO"
+alpha_3 = "MAC"
+tld = [".mo"]
+ioc = "MAC"
+phone = "+853"
+source = "https://www.wikidata.org/wiki/Q14773"
+
+[[currency]]
+name = "Macanese pataca"
+code = "MOP"
+symbol = "MOP$"
+
+[[currency]]
+name = "Hong Kong dollar"
+code = "HKD"
+symbol = "HK$"
+
+[population]
+value = 685900
+year = 2025
+source = "https://api.worldbank.org/v2/country/MAC/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 33.3
+year = 2024
+source = "https://api.worldbank.org/v2/country/MAC/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 19.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 10.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 67.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 169
+area = 243
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Macau.svg"
+author = "see File history"
+license = "Public domain"

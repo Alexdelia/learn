@@ -1,0 +1,52 @@
+id = "jersey"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Jersey"
+
+[name]
+official = "Jersey"
+
+[code]
+alpha_2 = "JE"
+alpha_3 = "JEY"
+tld = [".je"]
+phone = "+44"
+vehicle = "GBJ"
+source = "https://www.wikidata.org/wiki/Q785"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
+symbol = "£"
+
+[[currency]]
+name = "Jersey pound"
+symbol = "JE£"
+
+[population]
+value = 103267
+year = 2021
+source = "https://www.wikidata.org/wiki/Q785"
+
+[area]
+value = 118.2
+year = 2026
+source = "https://www.wikidata.org/wiki/Q785"
+
+[world_rank]
+population = 200
+area = 230
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Jersey.svg"
+author = ""
+license = "Public domain"

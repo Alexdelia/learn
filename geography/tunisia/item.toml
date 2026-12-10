@@ -1,0 +1,67 @@
+id = "tunisia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Tunisia"
+
+[name]
+official = "Tunisia"
+
+[code]
+alpha_2 = "TN"
+alpha_3 = "TUN"
+tld = [".tn"]
+ioc = "TUN"
+phone = "+216"
+vehicle = "TN"
+source = "https://www.wikidata.org/wiki/Q948"
+
+[[currency]]
+name = "Tunisian dinar"
+code = "TND"
+symbol = "DT"
+
+[population]
+value = 12348573
+year = 2025
+source = "https://api.worldbank.org/v2/country/TUN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 163610.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/TUN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 99.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 80
+area = 94
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.svg"
+author = "Various Wikimedia Commons' contributors"
+license = "Public domain"

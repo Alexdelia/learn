@@ -1,0 +1,73 @@
+id = "ghana"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Ghana"
+
+[name]
+official = "Ghana"
+
+[code]
+alpha_2 = "GH"
+alpha_3 = "GHA"
+tld = [".gh"]
+ioc = "GHA"
+phone = "+233"
+vehicle = "GH"
+source = "https://www.wikidata.org/wiki/Q117"
+
+[[currency]]
+name = "Ghana cedi"
+code = "GHS"
+symbol = "₵"
+
+[population]
+value = 35064272
+year = 2025
+source = "https://api.worldbank.org/v2/country/GHA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 238539.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/GHA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 71.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 19.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 7.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 47
+area = 83
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg"
+author = "Theodosia Okoh"
+license = "Public domain"

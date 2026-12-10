@@ -1,0 +1,67 @@
+id = "nicaragua"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Nicaragua"
+
+[name]
+official = "Nicaragua"
+
+[code]
+alpha_2 = "NI"
+alpha_3 = "NIC"
+tld = [".ni"]
+ioc = "NCA"
+phone = "+505"
+vehicle = "NIC"
+source = "https://www.wikidata.org/wiki/Q811"
+
+[[currency]]
+name = "Nicaraguan córdoba"
+code = "NIO"
+symbol = "C$"
+
+[population]
+value = 7007502
+year = 2025
+source = "https://api.worldbank.org/v2/country/NIC/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 130370.0
+year = 2023
+source = "https://api.worldbank.org/v2/country/NIC/indicator/AG.SRF.TOTL.K2?format=json&date=2023"
+
+[[religion]]
+group = "christian"
+share = 84.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 13.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 109
+area = 100
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Nicaragua.svg"
+author = "C records"
+license = "Public domain"

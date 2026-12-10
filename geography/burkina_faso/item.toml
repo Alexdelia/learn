@@ -1,0 +1,72 @@
+id = "burkina_faso"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Burkina Faso"
+
+[name]
+official = "Burkina Faso"
+
+[code]
+alpha_2 = "BF"
+alpha_3 = "BFA"
+tld = [".bf"]
+ioc = "BUR"
+phone = "+226"
+vehicle = "BF"
+source = "https://www.wikidata.org/wiki/Q965"
+
+[[currency]]
+name = "West African CFA franc"
+code = "XOF"
+
+[population]
+value = 24074580
+year = 2025
+source = "https://api.worldbank.org/v2/country/BFA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 274200.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BFA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 28.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 67.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 4.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 59
+area = 75
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Burkina_Faso.svg"
+author = "Drawn by SKopp, rewritten by Gabbe and Андрей Перцев"
+license = "Public domain"

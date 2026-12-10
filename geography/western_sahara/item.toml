@@ -9,14 +9,15 @@ sources = [
 	"https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx",
 ]
 wikipedia = "Western Sahara"
+driving = "right"
 
 [name]
 official = "Western Sahara"
 
 [population]
-value = 579729
-year = 2023
-source = "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+value = 612000
+year = 2021
+source = "https://www.wikidata.org/wiki/Q6250"
 
 [[claim]]
 claimant = "Morocco"
@@ -37,3 +38,48 @@ file = "picture-2.png"
 source = "https://commons.wikimedia.org/wiki/File:Western_Sahara_(Africa_orthographic_projection).svg"
 author = "Justinkunimune and Martin23230"
 license = "CC BY-SA 4.0"
+
+[code]
+alpha_2 = "EH"
+alpha_3 = "ESH"
+phone = "+212"
+source = "https://www.wikidata.org/wiki/Q6250"
+
+[[currency]]
+name = "Moroccan dirham"
+code = "MAD"
+symbol = "DH"
+
+[[currency]]
+name = "الدراهم المغربي"
+
+[area]
+value = 266000.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q6250"
+
+[[religion]]
+group = "christian"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 99.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 172
+area = 78
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"

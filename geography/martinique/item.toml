@@ -1,0 +1,84 @@
+id = "martinique"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Martinique"
+
+[name]
+official = "Martinique"
+
+[code]
+alpha_2 = "MQ"
+alpha_3 = "MTQ"
+tld = [".mq"]
+phone = "+596"
+vehicle = "972"
+source = "https://www.wikidata.org/wiki/Q17054"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 360630
+year = 2023
+source = "https://www.wikidata.org/wiki/Q17054"
+
+[area]
+value = 1128.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q17054"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 96.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 2.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 181
+area = 189
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag-of-Martinique.svg"
+author = "User:MapGrid/User:HapHaxion/User:Femfem5/User:Triton, based on work by User:Carport"
+license = "Public domain"

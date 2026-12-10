@@ -1,0 +1,73 @@
+id = "brazil"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Brazil"
+
+[name]
+official = "Brazil"
+
+[code]
+alpha_2 = "BR"
+alpha_3 = "BRA"
+tld = [".br"]
+ioc = "BRA"
+phone = "+55"
+vehicle = "BR"
+source = "https://www.wikidata.org/wiki/Q155"
+
+[[currency]]
+name = "Brazilian real"
+code = "BRL"
+symbol = "R$"
+
+[population]
+value = 212812405
+year = 2025
+source = "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 8510420.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BRA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 80.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 5.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 13.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 7
+area = 6
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg"
+author = "Raimundo Teixeira Mendes"
+license = "Public domain"

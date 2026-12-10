@@ -1,0 +1,85 @@
+id = "suriname"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Suriname"
+
+[name]
+official = "Suriname"
+
+[code]
+alpha_2 = "SR"
+alpha_3 = "SUR"
+tld = [".sr"]
+ioc = "SUR"
+phone = "+597"
+vehicle = "SME"
+source = "https://www.wikidata.org/wiki/Q730"
+
+[[currency]]
+name = "Surinamese dollar"
+code = "SRD"
+symbol = "$"
+
+[population]
+value = 639850
+year = 2025
+source = "https://api.worldbank.org/v2/country/SUR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 163820.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/SUR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 52.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 22.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 13.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 3.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 8.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 170
+area = 93
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Suriname.svg"
+author = "See File history below for details."
+license = "Public domain"

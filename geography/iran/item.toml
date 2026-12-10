@@ -1,0 +1,67 @@
+id = "iran"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Iran"
+
+[name]
+official = "Iran"
+
+[code]
+alpha_2 = "IR"
+alpha_3 = "IRN"
+tld = [".ir", "ایران."]
+ioc = "IRI"
+phone = "+98"
+vehicle = "IR"
+source = "https://www.wikidata.org/wiki/Q794"
+
+[[currency]]
+name = "Iranian rial"
+code = "IRR"
+symbol = "﷼"
+
+[population]
+value = 92417681
+year = 2025
+source = "https://api.worldbank.org/v2/country/IRN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 1745150.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/IRN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 99.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 17
+area = 18
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg"
+author = "SVG file: SiBr4 Designer: Hamid Nadimi Construction: ISIRI"
+license = "Public domain"

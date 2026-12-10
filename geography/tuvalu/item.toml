@@ -1,0 +1,52 @@
+id = "tuvalu"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Tuvalu"
+
+[name]
+official = "Tuvalu"
+
+[code]
+alpha_2 = "TV"
+alpha_3 = "TUV"
+tld = [".tv"]
+ioc = "TUV"
+phone = "+688"
+source = "https://www.wikidata.org/wiki/Q672"
+
+[[currency]]
+name = "Australian dollar"
+code = "AUD"
+symbol = "A$"
+
+[[currency]]
+name = "Tuvaluan dollar"
+symbol = "$T"
+
+[population]
+value = 9492
+year = 2025
+source = "https://api.worldbank.org/v2/country/TUV/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 26.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/TUV/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 231
+area = 244
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tuvalu.svg"
+author = "Unknown author"
+license = "Public domain"

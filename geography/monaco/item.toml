@@ -1,0 +1,49 @@
+id = "monaco"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Monaco"
+
+[name]
+official = "Monaco"
+
+[code]
+alpha_2 = "MC"
+alpha_3 = "MCO"
+tld = [".mc"]
+ioc = "MON"
+phone = "+377"
+vehicle = "MC"
+source = "https://www.wikidata.org/wiki/Q235"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 38341
+year = 2025
+source = "https://api.worldbank.org/v2/country/MCO/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 74.9
+year = 2024
+source = "https://api.worldbank.org/v2/country/MCO/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 219
+area = 234
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Monaco.svg"
+author = "Drawn by User:SKopp"
+license = "Public domain"

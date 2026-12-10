@@ -1,0 +1,84 @@
+id = "namibia"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Namibia"
+
+[name]
+official = "Namibia"
+
+[code]
+alpha_2 = "NA"
+alpha_3 = "NAM"
+tld = [".na"]
+ioc = "NAM"
+phone = "+264"
+vehicle = "NAM"
+source = "https://www.wikidata.org/wiki/Q1030"
+
+[[currency]]
+name = "rand"
+code = "ZAR"
+symbol = "R"
+
+[[currency]]
+name = "Namibian dollar"
+code = "NAD"
+symbol = "N$"
+
+[population]
+value = 3092816
+year = 2025
+source = "https://api.worldbank.org/v2/country/NAM/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 824292.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/NAM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 90.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 3.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 5.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 137
+area = 34
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Namibia.svg"
+author = "SVG by Vzb83~commonswiki et al."
+license = "Public domain"

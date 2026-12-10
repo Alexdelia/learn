@@ -1,0 +1,48 @@
+id = "american_samoa"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "American Samoa"
+
+[name]
+official = "American Samoa"
+
+[code]
+alpha_2 = "AS"
+alpha_3 = "ASM"
+tld = [".as"]
+ioc = "ASA"
+phone = "+1684"
+source = "https://www.wikidata.org/wiki/Q16641"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 46029
+year = 2025
+source = "https://api.worldbank.org/v2/country/ASM/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 199.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/ASM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 213
+area = 223
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_American_Samoa.svg"
+author = "by Tobias Jakobs"
+license = "Public domain"

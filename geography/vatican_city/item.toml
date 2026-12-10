@@ -1,0 +1,48 @@
+id = "vatican_city"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Vatican City"
+
+[name]
+official = "Vatican City"
+
+[code]
+alpha_2 = "VA"
+alpha_3 = "VAT"
+tld = [".va"]
+phone = "+379"
+vehicle = "V"
+source = "https://www.wikidata.org/wiki/Q237"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 949
+year = 2024
+source = "https://www.wikidata.org/wiki/Q237"
+
+[area]
+value = 0.4
+year = 2026
+source = "https://www.wikidata.org/wiki/Q237"
+
+[world_rank]
+population = 242
+area = 250
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Vatican_City_(2023%E2%80%93present).svg"
+author = "Goran_tek-en"
+license = "Public domain"

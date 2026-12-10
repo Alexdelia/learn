@@ -1,0 +1,60 @@
+id = "senegal"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Senegal"
+
+[name]
+official = "Senegal"
+
+[code]
+alpha_2 = "SN"
+alpha_3 = "SEN"
+tld = [".sn"]
+ioc = "SEN"
+phone = "+221"
+vehicle = "SN"
+source = "https://www.wikidata.org/wiki/Q1041"
+
+[[currency]]
+name = "West African CFA franc"
+code = "XOF"
+
+[population]
+value = 18931966
+year = 2025
+source = "https://api.worldbank.org/v2/country/SEN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 196710.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/SEN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 2.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 97.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 69
+area = 89
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Senegal.svg"
+author = "Original upload by Nightstallion"
+license = "Public domain"

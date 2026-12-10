@@ -1,0 +1,79 @@
+id = "cuba"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Cuba"
+
+[name]
+official = "Cuba"
+
+[code]
+alpha_2 = "CU"
+alpha_3 = "CUB"
+tld = [".cu"]
+ioc = "CUB"
+phone = "+53"
+vehicle = "C"
+source = "https://www.wikidata.org/wiki/Q241"
+
+[[currency]]
+name = "Cuban peso"
+code = "CUP"
+symbol = "$MN"
+
+[population]
+value = 10937203
+year = 2025
+source = "https://api.worldbank.org/v2/country/CUB/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 109884.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/CUB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 60.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 17.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 21.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 88
+area = 108
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg"
+author = "Miguel Teurbe Tolón and Narciso López"
+license = "Public domain"

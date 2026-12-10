@@ -1,0 +1,73 @@
+id = "liberia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Liberia"
+
+[name]
+official = "Liberia"
+
+[code]
+alpha_2 = "LR"
+alpha_3 = "LBR"
+tld = [".lr"]
+ioc = "LBR"
+phone = "+231"
+vehicle = "LB"
+source = "https://www.wikidata.org/wiki/Q1014"
+
+[[currency]]
+name = "Liberian dollar"
+code = "LRD"
+symbol = "L$"
+
+[population]
+value = 5731206
+year = 2025
+source = "https://api.worldbank.org/v2/country/LBR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 111370.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/LBR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 85.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 12.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 1.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 117
+area = 106
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Liberia.svg"
+author = "Government of Liberia"
+license = "Public domain"

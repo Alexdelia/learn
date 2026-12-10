@@ -1,0 +1,78 @@
+id = "belarus"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Belarus"
+
+[name]
+official = "Belarus"
+
+[code]
+alpha_2 = "BY"
+alpha_3 = "BLR"
+tld = [".by", ".бел"]
+ioc = "BLR"
+phone = "+375"
+vehicle = "BLR"
+source = "https://www.wikidata.org/wiki/Q184"
+
+[[currency]]
+name = "Belarusian ruble"
+code = "BYN"
+
+[population]
+value = 9085991
+year = 2025
+source = "https://api.worldbank.org/v2/country/BLR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 207629.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BLR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 85.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 13.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 100
+area = 87
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Belarus.svg"
+author = "Nikolai Gusev"
+license = "Public domain"

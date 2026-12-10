@@ -1,0 +1,67 @@
+id = "the_gambia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "The Gambia"
+
+[name]
+official = "The Gambia"
+
+[code]
+alpha_2 = "GM"
+alpha_3 = "GMB"
+tld = [".gm"]
+ioc = "GAM"
+phone = "+220"
+vehicle = "WAG"
+source = "https://www.wikidata.org/wiki/Q1005"
+
+[[currency]]
+name = "dalasi"
+code = "GMD"
+symbol = "D"
+
+[population]
+value = 2822093
+year = 2025
+source = "https://api.worldbank.org/v2/country/GMB/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 11295.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/GMB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 2.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 97.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 142
+area = 168
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_The_Gambia.svg"
+author = "Vzb83 iThe source code of the previous SVG was invalid due to 39 errors."
+license = "Public domain"

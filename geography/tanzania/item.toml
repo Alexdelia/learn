@@ -1,0 +1,73 @@
+id = "tanzania"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Tanzania"
+
+[name]
+official = "Tanzania"
+
+[code]
+alpha_2 = "TZ"
+alpha_3 = "TZA"
+tld = [".tz"]
+ioc = "TAN"
+phone = "+255"
+vehicle = "EAT"
+source = "https://www.wikidata.org/wiki/Q924"
+
+[[currency]]
+name = "Tanzanian shilling"
+code = "TZS"
+symbol = "TSh"
+
+[population]
+value = 70545865
+year = 2025
+source = "https://api.worldbank.org/v2/country/TZA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 945500.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/TZA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 64.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 29.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 3.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 21
+area = 31
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tanzania.svg"
+author = ""
+license = "Public domain"

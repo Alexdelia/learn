@@ -1,0 +1,67 @@
+id = "paraguay"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Paraguay"
+
+[name]
+official = "Paraguay"
+
+[code]
+alpha_2 = "PY"
+alpha_3 = "PRY"
+tld = [".py"]
+ioc = "PAR"
+phone = "+595"
+vehicle = "PY"
+source = "https://www.wikidata.org/wiki/Q733"
+
+[[currency]]
+name = "Paraguayan guaraní"
+code = "PYG"
+symbol = "₲"
+
+[population]
+value = 7013078
+year = 2025
+source = "https://api.worldbank.org/v2/country/PRY/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 406752.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/PRY/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 93.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 4.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 108
+area = 62
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay.svg"
+author = "Republica del Paraguay"
+license = "Public domain"

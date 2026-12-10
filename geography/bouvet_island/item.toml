@@ -1,0 +1,39 @@
+id = "bouvet_island"
+kind = "country"
+tags = ["todo"]
+wikipedia = "Bouvet Island"
+
+[name]
+official = "Bouvet Island"
+
+[code]
+alpha_2 = "BV"
+alpha_3 = "BVT"
+tld = [".bv"]
+source = "https://www.wikidata.org/wiki/Q23408"
+
+[[currency]]
+name = "Norwegian krone"
+code = "NOK"
+symbol = "kr"
+
+[area]
+value = 49.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q23408"
+
+[world_rank]
+area = 238
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
+author = "Original: Fredrik Meltzer Vector: Gutten på Hemsen"
+license = "Public domain"

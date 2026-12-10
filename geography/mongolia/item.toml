@@ -1,0 +1,79 @@
+id = "mongolia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Mongolia"
+
+[name]
+official = "Mongolia"
+
+[code]
+alpha_2 = "MN"
+alpha_3 = "MNG"
+tld = [".mn"]
+ioc = "MGL"
+phone = "+976"
+vehicle = "MGL"
+source = "https://www.wikidata.org/wiki/Q711"
+
+[[currency]]
+name = "Mongolian tögrög"
+code = "MNT"
+symbol = "₮"
+
+[population]
+value = 3568978
+year = 2025
+source = "https://api.worldbank.org/v2/country/MNG/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 1564115.7
+year = 2024
+source = "https://api.worldbank.org/v2/country/MNG/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 51.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 1.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 3.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 3.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 40.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 133
+area = 19
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia.svg"
+author = "See File history below for details."
+license = "Public domain"

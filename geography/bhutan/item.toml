@@ -1,0 +1,85 @@
+id = "bhutan"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Bhutan"
+
+[name]
+official = "Bhutan"
+
+[code]
+alpha_2 = "BT"
+alpha_3 = "BTN"
+tld = [".bt"]
+ioc = "BHU"
+phone = "+975"
+vehicle = "BHT"
+source = "https://www.wikidata.org/wiki/Q917"
+
+[[currency]]
+name = "ngultrum"
+code = "BTN"
+symbol = "Nu"
+
+[population]
+value = 796682
+year = 2025
+source = "https://api.worldbank.org/v2/country/BTN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 38390.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BTN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 74.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 22.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 167
+area = 138
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bhutan.svg"
+author = "See File history below for details."
+license = "Public domain"

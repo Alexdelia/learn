@@ -1,0 +1,47 @@
+id = "turks_and_caicos_islands"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Turks and Caicos Islands"
+
+[name]
+official = "Turks and Caicos Islands"
+
+[code]
+alpha_2 = "TC"
+alpha_3 = "TCA"
+tld = [".tc"]
+phone = "+1649"
+source = "https://www.wikidata.org/wiki/Q18221"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 46855
+year = 2025
+source = "https://api.worldbank.org/v2/country/TCA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 948.2
+year = 2024
+source = "https://api.worldbank.org/v2/country/TCA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 212
+area = 192
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Turks_and_Caicos_Islands.svg"
+author = "Unknown author"
+license = "Public domain"

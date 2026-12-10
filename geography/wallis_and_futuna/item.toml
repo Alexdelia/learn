@@ -1,0 +1,47 @@
+id = "wallis_and_futuna"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Wallis and Futuna"
+
+[name]
+official = "Wallis and Futuna"
+
+[code]
+alpha_2 = "WF"
+alpha_3 = "WLF"
+tld = [".wf"]
+phone = "+681"
+source = "https://www.wikidata.org/wiki/Q35555"
+
+[[currency]]
+name = "CFP Franc"
+code = "XPF"
+symbol = "₣"
+
+[population]
+value = 11558
+year = 2018
+source = "https://www.wikidata.org/wiki/Q35555"
+
+[area]
+value = 142.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q35555"
+
+[world_rank]
+population = 229
+area = 228
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Wallis_and_Futuna.svg"
+author = ""
+license = "Public domain"

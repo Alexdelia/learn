@@ -1,0 +1,67 @@
+id = "syria"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Syria"
+
+[name]
+official = "Syria"
+
+[code]
+alpha_2 = "SY"
+alpha_3 = "SYR"
+tld = [".sy"]
+ioc = "SYR"
+phone = "+963"
+vehicle = "SYR"
+source = "https://www.wikidata.org/wiki/Q858"
+
+[[currency]]
+name = "Syrian pound"
+code = "SYP"
+symbol = "LS"
+
+[population]
+value = 25620427
+year = 2025
+source = "https://api.worldbank.org/v2/country/SYR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 185180.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/SYR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 3.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 94.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 2.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 57
+area = 90
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Syria_(2025-).svg"
+author = "Modification by AnonMoos of PD image File:Flag of Syria (1930–1958, 1961–1963).svg (previous non-vector versions were by Coup de crayon 2011)"
+license = "Public domain"

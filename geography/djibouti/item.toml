@@ -1,0 +1,72 @@
+id = "djibouti"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Djibouti"
+
+[name]
+official = "Djibouti"
+
+[code]
+alpha_2 = "DJ"
+alpha_3 = "DJI"
+tld = [".dj"]
+ioc = "DJI"
+phone = "+253"
+source = "https://www.wikidata.org/wiki/Q977"
+
+[[currency]]
+name = "Djiboutian franc"
+code = "DJF"
+symbol = "Fdj"
+
+[population]
+value = 1184076
+year = 2025
+source = "https://api.worldbank.org/v2/country/DJI/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 23200.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/DJI/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 1.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 97.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 1.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 161
+area = 152
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Djibouti.svg"
+author = "Unknown author"
+license = "Public domain"

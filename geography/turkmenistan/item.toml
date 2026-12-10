@@ -1,0 +1,67 @@
+id = "turkmenistan"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Turkmenistan"
+
+[name]
+official = "Turkmenistan"
+
+[code]
+alpha_2 = "TM"
+alpha_3 = "TKM"
+tld = [".tm"]
+ioc = "TKM"
+phone = "+993"
+vehicle = "TM"
+source = "https://www.wikidata.org/wiki/Q874"
+
+[[currency]]
+name = "Turkmenistan new manat"
+code = "TMT"
+symbol = "TMT"
+
+[population]
+value = 7618847
+year = 2025
+source = "https://api.worldbank.org/v2/country/TKM/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 491209.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/TKM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 5.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 94.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 104
+area = 55
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Turkmenistan.svg"
+author = ""
+license = "Public domain"

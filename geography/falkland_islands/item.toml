@@ -1,0 +1,49 @@
+id = "falkland_islands"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Falkland Islands"
+
+[name]
+official = "Falkland Islands"
+
+[code]
+alpha_2 = "FK"
+alpha_3 = "FLK"
+tld = [".fk"]
+ioc = "FLK"
+phone = "+500"
+vehicle = "FX"
+source = "https://www.wikidata.org/wiki/Q9648"
+
+[[currency]]
+name = "Falkland Islands pound"
+code = "FKP"
+symbol = "FK£"
+
+[population]
+value = 3662
+year = 2021
+source = "https://www.wikidata.org/wiki/Q9648"
+
+[area]
+value = 12173.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q9648"
+
+[world_rank]
+population = 235
+area = 166
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Falkland_Islands.svg"
+author = "Original: Government of the United Kingdom Vector: Nightstallion and Echando una mano"
+license = "Public domain"

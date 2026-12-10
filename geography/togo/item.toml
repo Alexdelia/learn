@@ -1,0 +1,72 @@
+id = "togo"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Togo"
+
+[name]
+official = "Togo"
+
+[code]
+alpha_2 = "TG"
+alpha_3 = "TGO"
+tld = [".tg"]
+ioc = "TOG"
+phone = "+228"
+vehicle = "TG"
+source = "https://www.wikidata.org/wiki/Q945"
+
+[[currency]]
+name = "West African CFA franc"
+code = "XOF"
+
+[population]
+value = 8591626
+year = 2025
+source = "https://api.worldbank.org/v2/country/TGO/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 56785.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/TGO/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 56.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 16.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 19.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 8.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 102
+area = 130
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Togo_(3-2).svg"
+author = "Sangjinhwa"
+license = "Public domain"

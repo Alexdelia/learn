@@ -1,0 +1,47 @@
+id = "anguilla"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Anguilla"
+
+[name]
+official = "Anguilla"
+
+[code]
+alpha_2 = "AI"
+alpha_3 = "AIA"
+tld = [".ai"]
+phone = "+1264"
+source = "https://www.wikidata.org/wiki/Q25228"
+
+[[currency]]
+name = "Eastern Caribbean dollar"
+code = "XCD"
+symbol = "EC$"
+
+[population]
+value = 16293
+year = 2025
+source = "https://www.wikidata.org/wiki/Q25228"
+
+[area]
+value = 97.6
+year = 2026
+source = "https://www.wikidata.org/wiki/Q25228"
+
+[world_rank]
+population = 226
+area = 232
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Anguilla.svg"
+author = "This work created by the United Kingdom Government is in the public domain. This is because it is one of the following: It is a photograph taken prior to 1 June 1957; or It was published prior to 1976; or It is an artistic work other than a photograph or engraving (e.g. a painting) which was created prior to 1976. HMSO has declared that the expiry of Crown Copyrights applies worldwide (ref: HMSO Email Reply) More information. See also Copyright and Crown copyright artistic works."
+license = "Public domain"

@@ -1,0 +1,49 @@
+id = "andorra"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Andorra"
+
+[name]
+official = "Andorra"
+
+[code]
+alpha_2 = "AD"
+alpha_3 = "AND"
+tld = [".ad"]
+ioc = "AND"
+phone = "+376"
+vehicle = "AND"
+source = "https://www.wikidata.org/wiki/Q228"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 82904
+year = 2025
+source = "https://api.worldbank.org/v2/country/AND/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 468.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/AND/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 204
+area = 202
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg"
+author = "Original: Napoleon III Vector: HansenBCN"
+license = "Public domain"

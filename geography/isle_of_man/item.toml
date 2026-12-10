@@ -1,0 +1,47 @@
+id = "isle_of_man"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Isle of Man"
+
+[name]
+official = "Isle of Man"
+
+[code]
+alpha_2 = "IM"
+alpha_3 = "IMN"
+tld = [".im"]
+phone = "+44"
+vehicle = "GBM"
+source = "https://www.wikidata.org/wiki/Q9676"
+
+[[currency]]
+name = "Manx pound"
+symbol = "IM£"
+
+[population]
+value = 84118
+year = 2025
+source = "https://api.worldbank.org/v2/country/IMN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 572.4
+year = 2024
+source = "https://api.worldbank.org/v2/country/IMN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 203
+area = 200
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Isle_of_Man.svg"
+author = "Edited by Reisio, Alkari, e.a."
+license = "CC0"

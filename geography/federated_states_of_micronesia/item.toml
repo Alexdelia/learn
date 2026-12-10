@@ -1,0 +1,72 @@
+id = "federated_states_of_micronesia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Federated States of Micronesia"
+
+[name]
+official = "Federated States of Micronesia"
+
+[code]
+alpha_2 = "FM"
+alpha_3 = "FSM"
+tld = [".fm"]
+ioc = "FSM"
+phone = "+691"
+source = "https://www.wikidata.org/wiki/Q702"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 113683
+year = 2025
+source = "https://api.worldbank.org/v2/country/FSM/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 701.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/FSM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 98.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 196
+area = 198
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federated_States_of_Micronesia.svg"
+author = ""
+license = "Public domain"

@@ -1,0 +1,47 @@
+id = "saint_martin"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Collectivity of Saint Martin"
+
+[name]
+official = "Saint-Martin"
+
+[code]
+alpha_2 = "MF"
+alpha_3 = "MAF"
+tld = [".mf"]
+phone = "+590"
+source = "https://www.wikidata.org/wiki/Q126125"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 24941
+year = 2025
+source = "https://api.worldbank.org/v2/country/MAF/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 53.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MAF/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 224
+area = 237
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
+author = "Original: Unknown Vector: SKopp"
+license = "Public domain"

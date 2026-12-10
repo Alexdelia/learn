@@ -1,0 +1,91 @@
+id = "russia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Russia"
+
+[name]
+official = "Russia"
+
+[code]
+alpha_2 = "RU"
+alpha_3 = "RUS"
+tld = [".ru", ".su", ".рус", ".рф"]
+ioc = "RUS"
+phone = "+7"
+vehicle = "RUS"
+source = "https://www.wikidata.org/wiki/Q159"
+
+[[currency]]
+name = "Russian ruble"
+code = "RUB"
+symbol = "₽"
+
+[population]
+value = 143513328
+year = 2025
+source = "https://api.worldbank.org/v2/country/RUS/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 17125190.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/RUS/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 69.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 8.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 20.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 9
+area = 1
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg"
+author = "Peter the Great"
+license = "Public domain"

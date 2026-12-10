@@ -1,0 +1,67 @@
+id = "albania"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Albania"
+
+[name]
+official = "Albania"
+
+[code]
+alpha_2 = "AL"
+alpha_3 = "ALB"
+tld = [".al"]
+ioc = "ALB"
+phone = "+355"
+vehicle = "AL"
+source = "https://www.wikidata.org/wiki/Q222"
+
+[[currency]]
+name = "Albanian lek"
+code = "ALL"
+symbol = "L"
+
+[population]
+value = 2349580
+year = 2025
+source = "https://api.worldbank.org/v2/country/ALB/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 28750.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/ALB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 17.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 74.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 7.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 147
+area = 145
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg"
+author = "Sadik Kaceli"
+license = "Public domain"

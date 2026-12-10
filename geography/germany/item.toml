@@ -1,0 +1,91 @@
+id = "germany"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Germany"
+
+[name]
+official = "Germany"
+
+[code]
+alpha_2 = "DE"
+alpha_3 = "DEU"
+tld = [".de"]
+ioc = "GER"
+phone = "+49"
+vehicle = "D"
+source = "https://www.wikidata.org/wiki/Q183"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 83491249
+year = 2025
+source = "https://api.worldbank.org/v2/country/DEU/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 357680.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/DEU/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 56.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 6.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 36.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 19
+area = 65
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg"
+author = "User:SKopp, User:Madden, and other users"
+license = "Public domain"

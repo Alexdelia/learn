@@ -1,0 +1,46 @@
+id = "svalbard_and_jan_mayen"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Svalbard and Jan Mayen"
+
+[name]
+official = "Svalbard and Jan Mayen"
+
+[code]
+alpha_2 = "SJ"
+alpha_3 = "SJM"
+tld = [".sj"]
+source = "https://www.wikidata.org/wiki/Q842829"
+
+[[currency]]
+name = "Norwegian krone"
+code = "NOK"
+symbol = "kr"
+
+[population]
+value = 2905
+year = 2022
+source = "https://www.wikidata.org/wiki/Q842829"
+
+[area]
+value = 61399.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q842829"
+
+[world_rank]
+population = 237
+area = 129
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
+author = "Original: Fredrik Meltzer Vector: Gutten på Hemsen"
+license = "Public domain"

@@ -1,0 +1,73 @@
+id = "laos"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Laos"
+
+[name]
+official = "Laos"
+
+[code]
+alpha_2 = "LA"
+alpha_3 = "LAO"
+tld = [".la"]
+ioc = "LAO"
+phone = "+856"
+vehicle = "LAO"
+source = "https://www.wikidata.org/wiki/Q819"
+
+[[currency]]
+name = "Lao kip"
+code = "LAK"
+symbol = "₭"
+
+[population]
+value = 7873046
+year = 2025
+source = "https://api.worldbank.org/v2/country/LAO/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 236800.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/LAO/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 64.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 1.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 34.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 103
+area = 85
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Laos.svg"
+author = "SKopp"
+license = "Public domain"

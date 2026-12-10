@@ -1,0 +1,73 @@
+id = "mozambique"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Mozambique"
+
+[name]
+official = "Mozambique"
+
+[code]
+alpha_2 = "MZ"
+alpha_3 = "MOZ"
+tld = [".mz"]
+ioc = "MOZ"
+phone = "+258"
+vehicle = "MOC"
+source = "https://www.wikidata.org/wiki/Q1029"
+
+[[currency]]
+name = "Mozambican metical"
+code = "MZN"
+symbol = "MT"
+
+[population]
+value = 35631653
+year = 2025
+source = "https://api.worldbank.org/v2/country/MOZ/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 799380.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MOZ/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 61.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 19.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 4.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 14.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 46
+area = 35
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg"
+author = "FRELIMO"
+license = "Public domain"

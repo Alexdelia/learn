@@ -1,0 +1,90 @@
+id = "puerto_rico"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Puerto Rico"
+
+[name]
+official = "Puerto Rico"
+
+[code]
+alpha_2 = "PR"
+alpha_3 = "PRI"
+tld = [".pr"]
+ioc = "PUR"
+phone = "+1787"
+source = "https://www.wikidata.org/wiki/Q1183"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 3184835
+year = 2025
+source = "https://api.worldbank.org/v2/country/PRI/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 8870.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/PRI/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 88.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 10.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 135
+area = 173
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Puerto_Rico.svg"
+author = "Original: Unknown Vector: Cerejota"
+license = "Public domain"

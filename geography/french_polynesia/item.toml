@@ -1,0 +1,89 @@
+id = "french_polynesia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "French Polynesia"
+
+[name]
+official = "French Polynesia"
+
+[code]
+alpha_2 = "PF"
+alpha_3 = "PYF"
+tld = [".pf"]
+phone = "+689"
+source = "https://www.wikidata.org/wiki/Q30971"
+
+[[currency]]
+name = "CFP Franc"
+code = "XPF"
+symbol = "₣"
+
+[population]
+value = 282465
+year = 2025
+source = "https://api.worldbank.org/v2/country/PYF/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 3521.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/PYF/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 93.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 5.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 187
+area = 181
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_French_Polynesia.svg"
+author = "Nightstallion"
+license = "CC0"

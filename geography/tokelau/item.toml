@@ -1,0 +1,47 @@
+id = "tokelau"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Tokelau"
+
+[name]
+official = "Tokelau"
+
+[code]
+alpha_2 = "TK"
+alpha_3 = "TKL"
+tld = [".tk"]
+phone = "+690"
+source = "https://www.wikidata.org/wiki/Q36823"
+
+[[currency]]
+name = "New Zealand dollar"
+code = "NZD"
+symbol = "NZ$"
+
+[population]
+value = 1499
+year = 2016
+source = "https://www.wikidata.org/wiki/Q36823"
+
+[area]
+value = 12.2
+year = 2026
+source = "https://www.wikidata.org/wiki/Q36823"
+
+[world_rank]
+population = 241
+area = 248
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tokelau.svg"
+author = "Original: Unknown Vector: Andrwsc"
+license = "Public domain"

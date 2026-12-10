@@ -1,0 +1,48 @@
+id = "british_virgin_islands"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "British Virgin Islands"
+
+[name]
+official = "British Virgin Islands"
+
+[code]
+alpha_2 = "VG"
+alpha_3 = "VGB"
+tld = [".vg"]
+ioc = "IVB"
+phone = "+1284"
+source = "https://www.wikidata.org/wiki/Q25305"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
+
+[population]
+value = 39732
+year = 2025
+source = "https://api.worldbank.org/v2/country/VGB/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 151.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/VGB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 218
+area = 227
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_British_Virgin_Islands.svg"
+author = "No machine-readable author provided. Dbenbenn assumed (based on copyright claims)."
+license = "Public domain"

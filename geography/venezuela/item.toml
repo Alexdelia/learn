@@ -1,0 +1,73 @@
+id = "venezuela"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Venezuela"
+
+[name]
+official = "Venezuela"
+
+[code]
+alpha_2 = "VE"
+alpha_3 = "VEN"
+tld = [".ve"]
+ioc = "VEN"
+phone = "+58"
+vehicle = "YV"
+source = "https://www.wikidata.org/wiki/Q717"
+
+[[currency]]
+name = "sovereign bolivar"
+code = "VES"
+symbol = "Bs.S"
+
+[population]
+value = 28516896
+year = 2025
+source = "https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 912050.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/VEN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 88.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 9.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 53
+area = 33
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela.svg"
+author = "Various, see File history below for details."
+license = "Public domain"

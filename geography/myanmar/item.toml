@@ -1,0 +1,85 @@
+id = "myanmar"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Myanmar"
+
+[name]
+official = "Myanmar"
+
+[code]
+alpha_2 = "MM"
+alpha_3 = "MMR"
+tld = [".mm"]
+ioc = "MYA"
+phone = "+95"
+vehicle = "BUR"
+source = "https://www.wikidata.org/wiki/Q836"
+
+[[currency]]
+name = "kyat"
+code = "MMK"
+symbol = "K"
+
+[population]
+value = 54850648
+year = 2025
+source = "https://api.worldbank.org/v2/country/MMR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 676578.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MMR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 89.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 6.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 3.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 27
+area = 40
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar.svg"
+author = "Unknown author"
+license = "Public domain"

@@ -1,0 +1,72 @@
+id = "republic_of_the_congo"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Republic of the Congo"
+
+[name]
+official = "Republic of the Congo"
+
+[code]
+alpha_2 = "CG"
+alpha_3 = "COG"
+tld = [".cg"]
+ioc = "CGO"
+phone = "+242"
+vehicle = "RCB"
+source = "https://www.wikidata.org/wiki/Q971"
+
+[[currency]]
+name = "Central African CFA franc"
+code = "XAF"
+
+[population]
+value = 6484437
+year = 2025
+source = "https://api.worldbank.org/v2/country/COG/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 342000.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/COG/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 92.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 1.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 5.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 111
+area = 66
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Congo.svg"
+author = "See File history below for details."
+license = "Public domain"

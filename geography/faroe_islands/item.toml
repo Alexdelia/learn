@@ -1,0 +1,52 @@
+id = "faroe_islands"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Faroe Islands"
+
+[name]
+official = "Faroe Islands"
+
+[code]
+alpha_2 = "FO"
+alpha_3 = "FRO"
+tld = [".fo"]
+ioc = "FRO"
+phone = "+298"
+vehicle = "FO"
+source = "https://www.wikidata.org/wiki/Q4628"
+
+[[currency]]
+name = "Faroese króna"
+
+[[currency]]
+name = "Danish krone"
+code = "DKK"
+symbol = "kr"
+
+[population]
+value = 54900
+year = 2025
+source = "https://api.worldbank.org/v2/country/FRO/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 12960.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/FRO/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 210
+area = 164
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Faroe_Islands.svg"
+author = "It was made by User:IceKarma (Jeffrey Connell), who released it to the public domain."
+license = "Public domain"

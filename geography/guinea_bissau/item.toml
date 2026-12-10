@@ -1,0 +1,71 @@
+id = "guinea_bissau"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Guinea-Bissau"
+
+[name]
+official = "Guinea-Bissau"
+
+[code]
+alpha_2 = "GW"
+alpha_3 = "GNB"
+tld = [".gw"]
+ioc = "GBS"
+phone = "+245"
+source = "https://www.wikidata.org/wiki/Q1007"
+
+[[currency]]
+name = "West African CFA franc"
+code = "XOF"
+
+[population]
+value = 2249515
+year = 2025
+source = "https://api.worldbank.org/v2/country/GNB/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 36125.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/GNB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 21.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 56.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 10.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 11.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 148
+area = 140
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Guinea-Bissau.svg"
+author = ""
+license = "Public domain"

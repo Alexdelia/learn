@@ -1,0 +1,47 @@
+id = "montserrat"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Montserrat"
+
+[name]
+official = "Montserrat"
+
+[code]
+alpha_2 = "MS"
+alpha_3 = "MSR"
+tld = [".ms"]
+phone = "+1664"
+source = "https://www.wikidata.org/wiki/Q13353"
+
+[[currency]]
+name = "Eastern Caribbean dollar"
+code = "XCD"
+symbol = "EC$"
+
+[population]
+value = 5440
+year = 2023
+source = "https://www.wikidata.org/wiki/Q13353"
+
+[area]
+value = 102.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q13353"
+
+[world_rank]
+population = 234
+area = 231
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Montserrat.svg"
+author = ""
+license = "Public domain"

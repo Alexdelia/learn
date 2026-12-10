@@ -1,0 +1,79 @@
+id = "trinidad_and_tobago"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Trinidad and Tobago"
+
+[name]
+official = "Trinidad and Tobago"
+
+[code]
+alpha_2 = "TT"
+alpha_3 = "TTO"
+tld = [".tt"]
+ioc = "TTO"
+phone = "+1868"
+vehicle = "TT"
+source = "https://www.wikidata.org/wiki/Q754"
+
+[[currency]]
+name = "Trinidad and Tobago dollar"
+code = "TTD"
+symbol = "TT$"
+
+[population]
+value = 1367764
+year = 2025
+source = "https://api.worldbank.org/v2/country/TTO/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 5128.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/TTO/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 70.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 20.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 5.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 2.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 157
+area = 177
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg"
+author = "See File history, below, for details."
+license = "Public domain"

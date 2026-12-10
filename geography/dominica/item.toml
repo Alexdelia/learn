@@ -1,0 +1,49 @@
+id = "dominica"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Dominica"
+
+[name]
+official = "Dominica"
+
+[code]
+alpha_2 = "DM"
+alpha_3 = "DMA"
+tld = [".dm"]
+ioc = "DMA"
+phone = "+1767"
+vehicle = "WD"
+source = "https://www.wikidata.org/wiki/Q784"
+
+[[currency]]
+name = "Eastern Caribbean dollar"
+code = "XCD"
+symbol = "EC$"
+
+[population]
+value = 65871
+year = 2025
+source = "https://api.worldbank.org/v2/country/DMA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 751.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/DMA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 207
+area = 195
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Dominica.svg"
+author = "Alwin Bully"
+license = "Public domain"

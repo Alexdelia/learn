@@ -1,0 +1,79 @@
+id = "saint_lucia"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Saint Lucia"
+
+[name]
+official = "Saint Lucia"
+
+[code]
+alpha_2 = "LC"
+alpha_3 = "LCA"
+tld = [".lc"]
+ioc = "LCA"
+phone = "+1758"
+vehicle = "WL"
+source = "https://www.wikidata.org/wiki/Q760"
+
+[[currency]]
+name = "Eastern Caribbean dollar"
+code = "XCD"
+symbol = "EC$"
+
+[population]
+value = 180149
+year = 2025
+source = "https://api.worldbank.org/v2/country/LCA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 616.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/LCA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 91.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 5.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 190
+area = 199
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia.svg"
+author = "Dunstan St Omer"
+license = "Public domain"

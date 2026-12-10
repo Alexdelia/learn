@@ -1,0 +1,90 @@
+id = "curacao"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Curaçao"
+
+[name]
+official = "Curaçao"
+
+[code]
+alpha_2 = "CW"
+alpha_3 = "CUW"
+tld = [".cw"]
+phone = "+5999"
+vehicle = "NA"
+source = "https://www.wikidata.org/wiki/Q25279"
+
+[[currency]]
+name = "Caribbean guilder"
+code = "XCG"
+symbol = "XCG"
+
+[population]
+value = 156263
+year = 2025
+source = "https://api.worldbank.org/v2/country/CUW/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 444.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/CUW/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 90.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 2.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 5.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 192
+area = 206
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cura%C3%A7ao.svg"
+author = "Original: Unknown Vector: David Benbennick"
+license = "Public domain"

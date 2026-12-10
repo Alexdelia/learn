@@ -1,0 +1,48 @@
+id = "saint_kitts_and_nevis"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Saint Kitts and Nevis"
+
+[name]
+official = "Saint Kitts and Nevis"
+
+[code]
+alpha_2 = "KN"
+alpha_3 = "KNA"
+tld = [".kn"]
+ioc = "SKN"
+phone = "+1869"
+source = "https://www.wikidata.org/wiki/Q763"
+
+[[currency]]
+name = "Eastern Caribbean dollar"
+code = "XCD"
+symbol = "EC$"
+
+[population]
+value = 46922
+year = 2025
+source = "https://api.worldbank.org/v2/country/KNA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 261.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/KNA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 211
+area = 219
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Kitts_and_Nevis.svg"
+author = "Edrice Lewis"
+license = "Public domain"

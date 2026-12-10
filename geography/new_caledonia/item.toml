@@ -1,0 +1,77 @@
+id = "new_caledonia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "New Caledonia"
+
+[name]
+official = "New Caledonia"
+
+[code]
+alpha_2 = "NC"
+alpha_3 = "NCL"
+tld = [".nc"]
+phone = "+687"
+source = "https://www.wikidata.org/wiki/Q33788"
+
+[[currency]]
+name = "CFP Franc"
+code = "XPF"
+symbol = "₣"
+
+[population]
+value = 295333
+year = 2025
+source = "https://api.worldbank.org/v2/country/NCL/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 18576.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/NCL/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 85.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 2.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 10.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 184
+area = 157
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_FLNKS.svg"
+author = "User:WarX"
+license = "Public domain"

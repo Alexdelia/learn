@@ -1,0 +1,85 @@
+id = "malaysia"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Malaysia"
+
+[name]
+official = "Malaysia"
+
+[code]
+alpha_2 = "MY"
+alpha_3 = "MYS"
+tld = [".my"]
+ioc = "MAS"
+phone = "+60"
+vehicle = "MAL"
+source = "https://www.wikidata.org/wiki/Q833"
+
+[[currency]]
+name = "Malaysian ringgit"
+code = "MYR"
+symbol = "RM"
+
+[population]
+value = 35977838
+year = 2025
+source = "https://api.worldbank.org/v2/country/MYS/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 330534.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MYS/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 18.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 9.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 6.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 64.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 45
+area = 69
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg"
+author = "MapGrid (old version SKopp, Zscout370 and Ranking Update)"
+license = "Public domain"

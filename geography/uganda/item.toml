@@ -1,0 +1,73 @@
+id = "uganda"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Uganda"
+
+[name]
+official = "Uganda"
+
+[code]
+alpha_2 = "UG"
+alpha_3 = "UGA"
+tld = [".ug"]
+ioc = "UGA"
+phone = "+256"
+vehicle = "EAU"
+source = "https://www.wikidata.org/wiki/Q1036"
+
+[[currency]]
+name = "Ugandan shilling"
+code = "UGX"
+symbol = "UGX"
+
+[population]
+value = 51384894
+year = 2025
+source = "https://api.worldbank.org/v2/country/UGA/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 241551.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/UGA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 87.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 11.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 31
+area = 82
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Uganda.svg"
+author = "tobias"
+license = "Public domain"

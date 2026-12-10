@@ -1,0 +1,73 @@
+id = "azerbaijan"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Azerbaijan"
+
+[name]
+official = "Azerbaijan"
+
+[code]
+alpha_2 = "AZ"
+alpha_3 = "AZE"
+tld = [".az"]
+ioc = "AZE"
+phone = "+994"
+vehicle = "AZ"
+source = "https://www.wikidata.org/wiki/Q227"
+
+[[currency]]
+name = "Azerbaijani manat"
+code = "AZN"
+symbol = "A.M."
+
+[population]
+value = 10246996
+year = 2025
+source = "https://api.worldbank.org/v2/country/AZE/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 86600.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/AZE/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 94.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 4.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 95
+area = 118
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg"
+author = "SKopp and others"
+license = "Public domain"

@@ -1,0 +1,47 @@
+id = "saint_helena_ascension_and_tristan_da_cunha"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Saint Helena, Ascension and Tristan da Cunha"
+
+[name]
+official = "Saint Helena, Ascension and Tristan da Cunha"
+
+[code]
+alpha_2 = "SH"
+alpha_3 = "SHN"
+phone = "+247"
+source = "https://www.wikidata.org/wiki/Q192184"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
+symbol = "£"
+
+[[currency]]
+name = "Saint Helena pound"
+code = "SHP"
+symbol = "£"
+
+[population]
+value = 5633
+year = 2016
+source = "https://www.wikidata.org/wiki/Q192184"
+
+[area]
+value = 394.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q192184"
+
+[world_rank]
+population = 233
+area = 209
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg"
+author = "Original: Acts of Union 1800 Vector: Zscout370"
+license = "Public domain"

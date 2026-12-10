@@ -1,0 +1,61 @@
+id = "palestine"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Palestine"
+
+[name]
+official = "Palestine"
+
+[code]
+alpha_2 = "PS"
+alpha_3 = "PSE"
+tld = [".ps"]
+ioc = "PLE"
+phone = "+970"
+vehicle = "PS"
+source = "https://www.wikidata.org/wiki/Q219060"
+
+[[currency]]
+name = "new shekel"
+code = "ILS"
+symbol = "₪"
+
+[population]
+value = 5413596
+year = 2025
+source = "https://api.worldbank.org/v2/country/PSE/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 6025.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/PSE/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 1.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 99.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 124
+area = 175
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Palestine.svg"
+author = "Orionist, previous versions by Makaristos, Mysid, etc."
+license = "Public domain"

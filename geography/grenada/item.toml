@@ -1,0 +1,79 @@
+id = "grenada"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Grenada"
+
+[name]
+official = "Grenada"
+
+[code]
+alpha_2 = "GD"
+alpha_3 = "GRD"
+tld = [".gd"]
+ioc = "GRN"
+phone = "+1473"
+vehicle = "WG"
+source = "https://www.wikidata.org/wiki/Q769"
+
+[[currency]]
+name = "Eastern Caribbean dollar"
+code = "XCD"
+symbol = "EC$"
+
+[population]
+value = 117303
+year = 2025
+source = "https://api.worldbank.org/v2/country/GRD/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 344.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/GRD/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 87.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 6.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 5.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 195
+area = 214
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Grenada.svg"
+author = "See file history below for details."
+license = "Public domain"

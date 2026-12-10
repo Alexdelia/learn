@@ -1,0 +1,73 @@
+id = "samoa"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Samoa"
+
+[name]
+official = "Samoa"
+
+[code]
+alpha_2 = "WS"
+alpha_3 = "WSM"
+tld = [".ws"]
+ioc = "SAM"
+phone = "+685"
+vehicle = "WS"
+source = "https://www.wikidata.org/wiki/Q683"
+
+[[currency]]
+name = "Samoan tālā"
+code = "WST"
+symbol = "WS$"
+
+[population]
+value = 219306
+year = 2025
+source = "https://api.worldbank.org/v2/country/WSM/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 2840.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/WSM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 97.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 189
+area = 182
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Samoa.svg"
+author = "Original: Malietoa Tanumafili II and Tupua Tamasese Meaʻole Vector: See the file history below for details."
+license = "Public domain"

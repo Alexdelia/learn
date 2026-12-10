@@ -8,6 +8,7 @@ sources = [
 	"https://api.worldbank.org/v2/country/DNK/indicator/SP.POP.TOTL?format=json&date=2024",
 ]
 wikipedia = "Denmark"
+driving = "right"
 
 [name]
 official = "Denmark"
@@ -18,9 +19,9 @@ city = "Copenhagen"
 role = "official"
 
 [population]
-value = 5976992
-year = 2024
-source = "https://api.worldbank.org/v2/country/DNK/indicator/SP.POP.TOTL?format=json&date=2024"
+value = 6009169
+year = 2025
+source = "https://api.worldbank.org/v2/country/DNK/indicator/SP.POP.TOTL?format=json&date=2025"
 
 [[picture]]
 slot = 1
@@ -37,3 +38,72 @@ file = "picture-2.png"
 source = "https://commons.wikimedia.org/wiki/File:EU-Denmark.svg"
 author = "NuclearVacuum"
 license = "CC BY-SA 3.0"
+
+[code]
+alpha_2 = "DK"
+alpha_3 = "DNK"
+tld = [".dk"]
+ioc = "DEN"
+phone = "+45"
+vehicle = "DK"
+source = "https://www.wikidata.org/wiki/Q35"
+
+[[currency]]
+name = "Danish krone"
+code = "DKK"
+symbol = "kr"
+
+[area]
+value = 42920.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/DNK/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 76.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 4.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 16.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 115
+area = 135
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"

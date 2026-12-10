@@ -1,0 +1,66 @@
+id = "vanuatu"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Vanuatu"
+
+[name]
+official = "Vanuatu"
+
+[code]
+alpha_2 = "VU"
+alpha_3 = "VUT"
+tld = [".vu"]
+ioc = "VAN"
+phone = "+678"
+source = "https://www.wikidata.org/wiki/Q686"
+
+[[currency]]
+name = "Vanuatu vatus"
+code = "VUV"
+symbol = "VT"
+
+[population]
+value = 335169
+year = 2025
+source = "https://api.worldbank.org/v2/country/VUT/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 12189.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/VUT/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 83.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 15.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 1.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 182
+area = 165
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Vanuatu.svg"
+author = "Kalontas Mahlon"
+license = "Public domain"

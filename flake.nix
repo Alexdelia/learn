@@ -93,11 +93,12 @@
             python-coverage.after = [ "ty-check" ];
             ascii-only.excludes = [
               "^chemistry/.*\\.(toml|tsv)$"
-              "^geography/.*\\.(toml|tsv)$"
+              "^geography/.*\\.(toml|tsv|svg)$"
             ];
             file-size.excludes = [
               "^Cargo\\.lock$"
               "^LICENSE$"
+              "^geography/source/.*\\.json$"
             ];
           }
         ];

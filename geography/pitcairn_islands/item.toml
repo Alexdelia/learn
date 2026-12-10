@@ -1,0 +1,50 @@
+id = "pitcairn_islands"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Pitcairn Islands"
+
+[name]
+official = "Pitcairn Islands"
+
+[code]
+alpha_2 = "PN"
+alpha_3 = "PCN"
+tld = [".pn"]
+phone = "+64"
+source = "https://www.wikidata.org/wiki/Q35672"
+
+[[currency]]
+name = "New Zealand dollar"
+code = "NZD"
+symbol = "NZ$"
+
+[[currency]]
+name = "Pitcairn Islands dollar"
+
+[population]
+value = 50
+year = 2019
+source = "https://www.wikidata.org/wiki/Q35672"
+
+[area]
+value = 46.5
+year = 2026
+source = "https://www.wikidata.org/wiki/Q35672"
+
+[world_rank]
+population = 246
+area = 239
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Pitcairn_Islands.svg"
+author = "User:Dbenbenn"
+license = "Public domain"

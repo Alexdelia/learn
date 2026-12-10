@@ -1,0 +1,66 @@
+id = "honduras"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Honduras"
+
+[name]
+official = "Honduras"
+
+[code]
+alpha_2 = "HN"
+alpha_3 = "HND"
+tld = [".hn"]
+ioc = "HON"
+phone = "+504"
+source = "https://www.wikidata.org/wiki/Q783"
+
+[[currency]]
+name = "Honduran lempira"
+code = "HNL"
+symbol = "L"
+
+[population]
+value = 11005850
+year = 2025
+source = "https://api.worldbank.org/v2/country/HND/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 112492.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/HND/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 88.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 1.8
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 9.7
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 87
+area = 105
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Honduras_(1949%E2%80%932022,_2026%E2%80%93present).svg"
+author = "Kes47"
+license = "Public domain"

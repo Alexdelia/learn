@@ -1,0 +1,1511 @@
+{
+	"fetched": "2026-12-10",
+	"row_list": [
+		{
+			"alpha_3": "ABW",
+			"area_tenth": 1800,
+			"area_year": 2024,
+			"population": 108785,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "AFG",
+			"area_tenth": 6528700,
+			"area_year": 2024,
+			"population": 43844111,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "AGO",
+			"area_tenth": 12467000,
+			"area_year": 2024,
+			"population": 39040039,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ALB",
+			"area_tenth": 287500,
+			"area_year": 2024,
+			"population": 2349580,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "AND",
+			"area_tenth": 4680,
+			"area_year": 2024,
+			"population": 82904,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ARE",
+			"area_tenth": 986479,
+			"area_year": 2024,
+			"population": 11513149,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ARG",
+			"area_tenth": 27804000,
+			"area_year": 2024,
+			"population": 45851378,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ARM",
+			"area_tenth": 297400,
+			"area_year": 2024,
+			"population": 3086700,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ASM",
+			"area_tenth": 1990,
+			"area_year": 2024,
+			"population": 46029,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ATG",
+			"area_tenth": 4403,
+			"area_year": 2024,
+			"population": 94209,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "AUS",
+			"area_tenth": 77412200,
+			"area_year": 2024,
+			"population": 27614411,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "AUT",
+			"area_tenth": 838790,
+			"area_year": 2024,
+			"population": 9208163,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "AZE",
+			"area_tenth": 866000,
+			"area_year": 2024,
+			"population": 10246996,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BDI",
+			"area_tenth": 278340,
+			"area_year": 2024,
+			"population": 14390003,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BEL",
+			"area_tenth": 306892,
+			"area_year": 2024,
+			"population": 11941781,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BEN",
+			"area_tenth": 1147600,
+			"area_year": 2024,
+			"population": 14814460,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BFA",
+			"area_tenth": 2742000,
+			"area_year": 2024,
+			"population": 24074580,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BGD",
+			"area_tenth": 1475700,
+			"area_year": 2024,
+			"population": 175686899,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BGR",
+			"area_tenth": 1110000,
+			"area_year": 2024,
+			"population": 6433302,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BHR",
+			"area_tenth": 8000,
+			"area_year": 2024,
+			"population": 1600366,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BHS",
+			"area_tenth": 138780,
+			"area_year": 2024,
+			"population": 403033,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BIH",
+			"area_tenth": 512100,
+			"area_year": 2023,
+			"population": 3140095,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BLR",
+			"area_tenth": 2076290,
+			"area_year": 2024,
+			"population": 9085991,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BLZ",
+			"area_tenth": 229660,
+			"area_year": 2024,
+			"population": 422924,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BMU",
+			"area_tenth": 42900,
+			"area_year": 2024,
+			"population": 64555,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BOL",
+			"area_tenth": 10985800,
+			"area_year": 2024,
+			"population": 12581843,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BRA",
+			"area_tenth": 85104200,
+			"area_year": 2024,
+			"population": 212812405,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BRB",
+			"area_tenth": 4310,
+			"area_year": 2024,
+			"population": 282623,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BRN",
+			"area_tenth": 57700,
+			"area_year": 2024,
+			"population": 466330,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BTN",
+			"area_tenth": 383900,
+			"area_year": 2024,
+			"population": 796682,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "BWA",
+			"area_tenth": 5817300,
+			"area_year": 2024,
+			"population": 2562122,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CAF",
+			"area_tenth": 6229800,
+			"area_year": 2024,
+			"population": 5513282,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CAN",
+			"area_tenth": 156344100,
+			"area_year": 2024,
+			"population": 41651653,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CHE",
+			"area_tenth": 412907,
+			"area_year": 2024,
+			"population": 9092436,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CHL",
+			"area_tenth": 7565564,
+			"area_year": 2024,
+			"population": 19859921,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CHN",
+			"area_tenth": 95629100,
+			"area_year": 2024,
+			"population": 1406585000,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CIV",
+			"area_tenth": 3224600,
+			"area_year": 2024,
+			"population": 32711547,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CMR",
+			"area_tenth": 4754420,
+			"area_year": 2024,
+			"population": 29879337,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "COD",
+			"area_tenth": 23454100,
+			"area_year": 2024,
+			"population": 112832473,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "COG",
+			"area_tenth": 3420000,
+			"area_year": 2024,
+			"population": 6484437,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "COL",
+			"area_tenth": 11406191,
+			"area_year": 2024,
+			"population": 53425635,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "COM",
+			"area_tenth": 18697,
+			"area_year": 2024,
+			"population": 882847,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CPV",
+			"area_tenth": 40300,
+			"area_year": 2024,
+			"population": 527326,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CRI",
+			"area_tenth": 511000,
+			"area_year": 2024,
+			"population": 5152950,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CUB",
+			"area_tenth": 1098840,
+			"area_year": 2024,
+			"population": 10937203,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CUW",
+			"area_tenth": 4440,
+			"area_year": 2024,
+			"population": 156263,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CYM",
+			"area_tenth": 2640,
+			"area_year": 2024,
+			"population": 75844,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CYP",
+			"area_tenth": 92500,
+			"area_year": 2024,
+			"population": 1370754,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "CZE",
+			"area_tenth": 788714,
+			"area_year": 2024,
+			"population": 10886878,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "DEU",
+			"area_tenth": 3576800,
+			"area_year": 2024,
+			"population": 83491249,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "DJI",
+			"area_tenth": 232000,
+			"area_year": 2024,
+			"population": 1184076,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "DMA",
+			"area_tenth": 7510,
+			"area_year": 2024,
+			"population": 65871,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "DNK",
+			"area_tenth": 429200,
+			"area_year": 2024,
+			"population": 6009169,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "DOM",
+			"area_tenth": 1468395,
+			"area_year": 2024,
+			"population": 11520487,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "DZA",
+			"area_tenth": 23817400,
+			"area_year": 2024,
+			"population": 47435312,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ECU",
+			"area_tenth": 2563700,
+			"area_year": 2024,
+			"population": 18289896,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "EGY",
+			"area_tenth": 10014500,
+			"area_year": 2024,
+			"population": 118365995,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ERI",
+			"area_tenth": 1216300,
+			"area_year": 2024,
+			"population": 3607003,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ESP",
+			"area_tenth": 5059813,
+			"area_year": 2024,
+			"population": 49355143,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "EST",
+			"area_tenth": 453400,
+			"area_year": 2024,
+			"population": 1366475,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ETH",
+			"area_tenth": 11298188,
+			"area_year": 2024,
+			"population": 135472051,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "FIN",
+			"area_tenth": 3384850,
+			"area_year": 2024,
+			"population": 5646436,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "FJI",
+			"area_tenth": 183330,
+			"area_year": 2024,
+			"population": 933154,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "FRA",
+			"area_tenth": 6064100,
+			"area_year": 2024,
+			"population": 68720337,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "FRO",
+			"area_tenth": 129600,
+			"area_year": 2024,
+			"population": 54900,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "FSM",
+			"area_tenth": 7010,
+			"area_year": 2024,
+			"population": 113683,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GAB",
+			"area_tenth": 2676700,
+			"area_year": 2024,
+			"population": 2593130,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GBR",
+			"area_tenth": 2436100,
+			"area_year": 2024,
+			"population": 69487000,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GEO",
+			"area_tenth": 697000,
+			"area_year": 2024,
+			"population": 3935766,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GHA",
+			"area_tenth": 2385390,
+			"area_year": 2024,
+			"population": 35064272,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GIB",
+			"area_tenth": 100,
+			"area_year": 2024,
+			"population": 40126,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GIN",
+			"area_tenth": 2458570,
+			"area_year": 2024,
+			"population": 15099727,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GMB",
+			"area_tenth": 112950,
+			"area_year": 2024,
+			"population": 2822093,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GNB",
+			"area_tenth": 361250,
+			"area_year": 2024,
+			"population": 2249515,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GNQ",
+			"area_tenth": 280515,
+			"area_year": 2024,
+			"population": 1938431,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GRC",
+			"area_tenth": 1319600,
+			"area_year": 2024,
+			"population": 10413962,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GRD",
+			"area_tenth": 3440,
+			"area_year": 2024,
+			"population": 117303,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GRL",
+			"area_tenth": 4104490,
+			"area_year": 2024,
+			"population": 56831,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GTM",
+			"area_tenth": 1088890,
+			"area_year": 2024,
+			"population": 18687881,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GUM",
+			"area_tenth": 5410,
+			"area_year": 2024,
+			"population": 168999,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "GUY",
+			"area_tenth": 2149700,
+			"area_year": 2024,
+			"population": 835986,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "HKG",
+			"area_tenth": 11100,
+			"area_year": 2024,
+			"population": 7498900,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "HND",
+			"area_tenth": 1124920,
+			"area_year": 2024,
+			"population": 11005850,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "HRV",
+			"area_tenth": 880700,
+			"area_year": 2024,
+			"population": 3876200,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "HTI",
+			"area_tenth": 277500,
+			"area_year": 2024,
+			"population": 11906095,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "HUN",
+			"area_tenth": 930300,
+			"area_year": 2024,
+			"population": 9514251,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "IDN",
+			"area_tenth": 19169068,
+			"area_year": 2024,
+			"population": 285721236,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "IMN",
+			"area_tenth": 5724,
+			"area_year": 2024,
+			"population": 84118,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "IND",
+			"area_tenth": 32872630,
+			"area_year": 2024,
+			"population": 1463865525,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "IRL",
+			"area_tenth": 702800,
+			"area_year": 2024,
+			"population": 5484367,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "IRN",
+			"area_tenth": 17451500,
+			"area_year": 2024,
+			"population": 92417681,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "IRQ",
+			"area_tenth": 4350500,
+			"area_year": 2024,
+			"population": 47020774,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ISL",
+			"area_tenth": 1030000,
+			"area_year": 2024,
+			"population": 392404,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ISR",
+			"area_tenth": 220700,
+			"area_year": 2024,
+			"population": 10122800,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ITA",
+			"area_tenth": 3020700,
+			"area_year": 2024,
+			"population": 58915656,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "JAM",
+			"area_tenth": 109910,
+			"area_year": 2024,
+			"population": 2837077,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "JOR",
+			"area_tenth": 893180,
+			"area_year": 2024,
+			"population": 11520684,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "JPN",
+			"area_tenth": 3779747,
+			"area_year": 2024,
+			"population": 123366734,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "KAZ",
+			"area_tenth": 27249020,
+			"area_year": 2024,
+			"population": 20843754,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "KEN",
+			"area_tenth": 5919700,
+			"area_year": 2024,
+			"population": 57532493,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "KGZ",
+			"area_tenth": 1999500,
+			"area_year": 2024,
+			"population": 7343064,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "KHM",
+			"area_tenth": 1810350,
+			"area_year": 2024,
+			"population": 17847982,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "KIR",
+			"area_tenth": 8110,
+			"area_year": 2024,
+			"population": 136488,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "KNA",
+			"area_tenth": 2610,
+			"area_year": 2024,
+			"population": 46922,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "KOR",
+			"area_tenth": 1004600,
+			"area_year": 2024,
+			"population": 51684564,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "KWT",
+			"area_tenth": 178200,
+			"area_year": 2024,
+			"population": 4865298,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LAO",
+			"area_tenth": 2368000,
+			"area_year": 2024,
+			"population": 7873046,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LBN",
+			"area_tenth": 104520,
+			"area_year": 2024,
+			"population": 5849421,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LBR",
+			"area_tenth": 1113700,
+			"area_year": 2024,
+			"population": 5731206,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LBY",
+			"area_tenth": 17595400,
+			"area_year": 2024,
+			"population": 7458555,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LCA",
+			"area_tenth": 6160,
+			"area_year": 2024,
+			"population": 180149,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LIE",
+			"area_tenth": 1600,
+			"area_year": 2024,
+			"population": 41024,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LKA",
+			"area_tenth": 656100,
+			"area_year": 2024,
+			"population": 21756000,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LSO",
+			"area_tenth": 303600,
+			"area_year": 2024,
+			"population": 2363325,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LTU",
+			"area_tenth": 652900,
+			"area_year": 2024,
+			"population": 2888774,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LUX",
+			"area_tenth": 25900,
+			"area_year": 2024,
+			"population": 686970,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "LVA",
+			"area_tenth": 645900,
+			"area_year": 2024,
+			"population": 1847785,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MAC",
+			"area_tenth": 333,
+			"area_year": 2024,
+			"population": 685900,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MAF",
+			"area_tenth": 530,
+			"area_year": 2024,
+			"population": 24941,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MAR",
+			"area_tenth": 4465500,
+			"area_year": 2024,
+			"population": 38430770,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MCO",
+			"area_tenth": 749,
+			"area_year": 2024,
+			"population": 38341,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MDA",
+			"area_tenth": 338490,
+			"area_year": 2024,
+			"population": 2360527,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MDG",
+			"area_tenth": 5918960,
+			"area_year": 2024,
+			"population": 32740678,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MDV",
+			"area_tenth": 3000,
+			"area_year": 2024,
+			"population": 529676,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MEX",
+			"area_tenth": 19571939,
+			"area_year": 2024,
+			"population": 131946900,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MHL",
+			"area_tenth": 1810,
+			"area_year": 2024,
+			"population": 36282,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MKD",
+			"area_tenth": 257130,
+			"area_year": 2024,
+			"population": 1820909,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MLI",
+			"area_tenth": 12412380,
+			"area_year": 2024,
+			"population": 25198821,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MLT",
+			"area_tenth": 3152,
+			"area_year": 2024,
+			"population": 579704,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MMR",
+			"area_tenth": 6765780,
+			"area_year": 2024,
+			"population": 54850648,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MNE",
+			"area_tenth": 138830,
+			"area_year": 2024,
+			"population": 623129,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MNG",
+			"area_tenth": 15641157,
+			"area_year": 2024,
+			"population": 3568978,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MNP",
+			"area_tenth": 4570,
+			"area_year": 2024,
+			"population": 43541,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MOZ",
+			"area_tenth": 7993800,
+			"area_year": 2024,
+			"population": 35631653,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MRT",
+			"area_tenth": 10307000,
+			"area_year": 2024,
+			"population": 5315065,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MUS",
+			"area_tenth": 20100,
+			"area_year": 2024,
+			"population": 1243741,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MWI",
+			"area_tenth": 1184840,
+			"area_year": 2024,
+			"population": 22216120,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "MYS",
+			"area_tenth": 3305340,
+			"area_year": 2024,
+			"population": 35977838,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NAM",
+			"area_tenth": 8242920,
+			"area_year": 2024,
+			"population": 3092816,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NCL",
+			"area_tenth": 185760,
+			"area_year": 2024,
+			"population": 295333,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NER",
+			"area_tenth": 12670000,
+			"area_year": 2024,
+			"population": 27917831,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NGA",
+			"area_tenth": 9237680,
+			"area_year": 2024,
+			"population": 237527782,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NIC",
+			"area_tenth": 1303700,
+			"area_year": 2023,
+			"population": 7007502,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NLD",
+			"area_tenth": 415400,
+			"area_year": 2024,
+			"population": 18087633,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NOR",
+			"area_tenth": 6245000,
+			"area_year": 2024,
+			"population": 5610870,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NPL",
+			"area_tenth": 1471810,
+			"area_year": 2024,
+			"population": 29618118,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NRU",
+			"area_tenth": 210,
+			"area_year": 2024,
+			"population": 12025,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "NZL",
+			"area_tenth": 2677100,
+			"area_year": 2024,
+			"population": 5324700,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "OMN",
+			"area_tenth": 3095000,
+			"area_year": 2024,
+			"population": 5494691,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PAK",
+			"area_tenth": 7961000,
+			"area_year": 2024,
+			"population": 255219554,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PAN",
+			"area_tenth": 753200,
+			"area_year": 2024,
+			"population": 4571189,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PER",
+			"area_tenth": 12852156,
+			"area_year": 2024,
+			"population": 34576665,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PHL",
+			"area_tenth": 3000000,
+			"area_year": 2024,
+			"population": 116786962,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PLW",
+			"area_tenth": 4600,
+			"area_year": 2024,
+			"population": 17663,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PNG",
+			"area_tenth": 4628400,
+			"area_year": 2024,
+			"population": 10762817,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "POL",
+			"area_tenth": 3139400,
+			"area_year": 2024,
+			"population": 36435861,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PRI",
+			"area_tenth": 88700,
+			"area_year": 2024,
+			"population": 3184835,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PRK",
+			"area_tenth": 1205400,
+			"area_year": 2024,
+			"population": 26571036,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PRT",
+			"area_tenth": 922300,
+			"area_year": 2024,
+			"population": 10804871,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PRY",
+			"area_tenth": 4067520,
+			"area_year": 2024,
+			"population": 7013078,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PSE",
+			"area_tenth": 60250,
+			"area_year": 2024,
+			"population": 5413596,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "PYF",
+			"area_tenth": 35210,
+			"area_year": 2024,
+			"population": 282465,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "QAT",
+			"area_tenth": 116368,
+			"area_year": 2024,
+			"population": 2972215,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ROU",
+			"area_tenth": 2383970,
+			"area_year": 2024,
+			"population": 19020271,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "RUS",
+			"area_tenth": 171251900,
+			"area_year": 2024,
+			"population": 143513328,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "RWA",
+			"area_tenth": 263400,
+			"area_year": 2024,
+			"population": 14569341,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SAU",
+			"area_tenth": 21496900,
+			"area_year": 2024,
+			"population": 36973555,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SDN",
+			"area_tenth": 18780000,
+			"area_year": 2024,
+			"population": 51662147,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SEN",
+			"area_tenth": 1967100,
+			"area_year": 2024,
+			"population": 18931966,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SGP",
+			"area_tenth": 7356,
+			"area_year": 2024,
+			"population": 6111175,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SLB",
+			"area_tenth": 284460,
+			"area_year": 2024,
+			"population": 838645,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SLE",
+			"area_tenth": 723000,
+			"area_year": 2024,
+			"population": 8819794,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SLV",
+			"area_tenth": 210400,
+			"area_year": 2024,
+			"population": 6365503,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SMR",
+			"area_tenth": 612,
+			"area_year": 2024,
+			"population": 34109,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SOM",
+			"area_tenth": 6376570,
+			"area_year": 2024,
+			"population": 19654739,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SRB",
+			"area_tenth": 884900,
+			"area_year": 2024,
+			"population": 6549143,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SSD",
+			"area_tenth": 6468830,
+			"area_year": 2024,
+			"population": 12188788,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "STP",
+			"area_tenth": 9600,
+			"area_year": 2024,
+			"population": 240254,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SUR",
+			"area_tenth": 1638200,
+			"area_year": 2024,
+			"population": 639850,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SVK",
+			"area_tenth": 490300,
+			"area_year": 2024,
+			"population": 5413813,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SVN",
+			"area_tenth": 204800,
+			"area_year": 2024,
+			"population": 2130986,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SWE",
+			"area_tenth": 5288600,
+			"area_year": 2024,
+			"population": 10596620,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SWZ",
+			"area_tenth": 173640,
+			"area_year": 2024,
+			"population": 1256174,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SXM",
+			"area_tenth": 340,
+			"area_year": 2024,
+			"population": 43923,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SYC",
+			"area_tenth": 4570,
+			"area_year": 2024,
+			"population": 122730,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "SYR",
+			"area_tenth": 1851800,
+			"area_year": 2024,
+			"population": 25620427,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TCA",
+			"area_tenth": 9482,
+			"area_year": 2024,
+			"population": 46855,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TCD",
+			"area_tenth": 12840000,
+			"area_year": 2024,
+			"population": 21003705,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TGO",
+			"area_tenth": 567850,
+			"area_year": 2024,
+			"population": 8591626,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "THA",
+			"area_tenth": 5131150,
+			"area_year": 2024,
+			"population": 71619863,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TJK",
+			"area_tenth": 1413790,
+			"area_year": 2024,
+			"population": 10786734,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TKM",
+			"area_tenth": 4912090,
+			"area_year": 2024,
+			"population": 7618847,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TLS",
+			"area_tenth": 148700,
+			"area_year": 2024,
+			"population": 1418517,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TON",
+			"area_tenth": 7490,
+			"area_year": 2024,
+			"population": 103742,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TTO",
+			"area_tenth": 51280,
+			"area_year": 2024,
+			"population": 1367764,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TUN",
+			"area_tenth": 1636100,
+			"area_year": 2024,
+			"population": 12348573,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TUR",
+			"area_tenth": 7853500,
+			"area_year": 2024,
+			"population": 85878556,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TUV",
+			"area_tenth": 260,
+			"area_year": 2024,
+			"population": 9492,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "TZA",
+			"area_tenth": 9455000,
+			"area_year": 2024,
+			"population": 70545865,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "UGA",
+			"area_tenth": 2415510,
+			"area_year": 2024,
+			"population": 51384894,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "UKR",
+			"area_tenth": 6035500,
+			"area_year": 2024,
+			"population": 38980376,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "URY",
+			"area_tenth": 1762150,
+			"area_year": 2024,
+			"population": 3384688,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "USA",
+			"area_tenth": 98315100,
+			"area_year": 2024,
+			"population": 341784857,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "UZB",
+			"area_tenth": 4489230,
+			"area_year": 2024,
+			"population": 37053428,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "VCT",
+			"area_tenth": 3890,
+			"area_year": 2024,
+			"population": 99924,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "VEN",
+			"area_tenth": 9120500,
+			"area_year": 2024,
+			"population": 28516896,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "VGB",
+			"area_tenth": 1510,
+			"area_year": 2024,
+			"population": 39732,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "VIR",
+			"area_tenth": 3480,
+			"area_year": 2024,
+			"population": 103792,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "VNM",
+			"area_tenth": 3313383,
+			"area_year": 2024,
+			"population": 101598527,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "VUT",
+			"area_tenth": 121890,
+			"area_year": 2024,
+			"population": 335169,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "WSM",
+			"area_tenth": 28400,
+			"area_year": 2024,
+			"population": 219306,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "YEM",
+			"area_tenth": 5279680,
+			"area_year": 2024,
+			"population": 41773878,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ZAF",
+			"area_tenth": 12196020,
+			"area_year": 2024,
+			"population": 64747319,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ZMB",
+			"area_tenth": 7526120,
+			"area_year": 2024,
+			"population": 21913874,
+			"population_year": 2025
+		},
+		{
+			"alpha_3": "ZWE",
+			"area_tenth": 3907600,
+			"area_year": 2024,
+			"population": 16950795,
+			"population_year": 2025
+		}
+	],
+	"source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL, https://api.worldbank.org/v2/country/all/indicator/AG.SRF.TOTL.K2"
+}

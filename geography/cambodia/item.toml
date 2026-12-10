@@ -1,0 +1,79 @@
+id = "cambodia"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Cambodia"
+
+[name]
+official = "Cambodia"
+
+[code]
+alpha_2 = "KH"
+alpha_3 = "KHM"
+tld = [".kh"]
+ioc = "CAM"
+phone = "+855"
+vehicle = "K"
+source = "https://www.wikidata.org/wiki/Q424"
+
+[[currency]]
+name = "riel"
+code = "KHR"
+symbol = "៛"
+
+[population]
+value = 17847982
+year = 2025
+source = "https://api.worldbank.org/v2/country/KHM/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 181035.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/KHM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 97.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 2.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.5
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 73
+area = 91
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cambodia.svg"
+author = "Unknown author"
+license = "Public domain"

@@ -1,0 +1,49 @@
+id = "nauru"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Nauru"
+
+[name]
+official = "Nauru"
+
+[code]
+alpha_2 = "NR"
+alpha_3 = "NRU"
+tld = [".nr"]
+ioc = "NRU"
+phone = "+674"
+vehicle = "NAU"
+source = "https://www.wikidata.org/wiki/Q697"
+
+[[currency]]
+name = "Australian dollar"
+code = "AUD"
+symbol = "A$"
+
+[population]
+value = 12025
+year = 2025
+source = "https://api.worldbank.org/v2/country/NRU/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 21.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/NRU/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 228
+area = 246
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Nauru.svg"
+author = "User:Skimel"
+license = "Public domain"

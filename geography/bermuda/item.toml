@@ -1,0 +1,48 @@
+id = "bermuda"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Bermuda"
+
+[name]
+official = "Bermuda"
+
+[code]
+alpha_2 = "BM"
+alpha_3 = "BMU"
+tld = [".bm"]
+ioc = "BER"
+phone = "+1441"
+source = "https://www.wikidata.org/wiki/Q23635"
+
+[[currency]]
+name = "Bermudian dollar"
+code = "BMD"
+symbol = "BD$"
+
+[population]
+value = 64555
+year = 2025
+source = "https://api.worldbank.org/v2/country/BMU/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 4290.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/BMU/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 208
+area = 178
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bermuda.svg"
+author = "Version 1: Made by Caleb Moore from the Open Clip Art website and uploaded by Nightstallion Version 2: Made by Nameneko from version 1 of File:Flag of Bermuda.svg and version 2 of File:Coat of arms of Bermuda.svg by Cronholm144."
+license = "Public domain"

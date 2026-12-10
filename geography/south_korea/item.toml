@@ -1,0 +1,88 @@
+id = "south_korea"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "South Korea"
+
+[name]
+official = "South Korea"
+
+[code]
+alpha_2 = "KR"
+alpha_3 = "KOR"
+tld = [".kr", ".한국"]
+ioc = "KOR"
+phone = "+82"
+vehicle = "ROK"
+source = "https://www.wikidata.org/wiki/Q884"
+
+[[currency]]
+name = "won"
+code = "KRW"
+symbol = "₩"
+
+[[currency]]
+name = "Korean mun"
+
+[population]
+value = 51684564
+year = 2025
+source = "https://api.worldbank.org/v2/country/KOR/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 100460.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/KOR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 19.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 32.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 48.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 29
+area = 111
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg"
+author = "Original: Government of the Republic of Korea Vector: Great Brightstar and others"
+license = "Public domain"

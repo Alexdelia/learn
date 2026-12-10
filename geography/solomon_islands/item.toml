@@ -1,0 +1,78 @@
+id = "solomon_islands"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Solomon Islands"
+
+[name]
+official = "Solomon Islands"
+
+[code]
+alpha_2 = "SB"
+alpha_3 = "SLB"
+tld = [".sb"]
+ioc = "SOL"
+phone = "+677"
+source = "https://www.wikidata.org/wiki/Q685"
+
+[[currency]]
+name = "Solomon Islands dollar"
+code = "SBD"
+symbol = "$"
+
+[population]
+value = 838645
+year = 2025
+source = "https://api.worldbank.org/v2/country/SLB/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 28446.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/SLB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "buddhist"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "christian"
+share = 95.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 0.4
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 4.0
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 165
+area = 146
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Solomon_Islands.svg"
+author = "User:SKopp"
+license = "Public domain"

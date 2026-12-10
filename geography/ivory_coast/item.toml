@@ -1,0 +1,72 @@
+id = "ivory_coast"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Ivory Coast"
+
+[name]
+official = "Ivory Coast"
+
+[code]
+alpha_2 = "CI"
+alpha_3 = "CIV"
+tld = [".ci"]
+ioc = "CIV"
+phone = "+225"
+vehicle = "CI"
+source = "https://www.wikidata.org/wiki/Q1008"
+
+[[currency]]
+name = "West African CFA franc"
+code = "XOF"
+
+[population]
+value = 32711547
+year = 2025
+source = "https://api.worldbank.org/v2/country/CIV/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 322460.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/CIV/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 44.9
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 46.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 3.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 5.6
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 50
+area = 70
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_C%C3%B4te_d%27Ivoire.svg"
+author = "See File history below for details."
+license = "Public domain"

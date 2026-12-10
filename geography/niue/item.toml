@@ -1,0 +1,50 @@
+id = "niue"
+kind = "country"
+tags = ["todo"]
+driving = "left"
+wikipedia = "Niue"
+
+[name]
+official = "Niue"
+
+[code]
+alpha_2 = "NU"
+alpha_3 = "NIU"
+tld = [".nu"]
+phone = "+683"
+source = "https://www.wikidata.org/wiki/Q34020"
+
+[[currency]]
+name = "New Zealand dollar"
+code = "NZD"
+symbol = "NZ$"
+
+[[currency]]
+name = "Niue dollar"
+
+[population]
+value = 1821
+year = 2025
+source = "https://www.wikidata.org/wiki/Q34020"
+
+[area]
+value = 260.0
+year = 2026
+source = "https://www.wikidata.org/wiki/Q34020"
+
+[world_rank]
+population = 239
+area = 220
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Niue.svg"
+author = "SKopp"
+license = "Public domain"

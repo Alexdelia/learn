@@ -1,0 +1,79 @@
+id = "madagascar"
+kind = "country"
+tags = ["todo"]
+driving = "right"
+wikipedia = "Madagascar"
+
+[name]
+official = "Madagascar"
+
+[code]
+alpha_2 = "MG"
+alpha_3 = "MDG"
+tld = [".mg"]
+ioc = "MAD"
+phone = "+261"
+vehicle = "RM"
+source = "https://www.wikidata.org/wiki/Q1019"
+
+[[currency]]
+name = "ariary"
+code = "MGA"
+symbol = "Ar"
+
+[population]
+value = 32740678
+year = 2025
+source = "https://api.worldbank.org/v2/country/MDG/indicator/SP.POP.TOTL?format=json&date=2025"
+
+[area]
+value = 591896.0
+year = 2024
+source = "https://api.worldbank.org/v2/country/MDG/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 74.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "muslim"
+share = 1.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "other"
+share = 2.2
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[[religion]]
+group = "unaffiliated"
+share = 22.3
+year = 2020
+source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+
+[world_rank]
+population = 49
+area = 49
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Madagascar.svg"
+author = ""
+license = "Public domain"
