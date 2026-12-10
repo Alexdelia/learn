@@ -4,7 +4,8 @@ use alloc::collections::BTreeMap;
 
 use outline::Feature;
 
-const RENAMED_LIST: [(&str, &str); 2] = [("PSX", "PSE"), ("KOS", "XKX")];
+use crate::alpha_3_alias::wikidata_alpha_3;
+
 const SKIPPED: &str = "ATA";
 
 pub(crate) fn merged_feature_map(feature_list: &[Feature]) -> BTreeMap<String, Feature> {
@@ -13,7 +14,7 @@ pub(crate) fn merged_feature_map(feature_list: &[Feature]) -> BTreeMap<String, F
 		.iter()
 		.filter(|feature| feature.alpha_3 != SKIPPED)
 	{
-		let alpha_3 = renamed(&feature.alpha_3);
+		let alpha_3 = wikidata_alpha_3(&feature.alpha_3).to_owned();
 		merged
 			.entry(alpha_3.clone())
 			.or_insert_with(|| Feature {
@@ -25,12 +26,4 @@ pub(crate) fn merged_feature_map(feature_list: &[Feature]) -> BTreeMap<String, F
 			.extend(feature.polygon_list.iter().cloned());
 	}
 	merged
-}
-
-fn renamed(alpha_3: &str) -> String {
-	RENAMED_LIST
-		.iter()
-		.find(|&&(from, _to)| from == alpha_3)
-		.map_or(alpha_3, |&(_from, to)| to)
-		.to_owned()
 }

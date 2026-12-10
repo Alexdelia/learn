@@ -44,17 +44,6 @@ impl<'row> Entry<'row> {
 		})
 	}
 
-	pub(crate) fn has_picture_slot(&self, slot: i64) -> bool {
-		self.document
-			.get("picture")
-			.and_then(Item::as_array_of_tables)
-			.is_some_and(|picture_list| {
-				picture_list
-					.iter()
-					.any(|picture| picture.get("slot").and_then(Item::as_integer) == Some(slot))
-			})
-	}
-
 	pub(crate) fn problem(&self, message: &str) -> Error {
 		Error::Entry {
 			id: self.id.clone(),

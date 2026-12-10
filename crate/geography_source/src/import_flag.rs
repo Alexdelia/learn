@@ -1,10 +1,9 @@
+use geography::FLAG_SLOT;
 use item::PictureKind;
 use store::Store;
 use transport::Transport;
 
 use crate::entry_map::EntryMap;
-
-const FLAG_SLOT: u8 = 1;
 
 #[derive(Default)]
 pub(crate) struct FlagOutcome {
@@ -18,16 +17,12 @@ pub(crate) fn import_flag(
 	entry_map: &EntryMap<'_>,
 ) -> FlagOutcome {
 	let mut outcome = FlagOutcome::default();
-	for entry in entry_map.values().filter(|entry| entry.row.is_some()) {
-		if entry.has_picture_slot(i64::from(FLAG_SLOT)) {
-			continue;
-		}
+	for entry in entry_map.values().filter(|entry| entry.original.is_none()) {
 		let Some(title) = entry.row.and_then(|row| row.flag.as_deref()) else {
 			outcome.missing_list.push(entry.id.clone());
 			continue;
 		};
 		if let Err(error) = save_flag(store, transport, &entry.id, title) {
-			outcome.missing_list.push(entry.id.clone());
 			outcome
 				.failed_list
 				.push((entry.id.clone(), error.to_string()));

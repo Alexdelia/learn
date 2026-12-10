@@ -1,14 +1,14 @@
 use std::fs::{self, Permissions};
 use std::os::unix::fs::PermissionsExt as _;
 
-use geography::parse_item;
+use geography::{Driving, parse_item};
 use test_support::FakeTransport;
 
 use crate::error::Error;
 use crate::test_support::{
 	ImportFixture, broken_png_transport, flag_transport, row, square_feature,
 };
-use crate::wikidata_row::{Driving, WikidataRow};
+use crate::wikidata_row::WikidataRow;
 
 const ENTRY: &str = "id = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n";
 
@@ -26,6 +26,7 @@ fn area_field_of_wrong_type_is_error() {
 	fixture.item("france", &format!("area = 5\n{ENTRY}"));
 	fixture.wikidata(vec![WikidataRow {
 		area_tenth: Some(1),
+		area_year: Some(2020),
 		..france_row()
 	}]);
 
@@ -87,7 +88,6 @@ fn missing_snapshot_is_error_naming_it() {
 #[test]
 fn undecodable_flag_listed_not_fatal() {
 	let fixture = ImportFixture::new();
-	fixture.item("france", ENTRY);
 	fixture.wikidata(vec![WikidataRow {
 		flag: Some("Flag.png".to_owned()),
 		..france_row()
@@ -95,14 +95,13 @@ fn undecodable_flag_listed_not_fatal() {
 
 	let report = fixture.run(&[], &broken_png_transport("Flag.png")).unwrap();
 
-	assert_eq!(report.flag_missing, vec!["france"]);
+	assert_eq!(report.flag_missing, Vec::<String>::new());
 	assert_eq!(report.flag_failed.len(), 1);
 }
 
 #[test]
 fn unwritable_flag_picture_listed_not_fatal() {
 	let fixture = ImportFixture::new();
-	fixture.item("france", ENTRY);
 	fixture.block_with_directory("france/picture-1.jpg");
 	fixture.wikidata(vec![WikidataRow {
 		flag: Some("Flag.jpg".to_owned()),
@@ -111,7 +110,7 @@ fn unwritable_flag_picture_listed_not_fatal() {
 
 	let report = fixture.run(&[], &flag_transport("Flag.jpg")).unwrap();
 
-	assert_eq!(report.flag_missing, vec!["france"]);
+	assert_eq!(report.flag_failed.len(), 1);
 	assert_eq!(
 		parse_item(&fixture.text("france"))
 			.unwrap()

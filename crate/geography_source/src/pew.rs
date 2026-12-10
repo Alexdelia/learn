@@ -4,13 +4,14 @@ use alloc::collections::BTreeMap;
 
 use clock::Clock;
 use csv::{ReaderBuilder, StringRecord};
+use geography::ReligionGroup;
 
 use crate::decimal::scaled;
 use crate::error::Error;
 use crate::largest_remainder::largest_remainder;
 use crate::pew_alias::pew_alias;
+use crate::pew_column_group::pew_column_group;
 use crate::pew_row::PewRow;
-use crate::religion_group::{ReligionGroup, religion_group};
 use crate::snapshot::Snapshot;
 use crate::wikidata_row::WikidataRow;
 
@@ -79,7 +80,7 @@ fn column(header: &StringRecord) -> Result<Column, Error> {
 		group_list: header
 			.iter()
 			.enumerate()
-			.filter_map(|(index, name)| religion_group(name).map(|group| (index, group)))
+			.filter_map(|(index, name)| pew_column_group(name).map(|group| (index, group)))
 			.collect(),
 		year: position(YEAR)?,
 	})

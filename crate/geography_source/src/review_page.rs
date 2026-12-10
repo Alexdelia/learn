@@ -2,7 +2,7 @@ use geography::{Item, parse_item};
 use store::Store;
 
 use crate::error::Error;
-use crate::review_entry::{outline_path, review_entry};
+use crate::review_entry::review_entry;
 
 pub const REVIEW_FILE: &str = ".cache/geography-review.html";
 
@@ -32,8 +32,7 @@ fn entry_block(
 ) -> Result<String, Error> {
 	let item = parse_item(&store.item_text(id)?)
 		.map_err(|error| Error::Review(format!("{id}: {error}")))?;
-	let has_outline = store.read(&outline_path(id))?.is_some();
-	Ok(review_entry(&item, &warn(&item), has_outline))
+	Ok(review_entry(&item, &warn(&item)))
 }
 
 fn selected_id_list(store: &Store, id_list: &[String]) -> Result<Vec<String>, Error> {

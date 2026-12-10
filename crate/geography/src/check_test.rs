@@ -124,3 +124,58 @@ fn inline_picture_array_is_a_problem() {
 			.any(|problem| problem.contains("picture"))
 	);
 }
+
+#[test]
+fn shared_capital_warns_both() {
+	let jamaica = GOOD
+		.replace("france", "jamaica")
+		.replace("France", "Jamaica")
+		.replace("Paris", "Kingston");
+	let norfolk_island = GOOD
+		.replace("france", "norfolk_island")
+		.replace("France", "Norfolk Island")
+		.replace("Paris", "Kingston");
+	let (_directory, store) = repo(&[
+		("france", GOOD),
+		("jamaica", &jamaica),
+		("norfolk_island", &norfolk_island),
+	]);
+
+	let report = check_all(&store).unwrap();
+
+	assert_eq!(report[0].2, Vec::<String>::new());
+	assert_eq!(
+		report[1].2,
+		["capital Kingston also capital of norfolk_island"]
+	);
+	assert_eq!(report[2].2, ["capital Kingston also capital of jamaica"]);
+	assert!(report.iter().all(|entry| entry.1.is_empty()));
+}
+
+#[test]
+fn distinct_capital_quiet() {
+	let spain = GOOD
+		.replace("france", "spain")
+		.replace("France", "Spain")
+		.replace("Paris", "Madrid");
+	let (_directory, store) = repo(&[("france", GOOD), ("spain", &spain)]);
+
+	let report = check_all(&store).unwrap();
+
+	assert!(report.iter().all(|entry| entry.2.is_empty()));
+}
+
+#[test]
+fn city_twice_in_one_entry_counted_once() {
+	let france = GOOD.replace(
+		"role = \"official\"\n",
+		"role = \"official\"\n\n[[capital]]\ncity = \"Paris\"\nrole = \"seat of government\"\n",
+	);
+	let monaco = GOOD.replace("france", "monaco").replace("France", "Monaco");
+	let (_directory, store) = repo(&[("france", &france), ("monaco", &monaco)]);
+
+	let report = check_all(&store).unwrap();
+
+	assert_eq!(report[0].2, ["capital Paris also capital of monaco"]);
+	assert_eq!(report[1].2, ["capital Paris also capital of france"]);
+}

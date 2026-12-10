@@ -72,7 +72,7 @@ fn renamed_map_unit_codes_match_entries() {
 	let fixture = ImportFixture::new();
 	fixture.wikidata(vec![
 		row("PS", "PSE", "Palestine"),
-		row("XK", "XKX", "Kosovo"),
+		row("XK", "XKS", "Kosovo"),
 	]);
 
 	let report = fixture
@@ -161,4 +161,36 @@ fn stale_outline_rewritten_in_place() {
 	assert!(text.contains(&format!(
 		"[outline]\nfile = \"outline.svg\"\nsource = \"{NATURAL_EARTH_URL}\"\n\n[[capital]]"
 	)));
+}
+
+#[test]
+fn row_less_entry_drawn_through_id_map() {
+	let fixture = ImportFixture::new();
+	fixture.item(
+		"somaliland",
+		"id = \"somaliland\"\nkind = \"country\"\n\n[name]\nofficial = \"Somaliland\"\n",
+	);
+	fixture.item(
+		"kurdistan",
+		"id = \"kurdistan\"\nkind = \"movement\"\n\n[name]\nofficial = \"Kurdistan\"\n",
+	);
+
+	let report = fixture
+		.run(
+			&[square_feature("SOL"), square_feature("CYN")],
+			&FakeTransport::new(),
+		)
+		.unwrap();
+
+	assert_eq!(
+		fixture.read("somaliland/outline.svg"),
+		outline_svg(&square_feature("SOL")).unwrap()
+	);
+	assert!(
+		fixture
+			.text("somaliland")
+			.contains("[outline]\nfile = \"outline.svg\"")
+	);
+	assert!(!fixture.exists("kurdistan/outline.svg"));
+	assert_eq!(report.outline_missing, Vec::<String>::new());
 }

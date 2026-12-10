@@ -8,6 +8,7 @@ use crate::wikidata_row::WikidataRow;
 fn sized_row(alpha_3: &str, population: Option<u64>, area_tenth: Option<u64>) -> WikidataRow {
 	WikidataRow {
 		area_tenth,
+		area_year: area_tenth.map(|_| 2020),
 		population,
 		population_year: population.map(|_| 2024),
 		..row(

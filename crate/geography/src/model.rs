@@ -3,6 +3,7 @@ use store::Store;
 use subject::{Error, SubjectName, expand, read};
 
 use crate::field::field_list;
+use crate::picture_slot::MEMORABLE_SLOT_LIST;
 
 pub(crate) const CARD_LIST: [&str; 25] = [
 	"flag_name",
@@ -34,7 +35,7 @@ pub(crate) const CARD_LIST: [&str; 25] = [
 const SLOTTED_SOURCE_LIST: [SlottedSource; 2] = [
 	SlottedSource {
 		name: "picture_name",
-		slot_list: &[3, 4, 5, 6],
+		slot_list: &MEMORABLE_SLOT_LIST,
 	},
 	SlottedSource {
 		name: "capital_name",

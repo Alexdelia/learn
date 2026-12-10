@@ -1,3 +1,4 @@
+use geography::Driving;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use serde_json::{Map, Value, json};
@@ -5,7 +6,7 @@ use test_support::{FakeClock, FakeTransport};
 
 use crate::error::Error;
 use crate::wikidata::{parse_wikidata, wikidata_snapshot, wikidata_url};
-use crate::wikidata_row::{Currency, Driving, WikidataRow};
+use crate::wikidata_row::{Currency, WikidataRow};
 
 const ENTITY: &str = "http://www.wikidata.org/entity/";
 const FILE_PATH: &str = "http://commons.wikimedia.org/wiki/Special:FilePath/";
@@ -25,7 +26,7 @@ fn body(binding_list: &[Value]) -> Vec<u8> {
 }
 
 fn parsed(binding_list: &[Value]) -> Vec<WikidataRow> {
-	parse_wikidata(&body(binding_list)).unwrap()
+	parse_wikidata(&body(binding_list)).unwrap().row_list
 }
 
 fn entity(id: &str) -> String {
@@ -69,6 +70,7 @@ fn france() -> Value {
 			("currencySymbol", "\u{20ac}"),
 			("driving", &right),
 			("area", "643801000000"),
+			("areaTime", "2020-01-01T00:00:00Z"),
 			("population", "68373433"),
 			("populationTime", "2024-01-01T00:00:00Z"),
 			("flag", &flag),
@@ -108,6 +110,7 @@ fn full_row_parsed() {
 			}],
 			driving: Some(Driving::Right),
 			area_tenth: Some(6_438_010),
+			area_year: Some(2020),
 			population: Some(68_373_433),
 			population_year: Some(2024),
 			flag: Some("Flag of France.svg".to_owned()),
@@ -220,6 +223,18 @@ fn without_alpha_3_skipped() {
 	let eurozone = binding(&[("item", &entity("Q8268")), ("alpha2", "EZ")]);
 
 	assert_eq!(parsed(&[eurozone]), Vec::<WikidataRow>::new());
+}
+
+#[test]
+fn entry_without_alpha_3_listed_dropped() {
+	let eurozone = binding(&[("item", &entity("Q8268")), ("alpha2", "EZ")]);
+	let lost = binding(&[("item", &entity("Q1246")), ("alpha2", "XK")]);
+	let other = binding(&[("item", &entity("Q16")), ("alpha2", "CA")]);
+
+	let parsed = parse_wikidata(&body(&[eurozone, lost, other, france()])).unwrap();
+
+	assert_eq!(parsed.row_list.len(), 1);
+	assert_eq!(parsed.dropped_list, vec!["CA".to_owned(), "XK".to_owned()]);
 }
 
 #[test]
@@ -367,12 +382,59 @@ fn largest_area_in_tenth_of_square_kilometre() {
 	let base = bare("Q225", "BA", "BIH");
 
 	let row_list = parsed(&[
-		with(&base, &[("area", "10000000")]),
-		with(&base, &[("area", "51209200000")]),
+		with(
+			&base,
+			&[("area", "10000000"), ("areaTime", "2019-01-01T00:00:00Z")],
+		),
+		with(
+			&base,
+			&[
+				("area", "51209200000"),
+				("areaTime", "2019-01-01T00:00:00Z"),
+			],
+		),
 	]);
 
 	assert_eq!(row_list[0].area_tenth, Some(512_092));
 	assert_eq!(row_list[0].ambiguous, vec!["area_tenth".to_owned()]);
+}
+
+#[test]
+fn area_year_from_point_in_time() {
+	let base = bare("Q225", "BA", "BIH");
+
+	let row_list = parsed(&[
+		with(
+			&base,
+			&[
+				("area", "51209200000"),
+				("areaTime", "2018-06-01T00:00:00Z"),
+			],
+		),
+		with(
+			&base,
+			&[
+				("area", "51209200000"),
+				("areaTime", "2021-01-01T00:00:00Z"),
+			],
+		),
+	]);
+
+	assert_eq!(row_list[0].area_tenth, Some(512_092));
+	assert_eq!(row_list[0].area_year, Some(2021));
+	assert_eq!(row_list[0].ambiguous, Vec::<String>::new());
+}
+
+#[test]
+fn area_without_point_in_time_ambiguous() {
+	let row_list = parsed(&[with(
+		&bare("Q1246", "XK", "XKS"),
+		&[("area", "10909000000")],
+	)]);
+
+	assert_eq!(row_list[0].area_tenth, Some(109_090));
+	assert_eq!(row_list[0].area_year, None);
+	assert_eq!(row_list[0].ambiguous, vec!["area_year".to_owned()]);
 }
 
 #[test]
@@ -445,6 +507,7 @@ fn url_asks_json_and_carries_query() {
 	assert!(url.contains("P297"));
 	assert!(url.contains("P576"));
 	assert!(url.contains("P582"));
+	assert!(url.contains("areaTime"));
 }
 
 #[test]
@@ -452,8 +515,10 @@ fn snapshot_dated_and_sourced() {
 	let fake = FakeTransport::new();
 	fake.respond(&wikidata_url(), Ok(body(&[france()])));
 
-	let snapshot = wikidata_snapshot(&fake, &clock()).unwrap();
+	let wikidata = wikidata_snapshot(&fake, &clock()).unwrap();
 
+	let snapshot = wikidata.snapshot;
+	assert_eq!(wikidata.dropped_list, Vec::<String>::new());
 	assert_eq!(snapshot.fetched, "2026-12-09");
 	assert_eq!(snapshot.source, "https://query.wikidata.org/sparql");
 	assert_eq!(snapshot.row_list.len(), 1);

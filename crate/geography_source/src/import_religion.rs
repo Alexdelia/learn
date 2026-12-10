@@ -52,7 +52,7 @@ fn is_pew_only(religion: &Item) -> bool {
 
 fn religion_table(pew: &PewRow, position: Option<isize>) -> Table {
 	let mut table = Table::new();
-	set_value(&mut table, "group", Value::from(pew.group.to_string()));
+	set_value(&mut table, "group", Value::from(pew.group.key()));
 	set_value(&mut table, "share", decimal_value(u64::from(pew.share)));
 	set_value(&mut table, "year", integer_value(u64::from(pew.year)));
 	set_value(&mut table, "source", Value::from(PEW_URL));

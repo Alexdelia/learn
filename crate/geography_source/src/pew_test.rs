@@ -1,10 +1,10 @@
+use geography::ReligionGroup;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use test_support::FakeClock;
 
 use crate::pew::{PEW, PEW_URL, PewSnapshot, pew_snapshot};
 use crate::pew_row::PewRow;
-use crate::religion_group::ReligionGroup;
 use crate::snapshot::snapshot_path;
 use crate::wikidata_row::WikidataRow;
 

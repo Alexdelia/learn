@@ -2,20 +2,18 @@ extern crate alloc;
 
 use alloc::collections::BTreeSet;
 
-use geography::{Item, Tenth, parse_item, validate};
+use geography::{Driving, Item, ReligionGroup, Tenth, parse_item, validate};
 use test_support::FakeTransport;
 
 use crate::error::Error;
 use crate::pew::PEW_URL;
-use crate::religion_group::ReligionGroup;
 use crate::test_support::{
 	ImportFixture, flag_transport, pew_row, row, square_feature, world_bank_row,
 };
-use crate::wikidata_row::{Currency, Driving, WikidataRow};
+use crate::wikidata_row::{Currency, WikidataRow};
 
 const FRANCE: &str = "id = \"france\"\nkind = \"country\"\nun = \"member\"\nwikipedia = \"France\"\n\n[name]\nofficial = \"France\"\n\n[[capital]]\ncity = \"Paris\"\nrole = \"official\"\n";
-const STALE_POPULATION: &str =
-	"\n[population]\nvalue = 60000000\nyear = 2023\nsource = \"https://old\"\n";
+const STALE_POPULATION: &str = "\n[population]\nvalue = 60000000\nyear = 2023\nsource = \"https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=json&date=2023\"\n";
 const HAND_SEEDED: &str = "id = \"france\"\nkind = \"country\"\ndriving = \"left\"\nwikipedia = \"Handia\"\n\n[name]\nofficial = \"France\"\n\n[code]\nalpha_3 = \"FRX\"\nsource = \"hand\"\n\n[[currency]]\nname = \"Hand franc\"\n";
 const CAPITAL: &str = "[[capital]]\ncity = \"Paris\"\nrole = \"official\"\n";
 
@@ -247,11 +245,12 @@ fn no_pew_row_keeps_pew_religion() {
 }
 
 #[test]
-fn area_falls_back_to_wikidata_with_fetch_year() {
+fn area_falls_back_to_wikidata_with_its_year() {
 	let fixture = ImportFixture::new();
 	fixture.item("france", FRANCE);
 	fixture.wikidata(vec![WikidataRow {
 		area_tenth: Some(5_516_950),
+		area_year: Some(2020),
 		..france_row()
 	}]);
 
@@ -259,9 +258,32 @@ fn area_falls_back_to_wikidata_with_fetch_year() {
 
 	let area = parsed(&fixture, "france").area.unwrap();
 	assert_eq!(area.value, Tenth(5_516_950));
-	assert_eq!(area.year, 2026);
+	assert_eq!(area.year, 2020);
 	assert_eq!(area.source, "https://www.wikidata.org/wiki/QFRA");
 	assert!(fixture.text("france").contains("value = 551695.0"));
+}
+
+#[test]
+fn wikidata_area_without_year_not_written() {
+	let kept_area = "\n[area]\nvalue = 551695.0\nyear = 2019\nsource = \"https://www.wikidata.org/wiki/QFRA\"\n";
+	let fixture = ImportFixture::new();
+	fixture.item("france", &format!("{FRANCE}{kept_area}"));
+	fixture.item("denmark", &FRANCE.replace("france", "denmark"));
+	fixture.wikidata(vec![
+		WikidataRow {
+			area_tenth: Some(1),
+			..france_row()
+		},
+		WikidataRow {
+			area_tenth: Some(1),
+			..row("DK", "DNK", "Denmark")
+		},
+	]);
+
+	let _report = fixture.run(&[], &FakeTransport::new()).unwrap();
+
+	assert!(fixture.text("france").contains(kept_area));
+	assert_eq!(parsed(&fixture, "denmark").area, None);
 }
 
 #[test]
@@ -350,6 +372,7 @@ fn import_twice_is_stable() {
 	fixture.wikidata(vec![
 		WikidataRow {
 			area_tenth: Some(5_516_950),
+			area_year: Some(2020),
 			flag: Some("Flag of France.svg".to_owned()),
 			population: Some(68_000_000),
 			population_year: Some(2024),
@@ -383,22 +406,6 @@ fn import_twice_is_stable() {
 		first_text
 	);
 	assert_eq!(transport.request_list().len(), request_count);
-}
-
-#[test]
-fn bad_fetch_date_is_error() {
-	let fixture = ImportFixture::new();
-	fixture
-		.store()
-		.write(
-			"source/wikidata.json",
-			br#"{"fetched": "soon", "row_list": [], "source": "x"}"#,
-		)
-		.unwrap();
-
-	let error = fixture.run(&[], &FakeTransport::new()).unwrap_err();
-
-	assert!(error.to_string().contains("soon"));
 }
 
 #[test]
@@ -501,4 +508,73 @@ fn zero_world_bank_population_falls_back_to_wikidata() {
 	let _report = fixture.run(&[], &FakeTransport::new()).unwrap();
 
 	assert_eq!(parsed(&fixture, "france").population.unwrap().year, 2021);
+}
+
+#[test]
+fn kosovo_gets_world_bank_figures_and_outline() {
+	let fixture = ImportFixture::new();
+	fixture.wikidata(vec![row("XK", "XKS", "Kosovo")]);
+	fixture.world_bank(vec![{
+		let mut bank = world_bank_row("XKX");
+		bank.population = Some(1_756_374);
+		bank.population_year = Some(2024);
+		bank.area_tenth = Some(108_870);
+		bank.area_year = Some(2022);
+		bank
+	}]);
+
+	let report = fixture
+		.run(&[square_feature("KOS")], &FakeTransport::new())
+		.unwrap();
+
+	let item = parsed(&fixture, "kosovo");
+	assert_eq!(item.code.unwrap().alpha_3.as_deref(), Some("XKS"));
+	let population = item.population.unwrap();
+	assert_eq!(population.value, 1_756_374);
+	assert_eq!(
+		population.source,
+		"https://api.worldbank.org/v2/country/XKX/indicator/SP.POP.TOTL?format=json&date=2024"
+	);
+	assert_eq!(
+		item.area.unwrap().source,
+		"https://api.worldbank.org/v2/country/XKX/indicator/AG.SRF.TOTL.K2?format=json&date=2022"
+	);
+	assert_eq!(item.outline.unwrap().file, "outline.svg");
+	assert!(fixture.exists("kosovo/outline.svg"));
+	assert_eq!(report.outline_missing, Vec::<String>::new());
+}
+
+#[test]
+fn figure_with_other_source_kept() {
+	let insee = "\n[population]\nvalue = 68000000\nyear = 2025\nsource = \"https://www.insee.fr/\"\n\n[area]\nvalue = 543940.0\nyear = 2024\nsource = \"https://www.insee.fr/\"\n";
+	let wikidata_area =
+		"\n[area]\nvalue = 43000.0\nyear = 2010\nsource = \"https://www.wikidata.org/wiki/QDNK\"\n";
+	let fixture = ImportFixture::new();
+	fixture.item("france", &format!("{FRANCE}{insee}"));
+	fixture.item(
+		"denmark",
+		&format!("{}{wikidata_area}", FRANCE.replace("france", "denmark")),
+	);
+	fixture.wikidata(vec![france_row(), row("DK", "DNK", "Denmark")]);
+	fixture.world_bank(vec![
+		{
+			let mut bank = world_bank_row("FRA");
+			bank.population = Some(68_551_653);
+			bank.population_year = Some(2024);
+			bank.area_tenth = Some(6_064_100);
+			bank.area_year = Some(2022);
+			bank
+		},
+		{
+			let mut bank = world_bank_row("DNK");
+			bank.area_tenth = Some(429_240);
+			bank.area_year = Some(2022);
+			bank
+		},
+	]);
+
+	let _report = fixture.run(&[], &FakeTransport::new()).unwrap();
+
+	assert!(fixture.text("france").contains(insee));
+	assert_eq!(parsed(&fixture, "denmark").area.unwrap().year, 2022);
 }

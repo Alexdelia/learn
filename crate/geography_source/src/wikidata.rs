@@ -10,13 +10,25 @@ use transport::Transport;
 use crate::entry_code::is_entry_code;
 use crate::error::Error;
 use crate::snapshot::Snapshot;
-use crate::wikidata_field::wikidata_row;
+use crate::wikidata_field::{MissingAlpha3, wikidata_row};
 use crate::wikidata_group::{Binding, Group, is_current, item_id};
 use crate::wikidata_query::QUERY;
 use crate::wikidata_row::WikidataRow;
 
 pub const WIKIDATA: &str = "wikidata";
 const ENDPOINT: &str = "https://query.wikidata.org/sparql";
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct WikidataSnapshot {
+	pub dropped_list: Vec<String>,
+	pub snapshot: Snapshot<WikidataRow>,
+}
+
+#[derive(Debug)]
+pub(crate) struct ParsedWikidata {
+	pub dropped_list: Vec<String>,
+	pub row_list: Vec<WikidataRow>,
+}
 
 #[derive(Deserialize)]
 struct Response {
@@ -39,12 +51,16 @@ pub fn wikidata_url() -> String {
 pub fn wikidata_snapshot(
 	transport: &dyn Transport,
 	clock: &dyn Clock,
-) -> Result<Snapshot<WikidataRow>, Error> {
+) -> Result<WikidataSnapshot, Error> {
 	let body = transport.get(&wikidata_url())?;
-	Ok(Snapshot::new(ENDPOINT, clock, parse_wikidata(&body)?))
+	let parsed = parse_wikidata(&body)?;
+	Ok(WikidataSnapshot {
+		dropped_list: parsed.dropped_list,
+		snapshot: Snapshot::new(ENDPOINT, clock, parsed.row_list),
+	})
 }
 
-pub(crate) fn parse_wikidata(body: &[u8]) -> Result<Vec<WikidataRow>, Error> {
+pub(crate) fn parse_wikidata(body: &[u8]) -> Result<ParsedWikidata, Error> {
 	let response: Response = serde_json::from_slice(body).map_err(Error::decode(WIKIDATA))?;
 	let mut group_by_item: BTreeMap<String, Group<'_>> = BTreeMap::new();
 	for binding in response
@@ -58,14 +74,26 @@ pub(crate) fn parse_wikidata(body: &[u8]) -> Result<Vec<WikidataRow>, Error> {
 			.or_default()
 			.push(binding);
 	}
-	let mut row_list: Vec<WikidataRow> = group_by_item
-		.iter()
-		.filter_map(|(qid, group)| wikidata_row(qid, group))
-		.filter(|row| is_entry_code(&row.alpha_2))
-		.collect();
-	row_list.sort_by(|left, right| left.alpha_3.cmp(&right.alpha_3));
-	refuse_duplicate_alpha_3(&row_list)?;
-	Ok(row_list)
+	let mut parsed = ParsedWikidata {
+		dropped_list: Vec::new(),
+		row_list: Vec::new(),
+	};
+	for (qid, group) in &group_by_item {
+		match wikidata_row(qid, group) {
+			Ok(row) if is_entry_code(&row.alpha_2) => parsed.row_list.push(row),
+			Err(MissingAlpha3 { alpha_2 }) if is_entry_code(&alpha_2) => {
+				parsed.dropped_list.push(alpha_2);
+			}
+			Ok(_) | Err(_) => {}
+		}
+	}
+	parsed
+		.row_list
+		.sort_by(|left, right| left.alpha_3.cmp(&right.alpha_3));
+	parsed.dropped_list.sort_unstable();
+	parsed.dropped_list.dedup();
+	refuse_duplicate_alpha_3(&parsed.row_list)?;
+	Ok(parsed)
 }
 
 fn refuse_duplicate_alpha_3(row_list: &[WikidataRow]) -> Result<(), Error> {

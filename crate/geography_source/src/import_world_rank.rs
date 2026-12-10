@@ -12,7 +12,7 @@ struct Figure {
 	population: Option<u64>,
 }
 
-pub(crate) fn import_rank(entry_map: &mut EntryMap<'_>) -> Result<(), Error> {
+pub(crate) fn import_world_rank(entry_map: &mut EntryMap<'_>) -> Result<(), Error> {
 	let figure_list = entry_map
 		.values()
 		.map(figure)

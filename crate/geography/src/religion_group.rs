@@ -1,8 +1,8 @@
 use core::fmt;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum ReligionGroup {
 	Buddhist,
@@ -12,6 +12,21 @@ pub enum ReligionGroup {
 	Muslim,
 	Other,
 	Unaffiliated,
+}
+
+impl ReligionGroup {
+	#[must_use]
+	pub const fn key(self) -> &'static str {
+		match self {
+			Self::Buddhist => "buddhist",
+			Self::Christian => "christian",
+			Self::Hindu => "hindu",
+			Self::Jewish => "jewish",
+			Self::Muslim => "muslim",
+			Self::Other => "other",
+			Self::Unaffiliated => "unaffiliated",
+		}
+	}
 }
 
 impl fmt::Display for ReligionGroup {

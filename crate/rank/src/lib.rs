@@ -36,4 +36,3 @@ pub use period::{Period, last_twelve_months};
 pub use rank_file::{RankFile, parse, render};
 pub use ranking::{Ranked, Views, rank};
 pub use refresh::refresh;
-pub use views_share::views_share;

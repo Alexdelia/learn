@@ -4,8 +4,7 @@ use alloc::collections::BTreeSet;
 
 use crate::decimal::scaled;
 use crate::wikidata_group::Group;
-
-const YEAR_DIGIT: usize = 4;
+use crate::wikidata_year::wikidata_year;
 
 pub(crate) struct PopulationPick {
 	pub latest: Option<(u64, u16)>,
@@ -26,12 +25,7 @@ pub(crate) fn population_pick(group: &Group<'_>) -> PopulationPick {
 			Some(Statement {
 				count: scaled(count, 0)?,
 				time,
-				year: time
-					.chars()
-					.take(YEAR_DIGIT)
-					.collect::<String>()
-					.parse()
-					.ok()?,
+				year: wikidata_year(time)?,
 			})
 		})
 		.collect();

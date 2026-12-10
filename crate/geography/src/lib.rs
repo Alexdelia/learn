@@ -113,6 +113,7 @@ mod outline_media;
 #[cfg(test)]
 mod outline_media_test;
 mod picture_field;
+mod picture_slot;
 mod plain_kind;
 mod population;
 #[cfg(test)]
@@ -135,6 +136,8 @@ mod referendum_test;
 mod religion;
 mod religion_group;
 #[cfg(test)]
+mod religion_group_test;
+#[cfg(test)]
 mod religion_test;
 mod religion_text;
 #[cfg(test)]
@@ -142,6 +145,7 @@ mod religion_text_test;
 mod share;
 #[cfg(test)]
 mod share_test;
+mod shared_capital;
 mod source_field;
 mod sparse_order;
 #[cfg(test)]
@@ -198,6 +202,7 @@ pub use kind::Kind;
 pub use language::Language;
 pub use name::Name;
 pub use outline::Outline;
+pub use picture_slot::{FLAG_SLOT, MAP_SLOT, MEMORABLE_SLOT_LIST};
 pub use rank_input::{RankInput, rank_input};
 pub use referendum::Referendum;
 pub use religion::Religion;

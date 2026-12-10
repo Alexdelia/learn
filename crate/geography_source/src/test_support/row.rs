@@ -1,5 +1,6 @@
+use geography::ReligionGroup;
+
 use crate::pew_row::PewRow;
-use crate::religion_group::ReligionGroup;
 use crate::wikidata_row::WikidataRow;
 use crate::world_bank_row::WorldBankRow;
 

@@ -1,28 +1,17 @@
-use geography::Item;
+use geography::{FLAG_SLOT, Item, MAP_SLOT, MEMORABLE_SLOT_LIST};
 use item::Picture;
 
 use crate::html_escape::html_escape;
 
-const FLAG_SLOT: u8 = 1;
-const MAP_SLOT: u8 = 2;
-const MEMORABLE_SLOT_LIST: [u8; 4] = [3, 4, 5, 6];
-const OUTLINE_FILE: &str = "outline.svg";
-
-pub(crate) fn outline_path(id: &str) -> String {
-	format!("{id}/{OUTLINE_FILE}")
-}
-
-pub(crate) fn review_entry(item: &Item, warning_list: &[String], has_outline: bool) -> String {
+pub(crate) fn review_entry(item: &Item, warning_list: &[String]) -> String {
 	let id = html_escape(&item.id);
 	let warning_block = warning_list
 		.iter()
 		.map(|warning| warning_item(warning))
 		.collect::<String>();
-	let outline = if has_outline {
-		figure(&id, OUTLINE_FILE, "outline", "outline")
-	} else {
-		String::new()
-	};
+	let outline = item.outline.as_ref().map_or_else(String::new, |found| {
+		figure(&id, &html_escape(&found.file), "outline", "outline")
+	});
 	format!(
 		"<section>\n<h2>{id}</h2>\n<p>{}</p>\n<p>{}</p>\n<p>framing: {}</p>\n<ul>{warning_block}</ul>\n<div class=\"row\">{}{}{outline}{}</div>\n</section>\n",
 		html_escape(&item.name.official),

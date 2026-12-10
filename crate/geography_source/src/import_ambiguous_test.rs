@@ -1,6 +1,6 @@
 use test_support::FakeTransport;
 
-use crate::test_support::{ImportFixture, row};
+use crate::test_support::{ImportFixture, row, world_bank_row};
 use crate::wikidata_row::WikidataRow;
 
 fn ambiguous_row(alpha_2: &str, alpha_3: &str, label: &str, field_list: &[&str]) -> WikidataRow {
@@ -51,4 +51,35 @@ fn nothing_ambiguous_writes_header_only() {
 
 	assert_eq!(report.ambiguous, Vec::<(String, String)>::new());
 	assert_eq!(fixture.read("source/ambiguous.tsv"), "id\tfield\n");
+}
+
+#[test]
+fn area_year_dropped_when_world_bank_area() {
+	let fixture = ImportFixture::new();
+	fixture.wikidata(vec![
+		WikidataRow {
+			area_tenth: Some(1),
+			..ambiguous_row("FR", "FRA", "France", &["area_year", "phone"])
+		},
+		WikidataRow {
+			area_tenth: Some(1),
+			..ambiguous_row("VA", "VAT", "Vatican City", &["area_year"])
+		},
+	]);
+	fixture.world_bank(vec![{
+		let mut bank = world_bank_row("FRA");
+		bank.area_tenth = Some(6_064_100);
+		bank.area_year = Some(2022);
+		bank
+	}]);
+
+	let report = fixture.run(&[], &FakeTransport::new()).unwrap();
+
+	assert_eq!(
+		report.ambiguous,
+		vec![
+			("france".to_owned(), "phone".to_owned()),
+			("vatican_city".to_owned(), "area_year".to_owned()),
+		]
+	);
 }

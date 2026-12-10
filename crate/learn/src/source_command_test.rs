@@ -74,6 +74,26 @@ fn writes_snapshot_with_fetch_date() {
 }
 
 #[test]
+fn dropped_alpha_2_printed() {
+	let directory = tempfile::tempdir().unwrap();
+	let term = |value: &str| json!({"type": "literal", "value": value});
+	let body = json!({"results": {"bindings": [
+		{"item": term("http://www.wikidata.org/entity/Q142"), "alpha2": term("FR"), "alpha3": term("FRA")},
+		{"item": term("http://www.wikidata.org/entity/Q1246"), "alpha2": term("XK")},
+		{"item": term("http://www.wikidata.org/entity/Q16"), "alpha2": term("CA")},
+	]}});
+	let transport = FakeTransport::new();
+	transport.respond(&wikidata_url(), Ok(body.to_string().into_bytes()));
+
+	let out = source(directory.path(), &transport, &["wikidata"]).unwrap();
+
+	assert_eq!(
+		out,
+		"wrote 1 rows to geography/source/wikidata.json\ndropped without alpha-3: CA, XK\n"
+	);
+}
+
+#[test]
 fn wikidata_fetch_failure_is_error() {
 	let directory = tempfile::tempdir().unwrap();
 

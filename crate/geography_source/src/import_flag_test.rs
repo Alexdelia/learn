@@ -14,10 +14,9 @@ fn flag_row(alpha_2: &str, alpha_3: &str, label: &str) -> WikidataRow {
 }
 
 #[test]
-fn flag_fetched_only_when_slot_empty() {
+fn flag_fetched_only_for_created_entry() {
 	let fixture = ImportFixture::new();
 	fixture.item("france", &format!("id = \"france\"\n{ENTRY}{FLAG_SLOT}"));
-	fixture.item("denmark", &format!("id = \"denmark\"\n{ENTRY}"));
 	fixture.wikidata(vec![
 		flag_row("FR", "FRA", "France"),
 		flag_row("DK", "DNK", "Denmark"),
@@ -39,21 +38,23 @@ fn flag_fetched_only_when_slot_empty() {
 }
 
 #[test]
-fn slot_filled_makes_no_call() {
+fn flag_not_refetched_for_existing_entry_without_slot_1() {
 	let fixture = ImportFixture::new();
-	fixture.item("france", &format!("id = \"france\"\n{ENTRY}{FLAG_SLOT}"));
-	fixture.wikidata(vec![flag_row("FR", "FRA", "France")]);
-	let transport = FakeTransport::new();
+	fixture.item("bouvet_island", &format!("id = \"bouvet_island\"\n{ENTRY}"));
+	fixture.wikidata(vec![flag_row("BV", "BVT", "Bouvet Island")]);
+	let transport = flag_transport("Flag.jpg");
 
-	let _report = fixture.run(&[], &transport).unwrap();
+	let report = fixture.run(&[], &transport).unwrap();
 
 	assert_eq!(transport.request_list().len(), 0);
+	assert!(!fixture.text("bouvet_island").contains("[[picture]]"));
+	assert_eq!(report.flag_missing, Vec::<String>::new());
+	assert_eq!(report.flag_failed, Vec::<(String, String)>::new());
 }
 
 #[test]
 fn row_without_flag_listed_missing() {
 	let fixture = ImportFixture::new();
-	fixture.item("france", &format!("id = \"france\"\n{ENTRY}"));
 	fixture.wikidata(vec![row("FR", "FRA", "France")]);
 	let transport = FakeTransport::new();
 
@@ -73,9 +74,21 @@ fn fetch_failure_listed_not_fatal() {
 
 	let report = fixture.run(&[], &FakeTransport::new()).unwrap();
 
-	assert_eq!(report.flag_missing, vec!["denmark", "france"]);
+	assert_eq!(report.flag_missing, Vec::<String>::new());
 	assert_eq!(report.flag_failed.len(), 2);
 	assert_eq!(report.flag_failed[0].0, "denmark");
 	assert!(report.flag_failed[0].1.contains("unreachable"));
 	assert!(fixture.exists("france/item.toml"));
+}
+
+#[test]
+fn failed_flag_counted_once() {
+	let fixture = ImportFixture::new();
+	fixture.wikidata(vec![flag_row("FR", "FRA", "France")]);
+
+	let report = fixture.run(&[], &FakeTransport::new()).unwrap();
+
+	assert_eq!(report.flag_missing, Vec::<String>::new());
+	assert_eq!(report.flag_failed.len(), 1);
+	assert_eq!(report.flag_failed[0].0, "france");
 }

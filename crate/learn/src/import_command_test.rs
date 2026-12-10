@@ -63,7 +63,7 @@ fn prints_counts_then_each_list() {
 
 	assert_eq!(
 		out,
-		"created 2\nrefreshed 0\noutline missing 1\nflag missing 2\nflag failed 1\nambiguous 1\ncreated: france, kiribati\noutline missing: kiribati\nflag missing: france, kiribati\nflag failed: kiribati (https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=500&titles=File%3AFlag.jpg: unreachable: connection refused)\nambiguous: france.phone\n"
+		"created 2\nrefreshed 0\noutline missing 1\nflag missing 1\nflag failed 1\nambiguous 1\ncreated: france, kiribati\noutline missing: kiribati\nflag missing: france\nflag failed: kiribati (https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=500&titles=File%3AFlag.jpg: unreachable: connection refused)\nambiguous: france.phone\n"
 	);
 	assert!(
 		directory

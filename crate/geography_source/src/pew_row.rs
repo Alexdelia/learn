@@ -1,6 +1,5 @@
+use geography::ReligionGroup;
 use serde::{Deserialize, Serialize};
-
-use crate::religion_group::ReligionGroup;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]

@@ -1,9 +1,11 @@
 use item::PictureKind;
 
 use crate::item::Item;
+use crate::picture_slot::{FLAG_SLOT, MAP_SLOT};
 use crate::validate::Problem;
 
-const SLOT_KIND_LIST: [(u8, PictureKind); 2] = [(1, PictureKind::Flag), (2, PictureKind::Map)];
+const SLOT_KIND_LIST: [(u8, PictureKind); 2] =
+	[(FLAG_SLOT, PictureKind::Flag), (MAP_SLOT, PictureKind::Map)];
 
 pub(crate) fn slot_problem_list(item: &Item) -> Vec<Problem> {
 	item.picture_list

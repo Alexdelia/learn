@@ -1,4 +1,4 @@
-pub(crate) const QUERY: &str = r#"SELECT ?item ?alpha2 ?codeEnd ?dissolved ?alpha3 ?label ?wikipedia ?tld ?ioc ?phone ?vehicle ?currency ?currencyName ?currencyCode ?currencySymbol ?driving ?area ?population ?populationTime ?flag ?map WHERE {
+pub(crate) const QUERY: &str = r#"SELECT ?item ?alpha2 ?codeEnd ?dissolved ?alpha3 ?label ?wikipedia ?tld ?ioc ?phone ?vehicle ?currency ?currencyName ?currencyCode ?currencySymbol ?driving ?area ?areaTime ?population ?populationTime ?flag ?map WHERE {
   ?item p:P297 ?codeStatement .
   ?codeStatement ps:P297 ?alpha2 ; wikibase:rank ?codeRank .
   FILTER(?codeRank != wikibase:DeprecatedRank)
@@ -27,7 +27,7 @@ pub(crate) const QUERY: &str = r#"SELECT ?item ?alpha2 ?codeEnd ?dissolved ?alph
     OPTIONAL { ?currency wdt:P5061 ?currencySymbol FILTER(LANG(?currencySymbol) IN ("mul", "en")) }
   }
   OPTIONAL { ?item wdt:P1622 ?driving }
-  OPTIONAL { ?item p:P2046 ?areaStatement . ?areaStatement a wikibase:BestRank ; psn:P2046/wikibase:quantityAmount ?area }
+  OPTIONAL { ?item p:P2046 ?areaStatement . ?areaStatement a wikibase:BestRank ; psn:P2046/wikibase:quantityAmount ?area . OPTIONAL { ?areaStatement pq:P585 ?areaTime } }
   OPTIONAL { ?item p:P1082 ?populationStatement . ?populationStatement a wikibase:BestRank ; ps:P1082 ?population ; pq:P585 ?populationTime }
   OPTIONAL { ?item wdt:P41 ?flag }
   OPTIONAL { ?item wdt:P242 ?map }

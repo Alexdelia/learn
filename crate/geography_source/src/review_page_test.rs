@@ -7,6 +7,7 @@ use store::Store;
 use crate::error::Error;
 use crate::review_page::{REVIEW_FILE, review_page};
 
+const OUTLINE: &str = "\n[outline]\nfile = \"shape.svg\"\nsource = \"https://s\"\n";
 const FRANCE_PICTURE: &str = r#"
 [[picture]]
 slot = 1
@@ -115,15 +116,15 @@ fn memorable_shows_label_and_description() {
 }
 
 #[test]
-fn outline_shown_only_when_file_exists() {
+fn outline_shown_from_outline_table() {
 	let directory = tempfile::tempdir().unwrap();
-	write_item(directory.path(), "france", FRANCE_PICTURE);
+	write_item(directory.path(), "france", OUTLINE);
 	write_item(directory.path(), "spain", "");
-	fs::write(directory.path().join("france/outline.svg"), "<svg/>").unwrap();
+	fs::write(directory.path().join("spain/outline.svg"), "<svg/>").unwrap();
 
 	let html = page(directory.path(), &[], &no_warning);
 
-	assert!(html.contains("src=\"../geography/france/outline.svg\""));
+	assert!(html.contains("src=\"../geography/france/shape.svg\""));
 	assert!(!html.contains("spain/outline.svg"));
 }
 
@@ -235,26 +236,13 @@ fn bad_item_is_review_error() {
 }
 
 #[test]
-fn unreadable_outline_is_store_error() {
-	let directory = tempfile::tempdir().unwrap();
-	write_item(directory.path(), "france", "");
-	fs::create_dir_all(directory.path().join("france/outline.svg")).unwrap();
-
-	let error = review_page(
-		&Store::new(directory.path().to_path_buf()),
-		&[],
-		&no_warning,
-	)
-	.unwrap_err();
-
-	assert!(matches!(error, Error::Store(_)));
-}
-
-#[test]
 fn flag_map_and_outline_show_label() {
 	let directory = tempfile::tempdir().unwrap();
-	write_item(directory.path(), "france", FRANCE_PICTURE);
-	fs::write(directory.path().join("france/outline.svg"), "<svg/>").unwrap();
+	write_item(
+		directory.path(),
+		"france",
+		&format!("{OUTLINE}{FRANCE_PICTURE}"),
+	);
 
 	let html = page(directory.path(), &[], &no_warning);
 

@@ -226,3 +226,25 @@ fn malformed_page_is_decode_error() {
 			.starts_with("World Bank indicator page: bad body: ")
 	);
 }
+
+#[test]
+fn kosovo_row_kept_through_alias() {
+	let fake = FakeTransport::new();
+	respond(
+		&fake,
+		POPULATION,
+		&[record("XKX", "2024", &json!(1_756_374_u64))],
+	);
+	respond(&fake, AREA, &[record("XKX", "2022", &json!(10_887_u64))]);
+
+	assert_eq!(
+		snapshot(&fake, &["XKS"]),
+		vec![WorldBankRow {
+			alpha_3: "XKX".to_owned(),
+			area_tenth: Some(108_870),
+			area_year: Some(2022),
+			population: Some(1_756_374),
+			population_year: Some(2024),
+		}]
+	);
+}

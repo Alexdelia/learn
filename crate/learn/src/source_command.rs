@@ -49,6 +49,14 @@ fn written(name: &str, row_count: usize) -> String {
 	)
 }
 
+fn listed(label: &str, value_list: &[String]) -> String {
+	if value_list.is_empty() {
+		String::new()
+	} else {
+		format!("{label}: {}\n", value_list.join(", "))
+	}
+}
+
 fn natural_earth_report(world: &World<'_>) -> Result<String, Error> {
 	let size = download_natural_earth(world.source_transport, &Store::new(world.root.clone()))?;
 	Ok(format!("wrote {size} bytes to {NATURAL_EARTH_FILE}\n"))
@@ -59,24 +67,21 @@ fn pew_report(csv: &str, store: &Store, world: &World<'_>) -> Result<String, Err
 	let wikidata = read_snapshot::<WikidataRow>(store, WIKIDATA)?;
 	let table = pew_snapshot(&text, world.clock, &wikidata.row_list)?;
 	write_snapshot(store, PEW, &table.snapshot)?;
-	let unmatched = if table.unmatched_list.is_empty() {
-		String::new()
-	} else {
-		format!(
-			"not matched to an entry: {}\n",
-			table.unmatched_list.join(", ")
-		)
-	};
 	Ok(format!(
-		"{}{unmatched}",
-		written(PEW, table.snapshot.row_list.len())
+		"{}{}",
+		written(PEW, table.snapshot.row_list.len()),
+		listed("not matched to an entry", &table.unmatched_list)
 	))
 }
 
 fn wikidata_report(store: &Store, world: &World<'_>) -> Result<String, Error> {
-	let snapshot = wikidata_snapshot(world.source_transport, world.clock)?;
-	write_snapshot(store, WIKIDATA, &snapshot)?;
-	Ok(written(WIKIDATA, snapshot.row_list.len()))
+	let wikidata = wikidata_snapshot(world.source_transport, world.clock)?;
+	write_snapshot(store, WIKIDATA, &wikidata.snapshot)?;
+	Ok(format!(
+		"{}{}",
+		written(WIKIDATA, wikidata.snapshot.row_list.len()),
+		listed("dropped without alpha-3", &wikidata.dropped_list)
+	))
 }
 
 fn world_bank_report(store: &Store, world: &World<'_>) -> Result<String, Error> {

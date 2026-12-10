@@ -3,7 +3,7 @@ use toml_edit::{Array, ArrayOfTables, Item, Table, Value};
 
 use crate::import_entry::Entry;
 use crate::wikidata_entity::wikidata_entity_url;
-use crate::wikidata_row::{Currency, Driving, WikidataRow};
+use crate::wikidata_row::{Currency, WikidataRow};
 
 pub(crate) fn seed_once(entry: &mut Entry<'_>, row: &WikidataRow) {
 	seed_code(entry, row);
@@ -65,11 +65,11 @@ fn seed_driving(entry: &mut Entry<'_>, row: &WikidataRow) {
 	if let Some(driving) = row.driving
 		&& !entry.document.contains_key("driving")
 	{
-		let side = match driving {
-			Driving::Left => "left",
-			Driving::Right => "right",
-		};
-		set_value(entry.document.as_table_mut(), "driving", Value::from(side));
+		set_value(
+			entry.document.as_table_mut(),
+			"driving",
+			Value::from(driving.key()),
+		);
 	}
 }
 
