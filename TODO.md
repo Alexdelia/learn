@@ -2,5 +2,6 @@
 - animals
 - food
   - fruit
+- geometric shape
 - add the chemistory alt name
 - switch `chemistry/card/type_name.html` to `{{type:nc:ci:name}}` once pinned Anki desktop and AnkiDroid support `ci:` (https://docs.ankiweb.net/templates/fields.html)
