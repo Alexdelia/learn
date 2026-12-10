@@ -1,6 +1,6 @@
 use crate::capital::Capital;
 use crate::capital_role::CapitalRole;
-use crate::capital_text::{line_list, typed};
+use crate::capital_text::{city_field_list, line_list, typed};
 
 fn capital(city: &str, role: CapitalRole, note: Option<&str>) -> Capital {
 	Capital {
@@ -51,4 +51,28 @@ fn typed_joins_cities_only() {
 fn no_capital_gives_empty_text() {
 	assert_eq!(line_list(&[]), "");
 	assert_eq!(typed(&[]), "");
+}
+
+#[test]
+fn city_field_list_holds_first_three_cities() {
+	assert_eq!(
+		city_field_list(&south_africa()),
+		[
+			("capital_city_1".to_owned(), "Pretoria".to_owned()),
+			("capital_city_2".to_owned(), "Cape Town".to_owned()),
+			("capital_city_3".to_owned(), "Bloemfontein".to_owned()),
+		]
+	);
+}
+
+#[test]
+fn city_field_list_leaves_missing_slot_empty() {
+	assert_eq!(
+		city_field_list(&[capital("Paris", CapitalRole::Official, None)]),
+		[
+			("capital_city_1".to_owned(), "Paris".to_owned()),
+			("capital_city_2".to_owned(), String::new()),
+			("capital_city_3".to_owned(), String::new()),
+		]
+	);
 }

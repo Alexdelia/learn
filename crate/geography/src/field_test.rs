@@ -324,7 +324,7 @@ fn field_list_order_is_fixed() {
 	assert_eq!(list[33], "recognition_source");
 	assert_eq!(list[34], "name_former");
 	assert_eq!(list[35], "name_accepted");
-	assert_eq!(list.len(), 83);
+	assert_eq!(list.len(), 87);
 }
 
 #[test]
@@ -489,7 +489,7 @@ fn field_list_appends_description_after_name_accepted() {
 	for slot in 1..=6 {
 		assert_eq!(list[35 + slot], format!("description_{slot}"));
 	}
-	assert_eq!(list.len(), 83);
+	assert_eq!(list.len(), 87);
 }
 
 #[test]
@@ -670,12 +670,37 @@ fn rank_field_precedes_cue_fields() {
 }
 
 #[test]
-fn cue_fields_appended_last() {
+fn cue_fields_follow_rank() {
 	let list = field_list();
 
 	assert_eq!(list[81], "tld_cue");
 	assert_eq!(list[82], "ioc_cue");
-	assert_eq!(list.len(), 83);
+}
+
+#[test]
+fn capital_city_per_slot() {
+	let list = field_list();
+
+	assert_eq!(list[83], "capital_city_1");
+	assert_eq!(list[84], "capital_city_2");
+	assert_eq!(list[85], "capital_city_3");
+	assert_eq!(list[86], "status_typed");
+	assert_eq!(list.len(), 87);
+	assert_eq!(field_of(SOUTH_AFRICA, "capital_city_1"), "Pretoria");
+	assert_eq!(field_of(SOUTH_AFRICA, "capital_city_2"), "Cape Town");
+	assert_eq!(field_of(SOUTH_AFRICA, "capital_city_3"), "Bloemfontein");
+	assert_eq!(field_of(FRANCE, "capital_city_1"), "Paris");
+	assert_eq!(field_of(FRANCE, "capital_city_2"), "");
+	assert_eq!(field_of(FRANCE, "capital_city_3"), "");
+}
+
+#[test]
+fn status_typed_lists_controller_then_claimants() {
+	assert_eq!(
+		field_of(WESTERN_SAHARA, "status_typed"),
+		"Morocco, Polisario"
+	);
+	assert_eq!(field_of(FRANCE, "status_typed"), "");
 }
 
 #[test]

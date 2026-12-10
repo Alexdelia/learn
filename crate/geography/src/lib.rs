@@ -150,6 +150,9 @@ mod spoken_language;
 mod status;
 #[cfg(test)]
 mod status_test;
+mod status_text;
+#[cfg(test)]
+mod status_text_test;
 mod tenth;
 #[cfg(test)]
 mod tenth_test;

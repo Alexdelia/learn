@@ -9,14 +9,16 @@ use crate::order_file::{CardKey, OrderFile};
 
 const SEED: u64 = 42;
 const SEED_COUNT: u64 = 64;
-const FULL: [&str; 4] = [
+const FULL: [&str; 6] = [
 	"picture_1",
 	"picture_2",
 	"capital_list_typed",
 	"population_value",
+	"capital_city_1",
+	"language_typed",
 ];
 const TIER_1: [&str; 2] = ["flag_name", "map_name"];
-const TIER_2: [&str; 2] = ["capital", "population"];
+const TIER_2: [&str; 4] = ["capital", "population", "capital_name_1", "language"];
 
 fn view(id: &str, guard_list: &[&str]) -> ItemView {
 	ItemView {
@@ -182,7 +184,7 @@ fn host_cycle_still_orders_every_card() {
 		order_for(&view_list, &[("a", "b"), ("b", "a")], SEED)
 			.position_map
 			.len(),
-		10
+		14
 	);
 }
 
@@ -337,5 +339,5 @@ fn deterministic() {
 
 #[test]
 fn every_existing_card_ordered() {
-	assert_eq!(fresh().position_map.len(), 34);
+	assert_eq!(fresh().position_map.len(), 46);
 }

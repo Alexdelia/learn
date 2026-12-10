@@ -28,7 +28,7 @@ const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemis
 
 const GEOGRAPHY_ITEM: &str =
 	"id = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n";
-const GEOGRAPHY_CARD_FILE_LIST: [&str; 12] = [
+const GEOGRAPHY_CARD_FILE_LIST: [&str; 20] = [
 	"flag_name",
 	"map_name",
 	"capital",
@@ -41,6 +41,14 @@ const GEOGRAPHY_CARD_FILE_LIST: [&str; 12] = [
 	"tld_name",
 	"ioc_name",
 	"script",
+	"capital_name",
+	"language",
+	"religion",
+	"currency",
+	"status",
+	"host",
+	"host_population",
+	"host_area",
 ];
 const THUMB: &str = "https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg";
 

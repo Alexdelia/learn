@@ -21,6 +21,7 @@ use crate::profile_field::{figure_field_list, identity_field_list, line_field_li
 use crate::recognition_text;
 use crate::religion_text;
 use crate::source_field::source_field_list;
+use crate::status_text;
 
 const BASE_FIELD_LIST: [&str; 14] = [
 	"id",
@@ -87,6 +88,7 @@ const MOVEMENT_FIELD_LIST: [&str; 11] = [
 ];
 const RANK_FIELD: &str = "rank";
 const CUE_FIELD_LIST: [&str; 2] = ["tld_cue", "ioc_cue"];
+const STATUS_FIELD: &str = "status_typed";
 
 #[must_use]
 pub fn field_list() -> Vec<String> {
@@ -110,6 +112,8 @@ pub fn field_list() -> Vec<String> {
 		.chain(MOVEMENT_FIELD_LIST.into_iter().map(str::to_owned))
 		.chain([OUTLINE_FIELD.to_owned(), RANK_FIELD.to_owned()])
 		.chain(CUE_FIELD_LIST.into_iter().map(str::to_owned))
+		.chain(capital_text::CITY_FIELD_LIST.into_iter().map(str::to_owned))
+		.chain([STATUS_FIELD.to_owned()])
 		.collect()
 }
 
@@ -122,6 +126,11 @@ pub fn field_map(model: &str, item: &Item, fame: &str) -> BTreeMap<String, Strin
 		.chain(code_cue::field_list(item.code.as_ref()))
 		.chain(identity_field_list(item))
 		.map(|(name, text)| (name.to_owned(), html_from_text(&text)))
+		.chain(
+			capital_text::city_field_list(&item.capital_list)
+				.into_iter()
+				.map(|(name, text)| (name, html_from_text(&text))),
+		)
 		.collect();
 	map.extend(name_field_list(item));
 	map.extend(line_field_list(item));
@@ -148,7 +157,7 @@ pub fn field_map(model: &str, item: &Item, fame: &str) -> BTreeMap<String, Strin
 	map
 }
 
-fn text_field_list(item: &Item) -> [(&'static str, String); 10] {
+fn text_field_list(item: &Item) -> [(&'static str, String); 11] {
 	[
 		("id", item.id.clone()),
 		("kind", item.kind.to_string()),
@@ -168,6 +177,10 @@ fn text_field_list(item: &Item) -> [(&'static str, String); 10] {
 			capital_text::typed(&item.capital_list),
 		),
 		("hook", String::new()),
+		(
+			STATUS_FIELD,
+			status_text::typed(item.controller.as_deref(), &item.claim_list),
+		),
 	]
 }
 

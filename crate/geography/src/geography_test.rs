@@ -42,6 +42,16 @@ fn card_list_is_every_card_in_order() {
 			"tld_name",
 			"ioc_name",
 			"script",
+			"capital_name_1",
+			"capital_name_2",
+			"capital_name_3",
+			"language",
+			"religion",
+			"currency",
+			"status",
+			"host",
+			"host_population",
+			"host_area",
 		]
 	);
 }

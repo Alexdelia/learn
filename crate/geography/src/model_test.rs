@@ -21,7 +21,7 @@ fn model_reads_the_real_repo() {
 }
 
 #[test]
-fn cards_appended_after_population() {
+fn basic_cards_appended_after_identity_cards() {
 	let model = Geography.model(&real_store()).unwrap();
 
 	let name_list: Vec<&str> = model
@@ -47,8 +47,89 @@ fn cards_appended_after_population() {
 			"tld_name",
 			"ioc_name",
 			"script",
+			"capital_name_1",
+			"capital_name_2",
+			"capital_name_3",
+			"language",
+			"religion",
+			"currency",
+			"status",
+			"host",
+			"host_population",
+			"host_area",
 		]
 	);
+	assert_eq!(name_list.len(), 25);
+}
+
+fn template_of(model: &anki::Model, name: &str) -> anki::Template {
+	model
+		.template_list
+		.iter()
+		.find(|template| template.name == name)
+		.unwrap()
+		.clone()
+}
+
+#[test]
+fn capital_name_slot_expanded() {
+	let model = Geography.model(&real_store()).unwrap();
+
+	for slot in 1_u8..=3_u8 {
+		let card = template_of(&model, &format!("capital_name_{slot}"));
+		assert!(card.front.contains(&format!("{{{{capital_city_{slot}}}}}")));
+		assert!(
+			card.front
+				.starts_with(&format!("{{{{#capital_city_{slot}}}}}"))
+		);
+		assert!(
+			card.front
+				.trim_end()
+				.ends_with(&format!("{{{{/capital_city_{slot}}}}}"))
+		);
+		assert!(!card.front.contains("@slot@"));
+		assert!(!card.back.contains("@slot@"));
+		assert!(card.front.contains("{{type:name}}"));
+		assert!(card.back.contains("data-kind=\"name\""));
+		assert!(card.back.contains("data-expected=\"{{name}}\""));
+		assert!(card.back.contains("data-variant=\"{{name_accepted}}\""));
+	}
+}
+
+#[test]
+fn typed_basic_cards_judge_their_own_field() {
+	let model = Geography.model(&real_store()).unwrap();
+	let judge_list = [
+		("language", "list", "language_typed"),
+		("religion", "list", "religion_typed"),
+		("currency", "list", "currency_typed"),
+		("status", "list", "status_typed"),
+		("host", "list", "host_typed"),
+		("host_population", "number", "host_population"),
+		("host_area", "number", "host_area"),
+	];
+	for (card, kind, field) in judge_list {
+		let template = template_of(&model, card);
+		assert!(
+			template.front.starts_with(&format!("{{{{#{field}}}}}")),
+			"{card}"
+		);
+		assert!(
+			template.front.contains(&format!("{{{{type:{field}}}}}")),
+			"{card}"
+		);
+		assert!(template.front.contains("learn-judge"), "{card}");
+		assert!(
+			template.back.contains(&format!("data-kind=\"{kind}\"")),
+			"{card}"
+		);
+		assert!(
+			template
+				.back
+				.contains(&format!("data-expected=\"{{{{{field}}}}}\"")),
+			"{card}"
+		);
+	}
 }
 
 #[test]
