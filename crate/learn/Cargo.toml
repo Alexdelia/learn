@@ -13,6 +13,7 @@ clock = { path = "../clock", version = "0.1.0" }
 geography = { path = "../geography", version = "0.1.0" }
 geography_source = { path = "../geography_source", version = "0.1.0" }
 item = { path = "../item", version = "0.1.0" }
+outline = { path = "../outline", version = "0.1.0" }
 picture = { path = "../picture", version = "0.1.0" }
 process = { path = "../process", version = "0.1.0" }
 rank = { path = "../rank", version = "0.1.0" }

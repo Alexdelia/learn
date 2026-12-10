@@ -10,11 +10,15 @@ clock = { path = "../clock", version = "0.1.0" }
 csv = "1"
 geography = { path = "../geography", version = "0.1.0" }
 item = { path = "../item", version = "0.1.0" }
+outline = { path = "../outline", version = "0.1.0" }
 percent-encoding = "2"
+picture = { path = "../picture", version = "0.1.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 store = { path = "../store", version = "0.1.0" }
+toml_edit = "0.25"
 transport = { path = "../transport", version = "0.1.0" }
+unicode-normalization = "0.1"
 
 [dev-dependencies]
 jiff = "1"

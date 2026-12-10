@@ -44,3 +44,14 @@ fn serialized_lowercase_singular() {
 		r#"["christian","other"]"#
 	);
 }
+
+#[test]
+fn display_is_the_lowercase_item_key() {
+	assert_eq!(ReligionGroup::Christian.to_string(), "christian");
+	assert_eq!(ReligionGroup::Jewish.to_string(), "jewish");
+	assert_eq!(ReligionGroup::Other.to_string(), "other");
+	assert_eq!(ReligionGroup::Unaffiliated.to_string(), "unaffiliated");
+	assert_eq!(ReligionGroup::Buddhist.to_string(), "buddhist");
+	assert_eq!(ReligionGroup::Hindu.to_string(), "hindu");
+	assert_eq!(ReligionGroup::Muslim.to_string(), "muslim");
+}

@@ -10,6 +10,9 @@ mod entry_test;
 mod error;
 #[cfg(test)]
 mod error_test;
+mod import_command;
+#[cfg(test)]
+mod import_command_test;
 mod optimize_help;
 mod rank_command;
 #[cfg(test)]

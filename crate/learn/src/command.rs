@@ -11,6 +11,7 @@ use subject::Subject;
 
 use crate::check_command::check_command;
 use crate::error::Error;
+use crate::import_command::import_command;
 use crate::optimize_help::{OPTIMIZE_ABOUT, OPTIMIZE_LONG_ABOUT};
 use crate::rank_command::rank_command;
 use crate::review_command::review_command;
@@ -43,6 +44,8 @@ enum Command {
 		kind: PictureKind,
 		file: String,
 	},
+	#[command(about = "Fill geography entries from the source snapshots and Natural Earth")]
+	Import,
 	#[command(
 		about = "Log in to AnkiWeb once, for `learn sync` (keeps the sync key, never the password)"
 	)]
@@ -77,6 +80,7 @@ where
 				kind,
 				file,
 			} => image_command(&id, slot, kind, &file, world, out),
+			Command::Import => import_command(world, out),
 			Command::Login => login_command(world, out),
 			Command::Optimize => sync_step_command(world, out, sync::optimize),
 			Command::Rank => rank_command(world, out),

@@ -85,6 +85,7 @@ pub use picture_form::picture_form_problem;
 pub use picture_kind::PictureKind;
 pub use picture_media::{media_name, picture_field_pair, picture_media_name};
 pub use picture_problem::picture_problem_list;
+pub use set_value::set_value;
 pub use text_field::TextField;
 pub use validate::{Problem, validate};
 pub use write::{write_picture, write_text};

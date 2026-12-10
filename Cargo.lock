@@ -331,13 +331,17 @@ dependencies = [
  "geography",
  "item",
  "jiff",
+ "outline",
  "percent-encoding",
+ "picture",
  "serde",
  "serde_json",
  "store",
  "tempfile",
  "test_support",
+ "toml_edit",
  "transport",
+ "unicode-normalization",
 ]
 
 [[package]]
@@ -513,6 +517,7 @@ dependencies = [
  "geography_source",
  "item",
  "jiff",
+ "outline",
  "picture",
  "process",
  "rank",

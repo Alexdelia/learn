@@ -4,7 +4,9 @@ use core::fmt;
 pub enum Error {
 	Decode { what: String, message: String },
 	DuplicateAlpha3(String),
+	DuplicateEntry(String),
 	Encode { what: String, message: String },
+	Entry { id: String, message: String },
 	Fetch(transport::Error),
 	Pew(String),
 	Review(String),
@@ -37,7 +39,9 @@ impl fmt::Display for Error {
 		match self.clone() {
 			Self::Decode { what, message } => write!(f, "{what}: bad body: {message}"),
 			Self::DuplicateAlpha3(alpha_3) => write!(f, "wikidata: {alpha_3} on several items"),
+			Self::DuplicateEntry(id) => write!(f, "two Wikidata rows map to entry {id}"),
 			Self::Encode { what, message } => write!(f, "{what}: cannot encode: {message}"),
+			Self::Entry { id, message } => write!(f, "{id}: {message}"),
 			Self::Fetch(source) => write!(f, "{source}"),
 			Self::Pew(message) => write!(f, "Pew CSV: {message}"),
 			Self::Review(message) => write!(f, "review: {message}"),

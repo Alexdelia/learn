@@ -10,18 +10,57 @@ mod decimal_test;
 mod entry_code;
 #[cfg(test)]
 mod entry_code_test;
+mod entry_id;
+#[cfg(test)]
+mod entry_id_test;
+mod entry_map;
+mod entry_match;
+#[cfg(test)]
+mod entry_match_test;
+mod entry_seed;
+#[cfg(test)]
+mod entry_seed_test;
 mod error;
 #[cfg(test)]
 mod error_test;
 mod html_escape;
 #[cfg(test)]
 mod html_escape_test;
+mod import;
+mod import_ambiguous;
+#[cfg(test)]
+mod import_ambiguous_test;
+mod import_dated;
+mod import_entry;
+#[cfg(test)]
+mod import_failure_test;
+mod import_field;
+mod import_figure;
+mod import_flag;
+#[cfg(test)]
+mod import_flag_test;
+mod import_outline;
+#[cfg(test)]
+mod import_outline_test;
+mod import_rank;
+#[cfg(test)]
+mod import_rank_test;
+mod import_religion;
+mod import_report;
+mod import_source;
+#[cfg(test)]
+mod import_test;
+mod import_write;
 mod largest_remainder;
 #[cfg(test)]
 mod largest_remainder_test;
 mod natural_earth;
 #[cfg(test)]
 mod natural_earth_test;
+mod number_value;
+#[cfg(test)]
+mod number_value_test;
+mod outline_merge;
 mod pew;
 mod pew_alias;
 #[cfg(test)]
@@ -36,10 +75,15 @@ mod review_entry;
 mod review_page;
 #[cfg(test)]
 mod review_page_test;
+mod row_label;
+mod seed_once;
 mod snapshot;
 #[cfg(test)]
 mod snapshot_test;
+#[cfg(test)]
+mod test_support;
 mod wikidata;
+mod wikidata_entity;
 mod wikidata_field;
 mod wikidata_group;
 mod wikidata_population;
@@ -54,6 +98,8 @@ mod world_bank_row;
 mod world_bank_test;
 
 pub use error::Error;
+pub use import::import;
+pub use import_report::ImportReport;
 pub use natural_earth::{NATURAL_EARTH_FILE, NATURAL_EARTH_URL, download_natural_earth};
 pub use pew::{PEW, PEW_URL, PewSnapshot, pew_snapshot};
 pub use pew_row::PewRow;

@@ -37,3 +37,23 @@ fn display_names_what_failed() {
 fn review_display_names_review() {
 	assert_eq!(Error::Review("bad".to_owned()).to_string(), "review: bad");
 }
+
+#[test]
+fn duplicate_entry_display_names_entry() {
+	assert_eq!(
+		Error::DuplicateEntry("france".to_owned()).to_string(),
+		"two Wikidata rows map to entry france"
+	);
+}
+
+#[test]
+fn entry_display_names_entry() {
+	assert_eq!(
+		Error::Entry {
+			id: "france".to_owned(),
+			message: "population: not a table".to_owned()
+		}
+		.to_string(),
+		"france: population: not a table"
+	);
+}
