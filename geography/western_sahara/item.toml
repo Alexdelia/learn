@@ -53,11 +53,6 @@ symbol = "DH"
 [[currency]]
 name = "الدراهم المغربي"
 
-[area]
-value = 266000.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q6250"
-
 [[religion]]
 group = "christian"
 share = 0.2
@@ -78,8 +73,13 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [world_rank]
 population = 172
-area = 78
+area = 77
 
 [outline]
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[area]
+value = 266000.0
+year = 2016
+source = "https://www.wikidata.org/wiki/Q6250"

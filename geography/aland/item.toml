@@ -24,14 +24,9 @@ value = 30836
 year = 2025
 source = "https://www.wikidata.org/wiki/Q5689"
 
-[area]
-value = 1582.9
-year = 2026
-source = "https://www.wikidata.org/wiki/Q5689"
-
 [world_rank]
 population = 222
-area = 188
+area = 178
 
 [outline]
 file = "outline.svg"
@@ -45,3 +40,8 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_%C3%85land.svg"
 author = "created by Zscout370"
 license = "Public domain"
+
+[area]
+value = 1582.9
+year = 2021
+source = "https://www.wikidata.org/wiki/Q5689"

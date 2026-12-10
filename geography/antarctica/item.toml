@@ -12,11 +12,3 @@ alpha_3 = "ATA"
 tld = [".aq"]
 phone = "+672"
 source = "https://www.wikidata.org/wiki/Q51"
-
-[area]
-value = 14106900.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q51"
-
-[world_rank]
-area = 3

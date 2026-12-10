@@ -25,11 +25,6 @@ value = 320901
 year = 2024
 source = "https://www.wikidata.org/wiki/Q17063"
 
-[area]
-value = 374.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q17063"
-
 [[religion]]
 group = "christian"
 share = 0.5
@@ -56,7 +51,6 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [world_rank]
 population = 183
-area = 211
 
 [outline]
 file = "outline.svg"

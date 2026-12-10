@@ -23,14 +23,8 @@ value = 2905
 year = 2022
 source = "https://www.wikidata.org/wiki/Q842829"
 
-[area]
-value = 61399.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q842829"
-
 [world_rank]
 population = 237
-area = 129
 
 [outline]
 file = "outline.svg"

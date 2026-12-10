@@ -28,14 +28,8 @@ value = 5633
 year = 2016
 source = "https://www.wikidata.org/wiki/Q192184"
 
-[area]
-value = 394.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q192184"
-
 [world_rank]
 population = 233
-area = 209
 
 [[picture]]
 slot = 1

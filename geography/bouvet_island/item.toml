@@ -17,14 +17,6 @@ name = "Norwegian krone"
 code = "NOK"
 symbol = "kr"
 
-[area]
-value = 49.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q23408"
-
-[world_rank]
-area = 238
-
 [outline]
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"

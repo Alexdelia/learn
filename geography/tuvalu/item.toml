@@ -36,7 +36,7 @@ source = "https://api.worldbank.org/v2/country/TUV/indicator/AG.SRF.TOTL.K2?form
 
 [world_rank]
 population = 231
-area = 244
+area = 215
 
 [outline]
 file = "outline.svg"

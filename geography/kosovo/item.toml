@@ -21,14 +21,9 @@ code = "EUR"
 symbol = "€"
 
 [population]
-value = 1586659
-year = 2024
-source = "https://www.wikidata.org/wiki/Q1246"
-
-[area]
-value = 10909.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q1246"
+value = 1576876
+year = 2025
+source = "https://api.worldbank.org/v2/country/XKX/indicator/SP.POP.TOTL?format=json&date=2025"
 
 [[religion]]
 group = "christian"
@@ -50,7 +45,6 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [world_rank]
 population = 154
-area = 170
 
 [[picture]]
 slot = 1
@@ -60,3 +54,7 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kosovo.svg"
 author = "Cradel (current version), earlier version by Ningyou"
 license = "Public domain"
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"

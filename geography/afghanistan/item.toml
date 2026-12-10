@@ -45,7 +45,7 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [world_rank]
 population = 36
-area = 41
+area = 40
 
 [outline]
 file = "outline.svg"

@@ -25,11 +25,6 @@ value = 889679
 year = 2023
 source = "https://www.wikidata.org/wiki/Q17070"
 
-[area]
-value = 2512.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q17070"
-
 [[religion]]
 group = "buddhist"
 share = 0.2
@@ -74,7 +69,6 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [world_rank]
 population = 163
-area = 184
 
 [outline]
 file = "outline.svg"

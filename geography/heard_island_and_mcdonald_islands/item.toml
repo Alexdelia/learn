@@ -17,14 +17,6 @@ name = "Australian dollar"
 code = "AUD"
 symbol = "A$"
 
-[area]
-value = 368.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q131198"
-
-[world_rank]
-area = 212
-
 [outline]
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"

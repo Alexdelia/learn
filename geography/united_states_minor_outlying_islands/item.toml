@@ -23,14 +23,8 @@ value = 190
 year = 2010
 source = "https://www.wikidata.org/wiki/Q16645"
 
-[area]
-value = 34.2
-year = 2026
-source = "https://www.wikidata.org/wiki/Q16645"
-
 [world_rank]
 population = 245
-area = 241
 
 [[picture]]
 slot = 1

@@ -26,14 +26,8 @@ value = 3662
 year = 2021
 source = "https://www.wikidata.org/wiki/Q9648"
 
-[area]
-value = 12173.0
-year = 2026
-source = "https://www.wikidata.org/wiki/Q9648"
-
 [world_rank]
 population = 235
-area = 166
 
 [outline]
 file = "outline.svg"

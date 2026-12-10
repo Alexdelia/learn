@@ -29,14 +29,8 @@ value = 103267
 year = 2021
 source = "https://www.wikidata.org/wiki/Q785"
 
-[area]
-value = 118.2
-year = 2026
-source = "https://www.wikidata.org/wiki/Q785"
-
 [world_rank]
 population = 200
-area = 230
 
 [outline]
 file = "outline.svg"
