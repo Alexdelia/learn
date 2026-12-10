@@ -6,6 +6,8 @@ use crate::picture::{Picture, SLOT_LIST, picture_file_prefix};
 use crate::picture_extension::is_standard_extension;
 use crate::validate::Problem;
 
+const NO_ATTRIBUTION_LICENSE_LIST: [&str; 2] = ["Public domain", "CC0"];
+
 #[must_use]
 pub fn picture_problem_list(picture_list: &[Picture], file_set: &BTreeSet<String>) -> Vec<Problem> {
 	let mut seen = BTreeSet::new();
@@ -37,15 +39,16 @@ fn is_named_by_slot(picture: &Picture) -> bool {
 }
 
 fn missing_field_list(picture: &Picture) -> Vec<Problem> {
+	let author_required = !NO_ATTRIBUTION_LICENSE_LIST.contains(&picture.license.as_str());
 	[
-		("caption", &picture.caption),
-		("source", &picture.source),
-		("author", &picture.author),
-		("license", &picture.license),
+		("caption", &picture.caption, true),
+		("source", &picture.source, true),
+		("author", &picture.author, author_required),
+		("license", &picture.license, true),
 	]
 	.into_iter()
-	.filter(|&(_, value)| value.is_empty())
-	.map(|(field, _)| Problem::PictureFieldMissing {
+	.filter(|&(_, value, required)| required && value.is_empty())
+	.map(|(field, _, _)| Problem::PictureFieldMissing {
 		field,
 		slot: picture.slot,
 	})

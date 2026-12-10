@@ -240,6 +240,7 @@ fn picture_file_missing() {
 fn picture_field_missing() {
 	let mut bare = item();
 	bare.picture_list.push(picture(2));
+	bare.picture_list[1].license = "CC BY-SA 4.0".to_owned();
 	bare.picture_list[1].author.clear();
 
 	assert_eq!(
@@ -247,6 +248,55 @@ fn picture_field_missing() {
 		[Problem::PictureFieldMissing {
 			field: "author",
 			slot: 2
+		}]
+	);
+}
+
+#[test]
+fn public_domain_picture_without_author_is_valid() {
+	let mut bare = item();
+	bare.picture_list[0].license = "Public domain".to_owned();
+	bare.picture_list[0].author.clear();
+
+	assert_eq!(problem_list(&bare, "iron"), []);
+}
+
+#[test]
+fn cc0_picture_without_author_is_valid() {
+	let mut bare = item();
+	bare.picture_list[0].license = "CC0".to_owned();
+	bare.picture_list[0].author.clear();
+
+	assert_eq!(problem_list(&bare, "iron"), []);
+}
+
+#[test]
+fn public_domain_picture_still_needs_source() {
+	let mut bare = item();
+	bare.picture_list[0].license = "Public domain".to_owned();
+	bare.picture_list[0].author.clear();
+	bare.picture_list[0].source.clear();
+
+	assert_eq!(
+		problem_list(&bare, "iron"),
+		[Problem::PictureFieldMissing {
+			field: "source",
+			slot: 1
+		}]
+	);
+}
+
+#[test]
+fn other_license_without_author_is_missing() {
+	let mut bare = item();
+	bare.picture_list[0].license = "CC BY-SA 4.0".to_owned();
+	bare.picture_list[0].author.clear();
+
+	assert_eq!(
+		problem_list(&bare, "iron"),
+		[Problem::PictureFieldMissing {
+			field: "author",
+			slot: 1
 		}]
 	);
 }
