@@ -8,6 +8,7 @@ use item::SLOT_LIST;
 use crate::badge::badge;
 use crate::capital_text;
 use crate::claim_text;
+use crate::code_cue;
 use crate::code_text;
 use crate::item::Item;
 use crate::language_text;
@@ -85,6 +86,7 @@ const MOVEMENT_FIELD_LIST: [&str; 11] = [
 	"government_source",
 ];
 const RANK_FIELD: &str = "rank";
+const CUE_FIELD_LIST: [&str; 2] = ["tld_cue", "ioc_cue"];
 
 #[must_use]
 pub fn field_list() -> Vec<String> {
@@ -107,6 +109,7 @@ pub fn field_list() -> Vec<String> {
 		.chain(LANGUAGE_RELIGION_FIELD_LIST.into_iter().map(str::to_owned))
 		.chain(MOVEMENT_FIELD_LIST.into_iter().map(str::to_owned))
 		.chain([OUTLINE_FIELD.to_owned(), RANK_FIELD.to_owned()])
+		.chain(CUE_FIELD_LIST.into_iter().map(str::to_owned))
 		.collect()
 }
 
@@ -116,6 +119,7 @@ pub fn field_map(model: &str, item: &Item, fame: &str) -> BTreeMap<String, Strin
 		.into_iter()
 		.chain(figure_field_list(item))
 		.chain(code_text::field_list(item.code.as_ref()))
+		.chain(code_cue::field_list(item.code.as_ref()))
 		.chain(identity_field_list(item))
 		.map(|(name, text)| (name.to_owned(), html_from_text(&text)))
 		.collect();

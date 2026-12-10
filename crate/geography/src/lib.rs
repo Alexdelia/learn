@@ -27,6 +27,9 @@ mod claim_text;
 #[cfg(test)]
 mod claim_text_test;
 mod code;
+mod code_cue;
+#[cfg(test)]
+mod code_cue_test;
 #[cfg(test)]
 mod code_test;
 mod code_text;

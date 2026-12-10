@@ -28,7 +28,20 @@ const GIT_STATUS: &str = "git status --porcelain --untracked-files=all -- chemis
 
 const GEOGRAPHY_ITEM: &str =
 	"id = \"france\"\nkind = \"country\"\n\n[name]\nofficial = \"France\"\n";
-const GEOGRAPHY_CARD_LIST: [&str; 4] = ["flag_name", "map_name", "capital", "population"];
+const GEOGRAPHY_CARD_FILE_LIST: [&str; 12] = [
+	"flag_name",
+	"map_name",
+	"capital",
+	"population",
+	"name_map",
+	"outline_name",
+	"picture_name",
+	"alpha_2",
+	"alpha_2_name",
+	"tld_name",
+	"ioc_name",
+	"script",
+];
 const THUMB: &str = "https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg";
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
@@ -399,7 +412,7 @@ fn write_geography_card(card_dir: &Path) {
 	fs::write(card_dir.join("style.css"), "css").unwrap();
 	fs::write(card_dir.join("movement.css"), "css").unwrap();
 	fs::write(card_dir.join("rank.css"), "css").unwrap();
-	for card in GEOGRAPHY_CARD_LIST {
+	for card in GEOGRAPHY_CARD_FILE_LIST {
 		fs::write(card_dir.join(format!("{card}_front.html")), "{{name}}").unwrap();
 		fs::write(card_dir.join(format!("{card}_back.html")), card).unwrap();
 	}

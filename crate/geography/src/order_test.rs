@@ -182,7 +182,7 @@ fn host_cycle_still_orders_every_card() {
 		order_for(&view_list, &[("a", "b"), ("b", "a")], SEED)
 			.position_map
 			.len(),
-		8
+		10
 	);
 }
 
@@ -321,7 +321,7 @@ fn removed_card_row_dropped() {
 
 	let file = order(&saved, &[kurdistan()], &BTreeMap::new(), SEED);
 
-	assert_eq!(file.position_map.len(), 3);
+	assert_eq!(file.position_map.len(), 4);
 }
 
 #[test]
@@ -337,5 +337,5 @@ fn deterministic() {
 
 #[test]
 fn every_existing_card_ordered() {
-	assert_eq!(fresh().position_map.len(), 27);
+	assert_eq!(fresh().position_map.len(), 34);
 }

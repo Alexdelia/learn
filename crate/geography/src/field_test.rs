@@ -324,7 +324,7 @@ fn field_list_order_is_fixed() {
 	assert_eq!(list[33], "recognition_source");
 	assert_eq!(list[34], "name_former");
 	assert_eq!(list[35], "name_accepted");
-	assert_eq!(list.len(), 81);
+	assert_eq!(list.len(), 83);
 }
 
 #[test]
@@ -489,7 +489,7 @@ fn field_list_appends_description_after_name_accepted() {
 	for slot in 1..=6 {
 		assert_eq!(list[35 + slot], format!("description_{slot}"));
 	}
-	assert_eq!(list.len(), 81);
+	assert_eq!(list.len(), 83);
 }
 
 #[test]
@@ -665,8 +665,23 @@ fn outline_field_set() {
 }
 
 #[test]
-fn rank_field_appended_last() {
-	assert_eq!(field_list().last().unwrap(), "rank");
+fn rank_field_precedes_cue_fields() {
+	assert_eq!(field_list()[80], "rank");
+}
+
+#[test]
+fn cue_fields_appended_last() {
+	let list = field_list();
+
+	assert_eq!(list[81], "tld_cue");
+	assert_eq!(list[82], "ioc_cue");
+	assert_eq!(list.len(), 83);
+}
+
+#[test]
+fn france_cue_fields_empty() {
+	assert_eq!(field_of(FRANCE, "tld_cue"), "");
+	assert_eq!(field_of(FRANCE, "ioc_cue"), "");
 }
 
 #[test]

@@ -6,7 +6,7 @@ use subject::ItemView;
 
 use crate::order_file::CardKey;
 
-const CARD_TIER_LIST: [CardTier; 4] = [
+const CARD_TIER_LIST: [CardTier; 15] = [
 	CardTier {
 		card: "flag_name",
 		guard: "picture_1",
@@ -26,6 +26,61 @@ const CARD_TIER_LIST: [CardTier; 4] = [
 		card: "population",
 		guard: "population_value",
 		tier: 2,
+	},
+	CardTier {
+		card: "name_map",
+		guard: "picture_2",
+		tier: 1,
+	},
+	CardTier {
+		card: "outline_name",
+		guard: "outline",
+		tier: 1,
+	},
+	CardTier {
+		card: "picture_name_3",
+		guard: "picture_3",
+		tier: 3,
+	},
+	CardTier {
+		card: "picture_name_4",
+		guard: "picture_4",
+		tier: 3,
+	},
+	CardTier {
+		card: "picture_name_5",
+		guard: "picture_5",
+		tier: 3,
+	},
+	CardTier {
+		card: "picture_name_6",
+		guard: "picture_6",
+		tier: 3,
+	},
+	CardTier {
+		card: "alpha_2",
+		guard: "alpha_2",
+		tier: 3,
+	},
+	CardTier {
+		card: "alpha_2_name",
+		guard: "alpha_2",
+		tier: 3,
+	},
+	CardTier {
+		card: "tld_name",
+		guard: "tld_cue",
+		tier: 3,
+	},
+	CardTier {
+		card: "ioc_name",
+		guard: "ioc_cue",
+		tier: 3,
+	},
+	CardTier {
+		card: "script",
+		guard: "script_typed",
+		tier: 3,
 	},
 ];
 

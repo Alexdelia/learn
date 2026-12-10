@@ -23,10 +23,26 @@ fn name_is_geography() {
 }
 
 #[test]
-fn card_list_is_the_four_cards() {
+fn card_list_is_every_card_in_order() {
 	assert_eq!(
 		Geography.card_list(),
-		["flag_name", "map_name", "capital", "population"]
+		[
+			"flag_name",
+			"map_name",
+			"capital",
+			"population",
+			"name_map",
+			"outline_name",
+			"picture_name_3",
+			"picture_name_4",
+			"picture_name_5",
+			"picture_name_6",
+			"alpha_2",
+			"alpha_2_name",
+			"tld_name",
+			"ioc_name",
+			"script",
+		]
 	);
 }
 

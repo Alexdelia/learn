@@ -16,6 +16,14 @@ fn model_reads_the_real_repo() {
 
 	assert_eq!(model.name, "learn-geography");
 	assert_eq!(model.field_list, crate::field_list());
+	assert!(model.template_list[0].front.contains("learn-judge"));
+	assert_ne!(model.css, "");
+}
+
+#[test]
+fn cards_appended_after_population() {
+	let model = Geography.model(&real_store()).unwrap();
+
 	let name_list: Vec<&str> = model
 		.template_list
 		.iter()
@@ -23,10 +31,47 @@ fn model_reads_the_real_repo() {
 		.collect();
 	assert_eq!(
 		name_list,
-		["flag_name", "map_name", "capital", "population"]
+		[
+			"flag_name",
+			"map_name",
+			"capital",
+			"population",
+			"name_map",
+			"outline_name",
+			"picture_name_3",
+			"picture_name_4",
+			"picture_name_5",
+			"picture_name_6",
+			"alpha_2",
+			"alpha_2_name",
+			"tld_name",
+			"ioc_name",
+			"script",
+		]
 	);
-	assert!(model.template_list[0].front.contains("learn-judge"));
-	assert_ne!(model.css, "");
+}
+
+#[test]
+fn picture_name_slot_expanded() {
+	let model = Geography.model(&real_store()).unwrap();
+
+	for template in &model.template_list {
+		assert!(!template.front.contains("@slot@"), "{}", template.name);
+		assert!(!template.back.contains("@slot@"), "{}", template.name);
+	}
+	let template = |name: &str| {
+		model
+			.template_list
+			.iter()
+			.find(|template| template.name == name)
+			.unwrap()
+	};
+	for slot in 3_u8..=6_u8 {
+		let card = template(&format!("picture_name_{slot}"));
+		assert!(card.front.contains(&format!("{{{{picture_{slot}}}}}")));
+		assert!(card.back.contains(&format!("{{{{caption_{slot}}}}}")));
+		assert!(card.back.contains(&format!("{{{{description_{slot}}}}}")));
+	}
 }
 
 #[test]
