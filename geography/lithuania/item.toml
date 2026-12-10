@@ -1,11 +1,52 @@
 id = "lithuania"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+demonym = "Lithuanian"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Lithuania",
+	"https://en.wikipedia.org/wiki/Demographics_of_Lithuania",
+	"https://osp.stat.gov.lt/",
+]
+script = ["Latin"]
 wikipedia = "Lithuania"
+driving = "right"
 
 [name]
 official = "Lithuania"
+long = "Republic of Lithuania"
+local = ["Lietuva"]
+
+[[capital]]
+city = "Vilnius"
+role = "official"
+
+[language]
+official = ["Lithuanian"]
+source = "https://en.wikipedia.org/wiki/Lithuania"
+
+[[language.spoken]]
+name = "Lithuanian"
+share = 85.3
+year = 2021
+source = "https://en.wikipedia.org/wiki/Demographics_of_Lithuania"
+
+[[language.spoken]]
+name = "Russian"
+share = 6.8
+year = 2021
+source = "https://en.wikipedia.org/wiki/Demographics_of_Lithuania"
+
+[[language.spoken]]
+name = "Polish"
+share = 5.1
+year = 2021
+source = "https://en.wikipedia.org/wiki/Demographics_of_Lithuania"
+
+[independence]
+date = "1918-02-16"
+from = "Russia"
 
 [code]
 alpha_2 = "LT"
@@ -67,7 +108,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania.svg"
-author = "Original: Jonas Basanavičius, Tadas Daugirdas and Antanas Žmuidzinavičius Vector: SKopp The SVG code is valid. This flag was created with a text editor. Previous version had been created with Inkscape (1930 bytes) f now 14.15% of previous size Please do not replace the simplified code of this file with a version created with Inkscape or any other graphical vector graphics editor"
+author = "Original: Jonas Basanavičius, Tadas Daugirdas and Antanas Žmuidzinavičius Vector: SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Lithuania_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Kryžių kalnas / Hill of Crosses"
+description = "A hill near Šiauliai covered with hundreds of thousands of crosses left by pilgrims. It became a symbol of Lithuanian faith and peaceful resistance during Soviet rule."
+source = "https://commons.wikimedia.org/wiki/File:Kry%C5%BEi%C5%B3_kalnas_(G%C3%B3ra_Krzy%C5%BCy).JPG"
+author = "Pudelek (Marcin Szala)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Trakų salos pilis / Trakai Island Castle"
+description = "A red-brick Gothic castle on an island in a lake, built in the 14th and 15th centuries. Visitors cross a wooden bridge to reach it and often boat on the lake around it."
+source = "https://commons.wikimedia.org/wiki/File:Trakai_Island_11.jpg"
+author = "Scotch Mist"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Gedimino pilies bokštas / Gediminas' Tower"
+description = "The remaining tower of the upper castle on a hill above Vilnius. It is a symbol of the capital, and the Lithuanian flag flies from its top."
+source = "https://commons.wikimedia.org/wiki/File:Gediminas%27_Tower_in_Vilnius_in_winter_in_2022.jpg"
+author = "Pofka"
+license = "CC BY-SA 4.0"

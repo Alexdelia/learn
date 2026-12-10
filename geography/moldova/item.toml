@@ -1,11 +1,26 @@
 id = "moldova"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Moldova",
+	"https://en.wikipedia.org/wiki/Demographics_of_Moldova",
+	"https://statistica.gov.md/ro/rezultatele-preliminare-ale-recensamantului-populatiei-si-locuintelor-2024-10077_61626.html",
+	"https://www.constituteproject.org/constitution/Moldova_2016",
+	"https://en.wikipedia.org/wiki/Gagauzia",
+	"https://en.wikipedia.org/wiki/Orheiul_Vechi",
+]
+script = ["Latin"]
+demonym = "Moldovan"
 driving = "right"
 wikipedia = "Moldova"
 
 [name]
-official = "Moldova"
+official = "Republic of Moldova"
+variant = ["Moldova"]
+former = ["Moldavia", "Moldavian Soviet Socialist Republic"]
+local = ["Moldova", "Republica Moldova"]
 
 [code]
 alpha_2 = "MD"
@@ -65,3 +80,47 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Moldova.svg"
 author = "Gheorghe Vrabie"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Moldova_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Orheiul Vechi / Old Orhei"
+description = "An archaeological and monastery complex in a limestone gorge above the Răut river, with a cave monastery dug into the cliff by monks. Visitors climb to the caves and the village church above the gorge."
+source = "https://commons.wikimedia.org/wiki/File:Orheiul_Vechi_(1173787713).jpg"
+author = "Aleksander Dragnes from Oslo, Norway"
+license = "CC BY 2.0"
+
+[[capital]]
+city = "Chișinău"
+role = "official"
+
+[language]
+official = ["Romanian"]
+minority = ["Gagauz", "Russian"]
+source = "https://www.constituteproject.org/constitution/Moldova_2016"
+
+[[language.spoken]]
+name = "Romanian"
+share = 80.5
+year = 2024
+source = "https://en.wikipedia.org/wiki/Demographics_of_Moldova"
+
+[[language.spoken]]
+name = "Russian"
+share = 11.1
+year = 2024
+source = "https://en.wikipedia.org/wiki/Demographics_of_Moldova"
+
+[independence]
+date = "1991-08-27"
+from = "Soviet Union"

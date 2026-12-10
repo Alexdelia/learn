@@ -1,11 +1,22 @@
 id = "burundi"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Burundi",
+	"https://en.wikipedia.org/wiki/Gitega",
+	"https://en.wikipedia.org/wiki/Burundi",
+]
+script = ["Latin"]
+demonym = "Burundian"
 driving = "right"
 wikipedia = "Burundi"
 
 [name]
 official = "Burundi"
+long = "Republic of Burundi"
+local = ["Repuburika y'Uburundi", "République du Burundi"]
 
 [code]
 alpha_2 = "BI"
@@ -71,3 +82,35 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Burundi.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Location_Burundi_AU_Africa.svg"
+author = "Alvaro1984 18"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "event"
+file = "picture-3.jpg"
+caption = "Tambourinaires du Burundi / Royal Drummers of Burundi"
+description = "Drummers who beat large drums while leaping and dancing, a royal ritual that is now played at national ceremonies and on tours abroad. UNESCO lists the ritual dance of the royal drum as intangible heritage of Burundi."
+source = "https://commons.wikimedia.org/wiki/File:Les_tambours_du_burundi.jpg"
+author = "Jordan jetski"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Gitega"
+role = "official"
+note = "since 2019"
+
+[language]
+official = ["Kirundi", "French", "English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Burundi"
+
+[independence]
+date = "1962-07-01"
+from = "Belgium"

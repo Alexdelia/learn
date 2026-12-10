@@ -1,11 +1,28 @@
 id = "romania"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Romania",
+	"https://en.wikipedia.org/wiki/Languages_of_Romania",
+	"https://agerpres.ro/english/2022/12/30/census-2021-romania-counts-for-19-05-million-people-demographic-aging-process-has-deepened--1036816",
+	"http://www.cdep.ro/pls/dic/site.page?den=act2_1&par1=1",
+	"https://en.wikipedia.org/wiki/Bran_Castle",
+	"https://en.wikipedia.org/wiki/Palace_of_the_Parliament,_Bucharest",
+	"https://en.wikipedia.org/wiki/Transf%C4%83g%C4%83r%C4%83%C8%99an",
+	"https://en.wikipedia.org/wiki/Voro%C8%9Bet_Monastery",
+	"https://en.wikipedia.org/wiki/Romanian_War_of_Independence",
+]
+script = ["Latin"]
+demonym = "Romanian"
 driving = "right"
 wikipedia = "Romania"
 
 [name]
 official = "Romania"
+former = ["Roumania", "Rumania"]
+local = ["România"]
 
 [code]
 alpha_2 = "RO"
@@ -77,3 +94,70 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg"
 author = "AdiJapan"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Romania_(orthographic_projection).svg"
+author = "Luciandrei"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Castelul Bran / Bran Castle"
+description = "A 14th-century fortress on a rock in Transylvania, known as Dracula's Castle although Vlad the Impaler probably never lived there. Visitors tour its narrow rooms and towers."
+source = "https://commons.wikimedia.org/wiki/File:Bran_Castle_cloudy.jpg"
+author = "Ryanjoejohnmccleary"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Palatul Parlamentului / Palace of the Parliament"
+description = "A giant government building in Bucharest begun under Nicolae Ceaușescu in 1984, among the largest and heaviest administrative buildings in the world. It houses parliament, and visitors take guided tours of its marble halls."
+source = "https://commons.wikimedia.org/wiki/File:Palatul_Parlamentului_1.jpg"
+author = "Mihai Petre"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Transfăgărășan"
+description = "A mountain road across the Făgăraș Mountains, built in the 1970s, with hairpin bends climbing above 2,000 m. Drivers and cyclists use it in summer, and snow closes it in winter."
+source = "https://commons.wikimedia.org/wiki/File:RO_B_Transfagarasan_view_towards_the_north_from_Balea_Lake_2.jpg"
+author = "Andrei Stroe"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Mănăstirea Voroneț / Voroneț Monastery"
+description = "A 15th-century monastery in northern Romania, known for the blue frescoes covering its outer walls, including a Last Judgement. It is one of the painted churches of Bukovina."
+source = "https://commons.wikimedia.org/wiki/File:Voronet_2013-detaliu-e.jpg"
+author = "Sîmbotin"
+license = "CC BY-SA 3.0 ro"
+
+[[capital]]
+city = "Bucharest"
+role = "official"
+
+[language]
+official = ["Romanian"]
+source = "http://www.cdep.ro/pls/dic/site.page?den=act2_1&par1=1"
+
+[[language.spoken]]
+name = "Romanian"
+share = 91.6
+year = 2021
+source = "https://agerpres.ro/english/2022/12/30/census-2021-romania-counts-for-19-05-million-people-demographic-aging-process-has-deepened--1036816"
+
+[independence]
+date = "1877-05-09"
+from = "Ottoman Empire"

@@ -1,11 +1,33 @@
 id = "tonga"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Tonga",
+	"https://en.wikipedia.org/wiki/Demographics_of_Tonga",
+	"https://www.un.org/en/about-us/member-states",
+]
+demonym = "Tongan"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Tonga"
 
+[independence]
+date = "4 June 1970"
+from = "United Kingdom"
+
 [name]
 official = "Tonga"
+long = "Kingdom of Tonga"
+variant = ["Friendly Islands"]
+
+[[capital]]
+city = "Nukuʻalofa"
+role = "official"
+
+[language]
+official = ["Tongan", "English"]
+source = "https://en.wikipedia.org/wiki/Tonga"
 
 [code]
 alpha_2 = "TO"
@@ -72,7 +94,25 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tonga.svg"
 author = "Uelingatoni Ngu Tupoumalohi"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Tonga_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Haʻamonga ʻa Maui / Maui's burden"
+description = "A stone gateway of two coral limestone uprights and a lintel, built around 1200 by the Tuʻi Tonga Tuʻitātui. It is sometimes called the Stonehenge of the Pacific."
+source = "https://commons.wikimedia.org/wiki/File:Haamonga-A-Maui.jpg"
+author = "Tony Bowden from Tallinn, Estonia"
+license = "CC BY-SA 2.0"

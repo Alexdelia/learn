@@ -1,11 +1,55 @@
 id = "caribbean_netherlands"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "Netherlands (Kingdom of the)"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Caribbean_Netherlands",
+	"https://wetten.overheid.nl/BWBR0028063",
+	"https://www.cbs.nl/en-gb/figures/detail/82867ENG",
+	"https://www.cbs.nl/en-gb/figures/detail/82868ENG",
+	"https://www.rijksoverheid.nl/onderwerpen/caribische-deel-van-het-koninkrijk/vraag-en-antwoord/waaruit-bestaat-het-koninkrijk-der-nederlanden",
+]
+script = ["Latin"]
 wikipedia = "Caribbean Netherlands"
+driving = "right"
 
 [name]
-official = "Caribbean Netherlands"
+official = "Bonaire, Sint Eustatius and Saba"
+variant = ["Caribbean Netherlands", "BES islands"]
+local = ["Caribisch Nederland"]
+
+[language]
+official = ["Dutch"]
+minority = ["English", "Papiamento"]
+source = "https://wetten.overheid.nl/BWBR0028063"
+
+[[language.spoken]]
+name = "Papiamento"
+share = 37.2
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82867ENG"
+
+[[language.spoken]]
+name = "English"
+share = 35.2
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82867ENG"
+
+[[language.spoken]]
+name = "Spanish"
+share = 13.5
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82867ENG"
+
+[[language.spoken]]
+name = "Dutch"
+share = 11.2
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82867ENG"
+
+[independence]
+date = "2010-10-10"
+from = "Netherlands Antilles"
 
 [code]
 alpha_2 = "BQ"
@@ -24,9 +68,53 @@ value = 29418
 year = 2023
 source = "https://www.wikidata.org/wiki/Q27561"
 
+[area]
+value = 322.0
+year = 2023
+source = "https://www.rijksoverheid.nl/onderwerpen/caribische-deel-van-het-koninkrijk/vraag-en-antwoord/waaruit-bestaat-het-koninkrijk-der-nederlanden"
+
+[[religion]]
+group = "christian"
+share = 74.9
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82868ENG"
+
+[[religion]]
+group = "unaffiliated"
+share = 18.7
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82868ENG"
+
+[[religion]]
+group = "muslim"
+share = 0.5
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82868ENG"
+
+[[religion]]
+group = "hindu"
+share = 0.6
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82868ENG"
+
+[[religion]]
+group = "other"
+share = 5.3
+year = 2017
+source = "https://www.cbs.nl/en-gb/figures/detail/82868ENG"
+
 [world_rank]
 population = 223
 
 [outline]
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:BES_islands_location_map.svg"
+author = "Lesser_Antilles_location_map.svg: NordNordWest BlankMap-World-noborders.png: Sanbec derivative work: Thayts (talk)"
+license = "CC BY-SA 3.0"

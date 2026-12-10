@@ -1,11 +1,58 @@
 id = "curacao"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "Netherlands (Kingdom of the)"
+demonym = "Curaçaoan"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20260116125238/https://www.cia.gov/the-world-factbook/countries/curacao/",
+	"https://en.wikipedia.org/wiki/Curaçao",
+	"https://senso.cbs.cw/talen-gesproken-in-curacao-resultaten-census-2023",
+]
+script = ["Latin"]
 wikipedia = "Curaçao"
+driving = "right"
 
 [name]
 official = "Curaçao"
+long = "Country of Curaçao"
+variant = ["Curacao"]
+local = ["Kòrsou"]
+
+[[capital]]
+city = "Willemstad"
+role = "official"
+
+[language]
+official = ["Papiamento", "Dutch", "English"]
+source = "https://en.wikipedia.org/wiki/Curaçao"
+
+[[language.spoken]]
+name = "Papiamento"
+share = 78.0
+year = 2023
+source = "https://senso.cbs.cw/talen-gesproken-in-curacao-resultaten-census-2023"
+
+[[language.spoken]]
+name = "Spanish"
+share = 8.4
+year = 2023
+source = "https://senso.cbs.cw/talen-gesproken-in-curacao-resultaten-census-2023"
+
+[[language.spoken]]
+name = "Dutch"
+share = 7.9
+year = 2023
+source = "https://senso.cbs.cw/talen-gesproken-in-curacao-resultaten-census-2023"
+
+[[language.spoken]]
+name = "English"
+share = 3.8
+year = 2023
+source = "https://senso.cbs.cw/talen-gesproken-in-curacao-resultaten-census-2023"
+
+[independence]
+date = "2010-10-10"
+from = "Netherlands Antilles"
 
 [code]
 alpha_2 = "CW"
@@ -84,7 +131,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cura%C3%A7ao.svg"
 author = "Original: Unknown Vector: David Benbennick"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Curacao_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Handelskade"
+description = "A row of brightly painted Dutch colonial buildings along the harbour in Willemstad. The pastel waterfront is part of a UNESCO World Heritage historic area."
+source = "https://commons.wikimedia.org/wiki/File:The_colorful_buildings_of_the_Handelskade_in_Willemstad,_Cura%C3%A7ao.jpg"
+author = "Matthew T Rader"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Koningin Emmabrug / Queen Emma Bridge"
+description = "A floating pontoon footbridge across Sint Anna Bay in Willemstad that swings open for ships. People walk across it between the Punda and Otrobanda districts."
+source = "https://commons.wikimedia.org/wiki/File:Queen_Emma_Bridge.jpg"
+author = "Rreedhi"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "namesake"
+file = "picture-5.jpg"
+caption = "Blue Curaçao"
+description = "A bright blue orange-flavored liqueur made from the dried peel of the laraha, a bitter orange grown on the island. It is a common cocktail ingredient."
+source = "https://commons.wikimedia.org/wiki/File:Blue_Curacao.jpg"
+author = "Coatilex"
 license = "Public domain"

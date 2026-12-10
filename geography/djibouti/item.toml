@@ -1,11 +1,22 @@
 id = "djibouti"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Djibouti",
+	"https://en.wikipedia.org/wiki/Djibouti",
+]
+script = ["Latin", "Arabic"]
+demonym = "Djiboutian"
 driving = "right"
 wikipedia = "Djibouti"
 
 [name]
 official = "Djibouti"
+long = "Republic of Djibouti"
+former = ["French Somaliland", "French Territory of the Afars and the Issas"]
+local = ["جيبوتي", "Jabuuti"]
 
 [code]
 alpha_2 = "DJ"
@@ -70,3 +81,34 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Djibouti.svg"
 author = "Unknown author"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Location_Djibouti_AU_Africa.svg"
+author = "Alvaro1984 18"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Lac Assal / Lake Assal"
+description = "Crater lake 155 m below sea level, the lowest point of Africa, ringed by white salt rims. Afar people extract its salt, once carried to Ethiopia by camel caravan."
+source = "https://commons.wikimedia.org/wiki/File:Lake_Assal_2-Djibouti.jpg"
+author = "Fishercd"
+license = "Public domain"
+
+[[capital]]
+city = "Djibouti"
+role = "official"
+
+[language]
+official = ["Arabic", "French"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Djibouti"
+
+[independence]
+date = "1977-06-27"
+from = "France"

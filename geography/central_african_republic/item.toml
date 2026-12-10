@@ -1,11 +1,21 @@
 id = "central_african_republic"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Central_African_Republic",
+	"https://en.wikipedia.org/wiki/Languages_of_the_Central_African_Republic",
+]
+script = ["Latin"]
+demonym = "Central African"
 driving = "right"
 wikipedia = "Central African Republic"
 
 [name]
 official = "Central African Republic"
+variant = ["CAR"]
+local = ["République centrafricaine", "Ködörösêse tî Bêafrîka"]
 
 [code]
 alpha_2 = "CF"
@@ -70,3 +80,25 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Central_African_Republic.svg"
 author = "Barthélemy Boganda"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Central_African_Republic_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "CC0"
+
+[[capital]]
+city = "Bangui"
+role = "official"
+
+[language]
+official = ["French", "Sango"]
+source = "https://en.wikipedia.org/wiki/Languages_of_the_Central_African_Republic"
+
+[independence]
+date = "1960-08-13"
+from = "France"

@@ -1,11 +1,28 @@
 id = "puerto_rico"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United States"
+sources = [
+	"https://en.wikipedia.org/wiki/Puerto_Rico",
+	"https://en.wikipedia.org/wiki/Languages_of_Puerto_Rico",
+	"https://en.wikipedia.org/wiki/Area_codes_787_and_939",
+	"https://www.congress.gov/crs-product/R44721",
+	"https://en.wikipedia.org/wiki/Political_status_of_Puerto_Rico",
+	"https://en.wikipedia.org/wiki/2024_Puerto_Rican_status_referendum",
+	"https://en.wikipedia.org/wiki/Puerto_Rican_independence_movement",
+	"https://en.wikipedia.org/wiki/1993_Puerto_Rican_status_referendum",
+	"https://en.wikipedia.org/wiki/1998_Puerto_Rican_status_referendum",
+	"https://censusreporter.org/data/table/?table=C16001&geo_ids=04000US72",
+]
+script = ["Latin"]
+demonym = "Puerto Rican"
 driving = "right"
 wikipedia = "Puerto Rico"
 
 [name]
 official = "Puerto Rico"
+long = "Commonwealth of Puerto Rico"
+former = ["Porto Rico"]
+local = ["Estado Libre Asociado de Puerto Rico"]
 
 [code]
 alpha_2 = "PR"
@@ -84,7 +101,103 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Puerto_Rico.svg"
 author = "Original: Unknown Vector: Cerejota"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Puerto_Rico_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+framing = "region"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:USA-2016-Puerto_Rico-San_Juan-Castillo_San_Felipe_del_Morro_10.jpg"
+author = "Godot13"
+license = "CC BY-SA 4.0"
+caption = "Castillo San Felipe del Morro / El Morro"
+description = "Spanish fortress guarding the entrance to San Juan Bay, built from 1539 on a headland of Old San Juan. It is a UNESCO World Heritage site, and families fly kites on the lawn in front of it."
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Arecibo_Observatory_Aerial_View.jpg"
+author = "H. Schweiker/WIYN and NOAO/AURA/NSF"
+license = "CC BY 4.0"
+caption = "Observatorio de Arecibo / Arecibo Observatory"
+description = "Radio telescope with a 305 m dish set in a natural sinkhole in the mountains, the largest in the world from 1963 to 2016. It appeared in the film GoldenEye and collapsed in 2020."
+
+[[picture]]
+slot = 6
+kind = "person"
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Roberto_Clemente_-_Pittsburgh_Pirates_-_1966.jpg"
+author = "Unknown author"
+license = "Public domain"
+caption = "Roberto Clemente"
+description = "Baseball outfielder for the Pittsburgh Pirates, born in Carolina, Puerto Rico, and the first Latin American player in the Hall of Fame. He died in a plane crash in 1972 while taking aid to Nicaragua, and is a national hero."
+
+[[capital]]
+city = "San Juan"
+role = "official"
+
+[language]
+official = ["Spanish", "English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Puerto_Rico"
+
+[[language.spoken]]
+name = "Spanish"
+share = 95.3
+year = 2024
+source = "https://censusreporter.org/data/table/?table=C16001&geo_ids=04000US72"
+
+[[language.spoken]]
+name = "English"
+share = 4.5
+year = 2024
+source = "https://censusreporter.org/data/table/?table=C16001&geo_ids=04000US72"
+
+[[claim]]
+claimant = "Puerto Rican independence movement"
+scope = "whole"
+state = "rejected by referendum"
+since = "1868"
+
+[[referendum]]
+date = "14 November 1993"
+question = "Status options: commonwealth, statehood or independence"
+recognized = false
+turnout = 73.5
+yes = 4.5
+source = "https://en.wikipedia.org/wiki/1993_Puerto_Rican_status_referendum"
+
+[[referendum]]
+date = "13 December 1998"
+question = "Status options: territorial commonwealth, free association, statehood, independence or none of the above"
+recognized = false
+turnout = 71.3
+yes = 2.6
+source = "https://en.wikipedia.org/wiki/1998_Puerto_Rican_status_referendum"
+
+[[referendum]]
+date = "6 November 2012"
+question = "Status options: statehood, sovereign free association or independence"
+recognized = false
+turnout = 78.2
+yes = 5.5
+source = "https://en.wikipedia.org/wiki/Political_status_of_Puerto_Rico"
+
+[[referendum]]
+date = "5 November 2024"
+question = "Status options: statehood, sovereignty in free association or independence"
+recognized = false
+turnout = 63.6
+yes = 11.8
+source = "https://en.wikipedia.org/wiki/2024_Puerto_Rican_status_referendum"

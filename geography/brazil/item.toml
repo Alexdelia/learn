@@ -1,11 +1,33 @@
 id = "brazil"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Brazil",
+	"https://en.wikipedia.org/wiki/Languages_of_Brazil",
+]
+script = ["Latin"]
+demonym = "Brazilian"
 wikipedia = "Brazil"
+driving = "right"
 
 [name]
 official = "Brazil"
+long = "Federative Republic of Brazil"
+local = ["Brasil"]
+
+[[capital]]
+city = "Brasília"
+role = "official"
+
+[language]
+official = ["Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Brazil"
+
+[independence]
+date = "1822-09-07"
+from = "Portugal"
 
 [code]
 alpha_2 = "BR"
@@ -67,7 +89,55 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg"
 author = "Raimundo Teixeira Mendes"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Brazil_(orthographic_projection).svg"
+author = "Ssolbergj"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Cristo Redentor / Christ the Redeemer"
+description = "A 30 m Art Deco statue of Jesus with open arms on top of Corcovado mountain above Rio de Janeiro, finished in 1931. Visitors ride a cog train up for the view, and it is one of the New Seven Wonders of the World."
+source = "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg"
+author = "Arne Müseler"
+license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "Pelé"
+description = "Brazilian forward who won three World Cups (1958, 1962, 1970), the only player to do so. He is often called the greatest footballer of all time and is a symbol of Brazilian football."
+source = "https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg"
+author = "Unknown author"
+license = "Public domain"
+
+[[picture]]
+slot = 5
+kind = "event"
+file = "picture-5.jpg"
+caption = "Carnaval do Rio / Rio Carnival"
+description = "The parade at Rio de Janeiro's Sambódromo, where samba schools compete with giant floats, costumes and drum sections. Rio's Carnival is among the biggest in the world and draws millions of spectators."
+source = "https://commons.wikimedia.org/wiki/File:Desfile_Portela_2014_(906185).jpg"
+author = "Fernando Frazão/Agência Brasil"
+license = "CC BY 3.0 br"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Pão de Açúcar / Sugarloaf Mountain"
+description = "A granite peak of 396 m at the mouth of Guanabara Bay in Rio de Janeiro. Visitors ride cable cars to the top for views of the city, the beaches and Christ the Redeemer."
+source = "https://commons.wikimedia.org/wiki/File:P%C3%A3o_de_A%C3%A7ucar_-_Sugarloaf_Mountain_-_Zuckerhut_-_2022.jpg"
+author = "Arne Müseler"
+license = "CC BY-SA 3.0 de"

@@ -1,11 +1,26 @@
 id = "russia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Russia",
+	"https://www.constituteproject.org/constitution/Russia_2020",
+	"https://www.iso.org/iso-4217-currency-codes.html",
+	"https://en.wikipedia.org/wiki/Saint_Basil%27s_Cathedral",
+	"https://en.wikipedia.org/wiki/Lake_Baikal",
+	"https://en.wikipedia.org/wiki/Matryoshka_doll",
+]
+script = ["Cyrillic"]
+demonym = "Russian"
 driving = "right"
 wikipedia = "Russia"
 
 [name]
-official = "Russia"
+official = "Russian Federation"
+variant = ["Russia"]
+former = ["Russian Soviet Federative Socialist Republic"]
+local = ["Россия", "Российская Федерация"]
 
 [code]
 alpha_2 = "RU"
@@ -89,3 +104,50 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg"
 author = "Peter the Great"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Russian_Federation_(orthographic_projection).svg"
+author = "Ssolbergj"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Khram Vasiliya Blazhennogo / Saint Basil's Cathedral"
+description = "A 16th-century cathedral on Red Square in Moscow, built under Ivan the Terrible, with nine colourful onion domes on one base. Visitors tour its small interlinked chapels; it is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:St_Basils_Cathedral-500px.jpg"
+author = "David Crawshaw"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Baykal / Lake Baikal"
+description = "The deepest and oldest freshwater lake in the world, in southern Siberia, holding about a fifth of the planet's unfrozen fresh water. People hike its shores and Olkhon Island, and in winter cross its thick clear ice."
+source = "https://commons.wikimedia.org/wiki/File:Baikal,_Cape_Burhan,_Olkhon_Island,_Lake_Baikal,_Russia.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Matryoshka / Matryoshka doll"
+description = "A set of wooden dolls of decreasing size nested one inside another, painted as a woman in a traditional dress. People collect them as a symbol of Russia and as a souvenir."
+source = "https://commons.wikimedia.org/wiki/File:Russian-Matroshka_no_bg.jpg"
+author = "Original photo: User:Fanghong Derivative work: User:Gnomz007"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Moscow"
+role = "official"
+
+[language]
+official = ["Russian"]
+source = "https://www.constituteproject.org/constitution/Russia_2020"

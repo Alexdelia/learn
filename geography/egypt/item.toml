@@ -1,11 +1,23 @@
 id = "egypt"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Egypt",
+	"https://www.constituteproject.org/constitution/Egypt_2014",
+	"https://en.wikipedia.org/wiki/List_of_international_vehicle_registration_codes",
+	"https://en.wikipedia.org/wiki/New_Administrative_Capital",
+]
+script = ["Arabic"]
+demonym = "Egyptian"
 driving = "right"
 wikipedia = "Egypt"
 
 [name]
 official = "Egypt"
+long = "Arab Republic of Egypt"
+local = ["جمهورية مصر العربية"]
 
 [code]
 alpha_2 = "EG"
@@ -13,7 +25,7 @@ alpha_3 = "EGY"
 tld = [".eg", ".مصر"]
 ioc = "EGY"
 phone = "+20"
-vehicle = "ET"
+vehicle = "EG"
 source = "https://www.wikidata.org/wiki/Q79"
 
 [[currency]]
@@ -59,3 +71,70 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Egypt_(orthographic_projection).svg"
+author = "Africa_(orthographic_projection).svg: Martin23230 derivative work: Nableezy (talk)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Ahramat al-Jiza / Pyramids of Giza"
+description = "Three large pyramids of the pharaohs Khufu, Khafre and Menkaure on the plateau by Cairo, built about 4,500 years ago. The Great Pyramid was the tallest building in the world for almost 4,000 years, and visitors tour them beside the Sphinx."
+source = "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
+author = "Ricardo Liberato"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Abu Simbel"
+description = "Two rock temples cut into a cliff by the Nile in the south, built by Ramesses II around 1264 BCE, with four seated statues of him about 20 m high at the front. In the 1960s the temples were cut into blocks and moved to higher ground to escape the lake behind the Aswan High Dam."
+source = "https://commons.wikimedia.org/wiki/File:Templo_de_Rams%C3%A9s_II,_Abu_Simbel,_Egipto,_2022-04-02,_DD_03.jpg"
+author = "Diego Delso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Qanat as-Suways / Suez Canal"
+description = "Artificial waterway opened in 1869 that joins the Mediterranean to the Red Sea, so ships skip the trip around Africa. It is known for the March 2021 week when the container ship Ever Given ran aground and blocked it, which halted a large part of world sea trade."
+source = "https://commons.wikimedia.org/wiki/File:Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg"
+author = "NASA JSC ISS image library"
+license = "Public domain"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Qina' Tutankhamun / Mask of Tutankhamun"
+description = "Gold funerary mask of the boy pharaoh Tutankhamun, found on his mummy in his tomb in the Valley of the Kings, inlaid with lapis lazuli and coloured glass. It is the most famous object of ancient Egypt, and visitors see it in the Grand Egyptian Museum near Cairo."
+source = "https://commons.wikimedia.org/wiki/File:Mask_of_Tutankhamun_in_2025.jpg"
+author = "Dawid Wdowczyk"
+license = "CC BY 4.0"
+
+[[capital]]
+city = "Cairo"
+role = "official"
+
+[[capital]]
+city = "The New Capital"
+role = "seat of government"
+note = "de facto capital, ministries moved there from 2023, formerly New Administrative Capital"
+
+[language]
+official = ["Arabic"]
+source = "https://www.constituteproject.org/constitution/Egypt_2014"
+
+[independence]
+date = "1922-02-28"
+from = "United Kingdom"

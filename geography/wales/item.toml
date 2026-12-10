@@ -1,0 +1,154 @@
+id = "wales"
+kind = "movement"
+host = ["United Kingdom of Great Britain and Northern Ireland"]
+demonym = "Welsh"
+sources = [
+	"https://en.wikipedia.org/wiki/Wales",
+	"https://en.wikipedia.org/wiki/Welsh_Government",
+	"https://en.wikipedia.org/wiki/Plaid_Cymru",
+	"https://en.wikipedia.org/wiki/Welsh_independence",
+	"https://www.legislation.gov.uk/mwa/2011/1/contents",
+	"https://en.wikipedia.org/wiki/United_Kingdom",
+]
+script = ["Latin"]
+wikipedia = "Wales"
+driving = "left"
+
+[name]
+official = "Wales"
+local = ["Cymru"]
+
+[[capital]]
+city = "Cardiff"
+role = "official"
+
+[language]
+official = ["Welsh", "English"]
+source = "https://www.legislation.gov.uk/mwa/2011/1/contents"
+
+[[host_share]]
+host = "United Kingdom of Great Britain and Northern Ireland"
+population = 4.6
+area = 8.7
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[government]
+name = "Welsh Government"
+since = "1999-05-12"
+control = ["health", "education", "economic development", "transport", "local government"]
+source = "https://en.wikipedia.org/wiki/Welsh_Government"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
+symbol = "£"
+
+[population]
+value = 3107494
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[area]
+value = 21218.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[[religion]]
+group = "christian"
+share = 43.6
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[[religion]]
+group = "unaffiliated"
+share = 46.5
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[[religion]]
+group = "muslim"
+share = 2.2
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[[religion]]
+group = "hindu"
+share = 0.4
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[[religion]]
+group = "buddhist"
+share = 0.3
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[[religion]]
+group = "other"
+share = 0.6
+year = 2021
+source = "https://en.wikipedia.org/wiki/Wales"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Wales.svg"
+author = "Unknown Vector graphics by Tobias Jakobs"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Wales_in_the_UK_and_Europe.svg"
+author = "Blank map of Europe (with disputed regions).svg: maix derivative work Alphathon /'æɫfə.θɒn/"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Yr Wyddfa / Snowdon"
+description = "The highest mountain in Wales at 1,085 m, in Snowdonia National Park. People hike its paths or ride the Snowdon Mountain Railway, seen here at the summit station."
+source = "https://commons.wikimedia.org/wiki/File:Snowdon_Mountain_Railway_-_geograph.org.uk_-_197560.jpg"
+author = "Philip Halling"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Traphont Pontcysyllte / Pontcysyllte Aqueduct"
+description = "A 307 m long cast-iron canal aqueduct built in 1805 that carries boats high above the River Dee valley. It is on the UNESCO World Heritage list, and visitors can cross it by narrowboat or on foot."
+source = "https://commons.wikimedia.org/wiki/File:Pontcysyllte_aqueduct_arp.jpg"
+author = "Adrian Pingstone"
+license = "Public domain"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Castell Caernarfon / Caernarfon Castle"
+description = "A huge 13th-century stone castle with polygonal towers beside the Menai Strait, built by Edward I and part of a UNESCO World Heritage Site. It is where the Prince of Wales was invested in 1911 and 1969."
+source = "https://commons.wikimedia.org/wiki/File:Caernarfon_Castle_1994.jpg"
+author = "Herbert Ortner"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Castell Conwy / Conwy Castle"
+description = "A 13th-century medieval fortress with eight round towers, built by Edward I above the town of Conwy on the north coast. It is on the UNESCO World Heritage list and visitors walk its walls and towers."
+source = "https://commons.wikimedia.org/wiki/File:Conwy_Castle_(7989).jpg"
+author = "Nilfanion"
+license = "CC BY-SA 4.0"

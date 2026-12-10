@@ -1,11 +1,44 @@
 id = "tuvalu"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Tuvalu",
+	"https://en.wikipedia.org/wiki/Demographics_of_Tuvalu",
+	"https://www.un.org/en/about-us/member-states",
+]
+demonym = "Tuvaluan"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Tuvalu"
 
+[independence]
+date = "1 October 1978"
+from = "United Kingdom"
+
 [name]
 official = "Tuvalu"
+former = ["Ellice Islands"]
+
+[[capital]]
+city = "Funafuti"
+role = "official"
+
+[language]
+official = ["Tuvaluan", "English"]
+source = "https://en.wikipedia.org/wiki/Tuvalu"
+
+[[religion]]
+group = "christian"
+share = 96.0
+year = 2022
+source = "https://en.wikipedia.org/wiki/Tuvalu"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2022
+source = "https://en.wikipedia.org/wiki/Tuvalu"
 
 [code]
 alpha_2 = "TV"
@@ -46,7 +79,25 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tuvalu.svg"
 author = "Unknown author"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Tuvalu_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Funafuti airstrip"
+description = "The runway of Funafuti, which the islanders use as a sports field and gathering place between flights. People play rugby and volleyball on it at dusk."
+source = "https://commons.wikimedia.org/wiki/File:Young_Tuvaluans_playing_rugby_on_the_Funafuti_airstrip.jpg"
+author = "Michael Coghlan"
+license = "CC BY-SA 2.0"

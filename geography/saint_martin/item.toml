@@ -1,11 +1,30 @@
 id = "saint_martin"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "France"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Collectivity_of_Saint_Martin",
+	"https://www.thearda.com/world-religion/national-profiles?u=254c",
+	"https://en.wikipedia.org/wiki/Fort_Louis_(Saint_Martin)",
+	"https://unstats.un.org/unsd/methodology/m49/",
+]
+script = ["Latin"]
 wikipedia = "Collectivity of Saint Martin"
+driving = "right"
+demonym = "Saint-Martinois"
 
 [name]
-official = "Saint-Martin"
+official = "Saint Martin"
+long = "Collectivity of Saint-Martin"
+variant = ["Saint-Martin", "Saint-Martin (French part)", "St. Martin"]
+
+[[capital]]
+city = "Marigot"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Collectivity_of_Saint_Martin"
 
 [code]
 alpha_2 = "MF"
@@ -29,6 +48,36 @@ value = 53.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/MAF/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[[religion]]
+group = "christian"
+share = 96.4
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=254c"
+
+[[religion]]
+group = "muslim"
+share = 0.2
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=254c"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=254c"
+
+[[religion]]
+group = "unaffiliated"
+share = 2.5
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=254c"
+
+[[religion]]
+group = "other"
+share = 0.7
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=254c"
+
 [world_rank]
 population = 224
 area = 212
@@ -38,10 +87,21 @@ file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
+slot = 2
+kind = "map"
+file = "picture-2.png"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
-author = "Original: Unknown Vector: SKopp"
-license = "Public domain"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Saint_Martin_on_the_globe_(Americas_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Fort Louis"
+description = "Ruined stone fort on a hill above Marigot, built in 1789 to defend the French side of the island. People climb up to look over the bay, the town and the Dutch side beyond."
+source = "https://commons.wikimedia.org/wiki/File:Fort_Louis_in_Saint-Martin.jpg"
+author = "Christine Warner Hawks"
+license = "CC BY 2.0"

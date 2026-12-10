@@ -1,11 +1,32 @@
 id = "cuba"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+demonym = "Cuban"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20260103191851/https://www.cia.gov/the-world-factbook/countries/cuba/",
+	"https://en.wikipedia.org/wiki/Cuba",
+]
+script = ["Latin"]
 wikipedia = "Cuba"
+driving = "right"
 
 [name]
 official = "Cuba"
+long = "Republic of Cuba"
+
+[[capital]]
+city = "Havana"
+role = "official"
+
+[language]
+official = ["Spanish"]
+source = "https://web.archive.org/web/20260103191851/https://www.cia.gov/the-world-factbook/countries/cuba/"
+
+[independence]
+date = "1902-05-20"
+from = "United States"
 
 [code]
 alpha_2 = "CU"
@@ -73,7 +94,55 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg"
 author = "Miguel Teurbe Tolón and Narciso López"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Cuba_(orthographic_projection).svg"
+author = "Connormah, Ssolbergj (original)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "El Capitolio"
+description = "A domed building in central Havana finished in 1929, long Cuba's congress hall. It resembles the US Capitol and, once restored, has again housed the National Assembly since 2018."
+source = "https://commons.wikimedia.org/wiki/File:El_Capitolio,_Havana.jpg"
+author = "The original uploader was DirkvdM at English Wikipedia."
+license = "CC BY-SA 2.5"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "Fidel Castro y Che Guevara / Fidel Castro and Che Guevara"
+description = "Che Guevara (left) and Fidel Castro, leaders of the 1959 Cuban Revolution. Castro ruled Cuba until 2008, and Guevara's image appears on murals and shirts worldwide."
+source = "https://commons.wikimedia.org/wiki/File:CheyFidel.jpg"
+author = "Alberto Korda"
+license = "Public domain"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Tocororo / Cuban trogon"
+description = "Cuba's national bird, whose blue, white and red feathers match the colors of the flag. It lives in forests across the island and nowhere else."
+source = "https://commons.wikimedia.org/wiki/File:Priotelus_temnurus_-Camaguey,_Camaguey_Province,_Cuba-8.jpg"
+author = "Laura Gooch"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "use"
+file = "picture-6.jpg"
+caption = "Almendrón / classic American car"
+description = "A 1950s American car kept running for decades in Cuba after the US trade embargo cut off new imports. Many serve as taxis in Havana."
+source = "https://commons.wikimedia.org/wiki/File:Classic_car_in_Havana.jpg"
+author = "Dudva"
+license = "CC0"

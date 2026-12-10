@@ -1,10 +1,57 @@
 id = "antarctica"
 kind = "country"
-tags = ["todo"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Antarctica",
+	"https://en.wikipedia.org/wiki/Territorial_claims_in_Antarctica",
+	"https://www.ats.aq/e/antarctictreaty.html",
+]
 wikipedia = "Antarctica"
 
 [name]
 official = "Antarctica"
+
+[[claim]]
+claimant = "United Kingdom of Great Britain and Northern Ireland"
+scope = "part"
+state = "frozen"
+since = "1908"
+
+[[claim]]
+claimant = "New Zealand"
+scope = "part"
+state = "frozen"
+since = "1923"
+
+[[claim]]
+claimant = "France"
+scope = "part"
+state = "frozen"
+since = "1840"
+
+[[claim]]
+claimant = "Australia"
+scope = "part"
+state = "frozen"
+since = "1933"
+
+[[claim]]
+claimant = "Norway"
+scope = "part"
+state = "frozen"
+since = "1931"
+
+[[claim]]
+claimant = "Chile"
+scope = "part"
+state = "frozen"
+since = "1940"
+
+[[claim]]
+claimant = "Argentina"
+scope = "part"
+state = "frozen"
+since = "1946"
 
 [code]
 alpha_2 = "AQ"
@@ -12,3 +59,47 @@ alpha_3 = "ATA"
 tld = [".aq"]
 phone = "+672"
 source = "https://www.wikidata.org/wiki/Q51"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Proposed_flag_of_Antarctica_(Graham_Bartram).svg"
+author = "Tobias Jakobs"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Antarctica_(orthographic_projection).svg"
+author = "Heraldry"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Emperor penguin"
+description = "Largest penguin, which breeds on Antarctic sea ice through the winter and huddles in groups for warmth. Males incubate the single egg on their feet."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg"
+author = "Ian Duffy from UK"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Ceremonial South Pole"
+description = "Mirror-ball marker on a striped pole, ringed by the flags of the Antarctic Treaty states, at the Amundsen-Scott South Pole Station. Visitors and staff pose there for the traditional photo."
+source = "https://commons.wikimedia.org/wiki/File:Ceremonial_South_Pole.jpg"
+author = "NSF/Josh Landis, employee 1999-2001"
+license = "Public domain"
+
+[area]
+value = 14200000.0
+year = 2026
+source = "https://en.wikipedia.org/wiki/Antarctica"

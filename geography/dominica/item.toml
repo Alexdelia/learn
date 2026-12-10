@@ -1,11 +1,32 @@
 id = "dominica"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+demonym = "Dominican"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20251224084942/https://www.cia.gov/the-world-factbook/countries/dominica/",
+	"https://en.wikipedia.org/wiki/Dominica",
+]
+script = ["Latin"]
 wikipedia = "Dominica"
+driving = "left"
 
 [name]
 official = "Dominica"
+long = "Commonwealth of Dominica"
+
+[[capital]]
+city = "Roseau"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://web.archive.org/web/20251224084942/https://www.cia.gov/the-world-factbook/countries/dominica/"
+
+[independence]
+date = "1978-11-03"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "DM"
@@ -31,6 +52,24 @@ value = 751.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/DMA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[[religion]]
+group = "christian"
+share = 83.7
+year = 2011
+source = "https://web.archive.org/web/20251224084942/https://www.cia.gov/the-world-factbook/countries/dominica/"
+
+[[religion]]
+group = "unaffiliated"
+share = 9.4
+year = 2011
+source = "https://web.archive.org/web/20251224084942/https://www.cia.gov/the-world-factbook/countries/dominica/"
+
+[[religion]]
+group = "other"
+share = 5.4
+year = 2011
+source = "https://web.archive.org/web/20251224084942/https://www.cia.gov/the-world-factbook/countries/dominica/"
+
 [world_rank]
 population = 207
 area = 184
@@ -43,7 +82,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Dominica.svg"
 author = "Alwin Bully"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Dominica_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Trafalgar Falls"
+description = "Twin waterfalls in Morne Trois Pitons National Park near Roseau, known as the Mother and Father falls. Hikers follow a short trail to viewing platforms."
+source = "https://commons.wikimedia.org/wiki/File:Cascadas_Trafalgar,_Dominica.jpg"
+author = "Pabernosmatao"
+license = "CC0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Sisserou / imperial amazon"
+description = "Dominica's national bird, a large green parrot with a purple chest, found only in the island's mountain rainforest. It appears on the national flag."
+source = "https://commons.wikimedia.org/wiki/File:Amazona_imperialis_Mitchell.jpg"
+author = "David William Mitchell (1813–1859)"
 license = "Public domain"

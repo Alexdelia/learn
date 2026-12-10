@@ -1,11 +1,22 @@
 id = "papua_new_guinea"
 kind = "country"
-tags = ["todo"]
 driving = "left"
 wikipedia = "Papua New Guinea"
 
+un = "member"
+script = ["Latin"]
+demonym = "Papua New Guinean"
+sources = [
+	"https://en.wikipedia.org/wiki/Papua_New_Guinea",
+	"https://www.cia.gov/the-world-factbook/countries/papua-new-guinea/",
+	"https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+]
+
 [name]
 official = "Papua New Guinea"
+long = "Independent State of Papua New Guinea"
+variant = ["PNG"]
+local = ["Papua Niugini"]
 
 [code]
 alpha_2 = "PG"
@@ -67,7 +78,37 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Papua_New_Guinea.svg"
 author = "User:Nightstallion"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Papua_New_Guinea_(orthographic_projection).svg"
+author = "Zuanzuanfuwa"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "use"
+caption = "Huli wigmen"
+description = "Huli men of Hela Province wear painted faces, wigs made of their own hair and feathers of birds of paradise. They dance at sing-sing festivals such as the Mount Hagen show."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Huli_Wigman_cultures_of_Papua_New_Guinea.jpg"
+author = "Leroy Wilson"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Port Moresby"
+role = "official"
+
+[language]
+official = ["English", "Tok Pisin", "Hiri Motu", "Papua New Guinean Sign Language"]
+source = "https://en.wikipedia.org/wiki/Papua_New_Guinea"
+
+[independence]
+date = "16 September 1975"
+from = "Australia"

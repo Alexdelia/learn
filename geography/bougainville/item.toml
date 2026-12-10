@@ -1,0 +1,82 @@
+id = "bougainville"
+kind = "movement"
+host = ["Papua New Guinea"]
+un = "none"
+script = ["Latin"]
+demonym = "Bougainvillean"
+sources = [
+	"https://en.wikipedia.org/wiki/Autonomous_Region_of_Bougainville",
+	"https://en.wikipedia.org/wiki/Bougainville_conflict",
+	"https://en.wikipedia.org/wiki/2019_Bougainvillean_independence_referendum",
+	"https://en.wikipedia.org/wiki/Bougainville_Peace_Agreement",
+]
+wikipedia = "Autonomous Region of Bougainville"
+
+[name]
+official = "Bougainville"
+long = "Autonomous Region of Bougainville"
+local = ["Bogenvil"]
+former = ["North Solomons"]
+
+[language]
+official = ["English", "Tok Pisin"]
+source = "https://en.wikipedia.org/wiki/Autonomous_Region_of_Bougainville"
+
+[[capital]]
+city = "Buka"
+role = "seat of government"
+
+[population]
+value = 367093
+year = 2024
+source = "https://png.unfpa.org/sites/default/files/pub-pdf/2025-11/2024-National-Population-Census-Final-Figures%20%281%29.pdf"
+
+[area]
+value = 9384.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Autonomous_Region_of_Bougainville"
+
+[[host_share]]
+host = "Papua New Guinea"
+population = 3.6
+area = 2.0
+year = 2024
+source = "https://png.unfpa.org/sites/default/files/pub-pdf/2025-11/2024-National-Population-Census-Final-Figures%20%281%29.pdf"
+
+[[referendum]]
+date = "23 November to 7 December 2019"
+question = "Do you agree for Bougainville to have: (1) Greater Autonomy (2) Independence?"
+recognized = true
+yes = 98.3
+turnout = 87.4
+source = "https://en.wikipedia.org/wiki/2019_Bougainvillean_independence_referendum"
+
+[[conflict]]
+start = "1988"
+end = "1998"
+side = ["Papua New Guinea", "Bougainville Revolutionary Army"]
+outcome = "ceasefire 1998, Bougainville Peace Agreement 2001"
+source = "https://en.wikipedia.org/wiki/Bougainville_conflict"
+
+[government]
+name = "Autonomous Bougainville Government"
+since = "2005"
+control = ["Bougainville Island", "Buka Island", "Nissan Islands", "Carteret Islands"]
+source = "https://en.wikipedia.org/wiki/Autonomous_Region_of_Bougainville"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bougainville.svg"
+author = "Aliasd"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Bougainville_in_Papua_New_Guinea.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

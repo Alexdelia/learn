@@ -1,0 +1,51 @@
+id = "western_togoland"
+kind = "movement"
+sources = [
+	"https://en.wikipedia.org/wiki/Western_Togoland",
+	"https://en.wikipedia.org/wiki/Western_Togoland_Restoration_Front",
+	"https://en.wikipedia.org/wiki/Volta_Region",
+	"https://en.wikipedia.org/wiki/Oti_Region",
+	"https://en.wikipedia.org/wiki/Ghana",
+	"https://www.un.org/en/about-us/member-states",
+]
+host = ["Ghana"]
+wikipedia = "Western Togoland"
+
+[name]
+official = "Western Togoland"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Western_Togoland.svg"
+author = "CzarJobKhaya"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Western_Togoland.svg"
+author = "Lexicon"
+license = "CC BY-SA 4.0"
+
+[[host_share]]
+host = "Ghana"
+population = 7.8
+area = 8.6
+year = 2021
+source = "https://en.wikipedia.org/wiki/Volta_Region"
+
+[[conflict]]
+start = "2020"
+side = ["Ghana", "Western Togoland Restoration Front"]
+outcome = "ongoing, low intensity"
+source = "https://en.wikipedia.org/wiki/Western_Togoland_Restoration_Front"
+
+[independence]
+date = "2020-09-25"
+from = "Ghana"

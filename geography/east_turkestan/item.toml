@@ -1,0 +1,52 @@
+id = "east_turkestan"
+kind = "movement"
+host = ["China"]
+sources = [
+	"https://en.wikipedia.org/wiki/East_Turkestan_independence_movement",
+	"https://en.wikipedia.org/wiki/East_Turkistan_Government_in_Exile",
+	"https://en.wikipedia.org/wiki/Xinjiang_conflict",
+	"https://en.wikipedia.org/wiki/Xinjiang",
+	"https://www.un.org/en/about-us/member-states",
+]
+wikipedia = "East Turkestan independence movement"
+
+[name]
+official = "East Turkistan"
+variant = ["East Turkestan"]
+local = ["شەرقىي تۈركىستان"]
+
+[[host_share]]
+host = "China"
+population = 1.8
+area = 17.3
+year = 2020
+source = "https://en.wikipedia.org/wiki/Xinjiang"
+
+[[conflict]]
+start = "1933"
+side = ["China", "Uyghur separatists"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Xinjiang_conflict"
+
+[government]
+name = "East Turkistan Government in Exile"
+since = "2004-09-14"
+source = "https://en.wikipedia.org/wiki/East_Turkistan_Government_in_Exile"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Kokbayraq_flag.svg"
+author = "User:Tarkan"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Xinjiang_in_China_(de-facto)_(%2Ball_claims_hatched).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

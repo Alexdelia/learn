@@ -1,11 +1,35 @@
 id = "united_kingdom"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+demonym = "British"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/United_Kingdom",
+	"https://www.legislation.gov.uk/asp/2005/7/contents",
+	"https://www.legislation.gov.uk/mwa/2011/1/contents",
+	"https://www.legislation.gov.uk/ukpga/2022/45/contents",
+	"https://www.legislation.gov.uk/asp/2025/10/contents",
+]
+script = ["Latin"]
 wikipedia = "United Kingdom"
+driving = "left"
 
 [name]
-official = "United Kingdom"
+official = "United Kingdom of Great Britain and Northern Ireland"
+variant = ["United Kingdom", "UK", "Britain", "Great Britain"]
+
+[[capital]]
+city = "London"
+role = "official"
+
+[language]
+official = ["English"]
+minority = ["Welsh", "Scottish Gaelic", "Scots", "Irish"]
+source = "https://en.wikipedia.org/wiki/United_Kingdom"
+
+[independence]
+date = "1707-05-01"
 
 [code]
 alpha_2 = "GB"
@@ -85,7 +109,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg"
 author = "Original: Acts of Union 1800 Vector: Yaddah"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Europe-UK_(orthographic_projection).svg"
+author = "Rob984"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Big Ben"
+description = "The nickname of the great bell, and of the clock tower (Elizabeth Tower) beside the Houses of Parliament in London. Its chimes are heard on radio and television worldwide."
+source = "https://commons.wikimedia.org/wiki/File:Big_Ben_Elizabeth_Tower_London_2023_01.jpg"
+author = "Julian Herzog (Website)"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Stonehenge"
+description = "A ring of huge standing stones on Salisbury Plain in England, raised about 4,500 years ago. People visit it for the mystery of who built it and for the summer solstice."
+source = "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg"
+author = "garethwiscombe"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Tower Bridge"
+description = "A bascule and suspension bridge over the River Thames in London, with two Gothic towers, opened in 1894. It lifts its roadway to let tall ships pass and is often mistaken for London Bridge."
+source = "https://commons.wikimedia.org/wiki/File:Tower_Bridge_from_Shad_Thames.jpg"
+author = "Colin"
+license = "CC BY-SA 4.0"

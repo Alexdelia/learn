@@ -1,11 +1,22 @@
 id = "comoros"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Comoros",
+	"https://en.wikipedia.org/wiki/Comoros",
+]
+script = ["Latin", "Arabic"]
+demonym = "Comorian"
 driving = "right"
 wikipedia = "Comoros"
 
 [name]
 official = "Comoros"
+long = "Union of the Comoros"
+former = ["Federal Islamic Republic of the Comoros"]
+local = ["Udzima wa Komori", "Union des Comores", "الاتحاد القمري"]
 
 [code]
 alpha_2 = "KM"
@@ -70,3 +81,34 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Comoros.svg"
 author = "Original: Comoros; Vector: see file history"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Location_Comoros_AU_Africa.svg"
+author = "Alvaro1984 18"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Mosquée du Vendredi de Moroni / Old Friday Mosque"
+description = "White mosque from the 15th century on the harbour of Moroni, the capital, with a green-domed minaret. Worshippers gather there on Fridays, and fishing boats rest below it."
+source = "https://commons.wikimedia.org/wiki/File:Friday_Mosk.jpg"
+author = "GeGki"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Moroni"
+role = "official"
+
+[language]
+official = ["Comorian", "Arabic", "French"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Comoros"
+
+[independence]
+date = "1975-07-06"
+from = "France"

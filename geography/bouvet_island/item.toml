@@ -1,10 +1,23 @@
 id = "bouvet_island"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "Norway"
+host = ["Norway"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Bouvet_Island",
+	"https://www.cia.gov/the-world-factbook/countries/bouvet-island/",
+	"https://unterm.un.org/unterm2/en/country",
+]
 wikipedia = "Bouvet Island"
 
 [name]
 official = "Bouvet Island"
+local = ["Bouvetøya"]
+
+[area]
+value = 49.0
+year = 2024
+source = "https://www.cia.gov/the-world-factbook/countries/bouvet-island/"
 
 [code]
 alpha_2 = "BV"
@@ -22,10 +35,10 @@ file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
-caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
-author = "Original: Fredrik Meltzer Vector: Gutten på Hemsen"
-license = "Public domain"
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Bouvet_Island_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

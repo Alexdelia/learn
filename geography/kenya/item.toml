@@ -1,11 +1,21 @@
 id = "kenya"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Kenya",
+	"https://en.wikipedia.org/wiki/Kenya",
+]
+script = ["Latin"]
+demonym = "Kenyan"
 driving = "left"
 wikipedia = "Kenya"
 
 [name]
 official = "Kenya"
+long = "Republic of Kenya"
+local = ["Jamhuri ya Kenya"]
 
 [code]
 alpha_2 = "KE"
@@ -77,3 +87,54 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kenya.svg"
 author = "User:Pumbaa80"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Kenya_(orthographic_projection).svg"
+author = "Mandingoesque"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+caption = "Eliud Kipchoge"
+description = "Kenyan long-distance runner from the Nandi highlands, double Olympic marathon champion and the first person to run a marathon in under two hours, in 2019. Kenyans follow him as the face of the country's distance running."
+source = "https://commons.wikimedia.org/wiki/File:Eliud_Kipchoge_in_Berlin_(cropped).jpg"
+author = "Desitlicheresguruweil"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Kenyatta International Convention Centre"
+description = "Round tower of 32 floors in central Nairobi, completed in 1973 and named after the first president, with a conference hall at its base. Its skyline silhouette is the best-known sight of the capital, and visitors go up to the rooftop view."
+source = "https://commons.wikimedia.org/wiki/File:Kenyatta_International_Convention_Centre_at_August.jpg"
+author = "Ferfive"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Mount Kenya"
+description = "Extinct volcano just south of the equator, 5,199 m high, the second highest mountain of Africa, with small glaciers under the Batian and Nelion peaks. The country is named after it, and climbers walk up the Sirimon and Chogoria routes."
+source = "https://commons.wikimedia.org/wiki/File:Mount_Kenya.jpg"
+author = "No machine-readable author provided. Hdahlmo~commonswiki assumed (based on copyright claims)."
+license = "CC BY 2.5"
+
+[[capital]]
+city = "Nairobi"
+role = "official"
+
+[language]
+official = ["Swahili", "English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Kenya"
+
+[independence]
+date = "1963-12-12"
+from = "United Kingdom"

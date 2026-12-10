@@ -1,11 +1,38 @@
 id = "federated_states_of_micronesia"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+demonym = "Micronesian"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Federated_States_of_Micronesia",
+	"https://en.wikipedia.org/wiki/Languages_of_the_Federated_States_of_Micronesia",
+	"https://fsmlaw.org/yap/constitution/article14.htm",
+	"https://fsmlaw.org/chuuk/constitution/entire.htm",
+	"http://fsmlaw.org/pohnpei/constitution/entire.htm",
+	"http://fsmlaw.org/kosrae/constitution/entire.htm",
+]
+script = ["Latin"]
 wikipedia = "Federated States of Micronesia"
+driving = "right"
 
 [name]
-official = "Federated States of Micronesia"
+official = "Micronesia (Federated States of)"
+long = "Federated States of Micronesia"
+variant = ["Micronesia", "FSM"]
+
+[[capital]]
+city = "Palikir"
+role = "official"
+
+[language]
+official = ["English"]
+minority = ["Chuukese", "Kosraean", "Pohnpeian", "Yapese", "Ulithian", "Woleaian", "Satawalese"]
+source = "https://en.wikipedia.org/wiki/Federated_States_of_Micronesia"
+
+[independence]
+date = "1986-11-03"
+from = "United States"
 
 [code]
 alpha_2 = "FM"
@@ -70,3 +97,33 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federated_States_of_Micronesia.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Micronesia_on_the_globe_(small_islands_magnified)_(Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Nan Madol"
+description = "Ruined city of basalt-log walls and artificial islets built on the reef off Pohnpei, once the capital of the Saudeleur dynasty. Visitors boat or wade between the islets; it is the best-known archaeological site of Micronesia."
+source = "https://commons.wikimedia.org/wiki/File:Nan_Madol,_Pohnpei.jpg"
+author = "Uhooep"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Rai / Yapese stone money"
+description = "Huge limestone discs with a hole in the middle, used as money on Yap. The stones stay where they stand while ownership passes by agreement, and they line village paths and stone-money banks."
+source = "https://commons.wikimedia.org/wiki/File:Yap_Stone_Money.jpg"
+author = "Eric Guinther"
+license = "CC BY-SA 3.0"

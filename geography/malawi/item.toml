@@ -1,11 +1,33 @@
 id = "malawi"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Malawi",
+	"https://en.wikipedia.org/wiki/Malawi",
+]
+script = ["Latin"]
+demonym = "Malawian"
 driving = "left"
 wikipedia = "Malawi"
 
 [name]
 official = "Malawi"
+long = "Republic of Malawi"
+former = ["Nyasaland"]
+
+[[capital]]
+city = "Lilongwe"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Malawi"
+
+[independence]
+date = "1964-07-06"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "MW"
@@ -73,7 +95,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Malawi.svg"
 author = "Original: Unknown author Vector: Achim1999"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Malawi_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
 license = "Public domain"

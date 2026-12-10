@@ -1,11 +1,33 @@
 id = "palau"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+demonym = "Palauan"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Palau",
+]
+script = ["Latin"]
 wikipedia = "Palau"
+driving = "right"
 
 [name]
 official = "Palau"
+long = "Republic of Palau"
+local = ["Belau"]
+
+[[capital]]
+city = "Ngerulmud"
+role = "official"
+
+[language]
+official = ["Palauan", "English"]
+minority = ["Sonsorolese", "Tobian", "Japanese"]
+source = "https://en.wikipedia.org/wiki/Palau"
+
+[independence]
+date = "1994-10-01"
+from = "United States"
 
 [code]
 alpha_2 = "PW"
@@ -38,6 +60,30 @@ area = 192
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[[religion]]
+group = "christian"
+share = 78.7
+year = 2020
+source = "https://en.wikipedia.org/wiki/Palau"
+
+[[religion]]
+group = "unaffiliated"
+share = 10.1
+year = 2020
+source = "https://en.wikipedia.org/wiki/Palau"
+
+[[religion]]
+group = "other"
+share = 6.3
+year = 2020
+source = "https://en.wikipedia.org/wiki/Palau"
+
+[[religion]]
+group = "muslim"
+share = 4.9
+year = 2020
+source = "https://en.wikipedia.org/wiki/Palau"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -46,3 +92,33 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Palau.svg"
 author = "Original: John Blau Skebong Vector: Nightstallion"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Palau_on_the_globe_(small_islands_magnified)_(Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Rock Islands"
+description = "Hundreds of round, tree-covered limestone islets in a turquoise lagoon around Koror, a UNESCO World Heritage Site. Visitors kayak, snorkel and dive among them."
+source = "https://commons.wikimedia.org/wiki/File:Rock-Islands-Palau-1-2016-aerial-view-Luka-Peternel.jpg"
+author = "Luka Peternel"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Jellyfish Lake"
+description = "Saltwater lake on the island of Eil Malk filled with millions of golden jellyfish whose sting is too weak to feel. Visitors snorkel among them."
+source = "https://commons.wikimedia.org/wiki/File:Jellyfish_Lake_Palau.jpg"
+author = "Onyo"
+license = "CC BY-SA 4.0"

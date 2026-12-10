@@ -1,11 +1,22 @@
 id = "tunisia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Tunisia",
+	"https://www.constituteproject.org/constitution/Tunisia_2022",
+	"https://en.wikipedia.org/wiki/Languages_of_Tunisia",
+]
+script = ["Arabic", "Latin"]
+demonym = "Tunisian"
 driving = "right"
 wikipedia = "Tunisia"
 
 [name]
 official = "Tunisia"
+long = "Republic of Tunisia"
+local = ["الجمهورية التونسية"]
 
 [code]
 alpha_2 = "TN"
@@ -65,3 +76,56 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.svg"
 author = "Various Wikimedia Commons' contributors"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Tunisia_(orthographic_projection).svg"
+author = "GYassineMrabetTalk✉ based on Martin23230 work"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Amphithéâtre d'El Jem / Amphitheatre of El Jem"
+description = "Roman amphitheatre built around 238 CE in the town of El Jem, big enough for about 35,000 spectators and among the best preserved in the world. Visitors climb its tiers, and concerts are held in the arena."
+source = "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_arene.jpg"
+author = "Skander zarrad"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Sidi Bou Saïd"
+description = "Hilltop village by the Gulf of Tunis where the houses are whitewashed and the doors and shutters are painted blue. Visitors stroll its cobbled lanes, cafés and sea views."
+source = "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said,_Tunisia,_19_March_2018_DSC_8004.jpg"
+author = "Habib M'henni"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Thermes d'Antonin / Antonine Baths"
+description = "Ruins of the largest Roman baths in Africa, built in the 2nd century CE on the seafront of Carthage. Carthage was the Phoenician city that fought Rome in the Punic Wars, and the site is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Antonine_Baths.jpg"
+author = "Bernard Gagnon"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Tunis"
+role = "official"
+
+[language]
+official = ["Arabic"]
+second = ["French"]
+source = "https://www.constituteproject.org/constitution/Tunisia_2022"
+
+[independence]
+date = "1956-03-20"
+from = "France"

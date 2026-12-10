@@ -1,11 +1,23 @@
 id = "democratic_republic_of_the_congo"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo",
+	"https://en.wikipedia.org/wiki/Languages_of_the_Democratic_Republic_of_the_Congo",
+	"https://en.wikipedia.org/wiki/Rumble_in_the_Jungle",
+]
+script = ["Latin"]
+demonym = "Congolese"
 driving = "right"
 wikipedia = "Democratic Republic of the Congo"
 
 [name]
 official = "Democratic Republic of the Congo"
+variant = ["DR Congo", "DRC", "Congo-Kinshasa"]
+former = ["Zaire", "Belgian Congo"]
+local = ["République démocratique du Congo"]
 
 [code]
 alpha_2 = "CD"
@@ -19,7 +31,7 @@ source = "https://www.wikidata.org/wiki/Q974"
 [[currency]]
 name = "Congolese franc"
 code = "CDF"
-symbol = "CF"
+symbol = "FC"
 
 [population]
 value = 112832473
@@ -71,3 +83,46 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Democratic_Republic_of_the_Congo.svg"
 author = "Nightstallion"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Democratic_Republic_of_the_Congo_(orthographic_projection).svg"
+author = "Connormah"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Okapi"
+description = "Shy relative of the giraffe with zebra-striped legs, living in the wild only in the rainforest of DR Congo. It is a national symbol, protected in the Okapi Wildlife Reserve."
+source = "https://commons.wikimedia.org/wiki/File:Okapi_(Okapia_johnstoni).jpg"
+author = "k7hpn"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+file = "picture-4.jpg"
+caption = "Rumble in the Jungle"
+description = "Boxing title fight held in Kinshasa in 1974, when the country was called Zaire. Muhammad Ali knocked out George Foreman in the eighth round, one of the most famous sports events of the century."
+source = "https://commons.wikimedia.org/wiki/File:Muhammad_Ali_standing_over_George_Foreman.jpg"
+author = "Unknown author"
+license = "Public domain"
+
+[[capital]]
+city = "Kinshasa"
+role = "official"
+
+[language]
+official = ["French"]
+minority = ["Kikongo", "Lingala", "Swahili", "Tshiluba"]
+source = "https://en.wikipedia.org/wiki/Languages_of_the_Democratic_Republic_of_the_Congo"
+
+[independence]
+date = "1960-06-30"
+from = "Belgium"

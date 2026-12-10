@@ -1,11 +1,36 @@
 id = "norway"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+demonym = "Norwegian"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Norway",
+	"https://en.wikipedia.org/wiki/Languages_of_Norway",
+	"https://lovdata.no/dokument/NL/lov/1987-06-12-56",
+	"https://lovdata.no/dokument/NL/lov/2021-05-21-42",
+]
+script = ["Latin"]
 wikipedia = "Norway"
+driving = "right"
 
 [name]
 official = "Norway"
+long = "Kingdom of Norway"
+local = ["Norge", "Noreg"]
+
+[[capital]]
+city = "Oslo"
+role = "official"
+
+[language]
+official = ["Norwegian"]
+minority = ["Northern Sami", "Lule Sami", "Southern Sami", "Kven", "Romani", "Romanes"]
+source = "https://lovdata.no/dokument/NL/lov/2021-05-21-42"
+
+[independence]
+date = "1905-06-07"
+from = "Sweden"
 
 [code]
 alpha_2 = "NO"
@@ -85,7 +110,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
 author = "Original: Fredrik Meltzer Vector: Gutten på Hemsen"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Europe-Norway_(orthographic_projection).svg"
+author = "Rob984"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Geirangerfjord"
+description = "A narrow fjord in western Norway with steep green cliffs and waterfalls, on the UNESCO World Heritage list. Visitors see it by ferry or from mountain viewpoints."
+source = "https://commons.wikimedia.org/wiki/File:Geirangerfjord_LC0188.jpg"
+author = "Jörg Hempel"
+license = "CC BY-SA 2.0 de"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Osebergskipet / Oseberg ship"
+description = "A Viking ship from about 820 AD, found in a burial mound and kept in a museum in Oslo. It is among the best preserved Viking ships in the world."
+source = "https://commons.wikimedia.org/wiki/File:Osebergskipet_2016.jpg"
+author = "Petter Ulleland"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Holmenkollbakken / Holmenkollen ski jump"
+description = "A large ski jumping hill above Oslo where a ski festival is held every year. Visitors ride up to the top and can try a zip line down."
+source = "https://commons.wikimedia.org/wiki/File:Holmenkollen_with_visitors_centre.jpg"
+author = "m.prinke"
+license = "CC BY-SA 2.0"

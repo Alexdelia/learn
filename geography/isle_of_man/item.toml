@@ -1,11 +1,63 @@
 id = "isle_of_man"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom of Great Britain and Northern Ireland"
+demonym = "Manx"
+sources = [
+	"https://en.wikipedia.org/wiki/Isle_of_Man",
+	"https://en.wikipedia.org/wiki/Demographics_of_the_Isle_of_Man",
+	"https://api.worldbank.org/v2/country/IMN/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+]
+script = ["Latin"]
 driving = "left"
 wikipedia = "Isle of Man"
 
 [name]
 official = "Isle of Man"
+local = ["Ellan Vannin"]
+
+[[capital]]
+city = "Douglas"
+role = "official"
+
+[language]
+official = ["English", "Manx"]
+source = "https://en.wikipedia.org/wiki/Isle_of_Man"
+
+[[religion]]
+group = "christian"
+share = 54.7
+year = 2021
+source = "https://en.wikipedia.org/wiki/Isle_of_Man"
+
+[[religion]]
+group = "unaffiliated"
+share = 43.8
+year = 2021
+source = "https://en.wikipedia.org/wiki/Isle_of_Man"
+
+[[religion]]
+group = "muslim"
+share = 0.5
+year = 2021
+source = "https://en.wikipedia.org/wiki/Isle_of_Man"
+
+[[religion]]
+group = "buddhist"
+share = 0.5
+year = 2021
+source = "https://en.wikipedia.org/wiki/Isle_of_Man"
+
+[[religion]]
+group = "hindu"
+share = 0.3
+year = 2021
+source = "https://en.wikipedia.org/wiki/Isle_of_Man"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2021
+source = "https://en.wikipedia.org/wiki/Isle_of_Man"
 
 [code]
 alpha_2 = "IM"
@@ -14,6 +66,11 @@ tld = [".im"]
 phone = "+44"
 vehicle = "GBM"
 source = "https://www.wikidata.org/wiki/Q9676"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
+symbol = "£"
 
 [[currency]]
 name = "Manx pound"
@@ -41,7 +98,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Isle_of_Man.svg"
 author = "Edited by Reisio, Alkari, e.a."
 license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Isle_of_Man_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "event"
+file = "picture-3.jpg"
+caption = "Isle of Man TT"
+description = "A motorcycle road race held every year on closed public roads of the island, with riders reaching over 200 km/h. Fans travel from around the world to watch; the sidecar class is shown here."
+source = "https://commons.wikimedia.org/wiki/File:2013_Isle_of_Man_TT_14.jpg"
+author = "Agljones at en.wikipedia"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Laxey Wheel"
+description = "The largest working waterwheel in the world, built in 1854 to pump water out of a lead and zinc mine. Visitors climb its stairs to a viewing platform."
+source = "https://commons.wikimedia.org/wiki/File:Great_Laxey_Wheel_side_view.jpg"
+author = "Northerner"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "namesake"
+file = "picture-5.jpg"
+caption = "Manx cat"
+description = "A cat breed from the island, known for having no tail or only a short stump. It is the best-known animal named after the island."
+source = "https://commons.wikimedia.org/wiki/File:Manx_cat_by_Karen_Weaver.jpg"
+author = "Karen Weaver"
+license = "CC BY 2.5"

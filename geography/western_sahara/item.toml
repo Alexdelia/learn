@@ -2,42 +2,28 @@ id = "western_sahara"
 kind = "territory"
 controller = "Morocco"
 host = ["Morocco"]
+un = "none"
 sources = [
 	"https://en.wikipedia.org/wiki/Western_Sahara",
 	"https://en.wikipedia.org/wiki/Sahrawi_Arab_Democratic_Republic",
 	"https://aljazeera.com/news/2026/11/1/un-warns-of-security-risks-in-western-sahara-as-peacekeeping-mission-ends",
 	"https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx",
+	"https://www.un.org/dppa/decolonization/en/nsgt",
 ]
-wikipedia = "Western Sahara"
+script = ["Arabic"]
+demonym = "Sahrawi"
 driving = "right"
+wikipedia = "Western Sahara"
 
 [name]
 official = "Western Sahara"
+former = ["Spanish Sahara"]
+local = ["الصحراء الغربية"]
 
 [population]
 value = 612000
 year = 2021
 source = "https://www.wikidata.org/wiki/Q6250"
-
-[[claim]]
-claimant = "Morocco"
-scope = "whole"
-state = "disputed"
-since = "1975"
-
-[[claim]]
-claimant = "SADR"
-scope = "whole"
-state = "disputed"
-since = "1976"
-
-[[picture]]
-slot = 2
-kind = "map"
-file = "picture-2.png"
-source = "https://commons.wikimedia.org/wiki/File:Western_Sahara_(Africa_orthographic_projection).svg"
-author = "Justinkunimune and Martin23230"
-license = "CC BY-SA 4.0"
 
 [code]
 alpha_2 = "EH"
@@ -49,9 +35,6 @@ source = "https://www.wikidata.org/wiki/Q6250"
 name = "Moroccan dirham"
 code = "MAD"
 symbol = "DH"
-
-[[currency]]
-name = "الدراهم المغربي"
 
 [[religion]]
 group = "christian"
@@ -83,3 +66,34 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 value = 266000.0
 year = 2016
 source = "https://www.wikidata.org/wiki/Q6250"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Western_Sahara_(Africa_orthographic_projection).svg"
+author = "Justinkunimune and Martin23230"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "El Aaiún"
+role = "official"
+note = "claimed capital, administered by Morocco"
+
+[[claim]]
+claimant = "Morocco"
+scope = "whole"
+state = "disputed"
+since = "1975"
+
+[[claim]]
+claimant = "SADR"
+scope = "whole"
+state = "disputed"
+since = "1976"
+
+[language]
+official = ["Arabic"]
+source = "https://en.wikipedia.org/wiki/Western_Sahara"

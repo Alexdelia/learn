@@ -1,11 +1,50 @@
 id = "wallis_and_futuna"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "France"
+sources = [
+	"https://en.wikipedia.org/wiki/Wallis_and_Futuna",
+]
+demonym = "Wallisian and Futunan"
+script = ["Latin"]
 driving = "right"
 wikipedia = "Wallis and Futuna"
 
 [name]
 official = "Wallis and Futuna"
+long = "Territory of the Wallis and Futuna Islands"
+variant = ["Wallis and Futuna Islands"]
+local = ["Wallis-et-Futuna", "ʻUvea mo Futuna"]
+
+[[capital]]
+city = "Mata-Utu"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Wallis_and_Futuna"
+
+[[language.spoken]]
+name = "Wallisian"
+share = 57.3
+year = 2023
+source = "https://en.wikipedia.org/wiki/Wallis_and_Futuna"
+
+[[language.spoken]]
+name = "Futunan"
+share = 28.2
+year = 2023
+source = "https://en.wikipedia.org/wiki/Wallis_and_Futuna"
+
+[[language.spoken]]
+name = "French"
+share = 14.3
+year = 2023
+source = "https://en.wikipedia.org/wiki/Wallis_and_Futuna"
+
+[area]
+value = 142.4
+year = 2025
+source = "https://en.wikipedia.org/wiki/Wallis_and_Futuna"
 
 [code]
 alpha_2 = "WF"
@@ -35,7 +74,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Wallis_and_Futuna.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Wallis_and_Futuna_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

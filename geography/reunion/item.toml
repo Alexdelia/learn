@@ -1,11 +1,33 @@
 id = "reunion"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "France"
+host = ["France"]
+un = "none"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006071194/",
+	"https://en.wikipedia.org/wiki/R%C3%A9union",
+]
+script = ["Latin"]
+demonym = "Réunionese"
 driving = "right"
 wikipedia = "Réunion"
 
 [name]
 official = "Réunion"
+long = "Department of Réunion"
+variant = ["Reunion", "Reunion Island"]
+former = ["Île Bourbon"]
+local = ["La Réunion"]
+
+[[capital]]
+city = "Saint-Denis"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Réunion"
 
 [code]
 alpha_2 = "RE"
@@ -24,6 +46,11 @@ symbol = "€"
 value = 889679
 year = 2023
 source = "https://www.wikidata.org/wiki/Q17070"
+
+[area]
+value = 2511.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/R%C3%A9union"
 
 [[religion]]
 group = "buddhist"
@@ -75,10 +102,20 @@ file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
-caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
-author = "Original: Unknown Vector: SKopp"
-license = "Public domain"
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Reunion_on_the_globe_(Madagascar_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Piton de la Fournaise"
+description = "One of the most active volcanoes in the world, on the south-east of the island, with lava flows several times a year. Hikers walk to its crater rim."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Piton_de_La_Fournaise_-_Paysage_de_l%27%C3%AEle_de_La_R%C3%A9union.jpg"
+author = "Alexandre Péribé"
+license = "CC BY-SA 4.0"

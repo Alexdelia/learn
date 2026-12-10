@@ -1,11 +1,45 @@
 id = "cayman_islands"
-kind = "country"
-tags = ["todo"]
-driving = "left"
+kind = "territory"
+controller = "United Kingdom"
+demonym = "Caymanian"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20251115041454/https://www.cia.gov/the-world-factbook/countries/cayman-islands/",
+	"https://en.wikipedia.org/wiki/Cayman_Islands",
+	"https://www.eso.ky/user_images/census_2021/Section_4.pdf",
+]
+script = ["Latin"]
 wikipedia = "Cayman Islands"
+driving = "left"
 
 [name]
 official = "Cayman Islands"
+
+[[capital]]
+city = "George Town"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://web.archive.org/web/20251115041454/https://www.cia.gov/the-world-factbook/countries/cayman-islands/"
+
+[[language.spoken]]
+name = "English"
+share = 88.8
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
+
+[[language.spoken]]
+name = "Spanish"
+share = 3.9
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
+
+[[language.spoken]]
+name = "Filipino"
+share = 3.8
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
 
 [code]
 alpha_2 = "KY"
@@ -30,6 +64,42 @@ value = 264.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/CYM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[[religion]]
+group = "christian"
+share = 75.2
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
+
+[[religion]]
+group = "unaffiliated"
+share = 16.7
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
+
+[[religion]]
+group = "hindu"
+share = 1.7
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
+
+[[religion]]
+group = "muslim"
+share = 0.4
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
+
+[[religion]]
+group = "jewish"
+share = 0.2
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
+
+[[religion]]
+group = "other"
+share = 4.2
+year = 2021
+source = "https://www.eso.ky/user_images/census_2021/Section_4.pdf"
+
 [world_rank]
 population = 205
 area = 203
@@ -42,7 +112,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Cayman_Islands.svg"
 author = "Unknown author"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Cayman_Islands_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Stingray City"
+description = "A sandbar in the shallow North Sound of Grand Cayman where wild southern stingrays gather to be fed. Visitors stand in waist-deep water and touch them."
+source = "https://commons.wikimedia.org/wiki/File:Stingray_sandbar-1001.jpg"
+author = "Grahampurse"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Grand Cayman blue iguana"
+description = "A rare blue-grey lizard found only on Grand Cayman, once close to extinction in the wild. Conservation breeding has since brought its numbers back."
+source = "https://commons.wikimedia.org/wiki/File:Blue_iguana_(Cyclura_lewisi)_male.JPG"
+author = "Charles J. Sharp"
+license = "CC BY-SA 4.0"

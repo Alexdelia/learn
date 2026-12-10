@@ -1,11 +1,22 @@
 id = "chad"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Chad",
+	"https://en.wikipedia.org/wiki/Languages_of_Chad",
+	"https://en.wikipedia.org/wiki/International_vehicle_registration_code",
+]
+script = ["Latin", "Arabic"]
+demonym = "Chadian"
 driving = "right"
 wikipedia = "Chad"
 
 [name]
 official = "Chad"
+long = "Republic of Chad"
+local = ["Tchad", "تشاد"]
 
 [code]
 alpha_2 = "TD"
@@ -70,3 +81,35 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Chad.svg"
 author = "SKopp & others (see upload log)"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Chad_(orthographic_projection).svg"
+author = "Everest700"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Arche d'Aloba / Aloba Arch"
+description = "One of the largest natural rock arches in the world, carved in sandstone in the Ennedi Plateau of north-east Chad, a UNESCO World Heritage Site. Visitors reach it by 4x4 across the desert."
+source = "https://commons.wikimedia.org/wiki/File:Aloba_Arch_in_the_Ennedi_Mountains_-_northeastern_Chad_2015.jpg"
+author = "David Stanley from Nanaimo, Canada"
+license = "CC BY 2.0"
+
+[[capital]]
+city = "N'Djamena"
+role = "official"
+
+[language]
+official = ["French", "Arabic"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Chad"
+
+[independence]
+date = "1960-08-11"
+from = "France"

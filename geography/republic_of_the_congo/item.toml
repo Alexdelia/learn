@@ -1,11 +1,22 @@
 id = "republic_of_the_congo"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Republic_of_the_Congo",
+	"https://en.wikipedia.org/wiki/Languages_of_the_Republic_of_the_Congo",
+]
+script = ["Latin"]
+demonym = "Congolese"
 driving = "right"
 wikipedia = "Republic of the Congo"
 
 [name]
-official = "Republic of the Congo"
+official = "Congo"
+long = "Republic of the Congo"
+variant = ["Republic of the Congo", "Congo-Brazzaville"]
+local = ["République du Congo"]
 
 [code]
 alpha_2 = "CG"
@@ -70,3 +81,36 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Congo.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Republic_of_the_Congo_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "CC0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Basilique Sainte-Anne-du-Congo / Basilica of Saint Anne of the Congo"
+description = "Church built in Brazzaville in the 1940s, with a steep green-tiled roof and a tall pointed bell tower. Its unusual shape makes it the best-known building of the capital."
+source = "https://commons.wikimedia.org/wiki/File:Brazzaville_-_Basilique_Sainte-Anne-du-Congo.jpg"
+author = "Henri van der Noot"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Brazzaville"
+role = "official"
+
+[language]
+official = ["French"]
+minority = ["Lingala", "Kituba"]
+source = "https://en.wikipedia.org/wiki/Languages_of_the_Republic_of_the_Congo"
+
+[independence]
+date = "1960-08-15"
+from = "France"

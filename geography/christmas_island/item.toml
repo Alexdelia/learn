@@ -1,11 +1,42 @@
 id = "christmas_island"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "Australia"
+host = ["Australia"]
+sources = [
+	"https://en.wikipedia.org/wiki/Christmas_Island",
+	"https://abs.gov.au/census/find-census-data/quickstats/2021/90101",
+]
+demonym = "Christmas Islander"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Christmas Island"
 
 [name]
 official = "Christmas Island"
+long = "Territory of Christmas Island"
+
+[[capital]]
+city = "Flying Fish Cove"
+role = "official"
+
+[language]
+[[language.spoken]]
+name = "English"
+share = 29.3
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
+
+[[language.spoken]]
+name = "Mandarin"
+share = 13.9
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
+
+[[language.spoken]]
+name = "Malay"
+share = 18.4
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
 
 [code]
 alpha_2 = "CX"
@@ -38,3 +69,58 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Christmas_Island.svg"
 author = "Tony Couch"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Christmas_Island_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Christmas Island red crab"
+description = "Bright red land crab that lives in the island rainforest. Millions migrate to the sea each year to breed, and roads are closed to let them cross."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Christmas_Island_(5774532171).jpg"
+author = "DIAC images"
+license = "CC BY 2.0"
+
+[area]
+value = 135.0
+year = 2026
+source = "https://en.wikipedia.org/wiki/Christmas_Island"
+
+[[religion]]
+group = "muslim"
+share = 22.1
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
+
+[[religion]]
+group = "buddhist"
+share = 15.2
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
+
+[[religion]]
+group = "christian"
+share = 14.0
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
+
+[[religion]]
+group = "unaffiliated"
+share = 19.7
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"

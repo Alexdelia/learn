@@ -1,11 +1,35 @@
 id = "sweden"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+demonym = "Swedish"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Sweden",
+	"https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/spraklag-2009600_sfs-2009-600/",
+	"https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2009724-om-nationella-minoriteter-och_sfs-2009-724/",
+]
+script = ["Latin"]
 wikipedia = "Sweden"
+driving = "right"
 
 [name]
 official = "Sweden"
+long = "Kingdom of Sweden"
+local = ["Sverige"]
+
+[[capital]]
+city = "Stockholm"
+role = "official"
+
+[language]
+official = ["Swedish"]
+minority = ["Finnish", "Meänkieli", "Sami", "Romani", "Yiddish"]
+source = "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2009724-om-nationella-minoriteter-och_sfs-2009-724/"
+
+[independence]
+date = "1523-06-06"
+from = "Kalmar Union"
 
 [code]
 alpha_2 = "SE"
@@ -85,7 +109,55 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg"
 author = "Jon Harald Søby and others."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:EU-Sweden_(orthographic_projection).svg"
+author = "Rob984"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Vasa"
+description = "A 17th-century warship that sank on its first voyage in Stockholm harbour in 1628 and was raised in 1961. It is displayed almost whole in a museum and is the most visited museum in Scandinavia."
+source = "https://commons.wikimedia.org/wiki/File:Stern_of_the_Vasa_ship,_Vasa_Museum,_Stockholm,_Sweden_julesvernex2.jpg"
+author = "Jules Verne Times Two"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+file = "picture-4.jpg"
+caption = "Midsommarstång / Midsummer pole"
+description = "A tall pole covered in flowers and leaves, raised and danced around on Midsummer in June. Swedes celebrate with songs, herring, strawberries and flower crowns."
+source = "https://commons.wikimedia.org/wiki/File:Midsommar_Pole_-_Maypole_in_Sweden.jpg"
+author = "01tonythomas"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Icehotel"
+description = "A hotel in Jukkasjärvi in the far north, rebuilt every winter from ice and snow from the Torne River. Guests sleep in rooms with carved ice art at about -5 degrees."
+source = "https://commons.wikimedia.org/wiki/File:Icehotel_entrance.jpg"
+author = "Markus Bernet"
+license = "CC BY-SA 2.5"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Gamla stan / Old Town"
+description = "The medieval island core of Stockholm, shown here at Stortorget, its oldest square, with colourful gabled merchants' houses. It is a popular area for walking and eating."
+source = "https://commons.wikimedia.org/wiki/File:Stortorget_i_Gamla_Stan_i_Stockholm-2.JPG"
+author = "Øyvind Holmstad"
+license = "CC BY-SA 3.0"

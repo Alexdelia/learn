@@ -1,0 +1,77 @@
+id = "southern_brazil"
+kind = "movement"
+host = ["Brazil"]
+sources = [
+	"https://en.wikipedia.org/wiki/South_Region,_Brazil",
+	"https://en.wikipedia.org/wiki/The_South_Is_My_Country",
+	"https://en.wikipedia.org/wiki/Brazil",
+	"https://pt.wikipedia.org/wiki/O_Sul_%C3%89_o_Meu_Pa%C3%ADs",
+	"https://censo2022.ibge.gov.br/",
+]
+script = ["Latin"]
+wikipedia = "South Region, Brazil"
+driving = "right"
+
+[name]
+official = "Southern Brazil"
+variant = ["South Region"]
+local = ["Sul do Brasil"]
+
+[language]
+official = ["Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Brazil"
+
+[[host_share]]
+host = "Brazil"
+population = 14.7
+area = 6.8
+year = 2022
+source = "https://en.wikipedia.org/wiki/South_Region,_Brazil"
+
+[[referendum]]
+date = "2016-10-01"
+question = "Do you want Paraná, Santa Catarina and Rio Grande do Sul to form an independent country?"
+recognized = false
+turnout = 2.9
+yes = 95.7
+source = "https://pt.wikipedia.org/wiki/O_Sul_%C3%89_o_Meu_Pa%C3%ADs"
+
+[[referendum]]
+date = "2017-10-07"
+question = "Do you want Paraná, Santa Catarina and Rio Grande do Sul to form an independent country?"
+recognized = false
+turnout = 1.7
+yes = 96.3
+source = "https://pt.wikipedia.org/wiki/O_Sul_%C3%89_o_Meu_Pa%C3%ADs"
+
+[[currency]]
+name = "Brazilian real"
+code = "BRL"
+symbol = "R$"
+
+[population]
+value = 29937706
+year = 2022
+source = "https://en.wikipedia.org/wiki/South_Region,_Brazil"
+
+[area]
+value = 576409.6
+year = 2022
+source = "https://en.wikipedia.org/wiki/South_Region,_Brazil"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+source = "https://commons.wikimedia.org/wiki/File:Bandeira_do_movimento_O_Sul_%C3%89_o_Meu_Pa%C3%ADs.svg"
+author = "Rodrigo Alberto de Oliveira (Rodrigo Alberto)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Brazil_Region_Sul.svg"
+author = "Raphael Lorenzeto de Abreu"
+license = "CC BY 2.5"

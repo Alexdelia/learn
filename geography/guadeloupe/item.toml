@@ -1,11 +1,19 @@
 id = "guadeloupe"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "France"
+sources = [
+	"https://en.wikipedia.org/wiki/Guadeloupe",
+	"https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356/",
+]
+script = ["Latin"]
+demonym = "Guadeloupean"
 driving = "right"
 wikipedia = "Guadeloupe"
 
 [name]
 official = "Guadeloupe"
+former = ["Karukera"]
+local = ["Gwadloup"]
 
 [code]
 alpha_2 = "GP"
@@ -74,10 +82,33 @@ file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
-caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
-author = "Original: Unknown Vector: SKopp"
-license = "Public domain"
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Guadeloupe_in_France_2016.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0 de"
+framing = "region"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Pointe_des_Ch%C3%A2teaux_vue_du_ciel.jpg"
+author = "Enrevseluj"
+license = "CC BY-SA 4.0"
+caption = "Pointe des Châteaux"
+description = "Rocky headland at the eastern tip of Grande-Terre, where the Atlantic Ocean meets the Caribbean Sea. Visitors walk its cliffs and beaches for the view."
+
+[[capital]]
+city = "Basse-Terre"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Guadeloupe"
+
+[area]
+value = 1628.0
+year = 2026
+source = "https://en.wikipedia.org/wiki/Guadeloupe"

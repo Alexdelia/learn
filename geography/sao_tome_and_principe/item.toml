@@ -1,11 +1,23 @@
 id = "sao_tome_and_principe"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/São_Tomé_and_Príncipe",
+	"https://en.wikipedia.org/wiki/Languages_of_São_Tomé_and_Príncipe",
+	"https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+]
+script = ["Latin"]
+demonym = "Santomean"
 driving = "right"
 wikipedia = "São Tomé and Príncipe"
 
 [name]
-official = "São Tomé and Príncipe"
+official = "Sao Tome and Principe"
+long = "Democratic Republic of São Tomé and Príncipe"
+variant = ["São Tomé and Príncipe"]
+local = ["São Tomé e Príncipe"]
 
 [code]
 alpha_2 = "ST"
@@ -18,7 +30,7 @@ source = "https://www.wikidata.org/wiki/Q1039"
 [[currency]]
 name = "São Tomé and Príncipe dobra"
 code = "STN"
-symbol = "₡"
+symbol = "Db"
 
 [population]
 value = 240254
@@ -70,3 +82,35 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Location_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe_AU_Africa.svg"
+author = "Alvaro1984 18"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Pico Cão Grande / Great Dog Peak"
+description = "Needle of volcanic rock, the plug of an old volcano, rising steeply above the rainforest in the south of São Tomé island. It is the best-known sight of the country for climbers and photographers."
+source = "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Tom%C3%A9_-_Pico_C%C3%A3o_Grande.jpg"
+author = "Rui Almeida"
+license = "CC BY 2.0"
+
+[[capital]]
+city = "São Tomé"
+role = "official"
+
+[language]
+official = ["Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_São_Tomé_and_Príncipe"
+
+[independence]
+date = "1975-07-12"
+from = "Portugal"

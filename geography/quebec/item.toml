@@ -1,0 +1,63 @@
+id = "quebec"
+kind = "movement"
+host = ["Canada"]
+sources = [
+	"https://en.wikipedia.org/wiki/Quebec_sovereignty_movement",
+	"https://en.wikipedia.org/wiki/Quebec",
+	"https://en.wikipedia.org/wiki/Canada",
+	"https://en.wikipedia.org/wiki/1980_Quebec_referendum",
+	"https://en.wikipedia.org/wiki/1995_Quebec_referendum",
+	"https://en.wikipedia.org/wiki/Government_of_Quebec",
+	"https://www.un.org/en/about-us/member-states",
+]
+wikipedia = "Quebec sovereignty movement"
+
+[name]
+official = "Quebec"
+local = ["Québec"]
+
+[[host_share]]
+host = "Canada"
+population = 23.0
+area = 15.4
+year = 2021
+source = "https://en.wikipedia.org/wiki/Quebec"
+
+[[referendum]]
+date = "20 May 1980"
+question = "Mandate to negotiate sovereignty-association with Canada"
+recognized = true
+turnout = 85.6
+yes = 40.4
+source = "https://en.wikipedia.org/wiki/1980_Quebec_referendum"
+
+[[referendum]]
+date = "30 October 1995"
+question = "Should Quebec become sovereign after a formal offer of a new economic and political partnership to Canada"
+recognized = true
+turnout = 93.5
+yes = 49.4
+source = "https://en.wikipedia.org/wiki/1995_Quebec_referendum"
+
+[government]
+name = "Government of Quebec"
+since = "1867-07-01"
+control = ["education", "health care", "civil law", "natural resources", "selection of immigrants"]
+source = "https://en.wikipedia.org/wiki/Government_of_Quebec"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Quebec.svg"
+author = "Original: René Chaloult Vector: Krun"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Quebec_in_Canada.svg"
+author = "TUBS"
+license = "CC BY-SA 2.5"

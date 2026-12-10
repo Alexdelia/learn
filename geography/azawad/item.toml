@@ -1,0 +1,70 @@
+id = "azawad"
+kind = "movement"
+sources = [
+	"https://en.wikipedia.org/wiki/Azawad",
+	"https://en.wikipedia.org/wiki/Azawad_Liberation_Front",
+	"https://en.wikipedia.org/wiki/Tuareg_rebellion_(2012)",
+	"https://en.wikipedia.org/wiki/Battle_of_Ber_(2023)",
+	"https://en.wikipedia.org/wiki/Timbuktu_Region",
+	"https://en.wikipedia.org/wiki/Gao_Region",
+	"https://en.wikipedia.org/wiki/Kidal_Region",
+	"https://www.un.org/en/about-us/member-states",
+]
+host = ["Mali"]
+wikipedia = "Azawad"
+
+[name]
+official = "Azawad"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:MNLA_flag.svg"
+author = "Orionist"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Azawad_(orthographic_projection).svg"
+author = "Chipmunkdavis"
+license = "CC BY-SA 3.0"
+
+[[host_share]]
+host = "Mali"
+population = 8.9
+area = 66.1
+year = 2009
+source = "https://en.wikipedia.org/wiki/Azawad"
+
+[independence]
+date = "2012-04-06"
+from = "Mali"
+
+[[conflict]]
+start = "2012-01-17"
+end = "2013-06-18"
+side = ["Mali", "National Movement for the Liberation of Azawad"]
+outcome = "ceasefire, Ouagadougou Agreement 2013"
+source = "https://en.wikipedia.org/wiki/Azawad"
+
+[[conflict]]
+start = "2023-08"
+side = ["Mali", "CSP-PSD"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Battle_of_Ber_(2023)"
+
+[[capital]]
+city = "Timbuktu"
+role = "official"
+note = "proclaimed capital, 2012"
+
+[[capital]]
+city = "Gao"
+role = "seat of government"
+note = "provisional capital, 2012"

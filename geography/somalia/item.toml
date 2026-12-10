@@ -1,11 +1,35 @@
 id = "somalia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Somalia",
+	"https://www.constituteproject.org/constitution/Somalia_2012",
+	"https://en.wikipedia.org/wiki/Somali_alphabet",
+	"https://en.wikipedia.org/wiki/Demographics_of_Somalia",
+]
+demonym = "Somali"
+script = ["Latin"]
 driving = "right"
 wikipedia = "Somalia"
 
+[independence]
+date = "1960-07-01"
+from = "Italy and United Kingdom"
+
 [name]
 official = "Somalia"
+long = "Federal Republic of Somalia"
+local = ["Soomaaliya"]
+
+[[capital]]
+city = "Mogadishu"
+role = "official"
+
+[language]
+official = ["Somali"]
+second = ["Arabic"]
+source = "https://www.constituteproject.org/constitution/Somalia_2012"
 
 [code]
 alpha_2 = "SO"
@@ -61,7 +85,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Somalia.svg"
 author = "see upload history"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Somalia_(orthographic_projection).svg"
+author = "The Emirr"
+license = "CC BY 3.0"

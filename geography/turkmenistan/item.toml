@@ -1,11 +1,22 @@
 id = "turkmenistan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.constituteproject.org/constitution/Turkmenistan_2016",
+	"https://en.wikipedia.org/wiki/Turkmenistan",
+]
+script = ["Latin"]
+demonym = "Turkmen"
 driving = "right"
 wikipedia = "Turkmenistan"
 
 [name]
 official = "Turkmenistan"
+variant = ["Turkmenia"]
+former = ["Turkmen SSR"]
+local = ["Türkmenistan"]
 
 [code]
 alpha_2 = "TM"
@@ -65,3 +76,44 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Turkmenistan.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Turkmenistan_(orthographic_projection).svg"
+author = "JohnGold6000"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Garagum ýalkymy / Door to Hell"
+description = "A gas crater in the Karakum Desert, burning since about 1971 after Soviet drilling, by most accounts. Visitors camp at its rim; since 2025 the fire has been cut to a few small flames."
+source = "https://commons.wikimedia.org/wiki/File:Darvasa_gas_crater_panorama.jpg"
+author = "Tormod Sandtorv"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Ahalteke / Akhal-Teke horse"
+description = "A slim, fast desert horse bred in Turkmenistan for centuries, known for its metallic sheen and endurance. It is a national symbol and appears on the coat of arms."
+source = "https://commons.wikimedia.org/wiki/File:Tasirli,_golden_Akhal_Teke_stallion_at_the_presidential_stables_in_Ashgabat,_Turkmenistan.jpg"
+author = "Ulruppelt"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Ashgabat"
+role = "official"
+
+[language]
+official = ["Turkmen"]
+source = "https://www.constituteproject.org/constitution/Turkmenistan_2016"
+
+[independence]
+date = "1991-10-27"
+from = "Soviet Union"

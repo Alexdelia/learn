@@ -1,11 +1,22 @@
 id = "japan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Japan",
+	"https://en.wikipedia.org/wiki/Senkaku_Islands_dispute",
+	"https://en.wikipedia.org/wiki/Languages_of_Japan",
+]
+script = ["Kanji", "Hiragana", "Katakana"]
+demonym = "Japanese"
 driving = "left"
 wikipedia = "Japan"
 
 [name]
 official = "Japan"
+variant = ["Nippon"]
+local = ["日本"]
 
 [code]
 alpha_2 = "JP"
@@ -77,3 +88,72 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg"
 author = "Various"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Japan_(orthographic_projection).svg"
+author = "Connormah"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Fuji-san / Mount Fuji"
+description = "Japan's highest mountain at 3,776 m, a snow-capped volcano and sacred symbol of the country. People climb it in July and August, and the Chureito Pagoda is a famous viewpoint."
+source = "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_2023-03-07.jpg"
+author = "Stjepko Krehula"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Shinkansen / bullet train"
+description = "The high-speed rail network that began in 1964 with the Tokaido line between Tokyo and Osaka. Some lines run at up to 320 km/h, and the trains are known for their punctuality."
+source = "https://commons.wikimedia.org/wiki/File:Series-N700a-Mt.Fuji.jpg"
+author = "MaedaAkihiko"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Fushimi Inari Taisha"
+description = "A Shinto shrine in Kyoto with thousands of red torii gates forming tunnels up Mount Inari. People hike the trail through them, and many gates carry the names of donors."
+source = "https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"
+author = "Basile Morin"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "event"
+file = "picture-6.jpg"
+caption = "Hanami / cherry blossom viewing"
+description = "The spring custom of gathering under blooming cherry trees to eat, drink and enjoy the flowers. In parks like Maruyama in Kyoto, people sit under the trees into the night, and the blossoms last only about a week."
+source = "https://commons.wikimedia.org/wiki/File:Cherry_blossom_viewing_in_Maruyama_Park_-_panoramio.jpg"
+author = "ccfarmer"
+license = "CC BY 3.0"
+
+[[capital]]
+city = "Tokyo"
+role = "official"
+
+[[claim]]
+claimant = "China"
+scope = "part"
+state = "disputed"
+since = "1971"
+
+[[claim]]
+claimant = "Taiwan"
+scope = "part"
+state = "disputed"
+since = "1971"
+
+[language]
+official = ["Japanese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Japan"

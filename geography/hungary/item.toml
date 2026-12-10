@@ -1,11 +1,25 @@
 id = "hungary"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Hungary",
+	"https://en.wikipedia.org/wiki/Languages_of_Hungary",
+	"https://www.ksh.hu/nepszamlalas/tablak_teruleti_00",
+	"https://www.constituteproject.org/constitution/Hungary_2016",
+	"https://en.wikipedia.org/wiki/Hungarian_Parliament_Building",
+	"https://en.wikipedia.org/wiki/Sz%C3%A9chenyi_Thermal_Bath",
+	"https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+]
+script = ["Latin"]
+demonym = "Hungarian"
 driving = "right"
 wikipedia = "Hungary"
 
 [name]
 official = "Hungary"
+local = ["Magyarország"]
 
 [code]
 alpha_2 = "HU"
@@ -89,3 +103,56 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary.svg"
 author = "SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Hungary_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Országház / Hungarian Parliament Building"
+description = "A neo-Gothic parliament on the bank of the Danube in Budapest, completed in 1904, with a long riverside front and a central dome. Visitors tour its halls and see the Holy Crown of Hungary kept under the dome."
+source = "https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Hungarian_Parliament_(Budapest)_2015-02.jpg"
+author = "Godot13"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Széchenyi fürdő / Széchenyi Thermal Bath"
+description = "One of the largest spa complexes in Europe, in Budapest's City Park, with yellow neo-baroque buildings and outdoor pools fed by hot springs. People soak in the warm water all year, and some play chess in it."
+source = "https://commons.wikimedia.org/wiki/File:Budapest_Sz%C3%A9chenyi_Baths_R01.jpg"
+author = "Marc Ryckaert (MJJR)"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Rubik-kocka / Rubik's Cube"
+description = "A puzzle cube whose sides turn, invented in 1974 by the Hungarian architect Ernő Rubik. Players twist the faces until each side has one colour, and speedcubers solve it in seconds."
+source = "https://commons.wikimedia.org/wiki/File:Rubiks_cube_by_keqs.jpg"
+author = "Lars Karlsson (Keqs)"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Budapest"
+role = "official"
+
+[language]
+official = ["Hungarian"]
+source = "https://www.constituteproject.org/constitution/Hungary_2016"
+
+[[language.spoken]]
+name = "Hungarian"
+share = 98.9
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Hungary"

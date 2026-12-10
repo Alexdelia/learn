@@ -1,11 +1,21 @@
 id = "french_southern_and_antarctic_lands"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "France"
+host = ["France"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands",
+	"https://taaf.fr/",
+]
+script = ["Latin"]
+demonym = "French"
 driving = "right"
 wikipedia = "French Southern and Antarctic Lands"
 
 [name]
 official = "French Southern and Antarctic Lands"
+variant = ["French Southern Territories", "TAAF"]
+local = ["Terres australes et antarctiques françaises"]
 
 [code]
 alpha_2 = "TF"
@@ -17,14 +27,6 @@ source = "https://www.wikidata.org/wiki/Q129003"
 name = "euro"
 code = "EUR"
 symbol = "€"
-
-[population]
-value = 196
-year = 2012
-source = "https://www.wikidata.org/wiki/Q129003"
-
-[world_rank]
-population = 244
 
 [outline]
 file = "outline.svg"
@@ -38,3 +40,26 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_French_Southern_and_Antarctic_Lands.svg"
 author = "Académie de Grenoble"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:French_Southern_and_Antarctic_Lands_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Saint-Pierre"
+role = "seat of government"
+note = "administrative headquarters on Réunion, not on the territory itself"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands"
+
+[area]
+value = 439666.4
+year = 2025
+source = "https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands"

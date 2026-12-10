@@ -1,11 +1,41 @@
 id = "sint_maarten"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "Netherlands"
+demonym = "Sint Maartener"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Sint_Maarten",
+	"https://web.archive.org/web/20251231190636/https://www.cia.gov/the-world-factbook/countries/sint-maarten/",
+	"https://unstats.un.org/unsd/methodology/m49/",
+]
+script = ["Latin"]
 wikipedia = "Sint Maarten"
+driving = "right"
 
 [name]
 official = "Sint Maarten"
+long = "Country of Sint Maarten"
+variant = ["Sint Maarten (Dutch part)", "St. Maarten"]
+
+[[capital]]
+city = "Philipsburg"
+role = "official"
+
+[language]
+official = ["Dutch", "English"]
+source = "https://en.wikipedia.org/wiki/Sint_Maarten"
+
+[[language.spoken]]
+name = "English"
+share = 67.5
+year = 2001
+source = "https://web.archive.org/web/20251231190636/https://www.cia.gov/the-world-factbook/countries/sint-maarten/"
+
+[[language.spoken]]
+name = "Spanish"
+share = 12.9
+year = 2001
+source = "https://web.archive.org/web/20251231190636/https://www.cia.gov/the-world-factbook/countries/sint-maarten/"
 
 [code]
 alpha_2 = "SX"
@@ -17,7 +47,7 @@ source = "https://www.wikidata.org/wiki/Q26273"
 [[currency]]
 name = "Caribbean guilder"
 code = "XCG"
-symbol = "XCG"
+symbol = "Cg"
 
 [population]
 value = 43923
@@ -28,6 +58,24 @@ source = "https://api.worldbank.org/v2/country/SXM/indicator/SP.POP.TOTL?format=
 value = 34.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/SXM/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[[religion]]
+group = "christian"
+share = 82.2
+year = 2011
+source = "https://web.archive.org/web/20251231190636/https://www.cia.gov/the-world-factbook/countries/sint-maarten/"
+
+[[religion]]
+group = "hindu"
+share = 5.2
+year = 2011
+source = "https://web.archive.org/web/20251231190636/https://www.cia.gov/the-world-factbook/countries/sint-maarten/"
+
+[[religion]]
+group = "unaffiliated"
+share = 7.9
+year = 2011
+source = "https://web.archive.org/web/20251231190636/https://www.cia.gov/the-world-factbook/countries/sint-maarten/"
 
 [world_rank]
 population = 214
@@ -45,3 +93,23 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Maarten.svg"
 author = "User:Shervinafshar, based on work of User:Washiucho. Earlier non-PD versions by User:SiBr4, User:Fry1989, and User:Andrwsc."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Sint_Maarten_on_the_globe_(Americas_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Maho Beach"
+description = "Beach right beside the end of the runway of Princess Juliana Airport. Big jets pass a few meters above the sunbathers as they land, and people come to watch and film them."
+source = "https://commons.wikimedia.org/wiki/File:American_757_on_final_approach_at_St_Maarten_Airport.jpg"
+author = "Todd Neville from Scottsdale, USA"
+license = "CC BY 2.0"

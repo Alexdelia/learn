@@ -1,11 +1,23 @@
 id = "burkina_faso"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Burkina_Faso",
+	"https://en.wikipedia.org/wiki/Languages_of_Burkina_Faso",
+	"http://web.archive.org/web/20251218104543/https://www.cia.gov/the-world-factbook/countries/burkina-faso/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Burkinabe"
 driving = "right"
 wikipedia = "Burkina Faso"
 
 [name]
 official = "Burkina Faso"
+long = "Burkina Faso"
+former = ["Upper Volta"]
+local = ["Burkina Faso"]
 
 [code]
 alpha_2 = "BF"
@@ -70,3 +82,50 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Burkina_Faso.svg"
 author = "Drawn by SKopp, rewritten by Gabbe and Андрей Перцев"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Burkina_Faso_(orthographic_projection).svg"
+author = "Africa_(orthographic_projection).svg: Martin23230 derivative work: F l a n k e r, derivative work: Flappiefh"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+caption = "Thomas Sankara"
+description = "Army captain who led Burkina Faso from 1983 until his assassination in 1987, renamed Upper Volta to Burkina Faso and pushed land reform, vaccination and women's rights. Often called the Che Guevara of Africa."
+source = "https://commons.wikimedia.org/wiki/File:Thomas_Sankara_photo.png"
+author = "The Militant/Sam Manuel"
+license = "Public domain"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Tiébélé"
+description = "Village of the Kassena people in the south, known for mud houses whose walls are painted by women with black, white and red geometric patterns. Visitors come to see the decorated courtyards of the royal court."
+source = "https://commons.wikimedia.org/wiki/File:Tiebele_traditional_house_decoration_Burkina_Faso.jpg"
+author = "c.hug"
+license = "CC BY-SA 2.0"
+
+[[capital]]
+city = "Ouagadougou"
+role = "official"
+
+[language]
+source = "https://en.wikipedia.org/wiki/Languages_of_Burkina_Faso"
+
+[[language.spoken]]
+name = "Mooré"
+share = 52.9
+year = 2019
+source = "http://web.archive.org/web/20251218104543/https://www.cia.gov/the-world-factbook/countries/burkina-faso/"
+
+[independence]
+date = "1960-08-05"
+from = "France"

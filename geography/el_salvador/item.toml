@@ -1,11 +1,33 @@
 id = "el_salvador"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/El_Salvador",
+	"https://en.wikipedia.org/wiki/Languages_of_El_Salvador",
+	"https://en.wikipedia.org/wiki/Bitcoin_in_El_Salvador",
+]
+script = ["Latin"]
+demonym = "Salvadoran"
 driving = "right"
 wikipedia = "El Salvador"
 
 [name]
 official = "El Salvador"
+long = "Republic of El Salvador"
+
+[[capital]]
+city = "San Salvador"
+role = "official"
+
+[language]
+official = ["Spanish"]
+source = "https://en.wikipedia.org/wiki/El_Salvador"
+
+[independence]
+date = "1821-09-15"
+from = "Spain"
 
 [code]
 alpha_2 = "SV"
@@ -15,10 +37,6 @@ ioc = "ESA"
 phone = "+503"
 vehicle = "ES"
 source = "https://www.wikidata.org/wiki/Q792"
-
-[[currency]]
-name = "Bitcoin"
-symbol = "₿"
 
 [[currency]]
 name = "United States dollar"
@@ -65,7 +83,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_El_Salvador.svg"
-author = "See File history below for details."
+author = ""
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:El_Salvador_in_Central_America.svg"
+author = "Addicted04"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Monumento al Divino Salvador del Mundo / Monument to the Divine Savior of the World"
+description = "A tall white pillar with a cross, topped by a statue of Christ standing on a globe, in San Salvador. The country is named after the Savior, and the monument is the city's best-known symbol."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Monumento_al_Divino_Salvador_del_Mundo_-_Plaza_Salvador_del_Mundo.JPG"
+author = "Oskpal777"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+caption = "Pupusa"
+description = "A thick corn tortilla filled with cheese, beans or pork and griddled, served with pickled cabbage slaw. It is the national dish of El Salvador and is eaten at any time of day."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Pupusas.jpg"
+author = "Renee Comet (photographer)"
 license = "Public domain"

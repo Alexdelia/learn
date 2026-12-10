@@ -1,11 +1,21 @@
 id = "libya"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Libya",
+	"https://en.wikipedia.org/wiki/Allied_administration_of_Libya",
+]
+script = ["Arabic"]
+demonym = "Libyan"
 driving = "right"
 wikipedia = "Libya"
 
 [name]
 official = "Libya"
+long = "State of Libya"
+local = ["دولة ليبيا"]
 
 [code]
 alpha_2 = "LY"
@@ -77,3 +87,45 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Libya.svg"
 author = "Various The SVG code is valid. This vector image was created with a text editor."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Libya_(orthographic_projection).svg"
+author = "L'Américain"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Labdah / Leptis Magna"
+description = "Ruins of a major Roman port city on the coast east of Tripoli, rebuilt by Emperor Septimius Severus, who was born there. Visitors walk among its arches, forum, theatre and harbour, some of the best preserved Roman remains of the Mediterranean."
+source = "https://commons.wikimedia.org/wiki/File:Leptis_Magna_Arch_of_Septimius_Severus.jpg"
+author = "Daviegunn"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Ghadames"
+description = "Oasis town in the Sahara at the Algerian and Tunisian borders, with an old town of whitewashed mud-brick houses linked by covered alleys that keep out the heat. Women once used the rooftop terraces as walkways, and it is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Ghadames_Old_city_from_the_air.jpg"
+author = "Mohamed alazrak"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Tripoli"
+role = "official"
+
+[language]
+official = ["Arabic"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Libya"
+
+[independence]
+date = "1951-12-24"
+from = "United Kingdom and France"

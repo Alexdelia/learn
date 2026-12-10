@@ -1,11 +1,22 @@
 id = "cameroon"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Cameroon",
+	"https://en.wikipedia.org/wiki/Languages_of_Cameroon",
+	"https://www.constituteproject.org/constitution/Cameroon_2008",
+]
+script = ["Latin"]
+demonym = "Cameroonian"
 driving = "right"
 wikipedia = "Cameroon"
 
 [name]
 official = "Cameroon"
+long = "Republic of Cameroon"
+local = ["République du Cameroun"]
 
 [code]
 alpha_2 = "CM"
@@ -70,3 +81,35 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cameroon.svg"
 author = "(of code) -xfi-"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Cameroon_(orthographic_projection).svg"
+author = "MSClaudiu"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Palais des rois Bamoun / Palace of the Bamum kings, Foumban"
+description = "Palace built in Foumban in 1917 by Sultan Njoya, mixing German colonial and local Bamum styles. It is now a museum of Bamum art and history, beside the sultan's present residence."
+source = "https://commons.wikimedia.org/wiki/File:The_Sultans_Palace,_Foumban.jpg"
+author = "Elin"
+license = "CC BY 2.0"
+
+[[capital]]
+city = "Yaoundé"
+role = "official"
+
+[language]
+official = ["French", "English"]
+source = "https://www.constituteproject.org/constitution/Cameroon_2008"
+
+[independence]
+date = "1960-01-01"
+from = "France"

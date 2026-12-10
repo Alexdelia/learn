@@ -1,11 +1,26 @@
 id = "svalbard_and_jan_mayen"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "Norway"
+sources = [
+	"https://en.wikipedia.org/wiki/Svalbard_and_Jan_Mayen",
+	"https://en.wikipedia.org/wiki/Svalbard",
+	"https://lovdata.no/dokument/NL/lov/1925-07-17-11",
+]
+script = ["Latin"]
 wikipedia = "Svalbard and Jan Mayen"
+driving = "right"
 
 [name]
 official = "Svalbard and Jan Mayen"
+local = ["Svalbard og Jan Mayen"]
+
+[[capital]]
+city = "Longyearbyen"
+role = "seat of government"
+
+[language]
+official = ["Norwegian"]
+source = "https://en.wikipedia.org/wiki/Svalbard_and_Jan_Mayen"
 
 [code]
 alpha_2 = "SJ"
@@ -30,11 +45,36 @@ population = 237
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[area]
+value = 61399.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Svalbard_and_Jan_Mayen"
+
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
-caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
-author = "Original: Fredrik Meltzer Vector: Gutten på Hemsen"
-license = "Public domain"
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Svalbard_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Svalbard globale frøhvelv / Svalbard Global Seed Vault"
+description = "A secure vault dug into a mountain near Longyearbyen that stores backup copies of seeds from gene banks worldwide. It protects crop varieties against disaster or war."
+source = "https://commons.wikimedia.org/wiki/File:Svalbard_Global_Seed_Vault_is_well_guarded.jpg"
+author = "Dag Endresen"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Pyramiden"
+description = "An abandoned Soviet coal-mining town, left in 1998 and preserved by the Arctic cold. Visitors tour its empty buildings, which still stand under a mountain shaped like a pyramid."
+source = "https://commons.wikimedia.org/wiki/File:Pyramiden_panorama_july2011.jpg"
+author = "Hylgeriak / Wikipedia"
+license = "CC BY-SA 3.0"

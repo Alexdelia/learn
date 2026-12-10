@@ -3,42 +3,27 @@ kind = "country"
 un = "member"
 sources = [
 	"https://www.un.org/en/about-us/member-states",
-	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
+	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Morocco",
 	"https://en.wikipedia.org/wiki/Western_Sahara",
-	"https://api.worldbank.org/v2/country/MAR/indicator/SP.POP.TOTL?format=json&date=2024",
+	"https://www.constituteproject.org/constitution/Morocco_2011",
+	"https://en.wikipedia.org/wiki/Languages_of_Morocco",
+	"https://www.hcp.ma/Informations-essentielles-sur-le-recensement-general-de-la-population-et-de-l-habitat-2024_a3933.html",
 ]
-wikipedia = "Morocco"
+script = ["Arabic", "Tifinagh", "Latin"]
+demonym = "Moroccan"
 driving = "right"
+wikipedia = "Morocco"
 
 [name]
 official = "Morocco"
 long = "Kingdom of Morocco"
-
-[[capital]]
-city = "Rabat"
-role = "official"
+local = ["المملكة المغربية"]
 
 [population]
 value = 38430770
 year = 2025
 source = "https://api.worldbank.org/v2/country/MAR/indicator/SP.POP.TOTL?format=json&date=2025"
-
-[[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg"
-author = "Denelson83, Zscout370"
-license = "Public domain"
-
-[[picture]]
-slot = 2
-kind = "map"
-file = "picture-2.png"
-source = "https://commons.wikimedia.org/wiki/File:Morocco_(orthographic_projection,_WS_claimed).svg"
-author = "Flad and others (see history of original file) Seryo93 (derivative)"
-license = "CC BY-SA 3.0"
 
 [code]
 alpha_2 = "MA"
@@ -90,3 +75,87 @@ area = 58
 [outline]
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg"
+author = "Denelson83, Zscout370"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Morocco_(orthographic_projection,_WS_claimed).svg"
+author = "Flad and others (see history of original file) Seryo93 (derivative)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Masjid al-Hassan ath-Thani / Hassan II Mosque"
+description = "Large mosque on the Atlantic shore of Casablanca, finished in 1993, with a 210 m minaret, one of the tallest in the world. Part of it stands over the sea, and visitors tour its prayer hall and its carved and tiled halls."
+source = "https://commons.wikimedia.org/wiki/File:Sunshine_on_mosque_Hassan_II_in_Casablanca,_Morocco_-_Flickr_-_Milamber%27s_portfolio.jpg"
+author = "Milamber's portfolio"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Chaouen / Chefchaouen"
+description = "Mountain town in the Rif whose old town is painted in shades of blue, nicknamed the Blue Pearl. Visitors wander its steep blue alleys and stairs, and residents keep repainting the walls."
+source = "https://commons.wikimedia.org/wiki/File:2018_01_(Blue)_-_Chaouen.jpg"
+author = "Fbrandao.1963"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Aït Benhaddou"
+description = "Fortified village of earthen buildings on an old caravan route near Ouarzazate, at the foot of the Atlas mountains. It is a UNESCO World Heritage Site and a film location for productions such as Gladiator and Game of Thrones."
+source = "https://commons.wikimedia.org/wiki/File:Ait_Benhaddou.jpg"
+author = "Flickr user: travelinknu"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Jemaa el-Fnaa"
+description = "Main square of the old city of Marrakesh, filled by day with storytellers, musicians and snake charmers, and at night with rows of food stalls. It is listed by UNESCO for its oral and cultural traditions."
+source = "https://commons.wikimedia.org/wiki/File:Jemaa_el-Fnaa_at_night.jpg"
+author = "procsilas"
+license = "CC BY 2.0"
+
+[[capital]]
+city = "Rabat"
+role = "official"
+
+[language]
+official = ["Arabic", "Tamazight"]
+second = ["French"]
+source = "https://www.constituteproject.org/constitution/Morocco_2011"
+
+[[language.spoken]]
+name = "Arabic"
+share = 80.6
+year = 2024
+source = "https://en.wikipedia.org/wiki/Languages_of_Morocco"
+
+[[language.spoken]]
+name = "Tamazight"
+share = 18.9
+year = 2024
+source = "https://en.wikipedia.org/wiki/Languages_of_Morocco"
+
+[independence]
+date = "1956-03-02"
+from = "France"

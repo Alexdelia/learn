@@ -1,18 +1,25 @@
 id = "martinique"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "France"
+sources = [
+	"https://en.wikipedia.org/wiki/Martinique",
+	"https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356/",
+]
+script = ["Latin"]
+demonym = "Martinican"
 driving = "right"
 wikipedia = "Martinique"
 
 [name]
 official = "Martinique"
+former = ["Madinina"]
+local = ["Matinik"]
 
 [code]
 alpha_2 = "MQ"
 alpha_3 = "MTQ"
 tld = [".mq"]
 phone = "+596"
-vehicle = "972"
 source = "https://www.wikidata.org/wiki/Q17054"
 
 [[currency]]
@@ -72,7 +79,38 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag-of-Martinique.svg"
 author = "User:MapGrid/User:HapHaxion/User:Femfem5/User:Triton, based on work by User:Carport"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Martinique_in_France_2016.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0 de"
+framing = "region"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Rocher_du_Diamant_(Le_Diamant,_Martinique)_-_01.jpg"
+author = "Thérèse Gaigé"
+license = "CC0"
+caption = "Rocher du Diamant / Diamond Rock"
+description = "Steep volcanic islet off the southern coast, near Le Diamant. In 1804 the British navy commissioned it as a ship, HMS Diamond Rock, and held it for 17 months."
+
+[[capital]]
+city = "Fort-de-France"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Martinique"
+
+[area]
+value = 1128.0
+year = 2026
+source = "https://en.wikipedia.org/wiki/Martinique"

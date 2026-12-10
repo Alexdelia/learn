@@ -1,11 +1,40 @@
 id = "united_states_virgin_islands"
-kind = "country"
-tags = ["todo"]
-driving = "left"
+kind = "territory"
+controller = "United States"
+demonym = "Virgin Islander"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/United_States_Virgin_Islands",
+	"https://en.wikipedia.org/wiki/Demographics_of_the_United_States_Virgin_Islands",
+	"https://www.census.gov/data/tables/2020/dec/2020-us-virgin-islands.html",
+]
+script = ["Latin"]
 wikipedia = "United States Virgin Islands"
+driving = "left"
 
 [name]
 official = "United States Virgin Islands"
+variant = ["US Virgin Islands", "U.S. Virgin Islands", "USVI"]
+
+[[capital]]
+city = "Charlotte Amalie"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/United_States_Virgin_Islands"
+
+[[language.spoken]]
+name = "English"
+share = 69.8
+year = 2020
+source = "https://en.wikipedia.org/wiki/Demographics_of_the_United_States_Virgin_Islands"
+
+[[language.spoken]]
+name = "Spanish"
+share = 17.2
+year = 2020
+source = "https://en.wikipedia.org/wiki/Demographics_of_the_United_States_Virgin_Islands"
 
 [code]
 alpha_2 = "VI"
@@ -82,3 +111,33 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_Virgin_Islands.svg"
 author = "Percival Wilson Sparks. sparksfamilyassn.org. Retrieved on 2026-05-26."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:United_States_Virgin_Islands_on_the_globe_(Americas_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Trunk Bay"
+description = "Crescent beach on the island of Saint John with an underwater snorkeling trail. Part of Virgin Islands National Park and the best-known beach of the territory."
+source = "https://commons.wikimedia.org/wiki/File:StJohnTrunkBay.jpg"
+author = "Ben Whitney"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Fort Christian"
+description = "Dark red fort from 1671 with a clock tower in Charlotte Amalie on Saint Thomas. It is the oldest standing building in the territory, built by the Danes, and now a museum."
+source = "https://commons.wikimedia.org/wiki/File:USVI_St._Thomas_Charlotte_Amalie_Fort_Christian.JPG"
+author = "Martin Lie, Trondheim, Norge/Norway"
+license = "CC BY-SA 3.0"

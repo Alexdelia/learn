@@ -1,11 +1,34 @@
 id = "zimbabwe"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Zimbabwe",
+	"https://www.constituteproject.org/constitution/Zimbabwe_2013",
+	"https://en.wikipedia.org/wiki/Zimbabwean_ZiG",
+	"https://en.wikipedia.org/wiki/Great_Zimbabwe",
+]
+demonym = "Zimbabwean"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Zimbabwe"
 
+[independence]
+date = "1980-04-18"
+from = "United Kingdom"
+
 [name]
 official = "Zimbabwe"
+long = "Republic of Zimbabwe"
+former = ["Southern Rhodesia", "Rhodesia"]
+
+[[capital]]
+city = "Harare"
+role = "official"
+
+[language]
+official = ["Shona", "Ndebele", "English", "Chewa", "Chibarwe", "Kalanga", "Koisan", "Nambya", "Ndau", "Shangani", "Sotho", "Tonga", "Tswana", "Venda", "Xhosa", "sign language"]
+source = "https://www.constituteproject.org/constitution/Zimbabwe_2013"
 
 [code]
 alpha_2 = "ZW"
@@ -17,38 +40,9 @@ vehicle = "ZW"
 source = "https://www.wikidata.org/wiki/Q954"
 
 [[currency]]
-name = "Zimbabwe ZiG"
+name = "Zimbabwe Gold"
 code = "ZWG"
-
-[[currency]]
-name = "rand"
-code = "ZAR"
-symbol = "R"
-
-[[currency]]
-name = "Zimbabwean dollar"
-code = "ZWD"
-symbol = "Z$"
-
-[[currency]]
-name = "pound sterling"
-code = "GBP"
-symbol = "£"
-
-[[currency]]
-name = "Australian dollar"
-code = "AUD"
-symbol = "A$"
-
-[[currency]]
-name = "renminbi"
-code = "CNY"
-symbol = "¥"
-
-[[currency]]
-name = "euro"
-code = "EUR"
-symbol = "€"
+symbol = "ZiG"
 
 [[currency]]
 name = "United States dollar"
@@ -56,14 +50,9 @@ code = "USD"
 symbol = "$"
 
 [[currency]]
-name = "Indian rupee"
-code = "INR"
-symbol = "₹"
-
-[[currency]]
-name = "yen"
-code = "JPY"
-symbol = "¥"
+name = "rand"
+code = "ZAR"
+symbol = "R"
 
 [population]
 value = 16950795
@@ -111,7 +100,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Zimbabwe_(orthographic_projection).svg"
+author = "L'Américain"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "namesake"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Conical_Tower.jpg"
+author = "andryn2006"
+license = "CC BY-SA 2.0"
+caption = "Great Zimbabwe"
+description = "Ruined medieval city near Masvingo, built by the Shona from about the 11th century with huge mortarless granite walls. Its name, meaning stone houses, was given to the whole country at independence."
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Balancing_Rocks_in_Matopos_National_Park.jpg"
+author = "Susan Adams"
+license = "CC BY-SA 2.0"
+caption = "Matobo balancing rocks"
+description = "Granite boulders stacked by erosion into precarious towers in the Matobo Hills. The hills are a UNESCO World Heritage Site with ancient rock art and the grave of Cecil Rhodes."

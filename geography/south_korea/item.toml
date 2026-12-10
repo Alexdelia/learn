@@ -1,11 +1,24 @@
 id = "south_korea"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/South_Korea",
+	"https://en.wikipedia.org/wiki/National_Liberation_Day_of_Korea",
+	"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%9C%EA%B5%AD%EC%88%98%ED%99%94%EC%96%B8%EC%96%B4%EB%B2%95/(13978,20160203)",
+	"https://en.wikipedia.org/wiki/Liancourt_Rocks_dispute",
+	"https://en.wikipedia.org/wiki/Languages_of_South_Korea",
+]
+script = ["Hangul"]
+demonym = "South Korean"
 driving = "right"
 wikipedia = "South Korea"
 
 [name]
-official = "South Korea"
+official = "Republic of Korea"
+variant = ["South Korea", "Korea"]
+local = ["대한민국"]
 
 [code]
 alpha_2 = "KR"
@@ -20,9 +33,6 @@ source = "https://www.wikidata.org/wiki/Q884"
 name = "won"
 code = "KRW"
 symbol = "₩"
-
-[[currency]]
-name = "Korean mun"
 
 [population]
 value = 51684564
@@ -86,3 +96,71 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg"
 author = "Original: Government of the Republic of Korea Vector: Great Brightstar and others"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:South_Korea_(orthographic_projection).svg"
+author = "Ksiom"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Gyeongbokgung"
+description = "The main royal palace of the Joseon dynasty in Seoul, first built in 1395. Visitors watch the guard-changing ceremony, and many wear hanbok, which gets them in for free."
+source = "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg"
+author = "Basile Morin"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Bulguksa"
+description = "A Buddhist temple in Gyeongju built on stone terraces in the Silla kingdom, first founded in the 6th century and rebuilt in the 8th. Visitors climb its stairs and bridges, and it is a UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:Bulguksa_02.jpg"
+author = "Bernard Gagnon"
+license = "CC0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Lotte Woldeu Tawo / Lotte World Tower"
+description = "A 555 m skyscraper in Seoul that opened in 2017 and is the tallest building in South Korea. It tapers like a brush tip and has a glass-floored observation deck near the top."
+source = "https://commons.wikimedia.org/wiki/File:Lotte_World_Tower_near_Cheongdam_Bridge_2022.jpg"
+author = "Ox1997cow"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Seongsan Ilchulbong / Sunrise Peak"
+description = "A tuff cone on the east coast of Jeju Island, formed by an undersea eruption, with a grassy crater and sea cliffs. Hikers climb it before dawn to watch the sunrise, and it is a UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg"
+author = "Korea.net / Korean Culture and Information Service"
+license = "CC BY-SA 2.0"
+
+[[capital]]
+city = "Seoul"
+role = "official"
+
+[[claim]]
+claimant = "Japan"
+scope = "part"
+state = "disputed"
+since = "1952"
+
+[language]
+official = ["Korean"]
+minority = ["Korean Sign Language"]
+source = "https://en.wikipedia.org/wiki/Languages_of_South_Korea"
+
+[independence]
+date = "1945-08-15"
+from = "Japan"

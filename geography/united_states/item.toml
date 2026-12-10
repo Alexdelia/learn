@@ -1,11 +1,47 @@
 id = "united_states"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/United_States",
+	"https://en.wikipedia.org/wiki/Languages_of_the_United_States",
+	"https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence",
+	"https://www.akleg.gov/basis/statutes.asp#44.12.310",
+]
+script = ["Latin"]
+demonym = "American"
 driving = "right"
 wikipedia = "United States"
 
 [name]
-official = "United States"
+official = "United States of America"
+variant = ["United States", "USA", "US", "America"]
+
+[[capital]]
+city = "Washington D.C."
+role = "official"
+
+[language]
+official = ["English"]
+minority = ["Hawaiian", "Sioux", "Inupiaq", "Siberian Yupik", "Central Alaskan Yup'ik", "Alutiiq", "Unangax̂", "Dena'ina", "Deg Xinag", "Holikachuk", "Koyukon", "Upper Kuskokwim", "Cup'ig", "Gwich'in", "Upper Tanana", "Middle Tanana", "Lower Tanana", "Tanacross", "Hän", "Ahtna", "Wetal", "Eyak", "Tlingit", "Haida", "Tsimshian"]
+source = "https://en.wikipedia.org/wiki/Languages_of_the_United_States"
+
+[[language.spoken]]
+name = "English"
+share = 77.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Languages_of_the_United_States"
+
+[[language.spoken]]
+name = "Spanish"
+share = 14.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Languages_of_the_United_States"
+
+[independence]
+date = "1776-07-04"
+from = "Great Britain"
 
 [code]
 alpha_2 = "US"
@@ -85,7 +121,55 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg"
 author = "Vector file created by Dbenbenn, Zscout370, Jacobolus, Indolences, and Technion."
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:United_States_(orthographic_projection).svg"
+author = "Ssolbergj"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Statue of Liberty"
+description = "A 93 m copper statue on Liberty Island in New York Harbor, a gift from France dedicated in 1886. It greeted immigrants arriving by ship, and visitors take a ferry to the island and climb to the crown."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_7.jpg"
+author = "Elcobbola"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "nature"
+caption = "Grand Canyon"
+description = "A gorge up to 1.8 km deep and 446 km long carved by the Colorado River in Arizona. Visitors hike, raft the river and watch the sunset from the rim; it is a national park and a UNESCO World Heritage Site."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Grand_Canyon_view_from_Pima_Point_2010.jpg"
+author = "Chensiyuan"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Mount Rushmore"
+description = "A mountainside in South Dakota carved with the 18 m heads of presidents Washington, Jefferson, Theodore Roosevelt and Lincoln between 1927 and 1941. Visitors walk the Avenue of Flags for the view of the sculpture."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg"
+author = "Thomas Wolf, www.foto-tw.de"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "event"
+caption = "Apollo 11 Moon landing"
+description = "Astronaut Buzz Aldrin on the Moon in July 1969, photographed by Neil Armstrong during the first crewed lunar landing. The American Apollo programme put the first humans on another world."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg"
+author = "Neil Armstrong"
 license = "Public domain"

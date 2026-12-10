@@ -1,11 +1,27 @@
 id = "guam"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "United States of America"
+demonym = "Guamanian"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Guam",
+	"https://www.cia.gov/the-world-factbook/countries/guam/",
+]
+script = ["Latin"]
 wikipedia = "Guam"
+driving = "right"
 
 [name]
 official = "Guam"
+local = ["Guåhan"]
+
+[[capital]]
+city = "Hagåtña"
+role = "official"
+
+[language]
+official = ["English", "Chamorro"]
+source = "https://en.wikipedia.org/wiki/Guam"
 
 [code]
 alpha_2 = "GU"
@@ -70,3 +86,13 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Guam.svg"
 author = "Xrmap"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Guam_on_the_globe_(small_islands_magnified)_(Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

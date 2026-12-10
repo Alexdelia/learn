@@ -1,11 +1,51 @@
 id = "zambia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Zambia",
+	"https://en.wikipedia.org/wiki/Languages_of_Zambia",
+	"https://www.constituteproject.org/constitution/Zambia_2016",
+]
+demonym = "Zambian"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Zambia"
 
+[independence]
+date = "1964-10-24"
+from = "United Kingdom"
+
 [name]
 official = "Zambia"
+long = "Republic of Zambia"
+former = ["Northern Rhodesia"]
+
+[[capital]]
+city = "Lusaka"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://www.constituteproject.org/constitution/Zambia_2016"
+
+[[language.spoken]]
+name = "Bemba"
+share = 31.0
+year = 2010
+source = "https://en.wikipedia.org/wiki/Languages_of_Zambia"
+
+[[language.spoken]]
+name = "Nyanja"
+share = 25.3
+year = 2010
+source = "https://en.wikipedia.org/wiki/Languages_of_Zambia"
+
+[[language.spoken]]
+name = "Tonga"
+share = 17.5
+year = 2010
+source = "https://en.wikipedia.org/wiki/Languages_of_Zambia"
 
 [code]
 alpha_2 = "ZM"
@@ -17,7 +57,7 @@ vehicle = "Z"
 source = "https://www.wikidata.org/wiki/Q953"
 
 [[currency]]
-name = "Zambian Kwacha"
+name = "Zambian kwacha"
 code = "ZMW"
 symbol = "K"
 
@@ -67,7 +107,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg"
 author = "Gabriel Ellison"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Zambia_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "event"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Kuomboka_ceremony_in_Zambia_13.jpg"
+author = "Jae zambia"
+license = "CC BY-SA 4.0"
+caption = "Kuomboka / Kuomboka ceremony"
+description = "Yearly ceremony of the Lozi people in Western Province, when the king (Litunga) is paddled in a royal barge from his flooded plain capital to higher ground as the Zambezi rises. Crowds line the water to watch the paddlers and hear the drums."
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Kenneth_David_Kaunda.jpg"
+author = "Unknown photographer"
+license = "Public domain"
+caption = "Kenneth Kaunda"
+description = "First president of Zambia, who led the country to independence from Britain in 1964 and governed until 1991. Known as KK, he was famous for waving a white handkerchief at rallies."

@@ -1,11 +1,32 @@
 id = "saint_lucia"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+demonym = "Saint Lucian"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Saint_Lucia",
+	"https://www.constituteproject.org/constitution/St_Lucia_1978",
+]
+script = ["Latin"]
 wikipedia = "Saint Lucia"
+driving = "left"
 
 [name]
 official = "Saint Lucia"
+variant = ["St. Lucia", "St Lucia"]
+
+[[capital]]
+city = "Castries"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Saint_Lucia"
+
+[independence]
+date = "1979-02-22"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "LC"
@@ -77,3 +98,33 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia.svg"
 author = "Dunstan St Omer"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Saint_Lucia_on_the_globe_(Americas_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "The Pitons"
+description = "Gros Piton and Petit Piton, two steep volcanic spires rising straight from the sea near Soufrière. A UNESCO World Heritage Site that people hike, dive and sail around, and the symbol of Saint Lucia."
+source = "https://commons.wikimedia.org/wiki/File:The_Pitons_at_Soufriere_Saint_Lucia.jpg"
+author = ""
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "Derek Walcott"
+description = "Poet and playwright born in Castries who won the 1992 Nobel Prize in Literature. Saint Lucia claims him with its other Nobel laureate, the economist Arthur Lewis."
+source = "https://commons.wikimedia.org/wiki/File:Derek_Walcott.jpg"
+author = "Bert Nienhuis"
+license = "CC BY-SA 3.0"

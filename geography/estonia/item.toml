@@ -1,11 +1,26 @@
 id = "estonia"
 kind = "country"
-tags = ["todo"]
+un = "member"
 driving = "right"
+script = ["Latin"]
+demonym = "Estonian"
 wikipedia = "Estonia"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://www.riigiteataja.ee/en/eli/530102013003/consolide",
+	"https://www.stat.ee/en/news/243-mother-tongues-spoken-estonia",
+	"https://www.stat.ee/en/news/population-census-76-estonias-population-speak-foreign-language",
+	"https://en.wikipedia.org/wiki/Estonia",
+]
+
+[[capital]]
+city = "Tallinn"
+role = "official"
 
 [name]
 official = "Estonia"
+long = "Republic of Estonia"
+local = ["Eesti"]
 
 [code]
 alpha_2 = "EE"
@@ -85,7 +100,55 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Estonia.svg"
 author = "Original: Unknown author Vector: SKopp, PeepP and ‍others"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:EU-Estonia.svg"
+author = "NuclearVacuum"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Tallinna vanalinn / Tallinn Old Town"
+description = "Medieval walled old town of the capital, with the Toompea hill, church spires and merchants' houses. It is a UNESCO World Heritage Site and visitors walk its cobbled streets and city walls."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Tallinn_Toompea_Upper_Old_Town_2013.jpg"
+author = "Ivar Leidus"
+license = "CC BY-SA 3.0 ee"
+
+[[picture]]
+slot = 4
+kind = "event"
+caption = "Laulupidu / Song Festival"
+description = "Choral festival held about every five years at the Tallinn Song Festival Grounds, where tens of thousands of singers perform before a huge audience. It dates from 1869 and was central to the Singing Revolution."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:%C3%9Cldlaulupidu_2014_-_26.JPG"
+author = "Ivo Kruusamägi"
+license = "CC BY-SA 4.0"
+
+[language]
+official = ["Estonian"]
+source = "https://www.riigiteataja.ee/en/eli/530102013003/consolide"
+
+[[language.spoken]]
+name = "Estonian"
+share = 67.0
+year = 2021
+source = "https://www.stat.ee/en/news/243-mother-tongues-spoken-estonia"
+
+[[language.spoken]]
+name = "Russian"
+share = 29.0
+year = 2021
+source = "https://www.stat.ee/en/news/population-census-76-estonias-population-speak-foreign-language"
+
+[independence]
+date = "1991-08-20"
+from = "Soviet Union"

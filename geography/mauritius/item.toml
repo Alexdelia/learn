@@ -1,11 +1,33 @@
 id = "mauritius"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Mauritius",
+	"https://en.wikipedia.org/wiki/Mauritius",
+]
+script = ["Latin"]
+demonym = "Mauritian"
 driving = "left"
 wikipedia = "Mauritius"
 
 [name]
 official = "Mauritius"
+long = "Republic of Mauritius"
+local = ["Maurice", "Moris"]
+
+[[capital]]
+city = "Port Louis"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Mauritius"
+
+[independence]
+date = "1968-03-12"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "MU"
@@ -79,7 +101,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritius.svg"
 author = "Zscout370"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "inset"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Mauritius_(orthographic_projection_with_inset).svg"
+author = "Yash400"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Le Morne Brabant"
+description = "A basalt mountain on a peninsula in the south-west, listed as a UNESCO World Heritage Site. Runaway slaves hid on it, so it is a symbol of the fight against slavery."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Le_Morne_Brabant_HDR.jpg"
+author = "Saïda"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+caption = "Terres des Sept Couleurs / Seven Coloured Earths"
+description = "Sand dunes at Chamarel whose layers show red, brown, violet, green, blue, purple and yellow. The colours stay in separate bands, even after rain."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Mauritius_Seven-Coloured-Earths-01.jpg"
+author = "CEphoto, Uwe Aranas"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+caption = "Dodo"
+description = "A large flightless bird that lived only on Mauritius and was extinct by the late 1600s after sailors and their animals arrived. It appears on the country's coat of arms."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Oxford_Dodo_display.jpg"
+author = "BazzaDaRambler"
+license = "CC BY 2.0"

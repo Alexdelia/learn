@@ -1,11 +1,29 @@
 id = "ukraine"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Ukraine",
+	"https://en.wikipedia.org/wiki/Languages_of_Ukraine",
+	"http://2001.ukrcensus.gov.ua/eng/results/general/language/",
+	"https://www.constituteproject.org/constitution/Ukraine_2019",
+	"https://en.wikipedia.org/wiki/Ukrainian_Declaration_of_Independence",
+	"https://en.wikipedia.org/wiki/Annexation_of_Crimea_by_the_Russian_Federation",
+	"https://en.wikipedia.org/wiki/Russian_annexation_of_Donetsk,_Kherson,_Luhansk_and_Zaporizhzhia_oblasts",
+	"https://en.wikipedia.org/wiki/Kyiv_Pechersk_Lavra",
+	"https://en.wikipedia.org/wiki/Pripyat",
+	"https://en.wikipedia.org/wiki/Potemkin_Stairs",
+]
+script = ["Cyrillic"]
+demonym = "Ukrainian"
 driving = "right"
 wikipedia = "Ukraine"
 
 [name]
 official = "Ukraine"
+former = ["Ukrainian Soviet Socialist Republic"]
+local = ["Україна"]
 
 [code]
 alpha_2 = "UA"
@@ -83,3 +101,72 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg"
 author = "Government of Ukraine"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Ukraine_(orthographic_projection).svg"
+author = "M.Bitton"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Kyievo-Pecherska lavra / Kyiv Pechersk Lavra"
+description = "A historic Orthodox monastery complex on the Dnieper hills in Kyiv, founded in 1051, with golden-domed churches and underground cave tunnels. Pilgrims and visitors tour its churches and caves; it is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Kyiv_Pechersk_Lavra_-_View_from_the_Dnieper_River.jpg"
+author = "Ввласенко"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+file = "picture-4.jpg"
+caption = "Koleso ohliadu v Pryp'iati / Pripyat Ferris wheel"
+description = "A rusting Ferris wheel in the abandoned city of Pripyat, built for a May 1986 opening that never took place after the Chernobyl disaster. It is the best-known image of the exclusion zone, which visitors can tour with a guide."
+source = "https://commons.wikimedia.org/wiki/File:Pripyat_ferris_wheel_side.jpg"
+author = "Cls14"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Potomkinski skhody / Potemkin Stairs"
+description = "A monumental stairway of 192 steps leading down to the harbour of Odesa, built in the 1830s and made famous by a 1925 film. Visitors walk or ride the nearby funicular for the view over the Black Sea port."
+source = "https://commons.wikimedia.org/wiki/File:Potemkin_stairs,_Odessa.jpg"
+author = "DIMSFIKAS"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Kyiv"
+role = "official"
+
+[language]
+official = ["Ukrainian"]
+source = "https://www.constituteproject.org/constitution/Ukraine_2019"
+
+[[language.spoken]]
+name = "Ukrainian"
+share = 67.5
+year = 2001
+source = "http://2001.ukrcensus.gov.ua/eng/results/general/language/"
+
+[[language.spoken]]
+name = "Russian"
+share = 29.6
+year = 2001
+source = "http://2001.ukrcensus.gov.ua/eng/results/general/language/"
+
+[independence]
+date = "1991-08-24"
+from = "Soviet Union"
+
+[[claim]]
+claimant = "Russian Federation"
+scope = "part"
+state = "disputed"
+since = "2014"

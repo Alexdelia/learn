@@ -1,11 +1,61 @@
 id = "falkland_islands"
-kind = "country"
-tags = ["todo"]
-driving = "left"
+kind = "territory"
+controller = "United Kingdom of Great Britain and Northern Ireland"
+host = ["United Kingdom of Great Britain and Northern Ireland"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Falkland_Islands",
+	"https://en.wikipedia.org/wiki/Falkland_Islands_sovereignty_dispute",
+	"https://www.cia.gov/the-world-factbook/countries/falkland-islands-islas-malvinas/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/dppa/decolonization/en/nsgt",
+]
+script = ["Latin"]
+demonym = "Falkland Islander"
 wikipedia = "Falkland Islands"
+driving = "left"
 
 [name]
-official = "Falkland Islands"
+official = "Falkland Islands (Malvinas)"
+variant = ["Falkland Islands", "Falklands", "Malvinas"]
+local = ["Islas Malvinas"]
+
+[[capital]]
+city = "Stanley"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://www.cia.gov/the-world-factbook/countries/falkland-islands-islas-malvinas/"
+
+[[claim]]
+claimant = "Argentina"
+scope = "whole"
+state = "disputed"
+since = "1833"
+
+[area]
+value = 12173.0
+year = 2024
+source = "https://www.cia.gov/the-world-factbook/countries/falkland-islands-islas-malvinas/"
+
+[[religion]]
+group = "christian"
+share = 66.0
+year = 2012
+source = "https://en.wikipedia.org/wiki/Falkland_Islands"
+
+[[religion]]
+group = "unaffiliated"
+share = 32.0
+year = 2012
+source = "https://en.wikipedia.org/wiki/Falkland_Islands"
+
+[[religion]]
+group = "other"
+share = 2.0
+year = 2012
+source = "https://en.wikipedia.org/wiki/Falkland_Islands"
 
 [code]
 alpha_2 = "FK"
@@ -37,7 +87,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Falkland_Islands.svg"
 author = "Original: Government of the United Kingdom Vector: Nightstallion and Echando una mano"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "inset"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Falkland_Islands_(orthographic_projection).svg"
+author = "Chipmunkdavis"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Christ Church Cathedral"
+description = "The southernmost Anglican cathedral in the world, in Stanley, with an arch of blue whale jawbones beside it. It is the main landmark of the islands' capital."
+source = "https://commons.wikimedia.org/wiki/File:FAL-2016-Stanley,_Falkland_Islands%E2%80%93Christ_Church_Cathedral.jpg"
+author = "Godot13"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+file = "picture-4.jpg"
+caption = "1982 Liberation Memorial"
+description = "A memorial on the Stanley seafront to the British forces who retook the islands in the 1982 Falklands War, with a bronze Britannia on top and plaques naming the fallen. Islanders mark Liberation Day there each 14 June."
+source = "https://commons.wikimedia.org/wiki/File:1982_Liberation_Monument_(15697047590).jpg"
+author = "David Stanley from Nanaimo, Canada"
+license = "CC BY 2.0"

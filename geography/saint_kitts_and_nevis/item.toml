@@ -1,11 +1,21 @@
 id = "saint_kitts_and_nevis"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis",
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/",
+	"https://www.stats.gov.kn/topics/demographic-social-statistics/population/population-by-religious-belief-2011/",
+]
+script = ["Latin"]
+demonym = "Kittitian and Nevisian"
 driving = "left"
 wikipedia = "Saint Kitts and Nevis"
 
 [name]
 official = "Saint Kitts and Nevis"
+long = "Federation of Saint Kitts and Nevis"
+variant = ["St. Kitts and Nevis", "St. Kitts-Nevis", "Saint Christopher and Nevis"]
 
 [code]
 alpha_2 = "KN"
@@ -42,7 +52,77 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Kitts_and_Nevis.svg"
 author = "Edrice Lewis"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:KNA_orthographic.svg"
+author = "Addicted04"
+license = "CC BY-SA 3.0"
+framing = "inset"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Brimstone_Hill_Fortress.jpg"
+author = "xiquinhosilva"
+license = "CC BY 4.0"
+caption = "Brimstone Hill Fortress"
+description = "Large 17th-18th century British fortress on a volcanic hill in Saint Kitts, called the Gibraltar of the West Indies. It is a UNESCO World Heritage site overlooking the sea toward Sint Eustatius."
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nevis_Peak_(49843141073).jpg"
+author = "David Stanley from Nanaimo, Canada"
+license = "CC BY 2.0"
+caption = "Nevis Peak"
+description = "Dormant volcano, 985 m high, whose summit is usually wrapped in cloud, forming almost the whole island of Nevis. Hikers climb it with ropes through rainforest."
+
+[[capital]]
+city = "Basseterre"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis"
+
+[independence]
+date = "19 September 1983"
+from = "United Kingdom"
+
+[[religion]]
+group = "christian"
+share = 83.1
+year = 2011
+source = "https://www.stats.gov.kn/topics/demographic-social-statistics/population/population-by-religious-belief-2011/"
+
+[[religion]]
+group = "hindu"
+share = 1.8
+year = 2011
+source = "https://www.stats.gov.kn/topics/demographic-social-statistics/population/population-by-religious-belief-2011/"
+
+[[religion]]
+group = "muslim"
+share = 0.5
+year = 2011
+source = "https://www.stats.gov.kn/topics/demographic-social-statistics/population/population-by-religious-belief-2011/"
+
+[[religion]]
+group = "other"
+share = 5.7
+year = 2011
+source = "https://www.stats.gov.kn/topics/demographic-social-statistics/population/population-by-religious-belief-2011/"
+
+[[religion]]
+group = "unaffiliated"
+share = 8.8
+year = 2011
+source = "https://www.stats.gov.kn/topics/demographic-social-statistics/population/population-by-religious-belief-2011/"

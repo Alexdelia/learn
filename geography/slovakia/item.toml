@@ -1,11 +1,25 @@
 id = "slovakia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Slovakia",
+	"https://www.scitanie.sk/en/media-news/slovak-mother-tongue-2021-census",
+	"https://www.constituteproject.org/constitution/Slovakia_2014",
+	"https://en.wikipedia.org/wiki/Dissolution_of_Czechoslovakia",
+	"https://en.wikipedia.org/wiki/Spi%C5%A1_Castle",
+	"https://en.wikipedia.org/wiki/Bratislava_Castle",
+]
+script = ["Latin"]
+demonym = "Slovak"
 driving = "right"
 wikipedia = "Slovakia"
 
 [name]
 official = "Slovakia"
+long = "Slovak Republic"
+local = ["Slovensko", "Slovenská republika"]
 
 [code]
 alpha_2 = "SK"
@@ -77,3 +91,50 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Slovakia.svg"
 author = "Original: Ladislav Čisárik and Ladislav Vrtel Vector: SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Slovakia_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Spišský hrad / Spiš Castle"
+description = "One of the largest castle complexes in central Europe, a ruin on a limestone hill in eastern Slovakia, mostly built from the 12th century. Visitors walk its walls and towers; it is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Spissky_hrad_west.jpg"
+author = "Ingo Mehling"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Bratislavský hrad / Bratislava Castle"
+description = "A rectangular white castle with four corner towers on a hill above the Danube in the capital. Visitors walk its gardens for the view over the river and the old town; it houses part of the Slovak National Museum."
+source = "https://commons.wikimedia.org/wiki/File:Bratislava_Castle_with_Danube.jpeg"
+author = "Ingo Mehling"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Bratislava"
+role = "official"
+
+[language]
+official = ["Slovak"]
+source = "https://www.constituteproject.org/constitution/Slovakia_2014"
+
+[[language.spoken]]
+name = "Slovak"
+share = 81.8
+year = 2021
+source = "https://www.scitanie.sk/en/media-news/slovak-mother-tongue-2021-census"
+
+[independence]
+date = "1993-01-01"
+from = "Czechoslovakia"

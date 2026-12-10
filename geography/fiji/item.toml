@@ -1,11 +1,23 @@
 id = "fiji"
 kind = "country"
-tags = ["todo"]
 driving = "left"
 wikipedia = "Fiji"
 
+un = "member"
+script = ["Latin", "Devanagari"]
+demonym = "Fijian"
+sources = [
+	"https://en.wikipedia.org/wiki/Fiji",
+	"https://en.wikipedia.org/wiki/Languages_of_Fiji",
+	"https://www.fiji.gov.fj/Media-Centre/Publications/Constitution",
+	"https://www.cia.gov/the-world-factbook/countries/fiji/",
+	"https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+]
+
 [name]
 official = "Fiji"
+long = "Republic of Fiji"
+local = ["Viti", "फ़िजी"]
 
 [code]
 alpha_2 = "FJ"
@@ -79,7 +91,37 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Fiji.svg"
 author = "Tessa Mackenzie"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Fiji_(orthographic_projection).svg"
+author = "Gringer"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "use"
+caption = "Fiji sevens"
+description = "The Fiji national rugby sevens team parades with the Fijian flag at the Hong Kong Sevens. Rugby sevens is Fiji's best-known sport: the team won the country's first Olympic medal, gold in 2016, and gold again in 2021."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Fiji_Sevens_Rugby_Team_2009.jpg"
+author = "Jesús Gorriti"
+license = "CC BY-SA 2.0"
+
+[[capital]]
+city = "Suva"
+role = "official"
+
+[language]
+official = ["English", "Fijian", "Hindi"]
+source = "https://en.wikipedia.org/wiki/Fiji"
+
+[independence]
+date = "10 October 1970"
+from = "United Kingdom"

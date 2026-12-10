@@ -1,11 +1,32 @@
 id = "the_bahamas"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+demonym = "Bahamian"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/The_Bahamas",
+]
+script = ["Latin"]
 wikipedia = "The Bahamas"
+driving = "left"
 
 [name]
-official = "The Bahamas"
+official = "Bahamas"
+long = "Commonwealth of The Bahamas"
+variant = ["The Bahamas"]
+
+[[capital]]
+city = "Nassau"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/The_Bahamas"
+
+[independence]
+date = "1973-07-10"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "BS"
@@ -77,3 +98,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Bahamas.svg"
 author = "Government of Bahamas"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:The_Bahamas_on_the_globe_(Americas_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "event"
+file = "picture-3.jpg"
+caption = "Junkanoo"
+description = "Street parade of giant feathered costumes, cowbells and goombay drums held in Nassau on Boxing Day and New Year's Day. Groups spend months building the costumes and compete for prizes."
+source = "https://commons.wikimedia.org/wiki/File:Junkanoo_Valleyboys_NewYrs_parade.jpg"
+author = "RealJunkanoo"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Swimming pigs of Exuma"
+description = "Feral pigs that swim out to meet boats at a beach in the Exuma islands. Visitors feed them and swim beside them, which made the Bahamas famous for it."
+source = "https://commons.wikimedia.org/wiki/File:Pig_swimming.jpg"
+author = "cdorobek"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Atlantis Paradise Island"
+description = "Giant pink resort with towers joined by a bridge on Paradise Island, next to Nassau. Known for its water park, aquariums and casino."
+source = "https://commons.wikimedia.org/wiki/File:The_Royal_Tower_Atlantis_Paradise_Island_photo_Don_Ramey_Logan.jpg"
+author = "Don Ramey Logan"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Dean's Blue Hole"
+description = "One of the deepest blue holes in the world, a sinkhole in the sea off Long Island. Free divers come here to compete in depth records."
+source = "https://commons.wikimedia.org/wiki/File:Dean_Blue_Hole_Long_Island_Bahamas_20110210.JPG"
+author = "Ton Engwirda"
+license = "CC BY-SA 3.0 nl"

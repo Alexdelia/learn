@@ -1,11 +1,34 @@
 id = "nicaragua"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Nicaragua",
+	"https://pdba.georgetown.edu/Constitutions/Nica/nica05.html",
+	"https://nicaragua.justia.com/nacionales/leyes/ley-de-uso-oficial-de-las-lenguas-de-las-comunidades-de-la-costa-atlantica-de-nicaragua-jul-15-1996/gdoc",
+]
+script = ["Latin"]
+demonym = "Nicaraguan"
 driving = "right"
 wikipedia = "Nicaragua"
 
 [name]
 official = "Nicaragua"
+long = "Republic of Nicaragua"
+
+[[capital]]
+city = "Managua"
+role = "official"
+
+[language]
+official = ["Spanish"]
+minority = ["Miskito", "Mayangna", "Rama", "Miskito Coast Creole", "Garifuna"]
+source = "https://nicaragua.justia.com/nacionales/leyes/ley-de-uso-oficial-de-las-lenguas-de-las-comunidades-de-la-costa-atlantica-de-nicaragua-jul-15-1996/gdoc"
+
+[independence]
+date = "1821-09-15"
+from = "Spain"
 
 [code]
 alpha_2 = "NI"
@@ -61,7 +84,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Nicaragua.svg"
 author = "C records"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Nicaragua_(orthographic_projection).svg"
+author = "Addicted04"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Catedral de Granada / Granada Cathedral"
+description = "A yellow colonial cathedral on the main plaza of Granada, a Spanish-founded city on the shore of Lake Nicaragua. The colorful old town is a popular visit."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nicaragua_2017-03-15_(33978834325).jpg"
+author = "Guillaume Baviere from Uppsala, Sweden"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "person"
+caption = "Rubén Darío"
+description = "Poet (1867-1916) who founded the modernismo movement in Spanish-language literature. Nicaraguans honor him as their national poet."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Rub%C3%A9n_Dar%C3%ADo.jpg"
+author = "Unknown author"
 license = "Public domain"

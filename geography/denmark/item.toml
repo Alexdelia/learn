@@ -1,18 +1,23 @@
 id = "denmark"
 kind = "country"
 un = "member"
+driving = "right"
+script = ["Latin"]
+demonym = "Dane"
+wikipedia = "Denmark"
 sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
 	"https://en.wikipedia.org/wiki/Denmark",
 	"https://api.worldbank.org/v2/country/DNK/indicator/SP.POP.TOTL?format=json&date=2024",
+	"https://en.wikipedia.org/wiki/Languages_of_Denmark",
+	"https://rm.coe.int/16800c9db0",
 ]
-wikipedia = "Denmark"
-driving = "right"
 
 [name]
 official = "Denmark"
 long = "Kingdom of Denmark"
+local = ["Danmark"]
 
 [[capital]]
 city = "Copenhagen"
@@ -34,10 +39,41 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
+framing = "globe"
 file = "picture-2.png"
-source = "https://commons.wikimedia.org/wiki/File:EU-Denmark.svg"
-author = "NuclearVacuum"
-license = "CC BY-SA 3.0"
+source = "https://commons.wikimedia.org/wiki/File:Denmark_(orthographic_projection).svg"
+author = "Scouten, The Emirr"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Nyhavn"
+description = "17th-century canal harbour in Copenhagen lined with brightly coloured townhouses and old wooden ships. People sit at its waterfront cafes, and Hans Christian Andersen once lived here."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nyhavn,_Copenhagen,_20220618_1728_7354.jpg"
+author = "Jakub Hałun"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+caption = "LEGO"
+description = "Interlocking plastic building bricks invented in Billund, Denmark, by the company founded by Ole Kirk Christiansen. The name comes from the Danish leg godt, play well."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Lego_bricks.jpg"
+author = "Benjamin D. Esham (bdesham)"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+caption = "Kronborg Slot / Kronborg Castle"
+description = "Renaissance castle at Helsingør guarding the narrowest point of the Øresund. It is the setting of Shakespeare's Hamlet, where it is called Elsinore, and is a UNESCO World Heritage Site."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Kronborg_Castle-20140723-RM-150812.jpg"
+author = "Ermell"
+license = "CC BY-SA 4.0"
 
 [code]
 alpha_2 = "DK"
@@ -107,3 +143,8 @@ area = 132
 [outline]
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[language]
+official = ["Danish"]
+minority = ["German"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Denmark"

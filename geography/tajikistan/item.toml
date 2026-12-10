@@ -1,11 +1,23 @@
 id = "tajikistan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.constituteproject.org/constitution/Tajikistan_2016",
+	"https://en.wikipedia.org/wiki/Tajikistan",
+]
+script = ["Cyrillic"]
+demonym = "Tajikistani"
 driving = "right"
 wikipedia = "Tajikistan"
 
 [name]
 official = "Tajikistan"
+long = "Republic of Tajikistan"
+variant = ["Tadzhikistan"]
+former = ["Tajik SSR"]
+local = ["Ҷумҳурии Тоҷикистон"]
 
 [code]
 alpha_2 = "TJ"
@@ -65,3 +77,45 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tajikistan.svg"
 author = "Unknown author"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Tajikistan_(orthographic_projection).svg"
+author = "UN"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Haykali Ismoili Somonī / Ismoil Somoni Monument"
+description = "A golden-crowned arch in Dushanbe with a statue of Ismoil Somoni, the 9th-10th century Samanid ruler. Tajikistan honours him as a founder figure, and its highest peak was named after him."
+source = "https://commons.wikimedia.org/wiki/File:Ismoili_Somoni_monument_Dushanbe_2026.jpg"
+author = "Зинҳор Насрӣ"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Qalʼai Hisor / Hisor Fortress"
+description = "A fortress of the old Hisor beks near Dushanbe, with two brick gate towers. People visit it together with the nearby madrasa."
+source = "https://commons.wikimedia.org/wiki/File:Tajikistan_-_Hissor_Fortress_(489352546).jpg"
+author = "Steve Evans from Citizen of the World"
+license = "CC BY 2.0"
+
+[[capital]]
+city = "Dushanbe"
+role = "official"
+
+[language]
+official = ["Tajik"]
+minority = ["Russian"]
+source = "https://www.constituteproject.org/constitution/Tajikistan_2016"
+
+[independence]
+date = "1991-09-09"
+from = "Soviet Union"

@@ -1,11 +1,33 @@
 id = "madagascar"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Madagascar",
+	"https://en.wikipedia.org/wiki/Madagascar",
+]
+script = ["Latin"]
+demonym = "Malagasy"
 driving = "right"
 wikipedia = "Madagascar"
 
 [name]
 official = "Madagascar"
+long = "Republic of Madagascar"
+local = ["Madagasikara"]
+
+[[capital]]
+city = "Antananarivo"
+role = "official"
+
+[language]
+official = ["Malagasy", "French"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Madagascar"
+
+[independence]
+date = "1960-06-26"
+from = "France"
 
 [code]
 alpha_2 = "MG"
@@ -73,7 +95,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Madagascar.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Madagascar_(orthographic_projection).svg"
+author = "Connormah"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Maky / ring-tailed lemur"
+description = "A grey lemur with a black-and-white ringed tail, found in the wild only in southern Madagascar. Groups sit upright in the sun and move together, led by the females."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg"
+author = "Charles J. Sharp"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+caption = "Tsingy de Bemaraha / Bemaraha stone forest"
+description = "A forest of sharp limestone needles in western Madagascar, listed as a UNESCO World Heritage Site. Visitors cross it on rope bridges and ladders."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Tsingy_de_Bemaraha.jpg"
+author = "My father (who approves of its use)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+caption = "Allée des Baobabs / Avenue of the Baobabs"
+description = "A dirt road lined with giant Grandidier's baobab trees near Morondava, some about 30 metres tall. It is the most photographed sight of Madagascar, especially at sunset."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:All%C3%A9e_des_Baobabs_near_Morondava,_Madagascar.jpg"
+author = "Frank Vassen"
+license = "CC BY 2.0"

@@ -1,11 +1,23 @@
 id = "uzbekistan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Uzbekistan",
+	"https://www.constituteproject.org/constitution/Uzbekistan_2023",
+	"https://en.wikipedia.org/wiki/Uzbekistan",
+]
+script = ["Latin", "Cyrillic"]
+demonym = "Uzbekistani"
 driving = "right"
 wikipedia = "Uzbekistan"
 
 [name]
 official = "Uzbekistan"
+long = "Republic of Uzbekistan"
+local = ["Oʻzbekiston Respublikasi"]
+former = ["Uzbek SSR"]
 
 [code]
 alpha_2 = "UZ"
@@ -71,3 +83,51 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Uzbekistan.svg"
 author = "Farhod Yoʻldoshev"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD_%D0%BD%D0%B0_%D0%B3%D0%BB%D0%BE%D0%B1%D1%83%D1%81%D0%B5.svg"
+author = "No machine-readable author provided. Семён Владимирович assumed (based on copyright claims)."
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Kalon minorasi / Kalyan Minaret"
+description = "A 12th-century brick minaret in Bukhara, about 46 m tall, called the Tower of Death in legend. It is said to have spared Genghis Khan's destruction."
+source = "https://commons.wikimedia.org/wiki/File:Kalyan_Minaret,_Bukhara,_Uzbekistan.jpg"
+author = "26D"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Registon / Registan"
+description = "A square in Samarkand framed by three tiled madrasas, the heart of the old Silk Road city. People visit to see its blue domes and turquoise mosaics."
+source = "https://commons.wikimedia.org/wiki/File:Registan_Samarkand_Uzbekistan.JPG"
+author = "Stomac"
+license = "CC BY-SA 2.0 fr"
+
+[[capital]]
+city = "Tashkent"
+role = "official"
+
+[language]
+official = ["Uzbek"]
+minority = ["Karakalpak"]
+source = "https://www.constituteproject.org/constitution/Uzbekistan_2023"
+
+[[language.spoken]]
+name = "Uzbek"
+share = 91.3
+year = 2026
+source = "https://kun.uz/en/news/2026/11/26/census-reveals-ethnic-and-linguistic-composition-of-uzbekistans-population-62373"
+
+[independence]
+date = "1991-09-01"
+from = "Soviet Union"

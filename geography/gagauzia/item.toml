@@ -1,0 +1,109 @@
+id = "gagauzia"
+kind = "movement"
+host = ["Republic of Moldova"]
+sources = [
+	"https://en.wikipedia.org/wiki/Gagauzia",
+	"https://www.un.org/en/about-us/member-states",
+	"https://www.rferl.org/a/moldova-gagauz-referendum-counting/25251251.html",
+	"https://statistica.gov.md/ro/rezultatele-finale-ale-recensamantului-populatiei-si-locuintelor-2024-caracteris-10121_62043.html",
+]
+script = ["Latin", "Cyrillic"]
+demonym = "Gagauz"
+driving = "right"
+wikipedia = "Gagauzia"
+
+[name]
+official = "Gagauzia"
+long = "Autonomous Territorial Unit of Gagauzia"
+local = ["Gagauz Yeri", "Găgăuzia", "Гагаузия"]
+
+[[capital]]
+city = "Comrat"
+role = "official"
+
+[language]
+official = ["Gagauz", "Romanian", "Russian"]
+source = "https://en.wikipedia.org/wiki/Gagauzia"
+
+[[language.spoken]]
+name = "Gagauz"
+share = 77.2
+year = 2024
+source = "https://statistica.gov.md/ro/rezultatele-finale-ale-recensamantului-populatiei-si-locuintelor-2024-caracteris-10121_62043.html"
+
+[[language.spoken]]
+name = "Russian"
+share = 12.1
+year = 2024
+source = "https://en.wikipedia.org/wiki/Gagauzia"
+
+[[host_share]]
+host = "Republic of Moldova"
+population = 4.3
+area = 5.5
+year = 2024
+source = "https://statistica.gov.md/ro/rezultatele-finale-ale-recensamantului-populatiei-si-locuintelor-2024-caracteris-10121_62043.html"
+
+[[referendum]]
+date = "2014-02-02"
+question = "Does Gagauzia have the right to declare independence if Moldova loses or surrenders its own independence?"
+recognized = false
+turnout = 70.0
+yes = 98.9
+source = "https://www.rferl.org/a/moldova-gagauz-referendum-counting/25251251.html"
+
+[government]
+name = "Autonomous Territorial Unit of Gagauzia"
+since = "1995-01-14"
+control = ["education", "culture", "local development", "budget and taxation", "social security", "territorial administration"]
+source = "https://en.wikipedia.org/wiki/Gagauzia"
+
+[[currency]]
+name = "Moldovan leu"
+code = "MDL"
+
+[population]
+value = 103668
+year = 2024
+source = "https://en.wikipedia.org/wiki/Gagauzia"
+
+[area]
+value = 1848.5
+year = 2024
+source = "https://en.wikipedia.org/wiki/Gagauzia"
+
+[[religion]]
+group = "christian"
+share = 99.1
+year = 2024
+source = "https://en.wikipedia.org/wiki/Gagauzia"
+
+[[religion]]
+group = "other"
+share = 0.3
+year = 2024
+source = "https://en.wikipedia.org/wiki/Gagauzia"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.5
+year = 2024
+source = "https://en.wikipedia.org/wiki/Gagauzia"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Gagauzia.svg"
+author = "Urmas"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Gagauzia_in_Moldova.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

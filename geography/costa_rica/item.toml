@@ -1,11 +1,32 @@
 id = "costa_rica"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Costa_Rica",
+	"https://en.wikipedia.org/wiki/Costa_Rica",
+]
+script = ["Latin"]
+demonym = "Costa Rican"
 driving = "right"
 wikipedia = "Costa Rica"
 
 [name]
 official = "Costa Rica"
+long = "Republic of Costa Rica"
+
+[[capital]]
+city = "San José"
+role = "official"
+
+[language]
+official = ["Spanish"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Costa_Rica"
+
+[independence]
+date = "1821-09-15"
+from = "Spain"
 
 [code]
 alpha_2 = "CR"
@@ -67,7 +88,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Costa_Rica.svg"
-author = "See File history below for details."
+author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Costa_Rica_(orthographic_projection).svg"
+author = "Keepscases"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Volcán Arenal / Arenal Volcano"
+description = "A symmetrical cone volcano in northern Costa Rica that erupted almost constantly until 2010. People visit for hiking, hot springs and views over Lake Arenal."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Arenal_Volcano.jpg"
+author = "Hyraship"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+caption = "Carreta típica / traditional oxcart"
+description = "A painted two-wheeled oxcart with a sunburst wheel pattern, once used to haul coffee, here a giant one in Sarchí. Oxcart painting and driving traditions are on the UNESCO intangible heritage list and are a national symbol."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:World%27s_Largest_Oxcart_Sarchi_Costa_Rica.JPG"
+author = "Crsoccer08"
+license = "CC BY 3.0"

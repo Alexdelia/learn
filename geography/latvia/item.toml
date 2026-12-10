@@ -1,11 +1,47 @@
 id = "latvia"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+demonym = "Latvian"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Latvia",
+	"https://en.wikipedia.org/wiki/Demographics_of_Latvia",
+	"https://data.stat.gov.lv/",
+	"https://stat.gov.lv/en/statistics-themes/education/level-education/press-releases/21052-mother-tongue-and-language-used",
+]
+script = ["Latin"]
 wikipedia = "Latvia"
+driving = "right"
 
 [name]
 official = "Latvia"
+long = "Republic of Latvia"
+local = ["Latvija"]
+
+[[capital]]
+city = "Riga"
+role = "official"
+
+[language]
+official = ["Latvian"]
+source = "https://en.wikipedia.org/wiki/Latvia"
+
+[[language.spoken]]
+name = "Latvian"
+share = 64.3
+year = 2022
+source = "https://stat.gov.lv/en/statistics-themes/education/level-education/press-releases/21052-mother-tongue-and-language-used"
+
+[[language.spoken]]
+name = "Russian"
+share = 37.7
+year = 2022
+source = "https://stat.gov.lv/en/statistics-themes/education/level-education/press-releases/21052-mother-tongue-and-language-used"
+
+[independence]
+date = "1918-11-18"
+from = "Russia"
 
 [code]
 alpha_2 = "LV"
@@ -27,9 +63,9 @@ year = 2025
 source = "https://api.worldbank.org/v2/country/LVA/indicator/SP.POP.TOTL?format=json&date=2025"
 
 [area]
-value = 64590.0
+value = 64589.0
 year = 2024
-source = "https://api.worldbank.org/v2/country/LVA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+source = "https://en.wikipedia.org/wiki/Latvia"
 
 [[religion]]
 group = "buddhist"
@@ -79,7 +115,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Latvia.svg"
 author = "Original: Ansis Cīrulis Vector: SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Latvia_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Brīvības piemineklis / Freedom Monument"
+description = "A 42 m tall stone monument in central Riga topped by a woman holding three gold stars, unveiled in 1935. People lay flowers at its base on national holidays."
+source = "https://commons.wikimedia.org/wiki/File:Freedom_Monument_Latvia_04.jpg"
+author = "Scotch Mist"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Melngalvju nams / House of the Blackheads"
+description = "An ornate red-brick gabled building on Riga's town hall square, first built in the 14th century for a guild of unmarried merchants and rebuilt in 1999 after wartime destruction. It stands next to the spire of St Peter's Church."
+source = "https://commons.wikimedia.org/wiki/File:House_of_Blackheads_and_St._Peter%27s_Church_Tower,_Riga,_Latvia_-_Diliff.jpg"
+author = "Diliff"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Rundāles pils / Rundāle Palace"
+description = "A Baroque palace built in the 18th century as a summer residence for the Dukes of Courland, designed by the architect of the Winter Palace in St Petersburg. Visitors tour its ornate rooms and formal gardens."
+source = "https://commons.wikimedia.org/wiki/File:Latvia_Rund%C4%81le_palace_1.jpg"
+author = "Wojsyl"
+license = "CC BY-SA 3.0"

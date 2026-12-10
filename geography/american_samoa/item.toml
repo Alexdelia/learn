@@ -1,11 +1,61 @@
 id = "american_samoa"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United States of America"
+sources = [
+	"https://en.wikipedia.org/wiki/American_Samoa",
+	"https://en.wikipedia.org/wiki/Demographics_of_American_Samoa",
+	"https://www.doi.gov/oia/islands/american-samoa",
+]
+demonym = "American Samoan"
+script = ["Latin"]
 driving = "right"
 wikipedia = "American Samoa"
 
 [name]
 official = "American Samoa"
+local = ["Amerika Sāmoa"]
+
+[[capital]]
+city = "Pago Pago"
+role = "official"
+
+[[capital]]
+city = "Fagatogo"
+role = "seat of government"
+
+[language]
+official = ["Samoan", "English"]
+source = "https://en.wikipedia.org/wiki/American_Samoa"
+
+[[language.spoken]]
+name = "Samoan"
+share = 88.6
+year = 2010
+source = "https://en.wikipedia.org/wiki/Demographics_of_American_Samoa"
+
+[[language.spoken]]
+name = "English"
+share = 3.9
+year = 2010
+source = "https://en.wikipedia.org/wiki/Demographics_of_American_Samoa"
+
+[[religion]]
+group = "christian"
+share = 98.3
+year = 2010
+source = "https://en.wikipedia.org/wiki/Demographics_of_American_Samoa"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2010
+source = "https://en.wikipedia.org/wiki/Demographics_of_American_Samoa"
+
+[[religion]]
+group = "unaffiliated"
+share = 0.7
+year = 2010
+source = "https://en.wikipedia.org/wiki/Demographics_of_American_Samoa"
 
 [code]
 alpha_2 = "AS"
@@ -42,7 +92,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_American_Samoa.svg"
 author = "by Tobias Jakobs"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:American_Samoa_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

@@ -1,11 +1,23 @@
 id = "mali"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Mali",
+	"https://en.wikipedia.org/wiki/Languages_of_Mali",
+	"http://web.archive.org/web/20251228055303/https://www.cia.gov/the-world-factbook/countries/mali/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Malian"
 driving = "right"
 wikipedia = "Mali"
 
 [name]
 official = "Mali"
+long = "Republic of Mali"
+former = ["French Sudan"]
+local = ["République du Mali"]
 
 [code]
 alpha_2 = "ML"
@@ -70,3 +82,64 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mali.svg"
 author = "SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Mali_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Grande Mosquée de Djenné / Great Mosque of Djenné"
+description = "Largest mud-brick building in the world, in the Sudano-Sahelian style, rebuilt in 1907. Every year the townspeople replaster it together at a festival."
+source = "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Djenn%C3%A9_1.jpg"
+author = "Andy Gilham"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Mosquée de Djingareyber / Djinguereber Mosque"
+description = "Mud mosque in Timbuktu built in 1327 under Mansa Musa, one of the three old mosques of the city. Timbuktu was a centre of Islamic learning and of the gold and salt trade."
+source = "https://commons.wikimedia.org/wiki/File:Djinguereber_Mosque,_Timbuktu,_Mali.jpg"
+author = "Dr. Ondřej Havelka (cestovatel)"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "person"
+file = "picture-5.jpg"
+caption = "Mansa Musa"
+description = "Ruler of the Mali Empire in the 14th century, shown holding a gold nugget on the Catalan Atlas of 1375. His pilgrimage to Mecca in 1324 with great amounts of gold made him famous as one of the richest people in history."
+source = "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg"
+author = "attributed to Abraham Cresques"
+license = "Public domain"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Falaise de Bandiagara / Bandiagara Escarpment"
+description = "Sandstone cliff about 150 km long where the Dogon people built villages into the rock, with granaries and mud houses. It is a UNESCO World Heritage Site known for Dogon masks and dances."
+source = "https://commons.wikimedia.org/wiki/File:Bandiagara_escarpment_1.jpg"
+author = "Ferdinand Reus from Arnhem, the Netherlands"
+license = "CC BY-SA 2.0"
+
+[[capital]]
+city = "Bamako"
+role = "official"
+
+[language]
+source = "https://en.wikipedia.org/wiki/Languages_of_Mali"
+
+[independence]
+date = "1960-09-22"
+from = "France"

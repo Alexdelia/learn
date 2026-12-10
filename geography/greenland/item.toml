@@ -4,16 +4,36 @@ controller = "Denmark"
 sources = [
 	"https://en.wikipedia.org/wiki/Greenland",
 	"https://api.worldbank.org/v2/country/GRL/indicator/SP.POP.TOTL?format=json&date=2024",
+	"https://en.wikipedia.org/wiki/Greenlandic_independence",
 ]
+script = ["Latin"]
+demonym = "Greenlander"
 wikipedia = "Greenland"
 driving = "right"
 
 [name]
 official = "Greenland"
+local = ["Kalaallit Nunaat"]
 
 [[capital]]
 city = "Nuuk"
 role = "official"
+
+[[claim]]
+claimant = "Greenlandic independence movement"
+scope = "whole"
+state = "disputed"
+since = "2009"
+
+[language]
+official = ["Greenlandic"]
+source = "https://en.wikipedia.org/wiki/Greenland"
+
+[[religion]]
+group = "christian"
+share = 91.0
+year = 2025
+source = "https://bank.stat.gl/pxweb/da/Greenland/Greenland__BE__BE01__BE0120/BEXKIRK.px/"
 
 [population]
 value = 56831
@@ -31,10 +51,31 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
+framing = "globe"
 file = "picture-2.png"
 source = "https://commons.wikimedia.org/wiki/File:Denmark-Greenland_(orthographic_projection).svg"
 author = "Based2134"
 license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "use"
+caption = "Qajaq / kayak"
+description = "The narrow skin-covered hunting boat of the Greenlandic Inuit, now a sport boat; here kayaks are racked on the shore of a Greenlandic settlement. Greenlanders still paddle and roll them in kayak clubs."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Qajaq_Kayak_Club_(26151804695).jpg"
+author = "David Stanley from Nanaimo, Canada"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Nuuk"
+description = "The capital of Greenland, with colourful wooden houses below the peak of Sermitsiaq on the island's southwest coast. It is the largest town of the island, home to about a third of its people."
+source = "https://commons.wikimedia.org/wiki/File:Nuuk_city_below_Sermitsiaq.JPG"
+author = "Oliver Schauf"
+license = "Public domain"
 
 [code]
 alpha_2 = "GL"

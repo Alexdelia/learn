@@ -1,11 +1,23 @@
 id = "guinea"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Guinea",
+	"https://en.wikipedia.org/wiki/Languages_of_Guinea",
+	"http://web.archive.org/web/20260108042603/https://www.cia.gov/the-world-factbook/countries/guinea/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Guinean"
 driving = "right"
 wikipedia = "Guinea"
 
 [name]
 official = "Guinea"
+long = "Republic of Guinea"
+former = ["French Guinea"]
+local = ["République de Guinée"]
 
 [code]
 alpha_2 = "GN"
@@ -77,3 +89,35 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Guinea.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Guinea_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "CC0"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+caption = "Ahmed Sékou Touré"
+description = "First president of Guinea, who refused to stay in the French community in 1958 and led the country to independence, then ruled as a one-party leader until his death in 1984."
+source = "https://commons.wikimedia.org/wiki/File:Ahmed_S%C3%A9kou_Tour%C3%A9_(1982).jpg"
+author = "A1C WILLIAM FIRANECK"
+license = "Public domain"
+
+[[capital]]
+city = "Conakry"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Guinea"
+
+[independence]
+date = "1958-10-02"
+from = "France"

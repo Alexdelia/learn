@@ -1,11 +1,37 @@
 id = "chile"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Chile",
+	"https://en.wikipedia.org/wiki/Languages_of_Chile",
+]
+script = ["Latin"]
+demonym = "Chilean"
 wikipedia = "Chile"
+driving = "right"
 
 [name]
 official = "Chile"
+long = "Republic of Chile"
+
+[[capital]]
+city = "Santiago"
+role = "official"
+
+[[capital]]
+city = "Valparaíso"
+role = "legislative"
+note = "seat of the National Congress"
+
+[language]
+official = ["Spanish"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Chile"
+
+[independence]
+date = "1818-02-12"
+from = "Spain"
 
 [code]
 alpha_2 = "CL"
@@ -73,7 +99,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg"
 author = "See file history below for details."
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Chile_(orthographic_projection).svg"
+author = "Addicted04"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Torres del Paine"
+description = "A national park in Chilean Patagonia known for granite peaks, glaciers and turquoise lakes, here the Cuernos del Paine at sunrise. Hikers walk the W and O treks around the massif."
+source = "https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg"
+author = "Pedro Szekely from Los Angeles, USA"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Moai de Rapa Nui / Moai of Easter Island"
+description = "Giant carved volcanic-stone figures made by the Rapa Nui people, these at the Rano Raraku quarry. Easter Island is Chilean territory and a UNESCO site, where visitors walk among hundreds of moai."
+source = "https://commons.wikimedia.org/wiki/File:Moai_Rano_raraku.jpg"
+author = "Aurbina"
+license = "Public domain"
+
+[[picture]]
+slot = 5
+kind = "person"
+file = "picture-5.jpg"
+caption = "Pablo Neruda"
+description = "Chilean poet and diplomat who won the 1971 Nobel Prize in Literature. He is known for Twenty Love Poems and a Song of Despair, and people visit his houses in Santiago, Valparaíso and Isla Negra."
+source = "https://commons.wikimedia.org/wiki/File:Pablo_Neruda_1963.jpg"
+author = "Unknown (Mondadori Publishers)"
 license = "Public domain"

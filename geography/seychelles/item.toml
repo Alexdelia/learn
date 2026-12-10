@@ -1,11 +1,33 @@
 id = "seychelles"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Seychelles",
+	"https://en.wikipedia.org/wiki/Seychelles",
+]
+script = ["Latin"]
+demonym = "Seychellois"
 driving = "left"
 wikipedia = "Seychelles"
 
 [name]
 official = "Seychelles"
+long = "Republic of Seychelles"
+local = ["Sesel"]
+
+[[capital]]
+city = "Victoria"
+role = "official"
+
+[language]
+official = ["Seychellois Creole", "English", "French"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Seychelles"
+
+[independence]
+date = "1976-06-29"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "SC"
@@ -79,7 +101,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Seychelles.svg"
 author = "User:Vxb83"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "inset"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Seychelles_(orthographic_projection).svg"
+author = "M.Bitton"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Anse Source d'Argent"
+description = "A beach on La Digue island with pale sand, huge granite boulders and shallow turquoise water. It is one of the most photographed beaches in the world."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Anse_Source_d%27Argent_2-La_Digue.jpg"
+author = "Tobias Alt, Tobi 87"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+caption = "Coco de mer"
+description = "The heaviest seed in the world, from a palm that grows wild only on Praslin and Curieuse. Its double-lobed shape is a national emblem."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Seychelles_nut_(Lodoicea_maldivica).jpg"
+author = "Marc-Lautenbacher"
+license = "CC BY-SA 4.0"

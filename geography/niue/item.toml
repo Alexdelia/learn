@@ -1,11 +1,31 @@
 id = "niue"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "New Zealand"
+sources = [
+	"https://en.wikipedia.org/wiki/Niue",
+	"https://niue.prism.spc.int/",
+]
+demonym = "Niuean"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Niue"
 
 [name]
 official = "Niue"
+local = ["Niuē"]
+
+[[capital]]
+city = "Alofi"
+role = "official"
+
+[language]
+official = ["Niuean", "English"]
+source = "https://en.wikipedia.org/wiki/Niue"
+
+[area]
+value = 261.5
+year = 2025
+source = "https://en.wikipedia.org/wiki/Niue"
 
 [code]
 alpha_2 = "NU"
@@ -38,7 +58,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Niue.svg"
 author = "SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Niue_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

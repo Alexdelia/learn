@@ -1,17 +1,30 @@
 id = "macau"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "China"
+host = ["China"]
+sources = [
+	"https://en.wikipedia.org/wiki/Macau",
+	"https://en.wikipedia.org/wiki/Languages_of_Macau",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.dsec.gov.mo/en-US/",
+	"https://www.gov.mo/en/",
+	"https://www.dsec.gov.mo/getAttachment/e20c6bab-ada4-4f83-9349-e72605674a42/E_ICEN_PUB_2016_Y.aspx",
+]
+script = ["Chinese characters", "Latin"]
+demonym = "Macanese"
 driving = "left"
 wikipedia = "Macau"
 
 [name]
-official = "Macau"
+official = "Macao"
+long = "Macao Special Administrative Region of the People's Republic of China"
+variant = ["Macau", "Macao SAR"]
+local = ["澳門"]
 
 [code]
 alpha_2 = "MO"
 alpha_3 = "MAC"
 tld = [".mo"]
-ioc = "MAC"
 phone = "+853"
 source = "https://www.wikidata.org/wiki/Q14773"
 
@@ -19,11 +32,6 @@ source = "https://www.wikidata.org/wiki/Q14773"
 name = "Macanese pataca"
 code = "MOP"
 symbol = "MOP$"
-
-[[currency]]
-name = "Hong Kong dollar"
-code = "HKD"
-symbol = "HK$"
 
 [population]
 value = 685900
@@ -81,3 +89,42 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Macau.svg"
 author = "see File history"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Macau_on_the_globe_(Macau_centered_with_inset).svg"
+author = "PhantomFunds"
+license = "CC0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Ruínas de São Paulo / Ruins of St. Paul's"
+description = "The carved stone facade left standing after a fire destroyed the 17th-century Jesuit church of St. Paul in 1835. It is Macau's best-known sight, reached by a wide stair in the old town."
+source = "https://commons.wikimedia.org/wiki/File:The_Ruins_of_St._Paul%27s_in_Macau.jpg"
+author = "BenjPhoto"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Grand Lisboa"
+description = "A casino hotel shaped like a lotus bud under a golden dome, opened in 2008. It stands out on the skyline of Macau, whose casinos earn more than those of Las Vegas."
+source = "https://commons.wikimedia.org/wiki/File:Grand_Lisboa_by_day.jpg"
+author = "K.Y.K.Z.K."
+license = "CC BY-SA 4.0"
+
+[language]
+official = ["Chinese", "Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Macau"
+
+[[language.spoken]]
+name = "Cantonese"
+share = 80.1
+year = 2016
+source = "https://www.dsec.gov.mo/getAttachment/e20c6bab-ada4-4f83-9349-e72605674a42/E_ICEN_PUB_2016_Y.aspx"

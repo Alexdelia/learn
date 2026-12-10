@@ -1,11 +1,23 @@
 id = "cape_verde"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Cape_Verde",
+	"https://en.wikipedia.org/wiki/Languages_of_Cape_Verde",
+	"http://web.archive.org/web/20260103172333/https://www.cia.gov/the-world-factbook/countries/cabo-verde/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Cape Verdean"
 driving = "right"
 wikipedia = "Cape Verde"
 
 [name]
-official = "Cape Verde"
+official = "Cabo Verde"
+long = "Republic of Cabo Verde"
+variant = ["Cape Verde"]
+local = ["República de Cabo Verde"]
 
 [code]
 alpha_2 = "CV"
@@ -70,3 +82,55 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cape_Verde_(10-17).svg"
 author = "Original: Pedro Gregório Vector: SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Location_Cape_Verde_AU_Africa.svg"
+author = "Alvaro1984 18"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+caption = "Cesária Évora"
+description = "Singer from Mindelo who brought morna, the slow melancholic music of Cape Verde, to the world, known for singing barefoot as the Barefoot Diva. She won a Grammy in 2004."
+source = "https://commons.wikimedia.org/wiki/File:Ces%C3%A1ria_%C3%89vora_2008.jpg"
+author = "Foto: Silvio Tanaka"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Pico do Fogo"
+description = "Active volcano on Fogo island, at 2,829 m the highest point of the country, which erupted in 2014 and destroyed villages inside its crater. Hikers climb it and wine is grown on its slopes."
+source = "https://commons.wikimedia.org/wiki/File:Cape_Verde_Pico_do_Fogo_wide.jpg"
+author = "Cayambe"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Cidade Velha"
+description = "First European colonial town in the tropics, founded by the Portuguese in 1462 on Santiago, with a pillory square where enslaved people were sold. It is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Cidade_Velha_Pelourinho_square_b_2011.jpg"
+author = "Cayambe"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Praia"
+role = "official"
+
+[language]
+official = ["Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Cape_Verde"
+
+[independence]
+date = "1975-07-05"
+from = "Portugal"

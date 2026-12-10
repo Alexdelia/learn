@@ -1,11 +1,27 @@
 id = "guernsey"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom of Great Britain and Northern Ireland"
+host = ["United Kingdom of Great Britain and Northern Ireland"]
+un = "none"
 driving = "left"
+script = ["Latin"]
+demonym = "Guernseyman"
 wikipedia = "Bailiwick of Guernsey"
+sources = [
+	"https://en.wikipedia.org/wiki/Bailiwick_of_Guernsey",
+	"https://en.wikipedia.org/wiki/Languages_of_Guernsey",
+	"https://www.cia.gov/the-world-factbook/countries/guernsey/",
+]
+
+[[capital]]
+city = "Saint Peter Port"
+role = "official"
 
 [name]
 official = "Guernsey"
+long = "Bailiwick of Guernsey"
+variant = ["Bailiwick of Guernsey"]
+local = ["Guernési"]
 
 [code]
 alpha_2 = "GG"
@@ -39,7 +55,54 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Guernsey.svg"
 author = "User:Nightstallion"
 license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Guernsey_in_Europe.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Castle Cornet"
+description = "Island fortress at the mouth of St Peter Port harbour, begun in the 13th century and linked to the shore by a causeway. Visitors tour its museums and watch the noon gun fire each day."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Castle_Cornet,_Guernsey.jpg"
+author = "TheKaphox"
+license = "CC0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Hauteville House"
+description = "White house in St Peter Port where Victor Hugo lived in exile from 1856 to 1870 and wrote much of Les Misérables. It is now a museum run by the city of Paris, and visitors tour its decorated rooms and garden."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Hauteville_House_(vue_depuis_le_jardin).jpg"
+author = "Wil Francois"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "The Little Chapel"
+description = "Tiny chapel built from 1914 in the parish of St Andrew and decorated with pebbles, seashells and broken china. It is said to be the smallest consecrated chapel in the world."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:The_Little_Chapel,_Guernsey,_in_2024.jpg"
+author = "Michael D. Turnbull"
+license = "CC BY-SA 4.0"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Guernsey"
+
+[area]
+value = 78.0
+year = 2025
+source = "https://www.cia.gov/the-world-factbook/countries/guernsey/"

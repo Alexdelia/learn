@@ -1,11 +1,37 @@
 id = "cocos_keeling_islands"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "Australia"
+host = ["Australia"]
+sources = [
+	"https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands",
+	"https://abs.gov.au/census/find-census-data/quickstats/2021/90102",
+]
+demonym = "Cocos Islander"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Cocos (Keeling) Islands"
 
 [name]
 official = "Cocos (Keeling) Islands"
+long = "Territory of Cocos (Keeling) Islands"
+variant = ["Cocos Islands", "Keeling Islands"]
+
+[[capital]]
+city = "West Island"
+role = "official"
+
+[language]
+[[language.spoken]]
+name = "Malay"
+share = 61.2
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90102"
+
+[[language.spoken]]
+name = "English"
+share = 19.1
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90102"
 
 [code]
 alpha_2 = "CC"
@@ -31,11 +57,41 @@ population = 243
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[area]
+value = 14.2
+year = 2026
+source = "https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands"
+
+[[religion]]
+group = "muslim"
+share = 65.6
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90102"
+
+[[religion]]
+group = "unaffiliated"
+share = 14.0
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90102"
+
+[[religion]]
+group = "christian"
+share = 3.5
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90102"
+
+[[religion]]
+group = "other"
+share = 1.6
+year = 2021
+source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90102"
+
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg"
-author = "Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)"
-license = "Public domain"
+source = "https://commons.wikimedia.org/wiki/File:Cocos_(Keeling)_Islands_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

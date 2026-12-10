@@ -1,11 +1,26 @@
 id = "finland"
 kind = "country"
-tags = ["todo"]
+un = "member"
 driving = "right"
+script = ["Latin"]
+demonym = "Finn"
 wikipedia = "Finland"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://www.finlex.fi/en/legislation/translations/1999/eng/731",
+	"https://www.finlex.fi/en/legislation/translations/2003/eng/1086",
+	"https://stat.fi/en/publication/cm1jg8tr20lco07vwvoif9s6i",
+	"https://en.wikipedia.org/wiki/Finland",
+]
+
+[[capital]]
+city = "Helsinki"
+role = "official"
 
 [name]
 official = "Finland"
+long = "Republic of Finland"
+local = ["Suomi"]
 
 [code]
 alpha_2 = "FI"
@@ -85,7 +100,76 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg"
 author = "Unknown"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Finland_(orthographic_projection).svg"
+author = "Fjat"
+license = "CC0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Helsingin tuomiokirkko / Helsinki Cathedral"
+description = "White neoclassical Lutheran cathedral with a green dome above Senate Square in Helsinki, finished in 1852. It is the city's best-known landmark."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Lutheran_Cathedral_Helsinki.jpg"
+author = "Hans Hillewaert"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Joulupukin Pajakylä / Santa Claus Village"
+description = "Theme village near Rovaniemi in Lapland, crossed by a painted line marking the Arctic Circle. Visitors meet Santa Claus all year and post letters with a special postmark."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Rovaniemi-SantaClausVillage.jpg"
+author = "The original uploader was Aviageek at Chinese Wikipedia."
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Suomenlinna"
+description = "Sea fortress built on islands off Helsinki from 1748, when Finland was part of Sweden, and a UNESCO World Heritage Site. Locals take the ferry there to picnic and walk the ramparts."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Suomenlinna.jpg"
+author = "Michal Pise, Michal.Pise"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 6
+kind = "use"
+caption = "Muumit / Moomins"
+description = "Round white trolls from the books of Finland-Swedish author Tove Jansson, shown here on stage at Moomin World in Naantali. The family lives in Moominvalley, and the Moomins are among Finland's best-known exports."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Naantali_Muumimaailma_01.jpg"
+author = "aiko99ann"
+license = "CC BY-SA 4.0"
+
+[language]
+official = ["Finnish", "Swedish"]
+minority = ["Northern Sami", "Inari Sami", "Skolt Sami"]
+source = "https://www.finlex.fi/en/legislation/translations/1999/eng/731"
+
+[[language.spoken]]
+name = "Finnish"
+share = 84.1
+year = 2024
+source = "https://stat.fi/en/publication/cm1jg8tr20lco07vwvoif9s6i"
+
+[[language.spoken]]
+name = "Swedish"
+share = 5.1
+year = 2024
+source = "https://stat.fi/en/publication/cm1jg8tr20lco07vwvoif9s6i"
+
+[independence]
+date = "1917-12-06"
+from = "Russia"

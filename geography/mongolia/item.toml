@@ -1,11 +1,21 @@
 id = "mongolia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Mongolia",
+	"https://en.wikipedia.org/wiki/Languages_of_Mongolia",
+]
+script = ["Cyrillic", "Mongolian script"]
+demonym = "Mongolian"
 driving = "right"
 wikipedia = "Mongolia"
 
 [name]
 official = "Mongolia"
+former = ["Mongolian People's Republic", "Outer Mongolia"]
+local = ["Монгол Улс"]
 
 [code]
 alpha_2 = "MN"
@@ -77,3 +87,44 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Mongolia_(orthographic_projection).svg"
+author = "ASDFGHJ"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Chinggis Khaany Morit Khöshöö / Genghis Khan Equestrian Statue"
+description = "A 40 m stainless steel statue of Genghis Khan on horseback, east of Ulaanbaatar, completed in 2008. Visitors climb inside the horse to a viewing deck on its head."
+source = "https://commons.wikimedia.org/wiki/File:Genghis_Khan_Equestrian_Statue_2011.jpg"
+author = "Chinneeb"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+file = "picture-4.jpg"
+caption = "Naadam"
+description = "The national summer festival of the three manly games: wrestling, horse racing and archery. It is held every July, with the biggest celebration in Ulaanbaatar."
+source = "https://commons.wikimedia.org/wiki/File:Mongolian_wrestling_Bukh_during_the_Naadam.jpg"
+author = "Orgio89"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Ulaanbaatar"
+role = "official"
+
+[language]
+official = ["Mongolian"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Mongolia"
+
+[independence]
+date = "1911-12-29"
+from = "Qing dynasty"

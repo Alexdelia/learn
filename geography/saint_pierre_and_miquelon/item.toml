@@ -1,11 +1,25 @@
 id = "saint_pierre_and_miquelon"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "France"
+sources = [
+	"https://en.wikipedia.org/wiki/Saint_Pierre_and_Miquelon",
+]
+script = ["Latin"]
 driving = "right"
 wikipedia = "Saint Pierre and Miquelon"
 
 [name]
 official = "Saint Pierre and Miquelon"
+long = "Territorial Collectivity of Saint Pierre and Miquelon"
+local = ["Saint-Pierre-et-Miquelon"]
+
+[[capital]]
+city = "Saint-Pierre"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Saint_Pierre_and_Miquelon"
 
 [code]
 alpha_2 = "PM"
@@ -31,11 +45,24 @@ population = 232
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[area]
+value = 242.0
+year = 2025
+source = "https://en.wikipedia.org/wiki/Saint_Pierre_and_Miquelon"
+
 [[picture]]
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saint-Pierre_and_Miquelon.svg"
 author = "André Paturel"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "inset"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Saint_Pierre_and_Miquelon_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

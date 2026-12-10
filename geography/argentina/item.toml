@@ -1,11 +1,35 @@
 id = "argentina"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Argentina",
+	"https://en.wikipedia.org/wiki/Languages_of_Argentina",
+	"https://en.wikipedia.org/wiki/Chaco_Province",
+	"https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+]
+script = ["Latin"]
+demonym = "Argentine"
 wikipedia = "Argentina"
+driving = "right"
 
 [name]
 official = "Argentina"
+long = "Argentine Republic"
+
+[[capital]]
+city = "Buenos Aires"
+role = "official"
+
+[language]
+official = ["Spanish"]
+minority = ["Guaraní", "Qom", "Moqoit", "Wichí"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Argentina"
+
+[independence]
+date = "1816-07-09"
+from = "Spain"
 
 [code]
 alpha_2 = "AR"
@@ -73,7 +97,55 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Argentina.svg"
 author = "Manuel Belgrano"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Argentina_(including_claimed_territories,_orthographic_projection).svg"
+author = "Dexxter"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Glaciar Perito Moreno / Perito Moreno Glacier"
+description = "A huge glacier in Los Glaciares National Park in Patagonia that ends in a wall of ice above Lago Argentino. Visitors watch chunks of ice crash into the lake from walkways and boats."
+source = "https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg"
+author = "Fernando"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Obelisco / Obelisk of Buenos Aires"
+description = "A 67 m white obelisk built in 1936 where Avenida 9 de Julio crosses Avenida Corrientes. It is the symbol of Buenos Aires, and fans gather there to celebrate big football wins."
+source = "https://commons.wikimedia.org/wiki/File:Panorama_Obelisco_de_Buenos_Aires_2019.jpg"
+author = "Luis Santos"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "person"
+file = "picture-5.jpg"
+caption = "Diego Maradona"
+description = "Argentine footballer who captained the national team to the 1986 World Cup title, shown lifting the trophy. He is known for the Hand of God goal and a solo goal against England in that tournament, and is revered in Argentina."
+source = "https://commons.wikimedia.org/wiki/File:Maradona-Mundial_86_con_la_copa.JPG"
+author = "Unknown author"
+license = "Public domain"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Casa Rosada"
+description = "The pink presidential palace on the Plaza de Mayo in Buenos Aires. Crowds gather in the square in front of it for rallies, and presidents have addressed them from its balcony."
+source = "https://commons.wikimedia.org/wiki/File:Casa_Rosada,_Buenos_Aires,_Argentina.jpg"
+author = "Diego Delso"
+license = "CC BY-SA 3.0"

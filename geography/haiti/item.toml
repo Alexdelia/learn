@@ -1,11 +1,22 @@
 id = "haiti"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Haiti",
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/",
+	"https://www.constituteproject.org/constitution/Haiti_2012",
+]
+script = ["Latin"]
+demonym = "Haitian"
 driving = "right"
 wikipedia = "Haiti"
 
 [name]
 official = "Haiti"
+long = "Republic of Haiti"
+former = ["Saint-Domingue"]
+local = ["Ayiti", "Haïti"]
 
 [code]
 alpha_2 = "HT"
@@ -61,7 +72,47 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Haiti.svg"
 author = "(colours and size changes of the now deleted versions) Madden, Vzb83, Denelson83, Chanheigeorge, Zscout370 and Nightstallion Coat of arms :Lokal_Profil and Myriam Thyes"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Haiti_(orthographic_projection).svg"
+author = "Connormah"
+license = "CC BY-SA 3.0"
+framing = "inset"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Citadelle_Laferri%C3%A8re_Aerial_View.jpg"
+author = "SPC Gibran Torres, United States Army"
+license = "Public domain"
+caption = "Citadelle Laferrière"
+description = "Huge mountaintop fortress near Milot, built in the early 1800s under King Henri Christophe to defend against a French return. It is a UNESCO World Heritage site with the nearby Sans-Souci Palace."
+
+[[picture]]
+slot = 5
+kind = "person"
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_jpg.jpg"
+author = "François-Séraphin Delpech"
+license = "Public domain"
+caption = "Toussaint Louverture"
+description = "Former slave who became the leader of the Haitian Revolution against French rule. Haitians honour him as a founding father of their independence."
+
+[[capital]]
+city = "Port-au-Prince"
+role = "official"
+
+[language]
+official = ["Haitian Creole", "French"]
+source = "https://www.constituteproject.org/constitution/Haiti_2012"
+
+[independence]
+date = "1 January 1804"
+from = "France"

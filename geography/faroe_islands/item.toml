@@ -1,11 +1,27 @@
 id = "faroe_islands"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "Denmark"
+host = ["Denmark"]
+un = "none"
 driving = "right"
+script = ["Latin"]
+demonym = "Faroese"
 wikipedia = "Faroe Islands"
+sources = [
+	"https://www.retsinformation.dk/eli/lta/1948/137",
+	"https://hagstova.fo/en/population/census-2011/religion",
+	"https://en.wikipedia.org/wiki/Religion_in_the_Faroe_Islands",
+	"https://en.wikipedia.org/wiki/Faroe_Islands",
+]
+
+[[capital]]
+city = "Tórshavn"
+role = "official"
 
 [name]
 official = "Faroe Islands"
+variant = ["Faroes", "Faeroe Islands"]
+local = ["Føroyar"]
 
 [code]
 alpha_2 = "FO"
@@ -46,7 +62,74 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Faroe_Islands.svg"
 author = "It was made by User:IceKarma (Jeffrey Connell), who released it to the public domain."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "inset"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Europe-Faroe_Islands.svg"
+author = "Chipmunkdavis"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Múlafossur"
+description = "Waterfall that drops straight from a cliff into the Atlantic beside the village of Gásadalur on Vágar. Hikers and photographers come for the view, one of the most pictured in the islands."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Blick_auf_den_Wasserfall_M%C3%BAlafossur_und_den_Ort_G%C3%A1sadalur,_August_2019.jpg"
+author = "Ypsln"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Tinganes"
+description = "Rocky headland in Tórshavn covered with red turf-roofed wooden buildings, where the Viking-age thing first met in 825. It now houses the Faroese government and is the oldest part of the capital."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Tinganes,_T%C3%B3rshavn_2015.jpg"
+author = "Banja-Frans Mulder"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+caption = "Sørvágsvatn"
+description = "Largest lake of the Faroes, on Vágar, which looks as if it floats above the ocean when seen from the Trælanípa cliff. Hikers walk to the cliff edge for this view."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:S%C3%B8rv%C3%A1gsvatn_4.jpg"
+author = "kallerna"
+license = "CC BY-SA 4.0"
+
+[language]
+official = ["Faroese", "Danish"]
+second = ["Danish"]
+source = "https://www.retsinformation.dk/eli/lta/1948/137"
+
+[[religion]]
+group = "christian"
+share = 95.4
+year = 2011
+source = "https://hagstova.fo/en/population/census-2011/religion"
+
+[[religion]]
+group = "unaffiliated"
+share = 4.0
+year = 2011
+source = "https://hagstova.fo/en/population/census-2011/religion"
+
+[[religion]]
+group = "buddhist"
+share = 0.2
+year = 2011
+source = "https://hagstova.fo/en/population/census-2011/religion"
+
+[[religion]]
+group = "muslim"
+share = 0.1
+year = 2011
+source = "https://hagstova.fo/en/population/census-2011/religion"

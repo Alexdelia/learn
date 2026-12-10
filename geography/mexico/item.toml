@@ -1,11 +1,36 @@
 id = "mexico"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Mexico",
+	"https://en.wikipedia.org/wiki/Languages_of_Mexico",
+	"https://www.inali.gob.mx/clin-inali/",
+	"https://es.wikipedia.org/wiki/Lenguas_de_M%C3%A9xico",
+]
+script = ["Latin"]
+demonym = "Mexican"
 driving = "right"
 wikipedia = "Mexico"
 
 [name]
 official = "Mexico"
+long = "United Mexican States"
+local = ["México"]
+
+[[capital]]
+city = "Mexico City"
+role = "official"
+
+[language]
+official = ["Spanish"]
+minority = ["Náhuatl", "Maya", "Tseltal", "Tsotsil", "Mixteco", "Zapoteco", "Ch'ol", "Otomí", "Totonaco", "Mazateco", "Huasteco", "Purépecha", "Tlapaneco", "Mixe", "Chinanteco", "Mazahua", "Tarahumara", "Tojolabal", "Zoque", "Amuzgo", "Huichol", "Chontal de Tabasco", "Chatino", "Tepehuano del Sur", "Mayo", "Cora", "Popoluca de la Sierra", "Triqui", "Yaqui", "Huave", "Popoloca", "Pame", "Cuicateco", "Mam", "Tepehua", "Q'anjob'al", "Tepehuano del Norte", "Chontal de Oaxaca", "Sayulteco", "Akateko", "Chuj", "Tlahuica", "Matlatzinca", "Chichimeca Jonaz", "Seri", "Guarijío", "Q'eqchi'", "Lacandón", "Pima", "K'iche'", "Chocholteco", "Texistepequeño", "Kumiai", "Jakalteko", "Ixcateco", "Ayapaneco", "Pápago", "Oluteco", "Qato'k", "Paipai", "Kaqchikel", "Kiliwa", "Kickapoo", "Cucapá", "Ixil", "Teko", "Ku'ahl", "Awakateko"]
+source = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGDLPI.pdf"
+
+[independence]
+date = "1821-09-27"
+from = "Spain"
 
 [code]
 alpha_2 = "MX"
@@ -67,7 +92,55 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg"
 author = "Omar Alejandro Covarrubias Neri, 9 April 2006. Based on the 1968 arms by Francisco Eppens Helguera and Juan Manuel Gabino Villascán."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Mexico_(orthographic_projection).svg"
+author = "Ssolbergj"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Chichén Itzá"
+description = "A stepped Maya pyramid in Yucatán, also called El Castillo, built around the calendar. At the spring and autumn equinoxes a serpent-shaped shadow crawls down its stairway."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg"
+author = "Daniel Schwen"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+caption = "Día de Muertos / Day of the Dead"
+description = "A holiday on 1 and 2 November when families decorate graves and home altars with marigolds, candles and food for dead relatives. It is a celebration of memory rather than mourning."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:D%C3%ADa_de_Muertos.jpg"
+author = "Diegoenriquezv"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "person"
+caption = "Frida Kahlo"
+description = "Painter (1907-1954) famous for vivid self-portraits about pain, identity and Mexican culture. She lived in Coyoacán, Mexico City, where her Blue House is now a museum."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Frida_Kahlo,_by_Guillermo_Kahlo.jpg"
+author = "Guillermo Kahlo"
+license = "Public domain"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+caption = "Pirámide del Sol / Pyramid of the Sun"
+description = "A huge pyramid in the ancient city of Teotihuacan near Mexico City, one of the largest in the Americas. Visitors climb it along the Avenue of the Dead."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg"
+author = "Hdlrosa"
+license = "CC BY-SA 4.0"

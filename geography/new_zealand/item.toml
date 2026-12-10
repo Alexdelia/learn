@@ -1,11 +1,40 @@
 id = "new_zealand"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
+	"https://en.wikipedia.org/wiki/New_Zealand",
+	"https://en.wikipedia.org/wiki/Languages_of_New_Zealand",
+	"https://www.stats.govt.nz/information-releases/2018-census-totals-by-topic-national-highlights-updated/",
+]
+demonym = "New Zealander"
+script = ["Latin"]
 driving = "left"
 wikipedia = "New Zealand"
 
+[independence]
+date = "26 September 1907"
+from = "United Kingdom"
+
 [name]
 official = "New Zealand"
+variant = ["Aotearoa"]
+local = ["Aotearoa"]
+
+[[capital]]
+city = "Wellington"
+role = "official"
+
+[language]
+official = ["English", "Māori", "New Zealand Sign Language"]
+source = "https://en.wikipedia.org/wiki/Languages_of_New_Zealand"
+
+[[language.spoken]]
+name = "English"
+share = 95.1
+year = 2023
+source = "https://en.wikipedia.org/wiki/Languages_of_New_Zealand"
 
 [code]
 alpha_2 = "NZ"
@@ -89,3 +118,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg"
 author = "Original: Albert Hastings Markham Vector: Zscout370, Hugh Jass, s. File history"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:New_Zealand_(orthographic_projection).svg"
+author = "Connormah"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Piopiotahi / Milford Sound"
+description = "Fjord in Fiordland on the South Island with steep cliffs and waterfalls rising from the sea. Visitors take boat cruises and kayak among its peaks."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Milford_Sound_(New_Zealand).JPG"
+author = "Maros M r a z (Maros)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+caption = "Haka / ceremonial war dance"
+description = "Traditional Māori ceremonial dance with chanting, stamping and fierce faces, shown here in an early photograph. Today the national rugby team performs it before matches."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Maori_warriors_performing_a_haka.png"
+author = "H. E. Partridge"
+license = "Public domain"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Kiwi"
+description = "Flightless, nocturnal bird with a long bill, found only in New Zealand and its national symbol. New Zealanders are nicknamed Kiwis after it, and few visitors ever see one in the wild."
+source = "https://commons.wikimedia.org/wiki/File:Apteryx_mantelli_-Rotorua,_North_Island,_New_Zealand-8a.jpg"
+author = "The.Rohit"
+license = "CC BY 2.0"

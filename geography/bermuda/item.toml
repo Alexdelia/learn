@@ -1,11 +1,26 @@
 id = "bermuda"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom"
+sources = [
+	"https://en.wikipedia.org/wiki/Bermuda",
+	"https://en.wikipedia.org/wiki/British_Overseas_Territories",
+	"https://www.un.org/dppa/decolonization/en/nsgt",
+]
+script = ["Latin"]
+demonym = "Bermudian"
 driving = "left"
 wikipedia = "Bermuda"
 
 [name]
 official = "Bermuda"
+
+[[capital]]
+city = "Hamilton"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Bermuda"
 
 [code]
 alpha_2 = "BM"
@@ -38,11 +53,73 @@ area = 171
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[[religion]]
+group = "christian"
+share = 71.1
+year = 2010
+source = "https://en.wikipedia.org/wiki/Bermuda"
+
+[[religion]]
+group = "muslim"
+share = 1.0
+year = 2010
+source = "https://en.wikipedia.org/wiki/Bermuda"
+
+[[religion]]
+group = "other"
+share = 3.9
+year = 2010
+source = "https://en.wikipedia.org/wiki/Bermuda"
+
+[[religion]]
+group = "unaffiliated"
+share = 17.8
+year = 2010
+source = "https://en.wikipedia.org/wiki/Bermuda"
+
 [[picture]]
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bermuda.svg"
 author = "Version 1: Made by Caleb Moore from the Open Clip Art website and uploaded by Nightstallion Version 2: Made by Nameneko from version 1 of File:Flag of Bermuda.svg and version 2 of File:Coat of arms of Bermuda.svg by Cronholm144."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "inset"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Bermuda_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Gibbs Hill Lighthouse"
+description = "A cast-iron lighthouse completed in 1846 on a hill in Southampton Parish, with a spiral stair of 185 steps. Visitors climb it for views over the whole island chain."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Gibbs_Hill_Lighthouse.jpg"
+author = "dbking"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Moongate"
+description = "A circular stone arch standing in a garden, a Bermuda tradition brought from China. Newlyweds walk through a moongate for good luck, and many Bermuda gardens and hotels have one."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Bermuda_Moongate.JPG"
+author = "Captain-tucker"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "event"
+caption = "Gombey dancers"
+description = "Dancers in tall feathered headdresses and bright tasselled costumes who drum and perform in the street on holidays such as Boxing Day. The tradition mixes African, Native American and British influences and is unique to Bermuda."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Gombey_dancers_from_Bermuda2001.jpg"
+author = "Smithsonian Institution from United States"
+license = "No restrictions"

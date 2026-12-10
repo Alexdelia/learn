@@ -1,11 +1,24 @@
 id = "iceland"
 kind = "country"
-tags = ["todo"]
+un = "member"
 driving = "right"
+script = ["Latin"]
+demonym = "Icelander"
 wikipedia = "Iceland"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://www.althingi.is/lagas/nuna/2011061.html",
+	"https://en.wikipedia.org/wiki/Iceland",
+]
+
+[[capital]]
+city = "Reykjavík"
+role = "official"
 
 [name]
 official = "Iceland"
+long = "Republic of Iceland"
+local = ["Ísland"]
 
 [code]
 alpha_2 = "IS"
@@ -85,7 +98,63 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Iceland.svg"
 author = "Original: Matthías Þórðarson Vector: Árni Dagur and Magasjukur2"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Iceland_(orthographic_projection).svg"
+author = "Ninrouter"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Hallgrímskirkja"
+description = "Tall white Lutheran church in Reykjavík whose stepped tower recalls basalt columns. Visitors ride its lift to the top for a view over the colourful roofs of the capital."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Hallgr%C3%ADmskirkja.jpeg"
+author = "Andreas Tille"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+caption = "Strokkur"
+description = "Geyser in the Geysir geothermal area that erupts every few minutes, shooting boiling water 15 to 20 metres into the air. Tourists on the Golden Circle route wait around it for the next eruption."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Strokkur_geyser_eruption,_close-up_view.jpg"
+author = "Andreas Tille"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Bláa lónið / Blue Lagoon"
+description = "Milky-blue geothermal spa in a lava field on the Reykjanes peninsula, filled with heated seawater from a nearby power plant. People bathe in it and smear its silica mud on their faces."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Blue_Lagoon_with_%C3%9Eorbj%C3%B6rn,_Iceland,_20230430_1626_3692.jpg"
+author = "Jakub Hałun"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+caption = "Skógafoss"
+description = "Wide 60-metre waterfall on the south coast, where a rainbow often appears in the spray. Visitors climb the stairs beside it for the view, and the Skógar trail leads on into the highlands."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_July_2014.JPG"
+author = "Martin Falbisoner"
+license = "CC BY-SA 4.0"
+
+[language]
+official = ["Icelandic"]
+source = "https://www.althingi.is/lagas/nuna/2011061.html"
+
+[independence]
+date = "1944-06-17"
+from = "Denmark"

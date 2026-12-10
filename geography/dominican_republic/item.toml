@@ -1,11 +1,22 @@
 id = "dominican_republic"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Dominican_Republic",
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/",
+	"https://www.constituteproject.org/constitution/Dominican_Republic_2015",
+	"https://en.wikipedia.org/wiki/Area_codes_809,_829,_and_849",
+]
+script = ["Latin"]
+demonym = "Dominican"
 driving = "right"
 wikipedia = "Dominican Republic"
 
 [name]
 official = "Dominican Republic"
+former = ["Santo Domingo"]
+local = ["República Dominicana"]
 
 [code]
 alpha_2 = "DO"
@@ -67,7 +78,47 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dominican_Republic.svg"
 author = "Juan Pablo Duarte"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Dominican_Republic_(orthographic_projection).svg"
+author = "Dominican_Republic_(orthographic_projection).png: Hispania derivative work: L'Américain (talk)"
+license = "CC BY-SA 3.0"
+framing = "inset"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Santo_Domingo_-_Alcazar_de_Colon_02.JPG"
+author = "Martin Falbisoner"
+license = "CC BY-SA 4.0"
+caption = "Alcázar de Colón / Columbus Alcázar"
+description = "Late Gothic and Renaissance palace in Santo Domingo's Colonial Zone, built around 1510 for Diego Columbus, son of Christopher Columbus. It is the oldest viceregal residence in the Americas and part of a UNESCO World Heritage site."
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Santo_Domingo_-_Faro_a_Colon.JPG"
+author = "Martin Falbisoner"
+license = "CC BY-SA 4.0"
+caption = "Faro a Colón / Columbus Lighthouse"
+description = "Cross-shaped monument and mausoleum in Santo Domingo, opened in 1992 for the 500th anniversary of Columbus's first voyage. At night it projects a giant cross of light into the sky."
+
+[[capital]]
+city = "Santo Domingo"
+role = "official"
+
+[language]
+official = ["Spanish"]
+source = "https://www.constituteproject.org/constitution/Dominican_Republic_2015"
+
+[independence]
+date = "27 February 1844"
+from = "Haiti"

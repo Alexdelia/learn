@@ -1,11 +1,39 @@
 id = "australia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
+	"https://en.wikipedia.org/wiki/Australia",
+	"https://www.abs.gov.au/census/find-census-data/quickstats/2021/AUS",
+	"https://www.directory.gov.au/about-australia/federation",
+]
+demonym = "Australian"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Australia"
 
+[independence]
+date = "1 January 1901"
+from = "United Kingdom"
+
 [name]
 official = "Australia"
+long = "Commonwealth of Australia"
+
+[[capital]]
+city = "Canberra"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Australia"
+
+[[language.spoken]]
+name = "English"
+share = 72.0
+year = 2021
+source = "https://www.abs.gov.au/census/find-census-data/quickstats/2021/AUS"
 
 [code]
 alpha_2 = "AU"
@@ -89,3 +117,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg"
 author = "Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:AUS_orthographic.svg"
+author = "David Ayala"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Sydney Opera House"
+description = "Performing arts centre on Sydney Harbour with sail-shaped white roofs, opened in 1973. People attend opera, ballet and concerts there, and it is the best-known symbol of Australia."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg"
+author = "Diliff"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Uluru / Ayers Rock"
+description = "Giant red sandstone monolith in the desert of the Northern Territory, sacred to the Anangu people. Visitors watch it change colour at sunrise and sunset."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Uluru,_helicopter_view,_cropped.jpg"
+author = "Corey Leopold"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+caption = "Hill Inlet"
+description = "White silica sand beach and swirling turquoise tidal inlet in the Whitsunday Islands off Queensland, next to the Great Barrier Reef. Visitors swim, sail and walk to the Hill Inlet lookout."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Hill_Inlet_at_the_end_of_Whitehaven_Beach_in_the_Whitsundays.JPG"
+author = "Isderion"
+license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 6
+kind = "nature"
+caption = "Red kangaroo"
+description = "Large hopping marsupial found only in Australia, which appears on its coat of arms. People see wild kangaroos in the outback and in national parks."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg"
+author = "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-200mm f/2.8 L"
+license = "GFDL 1.2"

@@ -1,10 +1,17 @@
 id = "heard_island_and_mcdonald_islands"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "Australia"
+host = ["Australia"]
+sources = [
+	"https://en.wikipedia.org/wiki/Heard_Island_and_McDonald_Islands",
+	"https://whc.unesco.org/en/list/577",
+]
+driving = "left"
 wikipedia = "Heard Island and McDonald Islands"
 
 [name]
 official = "Heard Island and McDonald Islands"
+variant = ["Heard Island"]
 
 [code]
 alpha_2 = "HM"
@@ -21,11 +28,17 @@ symbol = "A$"
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[area]
+value = 368.0
+year = 2026
+source = "https://en.wikipedia.org/wiki/Heard_Island_and_McDonald_Islands"
+
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg"
-author = "Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)"
-license = "Public domain"
+source = "https://commons.wikimedia.org/wiki/File:Heard_Island_and_McDonald_Islands_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

@@ -1,11 +1,23 @@
 id = "hong_kong"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "China"
+host = ["China"]
+sources = [
+	"https://en.wikipedia.org/wiki/Hong_Kong",
+	"https://en.wikipedia.org/wiki/Languages_of_Hong_Kong",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.censtatd.gov.hk/en/",
+]
+script = ["Chinese characters", "Latin"]
+demonym = "Hongkonger"
 driving = "left"
 wikipedia = "Hong Kong"
 
 [name]
 official = "Hong Kong"
+long = "Hong Kong Special Administrative Region of the People's Republic of China"
+variant = ["Hong Kong SAR", "HK"]
+local = ["香港"]
 
 [code]
 alpha_2 = "HK"
@@ -82,3 +94,42 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Hong_Kong.svg"
 author = "Designed by Tao Ho SVG code of 24 November 2005 version copied from Open Clip Art SVG code of 20 August 2011 version by Alkari SVG code of 6 September 2021 version by Mike Rohsopht"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Hong_Kong_in_China_(zoomed)_(%2Ball_claims_hatched).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Victoria Harbour"
+description = "The deep natural harbour between Hong Kong Island and Kowloon, lined with dense skyscrapers. People ride the Star Ferry across it and watch the nightly light show over the skyline."
+source = "https://commons.wikimedia.org/wiki/File:Hong_Kong_Skyline_Restitch_-_Dec_2007.jpg"
+author = "Diliff"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Tin Tan Daai Fat / Big Buddha"
+description = "A 34 m bronze seated Buddha on Lantau Island, finished in 1993 beside the Po Lin Monastery. Visitors climb 268 steps or take the cable car to reach it."
+source = "https://commons.wikimedia.org/wiki/File:Tian_Tan_Buddha_Front_View.jpg"
+author = "Tessa Bury"
+license = "CC BY 4.0"
+
+[language]
+official = ["Chinese", "English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Hong_Kong"
+
+[[language.spoken]]
+name = "Cantonese"
+share = 88.2
+year = 2021
+source = "https://www.census2021.gov.hk/en/main_tables.html"

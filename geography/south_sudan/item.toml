@@ -1,11 +1,32 @@
 id = "south_sudan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/South_Sudan",
+	"https://www.constituteproject.org/constitution/South_Sudan_2013",
+	"https://en.wikipedia.org/wiki/Languages_of_South_Sudan",
+]
+demonym = "South Sudanese"
+script = ["Latin"]
 driving = "right"
 wikipedia = "South Sudan"
 
+[independence]
+date = "2011-07-09"
+from = "Sudan"
+
 [name]
 official = "South Sudan"
+long = "Republic of South Sudan"
+
+[[capital]]
+city = "Juba"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://www.constituteproject.org/constitution/South_Sudan_2013"
 
 [code]
 alpha_2 = "SS"
@@ -18,7 +39,6 @@ source = "https://www.wikidata.org/wiki/Q958"
 [[currency]]
 name = "South Sudanese pound"
 code = "SSP"
-symbol = "Db"
 
 [population]
 value = 12188788
@@ -66,7 +86,25 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan.svg"
 author = "Achim1999"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:South_Sudan_(orthographic_projection).svg"
+author = "Spesh531 derivative work: Spesh531 (talk)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:John_Garang.jpg"
+author = "Unknown author"
+license = "Public domain"
+caption = "John Garang"
+description = "Leader of the Sudan People's Liberation Movement, who led the southern rebellion against Khartoum for two decades and signed the 2005 peace deal that opened the road to independence. He died in a helicopter crash in 2005 and is honoured as the founding father of South Sudan."

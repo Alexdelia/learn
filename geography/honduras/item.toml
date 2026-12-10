@@ -1,11 +1,32 @@
 id = "honduras"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Honduras",
+	"https://en.wikipedia.org/wiki/Languages_of_Honduras",
+]
+script = ["Latin"]
+demonym = "Honduran"
 driving = "right"
 wikipedia = "Honduras"
 
 [name]
 official = "Honduras"
+long = "Republic of Honduras"
+
+[[capital]]
+city = "Tegucigalpa"
+role = "official"
+
+[language]
+official = ["Spanish"]
+source = "https://en.wikipedia.org/wiki/Honduras"
+
+[independence]
+date = "1821-09-15"
+from = "Spain"
 
 [code]
 alpha_2 = "HN"
@@ -60,7 +81,25 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Honduras_(1949%E2%80%932022,_2026%E2%80%93present).svg"
 author = "Kes47"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Honduras_(orthographic_projection).svg"
+author = "Mexico_(orthographic_projection).svg: Ssolbergj derivative work: Addicted04 (talk)"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Ruinas de Copán / Copán Ruins"
+description = "The Hieroglyphic Stairway of a Maya city in western Honduras, with about 2,000 glyphs carved on its steps, the longest known Maya text. It is a UNESCO World Heritage Site and the main archaeological attraction of the country."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Stela_M_and_the_Hieroglyphic_Stairway_on_the_archeological_site_of_Cop%C3%A1n,_a_mayan_city.jpg"
+author = "Peter Andersen"
+license = "CC BY 2.5"

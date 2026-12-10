@@ -1,11 +1,64 @@
 id = "taiwan"
 kind = "country"
-tags = ["todo"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Taiwan",
+	"https://en.wikipedia.org/wiki/Foreign_relations_of_Taiwan",
+	"https://en.wikipedia.org/wiki/Languages_of_Taiwan",
+	"https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=H0170143",
+	"https://www.moi.gov.tw/English/",
+	"https://www.citypopulation.de/en/taiwan/reg/admin",
+]
+demonym = "Taiwanese"
+script = ["Traditional Chinese"]
 driving = "right"
 wikipedia = "Taiwan"
 
+[independence]
+date = "1 January 1912"
+from = "Qing dynasty"
+
 [name]
 official = "Taiwan"
+long = "Republic of China"
+variant = ["Chinese Taipei", "Formosa", "Republic of China"]
+former = ["Formosa"]
+local = ["臺灣"]
+
+[recognition]
+not_recognized_by = []
+
+[recognition.count]
+value = 11
+year = 2024
+source = "https://en.wikipedia.org/wiki/Foreign_relations_of_Taiwan"
+
+[[claim]]
+claimant = "China"
+scope = "whole"
+state = "disputed"
+since = "1949"
+
+[[capital]]
+city = "Taipei"
+role = "official"
+
+[language]
+official = ["Mandarin"]
+minority = ["Taiwanese Hokkien", "Hakka", "Formosan languages", "Taiwanese Sign Language", "Matsu"]
+source = "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=H0170143"
+
+[[language.spoken]]
+name = "Mandarin"
+share = 66.4
+year = 2020
+source = "https://www.citypopulation.de/en/taiwan/reg/admin"
+
+[[language.spoken]]
+name = "Taiwanese Hokkien"
+share = 31.7
+year = 2020
+source = "https://www.citypopulation.de/en/taiwan/reg/admin"
 
 [code]
 alpha_2 = "TW"
@@ -70,3 +123,48 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_China.svg"
 author = "Sun Yat-sen"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Taiwan_(orthographic_projection).svg"
+author = "李4"
+license = "GFDL"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Zhōngzhèng Jìniàntáng / Chiang Kai-shek Memorial Hall"
+description = "White memorial hall with a blue octagonal roof in Taipei, set in Liberty Square. Visitors watch the guard change inside and gather in the square for events."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Chiang_Kai-shek_memorial_amk.jpg"
+author = "AngMoKio"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+caption = "Zhēnzhū nǎichá / bubble tea"
+description = "Sweet milk tea with chewy tapioca pearls at the bottom, drunk through a wide straw. It was invented in Taiwan in the 1980s and is sold worldwide."
+file = "picture-4.png"
+source = "https://commons.wikimedia.org/wiki/File:Bubble_Tea.png"
+author = "Howief"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Taipei 101"
+description = "Skyscraper in Taipei shaped like a stack of eight pagoda-like segments, the tallest building in the world from 2004 to 2010. Visitors ride its fast lift to an observation deck, and it hosts New Year fireworks."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Taipei_101_2009_amk.jpg"
+author = "AngMoKio"
+license = "CC BY-SA 3.0"
+
+[area]
+value = 36197.0
+year = 2026
+source = "https://en.wikipedia.org/wiki/Taiwan"

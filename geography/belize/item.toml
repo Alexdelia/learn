@@ -1,11 +1,41 @@
 id = "belize"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Belize",
+	"https://en.wikipedia.org/wiki/Belize",
+	"https://en.wikipedia.org/wiki/Belmopan",
+	"https://en.wikipedia.org/wiki/Belizean%E2%80%93Guatemalan_territorial_dispute",
+	"https://www.icj-cij.org/case/177",
+]
+script = ["Latin"]
+demonym = "Belizean"
 driving = "right"
 wikipedia = "Belize"
 
 [name]
 official = "Belize"
+former = ["British Honduras"]
+
+[[capital]]
+city = "Belmopan"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Belize"
+
+[[claim]]
+claimant = "Guatemala"
+scope = "part"
+state = "disputed"
+since = "1939"
+
+[independence]
+date = "1981-09-21"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "BZ"
@@ -85,7 +115,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Belize.svg"
 author = "Caleb Moore"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Belize_in_Central_America.svg"
+author = "Addicted04"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Great Blue Hole"
+description = "A giant marine sinkhole about 300 m across, ringed by the Belize Barrier Reef. Divers visit it to see its stalactite caves and reef sharks."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Belize_Blue_Hole.jpg"
+author = "The TerraMar Project"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Xunantunich"
+description = "A Maya temple pyramid near the Guatemalan border, reached by a hand-cranked ferry over the Mopan River. Visitors climb El Castillo for views over the jungle."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Xunantunich_Belize_1_19.jpg"
+author = "Denis Barthel"
+license = "CC BY-SA 4.0"

@@ -1,11 +1,23 @@
 id = "new_caledonia"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
 driving = "right"
 wikipedia = "New Caledonia"
 
+un = "none"
+controller = "France"
+host = ["France"]
+script = ["Latin"]
+demonym = "New Caledonian"
+sources = [
+	"https://en.wikipedia.org/wiki/New_Caledonia",
+	"https://en.wikipedia.org/wiki/2021_New_Caledonian_independence_referendum",
+	"https://www.un.org/dppa/decolonization/en/nsgt",
+	"https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+]
+
 [name]
 official = "New Caledonia"
+local = ["Nouvelle-Calédonie"]
 
 [code]
 alpha_2 = "NC"
@@ -71,7 +83,73 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_FLNKS.svg"
 author = "User:WarX"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:New_Caledonia_on_the_globe_(Oceania_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Cœur de Voh / Heart of Voh"
+description = "A natural heart-shaped clearing in the mangrove near the town of Voh, on the west coast of the main island. Aerial photos of it made it a symbol of New Caledonia."
+source = "https://commons.wikimedia.org/wiki/File:Coeur_de_Voh.jpg"
+author = "Samadi Alexandre"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Cagou / kagu"
+description = "A flightless grey bird found only in the forests of New Caledonia. It is the emblem of New Caledonia."
+source = "https://commons.wikimedia.org/wiki/File:Kagu_0A2A3521.jpg"
+author = "JJ Harrison"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Nouméa"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/New_Caledonia"
+
+[[claim]]
+claimant = "Kanak independence movement"
+scope = "whole"
+state = "rejected by referendum"
+since = "1984"
+
+[[referendum]]
+date = "4 November 2018"
+question = "Do you want New Caledonia to attain full sovereignty and become independent?"
+recognized = true
+yes = 43.3
+turnout = 81.0
+source = "https://en.wikipedia.org/wiki/2018_New_Caledonian_independence_referendum"
+
+[[referendum]]
+date = "4 October 2020"
+question = "Do you want New Caledonia to attain full sovereignty and become independent?"
+recognized = true
+yes = 46.7
+turnout = 85.7
+source = "https://en.wikipedia.org/wiki/2020_New_Caledonian_independence_referendum"
+
+[[referendum]]
+date = "12 December 2021"
+question = "Do you want New Caledonia to attain full sovereignty and become independent?"
+recognized = true
+yes = 3.5
+turnout = 43.9
+source = "https://en.wikipedia.org/wiki/2021_New_Caledonian_independence_referendum"

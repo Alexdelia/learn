@@ -1,11 +1,28 @@
 id = "aland"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "Finland"
+host = ["Finland"]
+un = "none"
 driving = "right"
+script = ["Latin"]
+demonym = "Ålander"
 wikipedia = "Åland"
+sources = [
+	"https://www.finlex.fi/en/legislation/translations/1991/eng/1144",
+	"https://www.citypopulation.de/en/finland/admin/21__%C3%A5land/",
+	"https://www.asub.ax/sites/default/files/media/document/ALSIFF25ENG.pdf",
+	"https://en.wikipedia.org/wiki/%C3%85land",
+]
+
+[[capital]]
+city = "Mariehamn"
+role = "official"
 
 [name]
 official = "Åland"
+long = "Åland Islands"
+variant = ["Åland Islands", "Aland Islands"]
+local = ["Landskapet Åland"]
 
 [code]
 alpha_2 = "AX"
@@ -36,12 +53,68 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_%C3%85land.svg"
 author = "created by Zscout370"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Location_of_%C3%85land_within_Finland_and_Europe.svg"
+author = "Elevatorrailfan"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Kastelholms slott / Kastelholm Castle"
+description = "Medieval stone castle at Sund, built in the 14th century when Åland was part of the Swedish realm. It is the islands' main historic site and hosts summer medieval events."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Kastelholms_slott_2024.jpg"
+author = "Jaakko.kulta"
+license = "CC0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Pommern"
+description = "Four-masted steel barque built in 1903, now a museum ship in Mariehamn. She is one of the last surviving Cape Horners, from the days when Åland shipowners ran the grain trade under sail."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Pommern_ship_image_2005.jpg"
+author = "uwezi"
 license = "Public domain"
 
 [area]
 value = 1582.9
 year = 2021
 source = "https://www.wikidata.org/wiki/Q5689"
+
+[language]
+official = ["Swedish"]
+source = "https://www.finlex.fi/en/legislation/translations/1991/eng/1144"
+
+[[language.spoken]]
+name = "Swedish"
+share = 84.4
+year = 2025
+source = "https://www.citypopulation.de/en/finland/admin/21__%C3%A5land/"
+
+[[language.spoken]]
+name = "Finnish"
+share = 4.5
+year = 2025
+source = "https://www.citypopulation.de/en/finland/admin/21__%C3%A5land/"
+
+[[religion]]
+group = "christian"
+share = 65.4
+year = 2024
+source = "https://www.asub.ax/sites/default/files/media/document/ALSIFF25ENG.pdf"
+
+[[religion]]
+group = "unaffiliated"
+share = 33.3
+year = 2024
+source = "https://www.asub.ax/sites/default/files/media/document/ALSIFF25ENG.pdf"

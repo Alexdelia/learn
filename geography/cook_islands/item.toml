@@ -1,11 +1,33 @@
 id = "cook_islands"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "New Zealand"
+sources = [
+	"https://en.wikipedia.org/wiki/Cook_Islands",
+	"https://en.wikipedia.org/wiki/Demographics_of_the_Cook_Islands",
+	"https://www.mfem.gov.ck/statistics",
+	"http://www.paclii.org/ck/legis/num_act/trma2003130/",
+]
+demonym = "Cook Islander"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Cook Islands"
 
 [name]
 official = "Cook Islands"
+local = ["Kūki ʻĀirani"]
+
+[[capital]]
+city = "Avarua"
+role = "official"
+
+[language]
+official = ["Cook Islands Māori", "English", "Pukapukan"]
+source = "https://en.wikipedia.org/wiki/Cook_Islands"
+
+[area]
+value = 236.7
+year = 2025
+source = "https://en.wikipedia.org/wiki/Cook_Islands"
 
 [code]
 alpha_2 = "CK"
@@ -39,7 +61,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Cook_Islands.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Cook_Islands_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

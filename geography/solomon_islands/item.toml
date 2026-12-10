@@ -1,11 +1,20 @@
 id = "solomon_islands"
 kind = "country"
-tags = ["todo"]
 driving = "left"
 wikipedia = "Solomon Islands"
 
+un = "member"
+script = ["Latin"]
+demonym = "Solomon Islander"
+sources = [
+	"https://en.wikipedia.org/wiki/Solomon_Islands",
+	"https://www.cia.gov/the-world-factbook/countries/solomon-islands/",
+	"https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+]
+
 [name]
 official = "Solomon Islands"
+local = ["Solomon Aelan"]
 
 [code]
 alpha_2 = "SB"
@@ -72,7 +81,27 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Solomon_Islands.svg"
 author = "User:SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Solomon_Islands_on_the_globe_(Oceania_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Honiara"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Solomon_Islands"
+
+[independence]
+date = "7 July 1978"
+from = "United Kingdom"

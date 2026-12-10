@@ -1,11 +1,40 @@
 id = "french_polynesia"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "France"
+sources = [
+	"https://en.wikipedia.org/wiki/French_Polynesia",
+	"https://www.ispf.pf/",
+	"https://axl.cefan.ulaval.ca/pacifique/polfrloi-2004.htm",
+]
+demonym = "French Polynesian"
+script = ["Latin"]
 driving = "right"
 wikipedia = "French Polynesia"
 
 [name]
 official = "French Polynesia"
+local = ["Polynésie française", "Pōrīnetia farāni"]
+
+[[capital]]
+city = "Papeete"
+role = "official"
+
+[language]
+official = ["French"]
+minority = ["Tahitian", "Marquesan", "Tuamotuan", "Mangarevan"]
+source = "https://en.wikipedia.org/wiki/French_Polynesia"
+
+[[language.spoken]]
+name = "French"
+share = 73.9
+year = 2017
+source = "https://en.wikipedia.org/wiki/French_Polynesia"
+
+[[language.spoken]]
+name = "Tahitian"
+share = 20.2
+year = 2017
+source = "https://en.wikipedia.org/wiki/French_Polynesia"
 
 [code]
 alpha_2 = "PF"
@@ -83,7 +112,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_French_Polynesia.svg"
 author = "Nightstallion"
 license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:French_Polynesia_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Bora Bora"
+description = "A volcanic island with a rocky peak above a turquoise lagoon. Visitors stay in overwater bungalows and swim in the lagoon."
+source = "https://commons.wikimedia.org/wiki/File:Bora_Bora_North-East_view_from_Mt_Pahia_-_French_Polynesia.jpg"
+author = "rachel_thecat"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Teahupoʻo"
+description = "A heavy reef-break wave on the south coast of Tahiti. Surfers paddle out to it, and it hosted the surfing of the 2024 Olympic Games."
+source = "https://commons.wikimedia.org/wiki/File:Teahupoo_Wave.jpg"
+author = "Lookitt"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Taputapuatea"
+description = "A sacred marae of paved stone courts and carved tiki on Raiatea. It was a religious and political centre of ancient Polynesia and is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Taputapuatea_marae_Raiatea.jpg"
+author = "Sur la route"
+license = "CC BY 2.0"

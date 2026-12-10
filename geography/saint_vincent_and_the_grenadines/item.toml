@@ -1,11 +1,31 @@
 id = "saint_vincent_and_the_grenadines"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+demonym = "Vincentian"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines",
+]
+script = ["Latin"]
 wikipedia = "Saint Vincent and the Grenadines"
+driving = "left"
 
 [name]
 official = "Saint Vincent and the Grenadines"
+variant = ["St. Vincent", "St Vincent", "St. Vincent and the Grenadines"]
+
+[[capital]]
+city = "Kingstown"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines"
+
+[independence]
+date = "1979-10-27"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "VC"
@@ -77,3 +97,13 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Vincent_and_the_Grenadines.svg"
 author = "No machine-readable author provided. SKopp assumed (based on copyright claims)."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Saint_Vincent_and_the_Grenadines_on_the_globe_(Americas_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

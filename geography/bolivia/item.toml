@@ -1,11 +1,40 @@
 id = "bolivia"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Bolivia",
+	"https://en.wikipedia.org/wiki/Languages_of_Bolivia",
+	"https://www.constituteproject.org/constitution/Bolivia_2009",
+]
+script = ["Latin"]
+demonym = "Bolivian"
 wikipedia = "Bolivia"
+driving = "right"
 
 [name]
-official = "Bolivia"
+official = "Bolivia (Plurinational State of)"
+long = "Plurinational State of Bolivia"
+variant = ["Bolivia"]
+
+[[capital]]
+city = "Sucre"
+role = "official"
+note = "constitutional capital, seat of the judiciary"
+
+[[capital]]
+city = "La Paz"
+role = "seat of government"
+note = "seat of the executive and the legislature"
+
+[language]
+official = ["Spanish", "Aymara", "Araona", "Baure", "Bésiro", "Canichana", "Cavineño", "Cayubaba", "Chácobo", "Chimán", "Ese Ejja", "Guaraní", "Guarasu'we", "Guarayu", "Itonama", "Leco", "Machajuyai-Kallawaya", "Machineri", "Maropa", "Mojeño-Ignaciano", "Mojeño-Trinitario", "Moré", "Mosetén", "Movima", "Pacawara", "Puquina", "Quechua", "Sirionó", "Tacana", "Tapieté", "Toromona", "Uru-Chipaya", "Weenhayek", "Yaminawa", "Yuki", "Yuracaré", "Zamuco"]
+source = "https://www.constituteproject.org/constitution/Bolivia_2009"
+
+[independence]
+date = "1825-08-06"
+from = "Spain"
 
 [code]
 alpha_2 = "BO"
@@ -61,7 +90,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bolivia.svg"
 author = "See file history' below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Bolivia_(orthographic_projection).svg"
+author = "Connormah"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Salar de Uyuni"
+description = "The largest salt flat in the world, high in the Altiplano of southwest Bolivia. After rain a thin sheet of water turns it into a giant mirror, and people tour it by jeep and take perspective photos."
+source = "https://commons.wikimedia.org/wiki/File:Salar_Uyuni_au01.jpg"
+author = "Anouchka Unel"
+license = "FAL"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Puerta del Sol / Gate of the Sun"
+description = "A stone gateway carved from a single block, standing at the Tiwanaku ruins near Lake Titicaca. The Tiwanaku culture made it about 1,500 years ago, and crowds gather at the site for the Andean New Year at the June solstice."
+source = "https://commons.wikimedia.org/wiki/File:PUERTA_DEL_SOL_TIWANAKU.jpg"
+author = "CLAUDIOLD"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "event"
+file = "picture-5.jpg"
+caption = "Carnaval de Oruro / Oruro Carnival"
+description = "A yearly carnival in the mining city of Oruro where thousands of dancers in elaborate masks and costumes parade for days, led by the Diablada devil dance. It is on the UNESCO intangible heritage list."
+source = "https://commons.wikimedia.org/wiki/File:Carnaval_de_Oruro_dia_I_(60).JPG"
+author = "Elemaki"
+license = "CC BY 3.0"

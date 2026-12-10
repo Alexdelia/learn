@@ -1,11 +1,30 @@
 id = "anguilla"
-kind = "country"
-tags = ["todo"]
-driving = "left"
+kind = "territory"
+controller = "United Kingdom"
+demonym = "Anguillian"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20260102203322/https://www.cia.gov/the-world-factbook/countries/anguilla/",
+	"https://en.wikipedia.org/wiki/Anguilla",
+]
+script = ["Latin"]
 wikipedia = "Anguilla"
+driving = "left"
 
 [name]
 official = "Anguilla"
+
+[[capital]]
+city = "The Valley"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://web.archive.org/web/20260102203322/https://www.cia.gov/the-world-factbook/countries/anguilla/"
+
+[independence]
+date = "1980-12-19"
+from = "Saint Christopher-Nevis-Anguilla"
 
 [code]
 alpha_2 = "AI"
@@ -24,6 +43,29 @@ value = 16293
 year = 2025
 source = "https://www.wikidata.org/wiki/Q25228"
 
+[area]
+value = 91.0
+year = 2025
+source = "https://web.archive.org/web/20260102203322/https://www.cia.gov/the-world-factbook/countries/anguilla/"
+
+[[religion]]
+group = "christian"
+share = 92.0
+year = 2011
+source = "https://web.archive.org/web/20260102203322/https://www.cia.gov/the-world-factbook/countries/anguilla/"
+
+[[religion]]
+group = "other"
+share = 3.2
+year = 2011
+source = "https://web.archive.org/web/20260102203322/https://www.cia.gov/the-world-factbook/countries/anguilla/"
+
+[[religion]]
+group = "unaffiliated"
+share = 4.5
+year = 2011
+source = "https://web.archive.org/web/20260102203322/https://www.cia.gov/the-world-factbook/countries/anguilla/"
+
 [world_rank]
 population = 226
 
@@ -35,7 +77,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Anguilla.svg"
 author = "This work created by the United Kingdom Government is in the public domain. This is because it is one of the following: It is a photograph taken prior to 1 June 1957; or It was published prior to 1976; or It is an artistic work other than a photograph or engraving (e.g. a painting) which was created prior to 1976. HMSO has declared that the expiry of Crown Copyrights applies worldwide (ref: HMSO Email Reply) More information. See also Copyright and Crown copyright artistic works."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Anguilla_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

@@ -1,6 +1,13 @@
 id = "grenada"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Grenada",
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/",
+]
+script = ["Latin"]
+demonym = "Grenadian"
 driving = "left"
 wikipedia = "Grenada"
 
@@ -73,7 +80,47 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Grenada.svg"
-author = "See file history below for details."
+author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Grenada_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+framing = "region"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Underwater_sculptures_at_Molinere_Underwater_Sculpture_Park.jpg"
+author = "Boris Kasimov"
+license = "CC BY 2.0"
+caption = "Molinere Underwater Sculpture Park"
+description = "Underwater sculpture park created by Jason deCaires Taylor in 2006 in Moliniere Bay, one of the first of its kind. Visitors snorkel or dive to see figures on the seabed that serve as artificial reefs."
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nutmeg_grenada.jpg"
+author = "Lee Edwin Coursey"
+license = "CC BY 2.0"
+caption = "Nutmeg"
+description = "Grenada is called the Isle of Spice and is one of the world's biggest nutmeg producers; a nutmeg even appears on its flag. Nutmegs are dried in warehouses like this one before export."
+
+[[capital]]
+city = "St. George's"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Grenada"
+
+[independence]
+date = "7 February 1974"
+from = "United Kingdom"

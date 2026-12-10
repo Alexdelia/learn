@@ -1,0 +1,54 @@
+id = "alberta"
+kind = "movement"
+host = ["Canada"]
+sources = [
+	"https://en.wikipedia.org/wiki/Alberta_separatist_movement",
+	"https://en.wikipedia.org/wiki/Alberta",
+	"https://en.wikipedia.org/wiki/Canada",
+	"https://en.wikipedia.org/wiki/2026_Alberta_independence_referendum",
+	"https://en.wikipedia.org/wiki/Government_of_Alberta",
+	"https://laws-lois.justice.gc.ca/eng/const/page-3.html",
+	"https://www.un.org/en/about-us/member-states",
+]
+wikipedia = "Alberta separatist movement"
+
+[name]
+official = "Alberta"
+
+[[host_share]]
+host = "Canada"
+population = 11.8
+area = 6.6
+year = 2021
+source = "https://en.wikipedia.org/wiki/Alberta"
+
+[[referendum]]
+date = "19 October 2026"
+question = "Remain a province of Canada, or start the legal process towards a binding referendum on separating"
+recognized = true
+turnout = 70.4
+yes = 25.1
+source = "https://en.wikipedia.org/wiki/2026_Alberta_independence_referendum"
+
+[government]
+name = "Government of Alberta"
+since = "1905-09-01"
+control = ["education", "health care", "property and civil rights", "natural resources"]
+source = "https://laws-lois.justice.gc.ca/eng/const/page-3.html"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Alberta.svg"
+author = "Kooma (original)"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Alberta_in_Canada.svg"
+author = "TUBS"
+license = "CC BY-SA 2.5"

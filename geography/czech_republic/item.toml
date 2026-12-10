@@ -1,11 +1,32 @@
 id = "czech_republic"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Czech_Republic",
+	"https://en.wikipedia.org/wiki/Demographics_of_the_Czech_Republic",
+	"https://scitani.gov.cz/language-mother-tongue",
+	"https://www.psp.cz/en/docs/laws/constitution.html",
+	"https://www.iso.org/iso-4217-currency-codes.html",
+	"https://en.wikipedia.org/wiki/Charles_Bridge",
+	"https://en.wikipedia.org/wiki/Prague_astronomical_clock",
+	"https://en.wikipedia.org/wiki/Sedlec_Ossuary",
+]
+script = ["Latin"]
+demonym = "Czech"
 driving = "right"
 wikipedia = "Czech Republic"
 
 [name]
-official = "Czech Republic"
+official = "Czechia"
+variant = ["Czech Republic"]
+local = ["Česko", "Česká republika"]
+
+[[currency]]
+name = "Czech koruna"
+code = "CZK"
+symbol = "Kč"
 
 [code]
 alpha_2 = "CZ"
@@ -15,10 +36,6 @@ ioc = "CZE"
 phone = "+420"
 vehicle = "CZ"
 source = "https://www.wikidata.org/wiki/Q213"
-
-[[currency]]
-name = "Czech koruna"
-code = "203"
 
 [population]
 value = 10886878
@@ -76,3 +93,60 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg"
 author = "Jaroslav Kursa"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Czech_Republic_(orthographic_projection).svg"
+author = "Rob984"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Karlův most / Charles Bridge"
+description = "A 14th-century stone bridge over the Vltava in Prague, lined with statues of saints. Tourists and street musicians fill it all day, and it links the Old Town with the Lesser Town below Prague Castle."
+source = "https://commons.wikimedia.org/wiki/File:North_view_of_Charles_Bridge_from_M%C3%A1nes%C5%AFv_most,_Prague_20160808_1.jpg"
+author = "DXR"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Pražský orloj / Prague Astronomical Clock"
+description = "A medieval astronomical clock on the Old Town Hall in Prague, working since 1410, that shows the position of the sun and moon. Crowds gather every hour to watch figures of the Apostles pass the windows above the dial."
+source = "https://commons.wikimedia.org/wiki/File:Czech-2013-Prague-Astronomical_clock_face.jpg"
+author = "Godot13"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Kostnice v Sedlci / Sedlec Ossuary"
+description = "A small chapel in Kutná Hora decorated with the bones of tens of thousands of people, including a chandelier made of every bone of the human body. Visitors walk through the chapel to see the bone pyramids and garlands."
+source = "https://commons.wikimedia.org/wiki/File:Sedlec_Ossuary_-_Interior.JPG"
+author = "Interfase"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Prague"
+role = "official"
+
+[language]
+official = ["Czech"]
+source = "https://www.psp.cz/en/docs/laws/constitution.html"
+
+[[language.spoken]]
+name = "Czech"
+share = 92.1
+year = 2021
+source = "https://scitani.gov.cz/language-mother-tongue"
+
+[independence]
+date = "1993-01-01"
+from = "Czechoslovakia"

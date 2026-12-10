@@ -1,6 +1,13 @@
 id = "montserrat"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom"
+sources = [
+	"https://en.wikipedia.org/wiki/Montserrat",
+	"https://www.thearda.com/world-religion/national-profiles?u=154c",
+	"https://assets.publishing.service.gov.uk/media/69b1718558d4ef5adaf0e46a/UK_Overseas_Territories_Information_paper.pdf",
+]
+script = ["Latin"]
+demonym = "Montserratian"
 driving = "left"
 wikipedia = "Montserrat"
 
@@ -35,7 +42,72 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Montserrat.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Montserrat_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+framing = "region"
+
+[[picture]]
+slot = 3
+kind = "event"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Plymouth,_Montserrat.jpg"
+author = "Henning Blatt"
+license = "CC BY-SA 3.0"
+caption = "Plymouth"
+description = "Former capital of Montserrat, buried under volcanic ash and mud after the Soufrière Hills eruptions of 1995-97. It is often called the Pompeii of the Caribbean, and the south of the island is now an exclusion zone."
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Soufriere_Hills_Volcano.jpg"
+author = "David Stanley"
+license = "CC BY 2.0"
+caption = "Soufrière Hills"
+description = "Active volcano in the south of Montserrat whose eruptions began in 1995 and destroyed Plymouth. Over half of the island's population left, and the south of the island remains off limits."
+
+[[capital]]
+city = "Plymouth"
+role = "official"
+note = "de jure capital, abandoned after the 1995-97 eruptions"
+
+[[capital]]
+city = "Brades"
+role = "seat of government"
+note = "interim seat of government since 1998"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Montserrat"
+
+[area]
+value = 102.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Montserrat"
+
+[[religion]]
+group = "christian"
+share = 91.4
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=154c"
+
+[[religion]]
+group = "other"
+share = 1.7
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=154c"
+
+[[religion]]
+group = "unaffiliated"
+share = 6.9
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=154c"

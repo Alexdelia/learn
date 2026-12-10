@@ -1,11 +1,22 @@
 id = "british_indian_ocean_territory"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom"
+host = ["United Kingdom"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/British_Indian_Ocean_Territory",
+	"https://en.wikipedia.org/wiki/Chagos_Archipelago_sovereignty_dispute",
+	"https://en.wikipedia.org/wiki/Expulsion_of_the_Chagossians",
+	"https://www.aljazeera.com/news/2026/9/8/maldives-muizzu-asks-uk-to-reopen-sovereignty-talks-over-chagos-islands",
+	"https://unterm.un.org/unterm2/en/country",
+]
+script = ["Latin"]
 driving = "right"
 wikipedia = "British Indian Ocean Territory"
 
 [name]
 official = "British Indian Ocean Territory"
+variant = ["BIOT", "Chagos Archipelago"]
 
 [code]
 alpha_2 = "IO"
@@ -41,6 +52,46 @@ slot = 1
 kind = "flag"
 file = "picture-1.png"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Commissioner_of_the_British_Indian_Ocean_Territory.svg"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_British_Indian_Ocean_Territory_2025.svg"
 author = "Unknown author"
-license = "CC0"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:British_Indian_Ocean_Territory_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Diego Garcia"
+description = "Horseshoe-shaped coral atoll around a lagoon, the largest island of the Chagos Archipelago. It hosts a joint British and United States military base, and has no civilian population since the Chagossians were removed between 1967 and 1973."
+source = "https://commons.wikimedia.org/wiki/File:Diego_Garcia_photographi%C3%A9_par_le_satellite_Sentinel_2.jpg"
+author = "European Space Agency / CNES"
+license = "Attribution"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/British_Indian_Ocean_Territory"
+
+[[claim]]
+claimant = "Mauritius"
+scope = "whole"
+state = "disputed"
+since = "1980"
+
+[[claim]]
+claimant = "Maldives"
+scope = "whole"
+state = "disputed"
+since = "2024"
+
+[area]
+value = 60.0
+year = 2025
+source = "https://en.wikipedia.org/wiki/British_Indian_Ocean_Territory"

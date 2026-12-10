@@ -1,11 +1,22 @@
 id = "eritrea"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Eritrea",
+	"https://en.wikipedia.org/wiki/Asmara",
+	"https://en.wikipedia.org/wiki/Eritrea",
+]
+script = ["Ge'ez", "Latin", "Arabic"]
+demonym = "Eritrean"
 driving = "right"
 wikipedia = "Eritrea"
 
 [name]
 official = "Eritrea"
+long = "State of Eritrea"
+local = ["ኤርትራ", "إريتريا"]
 
 [code]
 alpha_2 = "ER"
@@ -71,3 +82,34 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Eritrea.svg"
 author = "Unknown author"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Eritrea_(Africa_orthographic_projection).svg"
+author = "Africa_(orthographic_projection).svg: Martin23230 LocationEritrea.svg: User:Rei-artur derivative work: Sémhur (talk)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Fiat Tagliero Building"
+description = "Futurist petrol station of 1938 in Asmara built like an aeroplane, with two concrete wings 30 m wide held up with no pillars. It is the best-known building of Asmara, a city of Italian modernist architecture listed by UNESCO."
+source = "https://commons.wikimedia.org/wiki/File:Fiat_tagliero,_08.JPG"
+author = "sailko"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Asmara"
+role = "official"
+
+[language]
+official = []
+source = "https://en.wikipedia.org/wiki/Languages_of_Eritrea"
+
+[independence]
+date = "1993-05-24"
+from = "Ethiopia"

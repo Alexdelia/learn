@@ -1,11 +1,21 @@
 id = "vanuatu"
 kind = "country"
-tags = ["todo"]
 driving = "right"
 wikipedia = "Vanuatu"
 
+un = "member"
+script = ["Latin"]
+demonym = "Ni-Vanuatu"
+sources = [
+	"https://en.wikipedia.org/wiki/Vanuatu",
+	"https://www.cia.gov/the-world-factbook/countries/vanuatu/",
+	"https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+]
+
 [name]
 official = "Vanuatu"
+long = "Republic of Vanuatu"
+former = ["New Hebrides"]
 
 [code]
 alpha_2 = "VU"
@@ -16,7 +26,7 @@ phone = "+678"
 source = "https://www.wikidata.org/wiki/Q686"
 
 [[currency]]
-name = "Vanuatu vatus"
+name = "Vanuatu vatu"
 code = "VUV"
 symbol = "VT"
 
@@ -60,7 +70,37 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Vanuatu.svg"
 author = "Kalontas Mahlon"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Vanuatu_on_the_globe_(Oceania_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "event"
+caption = "Naghol / land diving"
+description = "Men of Pentecost Island dive from tall wooden towers with only vines tied to their ankles. The Naghol ritual is held each year from April to June, at the yam harvest, and is said to have inspired bungee jumping."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Pentecost_Land_Diving.JPG"
+author = "Choguet"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Port Vila"
+role = "official"
+
+[language]
+official = ["Bislama", "English", "French"]
+source = "https://en.wikipedia.org/wiki/Vanuatu"
+
+[independence]
+date = "30 July 1980"
+from = "France and United Kingdom"

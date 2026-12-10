@@ -1,11 +1,55 @@
 id = "aruba"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "Netherlands (Kingdom of the)"
+demonym = "Aruban"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/",
+	"https://en.wikipedia.org/wiki/Aruba",
+]
+script = ["Latin"]
 wikipedia = "Aruba"
+driving = "right"
 
 [name]
 official = "Aruba"
+long = "Country of Aruba"
+
+[[capital]]
+city = "Oranjestad"
+role = "official"
+
+[language]
+official = ["Papiamento", "Dutch"]
+source = "https://en.wikipedia.org/wiki/Aruba"
+
+[[language.spoken]]
+name = "Papiamento"
+share = 69.4
+year = 2010
+source = "https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/"
+
+[[language.spoken]]
+name = "Spanish"
+share = 13.7
+year = 2010
+source = "https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/"
+
+[[language.spoken]]
+name = "English"
+share = 7.1
+year = 2010
+source = "https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/"
+
+[[language.spoken]]
+name = "Dutch"
+share = 6.1
+year = 2010
+source = "https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/"
+
+[independence]
+date = "1986-01-01"
+from = "Netherlands Antilles"
 
 [code]
 alpha_2 = "AW"
@@ -84,7 +128,25 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Aruba.svg"
 author = "Original: Whitney Smith Vector: Wester"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Aruba_in_its_region_(zoom).svg"
+author = "Saint_Kitts_and_Nevis_in_its_region.svg: TUBS Lesser_Antilles_location_map.svg: NordNordWest derivative work: Aplaice"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Fofoti / buttonwood tree"
+description = "A windswept tree bent by the trade winds, standing on the sand at Eagle Beach. Visitors photograph these leaning trees as a symbol of Aruba."
+source = "https://commons.wikimedia.org/wiki/File:Fofoti_Tree,_Eagle_Beach,_Aruba_(28568601953).jpg"
+author = "Jason Boldero from UK"
+license = "CC BY 2.0"

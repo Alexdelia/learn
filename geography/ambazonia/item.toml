@@ -1,0 +1,62 @@
+id = "ambazonia"
+kind = "movement"
+host = ["Cameroon"]
+sources = [
+	"https://en.wikipedia.org/wiki/Ambazonia",
+	"https://en.wikipedia.org/wiki/Anglophone_Crisis",
+	"https://en.wikipedia.org/wiki/Southern_Cameroons",
+	"https://en.wikipedia.org/wiki/Northwest_Region_(Cameroon)",
+	"https://en.wikipedia.org/wiki/Southwest_Region_(Cameroon)",
+	"https://en.wikipedia.org/wiki/Cameroon",
+	"https://en.wikipedia.org/wiki/Buea",
+	"https://en.wikipedia.org/wiki/Interim_Government_of_Ambazonia",
+]
+wikipedia = "Ambazonia"
+demonym = "Ambazonian"
+script = ["Latin"]
+
+[name]
+official = "Ambazonia"
+variant = ["Southern Cameroons", "Federal Republic of Ambazonia"]
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federal_Republic_of_Southern_Cameroons.svg"
+author = "Washiucho"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Southern_Cameroons_(orthographic_projection).svg"
+author = ""
+license = "Public domain"
+
+[[host_share]]
+host = "Cameroon"
+population = 17.8
+area = 9.0
+year = 2005
+source = "https://en.wikipedia.org/wiki/Northwest_Region_(Cameroon)"
+
+[[conflict]]
+start = "2017-09-09"
+side = ["Cameroon", "Ambazonia Defence Forces", "Southern Cameroons Defence Forces"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Anglophone_Crisis"
+
+[[capital]]
+city = "Buea"
+role = "official"
+note = "claimed capital"
+
+[government]
+name = "Interim Government of Ambazonia"
+since = "2017-10-31"
+source = "https://en.wikipedia.org/wiki/Interim_Government_of_Ambazonia"

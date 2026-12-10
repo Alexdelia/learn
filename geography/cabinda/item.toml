@@ -1,0 +1,53 @@
+id = "cabinda"
+kind = "movement"
+host = ["Angola"]
+sources = [
+	"https://en.wikipedia.org/wiki/Cabinda_Province",
+	"https://en.wikipedia.org/wiki/Cabinda_War",
+	"https://en.wikipedia.org/wiki/Front_for_the_Liberation_of_the_Enclave_of_Cabinda",
+	"https://en.wikipedia.org/wiki/Angola",
+]
+wikipedia = "Cabinda Province"
+demonym = "Cabindan"
+script = ["Latin"]
+
+[name]
+official = "Cabinda"
+variant = ["Cabinda Province", "Republic of Cabinda"]
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cabinda_(FLEC_propose).svg"
+author = "odder"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Cabinda_in_Angola_(special_marker).svg"
+author = "Derivative work: User:Profoss *Original work: NordNordWest"
+license = "CC BY-SA 3.0"
+
+[[host_share]]
+host = "Angola"
+population = 2.8
+area = 0.6
+year = 2014
+source = "https://en.wikipedia.org/wiki/Cabinda_Province"
+
+[[conflict]]
+start = "1975"
+side = ["Angola", "Front for the Liberation of the Enclave of Cabinda"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Cabinda_War"
+
+[[capital]]
+city = "Cabinda"
+role = "official"
+note = "provincial capital"

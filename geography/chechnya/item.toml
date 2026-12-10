@@ -1,0 +1,98 @@
+id = "chechnya"
+kind = "movement"
+host = ["Russian Federation"]
+sources = [
+	"https://en.wikipedia.org/wiki/Chechnya",
+	"https://en.wikipedia.org/wiki/Chechen%E2%80%93Russian_conflict",
+	"https://en.wikipedia.org/wiki/First_Chechen_War",
+	"https://en.wikipedia.org/wiki/Second_Chechen_War",
+	"https://en.wikipedia.org/wiki/Chechen_Republic_of_Ichkeria",
+	"https://en.wikipedia.org/wiki/Akhmad_Kadyrov_Mosque",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Cyrillic"]
+demonym = "Chechen"
+driving = "right"
+wikipedia = "Chechnya"
+
+[name]
+official = "Chechnya"
+long = "Chechen Republic"
+variant = ["Ichkeria"]
+local = ["Нохчийчоь", "Чеченская Республика"]
+
+[[capital]]
+city = "Grozny"
+role = "official"
+
+[language]
+official = ["Chechen", "Russian"]
+source = "https://en.wikipedia.org/wiki/Chechnya"
+
+[[host_share]]
+host = "Russian Federation"
+population = 1.0
+area = 0.1
+year = 2021
+source = "https://en.wikipedia.org/wiki/Chechnya"
+
+[[conflict]]
+start = "1994-12-11"
+end = "1996-08-31"
+side = ["Russian Federation", "Chechen Republic of Ichkeria"]
+outcome = "Russian forces withdrew under the Khasavyurt Accord and Chechnya gained de facto independence"
+source = "https://en.wikipedia.org/wiki/First_Chechen_War"
+
+[[conflict]]
+start = "1999-08-07"
+end = "2009-04-16"
+side = ["Russian Federation", "Chechen Republic of Ichkeria"]
+outcome = "Russia retook control and installed a pro-Russian administration; the counter-terrorism operation ended in 2009"
+source = "https://en.wikipedia.org/wiki/Second_Chechen_War"
+
+[government]
+name = "Chechen Republic of Ichkeria (government in exile)"
+since = "2007-11-25"
+source = "https://en.wikipedia.org/wiki/Chechen_Republic_of_Ichkeria"
+
+[[currency]]
+name = "Russian ruble"
+code = "RUB"
+
+[population]
+value = 1510824
+year = 2021
+source = "https://en.wikipedia.org/wiki/Chechnya"
+
+[area]
+value = 16165.0
+year = 2021
+source = "https://en.wikipedia.org/wiki/Chechnya"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Chechen_Republic_of_Ichkeria.svg"
+author = ""
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Locator_map_of_Chechnya,_Russia_(2014%E2%80%932022).svg"
+author = "Danloud"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Serdtse Chechni / Akhmad Kadyrov Mosque"
+description = "A large mosque in Grozny, opened in 2008 and named after Akhmad Kadyrov, with a tall central dome and slender minarets. Visitors and worshippers come to it as the main symbol of the capital; it is one of the largest mosques in Russia."
+source = "https://commons.wikimedia.org/wiki/File:Akhmad_Kadyrov_Mosque,_Grozny,_Chechnya,_Russia.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"

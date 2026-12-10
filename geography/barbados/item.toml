@@ -1,11 +1,31 @@
 id = "barbados"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+demonym = "Barbadian"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20251230020955/https://www.cia.gov/the-world-factbook/countries/barbados",
+	"https://en.wikipedia.org/wiki/Barbados",
+]
+script = ["Latin"]
 wikipedia = "Barbados"
+driving = "left"
 
 [name]
 official = "Barbados"
+
+[[capital]]
+city = "Bridgetown"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://web.archive.org/web/20251230020955/https://www.cia.gov/the-world-factbook/countries/barbados"
+
+[independence]
+date = "1966-11-30"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "BB"
@@ -79,7 +99,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Barbados.svg"
 author = "User:Denelson83"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Barbados_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+caption = "Rihanna"
+description = "Singer and businesswoman born in Saint Michael, Barbados, named a national hero of the country in 2021. She is known for hits such as Umbrella and Diamonds."
+source = "https://commons.wikimedia.org/wiki/File:Rihanna,_2012.jpg"
+author = "Eva Rinaldi"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "Sir Garfield Sobers"
+description = "Barbadian cricketer widely rated the greatest all-rounder in the game. In 1968 he hit six sixes in one over, and he is a national hero of Barbados."
+source = "https://commons.wikimedia.org/wiki/File:Sir_Garry_Sobers_2012.jpg"
+author = "The Madras"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Parliament Buildings, Bridgetown"
+description = "Coral-stone Victorian buildings in Bridgetown that house the parliament of Barbados, one of the oldest in the Commonwealth. They stand in the UNESCO-listed historic Bridgetown and its Garrison."
+source = "https://commons.wikimedia.org/wiki/File:Bridgetown_barbados_parliament_building.jpg"
+author = "regani"
 license = "Public domain"

@@ -1,11 +1,22 @@
 id = "equatorial_guinea"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Equatorial_Guinea",
+	"https://en.wikipedia.org/wiki/Languages_of_Equatorial_Guinea",
+	"https://www.africanews.com/2026/01/05/equatorial-guinea-relocates-capital/",
+]
+script = ["Latin"]
+demonym = "Equatorial Guinean"
 driving = "right"
 wikipedia = "Equatorial Guinea"
 
 [name]
 official = "Equatorial Guinea"
+long = "Republic of Equatorial Guinea"
+local = ["Guinea Ecuatorial", "Guinée équatoriale", "Guiné Equatorial"]
 
 [code]
 alpha_2 = "GQ"
@@ -81,3 +92,35 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Equatorial_Guinea.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Location_Equatorial_Guinea_AU_Africa.svg"
+author = "Alvaro1984 18"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Catedral de Santa Isabel / Saint Elizabeth Cathedral, Malabo"
+description = "Neo-Gothic cathedral in Malabo with two tall spires, built by Spanish missionaries between 1897 and 1916. It is the main Catholic church of the country and a symbol of Malabo."
+source = "https://commons.wikimedia.org/wiki/File:Santa_Isabel_Malabo_20131224_140204.jpg"
+author = "Denis Barthel"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Ciudad de la Paz"
+role = "official"
+
+[language]
+official = ["Spanish", "French", "Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Equatorial_Guinea"
+
+[independence]
+date = "1968-10-12"
+from = "Spain"

@@ -1,11 +1,33 @@
 id = "panama"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Panama",
+	"https://en.wikipedia.org/wiki/Languages_of_Panama",
+]
+script = ["Latin"]
+demonym = "Panamanian"
 driving = "right"
 wikipedia = "Panama"
 
 [name]
 official = "Panama"
+long = "Republic of Panama"
+local = ["Panamá"]
+
+[[capital]]
+city = "Panama City"
+role = "official"
+
+[language]
+official = ["Spanish"]
+source = "https://en.wikipedia.org/wiki/Panama"
+
+[independence]
+date = "1903-11-03"
+from = "Colombia"
 
 [code]
 alpha_2 = "PA"
@@ -84,7 +106,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg"
 author = "Zscout370 et al."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Panama_(orthographic_projection).svg"
+author = "Addicted04"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Esclusas de Miraflores / Miraflores Locks"
+description = "Locks of the Panama Canal near Panama City that lift ships between the Pacific and the canal lake. A container ship waits in the chamber while the water level changes."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Millaflores_Locks_-_Panama_Canal_-_3812235764.jpg"
+author = "hrs51"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+caption = "Mola"
+description = "Colorful layered appliqué panels sewn by Guna women, with geometric or animal designs, worn on blouses. The Guna of the Guna Yala islands sell molas to visitors."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:KunaWomanSellingMolas.jpg"
+author = "Markus Leupold-Löwenthal"
+license = "CC BY-SA 3.0"

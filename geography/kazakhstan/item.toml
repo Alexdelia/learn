@@ -1,11 +1,25 @@
 id = "kazakhstan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Kazakhstan",
+	"https://www.constituteproject.org/constitution/Kazakhstan_2022",
+	"https://en.wikipedia.org/wiki/Kazakhstan",
+	"https://en.wikipedia.org/wiki/Mausoleum_of_Khoja_Ahmed_Yasawi",
+	"https://en.wikipedia.org/wiki/Bayterek_Tower",
+]
+script = ["Cyrillic"]
+demonym = "Kazakhstani"
 driving = "right"
 wikipedia = "Kazakhstan"
 
 [name]
 official = "Kazakhstan"
+long = "Republic of Kazakhstan"
+local = ["Қазақстан Республикасы"]
+former = ["Kazakh SSR"]
 
 [code]
 alpha_2 = "KZ"
@@ -83,3 +97,54 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kazakhstan.svg"
 author = "Shaken Niyazbekop"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Kazakhstan_(orthographic_projection).svg"
+author = "Turkish Flame"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Baiqoñyr ğaryş ailağy / Baikonur Cosmodrome"
+description = "Spaceport run by Russia on land leased from Kazakhstan. Sputnik 1 and Gagarin's 1961 flight launched here, and all Russian crewed flights still do."
+source = "https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_IMG_2963_Baikonur_(37330920091).jpg"
+author = "Ninara from Helsinki, Finland"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Bäiterek / Baiterek"
+description = "A 105 m tower in Astana with an observation deck at 97 m inside its golden sphere. Its shape follows a legend of a tree of life holding the egg of the bird Samruk."
+source = "https://commons.wikimedia.org/wiki/File:Baiterek_August.jpg"
+author = "Quarot"
+license = "CC0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Qoja Ahmet Iasaui kesenesi / Mausoleum of Khoja Ahmed Yasawi"
+description = "Timurid mausoleum in Turkistan, a UNESCO World Heritage Site. Its huge entrance portal faces the visitor, and the building was never finished."
+source = "https://commons.wikimedia.org/wiki/File:Front_of_Ahmad_Yasawi_Mausoleum.jpg"
+author = "user:TheNomadEditor"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Astana"
+role = "official"
+
+[language]
+official = ["Kazakh", "Russian"]
+source = "https://www.constituteproject.org/constitution/Kazakhstan_2022"
+
+[independence]
+date = "1991-12-16"
+from = "Soviet Union"

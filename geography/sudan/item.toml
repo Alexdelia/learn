@@ -1,11 +1,23 @@
 id = "sudan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Sudan",
+	"https://en.wikipedia.org/wiki/Anglo-Egyptian_Sudan",
+	"https://www.aljazeera.com/news/2026/1/11/sudan-announces-governments-return-to-khartoum-from-wartime-capital",
+	"https://en.wikipedia.org/wiki/List_of_international_vehicle_registration_codes",
+]
+script = ["Arabic", "Latin"]
+demonym = "Sudanese"
 driving = "right"
 wikipedia = "Sudan"
 
 [name]
 official = "Sudan"
+long = "Republic of the Sudan"
+local = ["جمهورية السودان"]
 
 [code]
 alpha_2 = "SD"
@@ -13,6 +25,7 @@ alpha_3 = "SDN"
 tld = [".sd"]
 ioc = "SUD"
 phone = "+249"
+vehicle = "SUD"
 source = "https://www.wikidata.org/wiki/Q1049"
 
 [[currency]]
@@ -70,3 +83,45 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Sudan.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Sudan_(orthographic_projection).svg"
+author = "Keepscases"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Ahramat Meroe / Pyramids of Meroë"
+description = "Steep-sided pyramids that were tombs of kings and queens of the Kingdom of Kush, built from about 300 BCE to 350 CE in the desert near the Nile. Sudan has more pyramids than Egypt, and visitors see them at sunrise with few crowds."
+source = "https://commons.wikimedia.org/wiki/File:Meroe_Pyramids.jpg"
+author = "Laurent de Walick"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Jabal Barkal / Jebel Barkal"
+description = "Flat-topped sandstone hill by the Nile near Karima, a holy mountain of the Kushites and the Egyptians, who saw it as the home of the god Amun. Temple ruins stand at its foot, below a rock pinnacle on its cliff, and it is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Jebel_Barkal.jpg"
+author = "Laurent de Walick"
+license = "CC BY 2.0"
+
+[[capital]]
+city = "Khartoum"
+role = "official"
+
+[language]
+official = ["Arabic", "English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Sudan"
+
+[independence]
+date = "1956-01-01"
+from = "United Kingdom and Egypt"

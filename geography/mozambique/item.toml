@@ -1,11 +1,70 @@
 id = "mozambique"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Mozambique",
+	"https://en.wikipedia.org/wiki/Mozambique",
+]
+script = ["Latin"]
+demonym = "Mozambican"
 driving = "left"
 wikipedia = "Mozambique"
 
 [name]
 official = "Mozambique"
+long = "Republic of Mozambique"
+former = ["Portuguese East Africa"]
+local = ["Moçambique"]
+
+[[capital]]
+city = "Maputo"
+role = "official"
+
+[language]
+official = ["Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+
+[[language.spoken]]
+name = "Emakhuwa"
+share = 26.3
+year = 2017
+source = "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+
+[[language.spoken]]
+name = "Portuguese"
+share = 16.8
+year = 2017
+source = "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+
+[[language.spoken]]
+name = "Xichangana"
+share = 8.9
+year = 2017
+source = "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+
+[[language.spoken]]
+name = "Cinyanja"
+share = 8.3
+year = 2017
+source = "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+
+[[language.spoken]]
+name = "Elomwe"
+share = 7.1
+year = 2017
+source = "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+
+[[language.spoken]]
+name = "Cisena"
+share = 6.9
+year = 2017
+source = "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+
+[independence]
+date = "1975-06-25"
+from = "Portugal"
 
 [code]
 alpha_2 = "MZ"
@@ -67,7 +126,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg"
 author = "FRELIMO"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Mozambique_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
 license = "Public domain"

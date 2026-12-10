@@ -1,11 +1,33 @@
 id = "antigua_and_barbuda"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+demonym = "Antiguan and Barbudan"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20260101072002/https://www.cia.gov/the-world-factbook/countries/antigua-and-barbuda/",
+	"https://en.wikipedia.org/wiki/Antigua_and_Barbuda",
+	"https://www.thearda.com/world-religion/national-profiles?u=10c",
+]
+script = ["Latin"]
 wikipedia = "Antigua and Barbuda"
+driving = "left"
 
 [name]
 official = "Antigua and Barbuda"
+variant = ["Antigua"]
+
+[[capital]]
+city = "St. John's"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://web.archive.org/web/20260101072002/https://www.cia.gov/the-world-factbook/countries/antigua-and-barbuda/"
+
+[independence]
+date = "1981-11-01"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "AG"
@@ -30,6 +52,36 @@ value = 440.3
 year = 2024
 source = "https://api.worldbank.org/v2/country/ATG/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[[religion]]
+group = "christian"
+share = 92.5
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=10c"
+
+[[religion]]
+group = "unaffiliated"
+share = 1.5
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=10c"
+
+[[religion]]
+group = "muslim"
+share = 0.8
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=10c"
+
+[[religion]]
+group = "hindu"
+share = 0.4
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=10c"
+
+[[religion]]
+group = "other"
+share = 4.8
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=10c"
+
 [world_rank]
 population = 202
 area = 196
@@ -42,7 +94,35 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Antigua_and_Barbuda.svg"
 author = "Original: Sir Reginald Samuel Vector: David Benbennick"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Antigua_and_Barbuda_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Nelson's Dockyard"
+description = "A restored 18th-century Royal Navy dockyard at English Harbour, a UNESCO World Heritage Site. Yachts moor there and visitors tour its Georgian buildings."
+source = "https://commons.wikimedia.org/wiki/File:Antigua_English_Harbour_Nelson%27s_Dockyard_1.jpg"
+author = "Dr. Thomas Liptak"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "Viv Richards"
+description = "Antiguan cricketer who captained the West Indies and dominated batting in the 1970s and 1980s. He was knighted by Antigua and Barbuda, and a stadium there bears his name."
+source = "https://commons.wikimedia.org/wiki/File:Sir_Vivian_Richards.jpg"
+author = "balhead"
+license = "CC BY-SA 2.0"

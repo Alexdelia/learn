@@ -1,0 +1,57 @@
+id = "oromia"
+kind = "movement"
+host = ["Ethiopia"]
+sources = [
+	"https://en.wikipedia.org/wiki/Oromia",
+	"https://en.wikipedia.org/wiki/Oromo_conflict",
+	"https://en.wikipedia.org/wiki/Oromo_Liberation_Army",
+	"https://en.wikipedia.org/wiki/Languages_of_Ethiopia",
+]
+wikipedia = "Oromia"
+demonym = "Oromo"
+script = ["Latin"]
+
+[name]
+official = "Oromia"
+variant = ["Oromia Region", "Oromia Regional State"]
+local = ["Oromiyaa"]
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Oromia_Region.svg"
+author = "Own work"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Oromia_in_Ethiopia.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[host_share]]
+host = "Ethiopia"
+population = 36.6
+area = 32.0
+year = 2007
+source = "https://en.wikipedia.org/wiki/Oromia"
+
+[[conflict]]
+start = "1973"
+side = ["Ethiopia", "Oromo Liberation Front", "Oromo Liberation Army"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Oromo_conflict"
+
+[[capital]]
+city = "Adama"
+role = "seat of government"
+note = "de facto"
+
+[language]
+official = ["Oromo"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"

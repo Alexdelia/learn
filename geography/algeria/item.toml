@@ -1,11 +1,22 @@
 id = "algeria"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Algeria",
+	"https://www.constituteproject.org/constitution/Algeria_2020",
+	"https://en.wikipedia.org/wiki/Languages_of_Algeria",
+]
+script = ["Arabic", "Latin", "Tifinagh"]
+demonym = "Algerian"
 driving = "right"
 wikipedia = "Algeria"
 
 [name]
 official = "Algeria"
+long = "People's Democratic Republic of Algeria"
+local = ["الجمهورية الجزائرية الديمقراطية الشعبية"]
 
 [code]
 alpha_2 = "DZ"
@@ -65,3 +76,56 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Algeria.svg"
 author = "Original: National Liberation Front of Algeria Vector: SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Algeria_(orthographic_projection).svg"
+author = "L'Américain"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Djamaâ El-Djazaïr / Great Mosque of Algiers"
+description = "Mosque on the bay of Algiers, inaugurated in 2024, with a 265 m minaret, the tallest in the world, in a complex for about 120,000 worshippers. Visitors come to climb the minaret for a view over the city and the sea."
+source = "https://commons.wikimedia.org/wiki/File:Djama%C3%A2_El_Djaza%C3%AFr_%E2%80%93_The_Great_Mosque_of_Algiers_1.jpg"
+author = "Rachid Hamatou"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Maqam Echahid / Martyrs' Memorial"
+description = "Concrete monument of 92 m on a hill above Algiers, made of three pillars shaped like palm leaves, opened in 1982 for the 20th anniversary of independence. It honours those killed in the war of independence, and a museum sits beneath it."
+source = "https://commons.wikimedia.org/wiki/File:Maqam_Echahid.jpg"
+author = "Zlotchy"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Timgad"
+description = "Roman city founded around 100 CE in the Aurès mountains, laid out on a strict grid and entered through the Arch of Trajan, with a theatre and a library. Visitors walk its paved streets among the standing columns, one of the best preserved Roman towns in North Africa."
+source = "https://commons.wikimedia.org/wiki/File:Arch_of_Trajan_(Timgad).jpg"
+author = "Bernard Gagnon"
+license = "CC BY 4.0"
+
+[[capital]]
+city = "Algiers"
+role = "official"
+
+[language]
+official = ["Arabic", "Tamazight"]
+second = ["French"]
+source = "https://www.constituteproject.org/constitution/Algeria_2020"
+
+[independence]
+date = "1962-07-05"
+from = "France"

@@ -1,11 +1,33 @@
 id = "pitcairn_islands"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom"
+sources = [
+	"https://en.wikipedia.org/wiki/Pitcairn_Islands",
+	"https://www.gov.pn/",
+]
+demonym = "Pitcairn Islander"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Pitcairn Islands"
 
 [name]
 official = "Pitcairn Islands"
+long = "Pitcairn, Henderson, Ducie and Oeno Islands"
+variant = ["Pitcairn"]
+local = ["Pitkern Ailen"]
+
+[[capital]]
+city = "Adamstown"
+role = "official"
+
+[language]
+official = ["Pitkern", "English"]
+source = "https://en.wikipedia.org/wiki/Pitcairn_Islands"
+
+[area]
+value = 47.0
+year = 2025
+source = "https://en.wikipedia.org/wiki/Pitcairn_Islands"
 
 [code]
 alpha_2 = "PN"
@@ -38,7 +60,25 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Pitcairn_Islands.svg"
 author = "User:Dbenbenn"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Pitcairn_Islands_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "event"
+file = "picture-3.jpg"
+caption = "Mutiny on the Bounty"
+description = "A print of Lieutenant Bligh and loyal crew cast adrift in 1789 after the mutiny. The mutineers later settled Pitcairn, and many islanders descend from them."
+source = "https://commons.wikimedia.org/wiki/File:Mutiny_HMS_Bounty.jpg"
+author = "Robert Dodd"
 license = "Public domain"

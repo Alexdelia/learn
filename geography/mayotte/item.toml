@@ -1,11 +1,37 @@
 id = "mayotte"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "France"
+host = ["France"]
+un = "none"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006071194/",
+	"https://en.wikipedia.org/wiki/Mayotte",
+]
+script = ["Latin"]
+demonym = "Mahoran"
 driving = "right"
 wikipedia = "Mayotte"
 
 [name]
 official = "Mayotte"
+long = "Department of Mayotte"
+local = ["Maore"]
+
+[[capital]]
+city = "Mamoudzou"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Mayotte"
+
+[[claim]]
+claimant = "Comoros"
+scope = "whole"
+state = "disputed"
+since = "1975"
 
 [code]
 alpha_2 = "YT"
@@ -24,6 +50,11 @@ symbol = "€"
 value = 320901
 year = 2024
 source = "https://www.wikidata.org/wiki/Q17063"
+
+[area]
+value = 374.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Mayotte"
 
 [[religion]]
 group = "christian"
@@ -57,10 +88,11 @@ file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.png"
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Mayotte_on_the_globe_(Madagascar_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mayotte_(Local).svg"
-author = "Germenfer"
-license = "CC0"

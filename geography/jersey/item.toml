@@ -1,11 +1,40 @@
 id = "jersey"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom of Great Britain and Northern Ireland"
+demonym = "Jerseyman"
+sources = [
+	"https://en.wikipedia.org/wiki/Jersey",
+	"https://en.wikipedia.org/wiki/Demographics_of_Jersey",
+	"https://www.policy.je/papers/religion-in-jersey",
+]
+script = ["Latin"]
 driving = "left"
 wikipedia = "Jersey"
 
 [name]
 official = "Jersey"
+long = "Bailiwick of Jersey"
+local = ["Jèrri"]
+
+[[capital]]
+city = "St Helier"
+role = "official"
+
+[language]
+official = ["English", "French", "Jèrriais"]
+source = "https://en.wikipedia.org/wiki/Jersey"
+
+[[religion]]
+group = "christian"
+share = 52.3
+year = 2015
+source = "https://en.wikipedia.org/wiki/Jersey"
+
+[[religion]]
+group = "unaffiliated"
+share = 39.0
+year = 2015
+source = "https://en.wikipedia.org/wiki/Jersey"
 
 [code]
 alpha_2 = "JE"
@@ -36,11 +65,44 @@ population = 200
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[area]
+value = 119.6
+year = 2024
+source = "https://en.wikipedia.org/wiki/Jersey"
+
 [[picture]]
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Jersey.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Jersey_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Mont Orgueil"
+description = "A medieval castle on a rocky headland above the harbour of Gorey, built in the 13th century to defend the island against France. Visitors walk through its many levels and look out over the sea."
+source = "https://commons.wikimedia.org/wiki/File:Mont_Orgueil_and_Gorey.jpg"
+author = "Daniel Kraft"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "namesake"
+file = "picture-4.jpg"
+caption = "Jersey cow"
+description = "A small fawn-coloured dairy cow bred on the island, famous for very rich milk and cream. The breed is now kept on farms around the world."
+source = "https://commons.wikimedia.org/wiki/File:Grouville_-_Vache_jersiaise_20181231.jpg"
+author = "Pymouss"
+license = "CC BY-SA 4.0"

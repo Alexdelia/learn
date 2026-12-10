@@ -1,11 +1,31 @@
 id = "united_states_minor_outlying_islands"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "United States of America"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/United_States_Minor_Outlying_Islands",
+	"https://en.wikipedia.org/wiki/Wake_Island",
+	"https://en.wikipedia.org/wiki/Navassa_Island",
+]
+script = ["Latin"]
 wikipedia = "United States Minor Outlying Islands"
+driving = "right"
 
 [name]
 official = "United States Minor Outlying Islands"
+variant = ["US Minor Outlying Islands"]
+
+[[claim]]
+claimant = "Marshall Islands"
+scope = "part"
+state = "disputed"
+since = "1973"
+
+[[claim]]
+claimant = "Haiti"
+scope = "part"
+state = "disputed"
+since = "1801"
 
 [code]
 alpha_2 = "UM"
@@ -26,11 +46,27 @@ source = "https://www.wikidata.org/wiki/Q16645"
 [world_rank]
 population = 245
 
+[area]
+value = 34.3
+year = 2024
+source = "https://en.wikipedia.org/wiki/United_States_Minor_Outlying_Islands"
+
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg"
-author = "Uploaded by Dbenbenn; edited by users such as Zscout370, Jacobolus, Indolences, and Technion."
+source = "https://commons.wikimedia.org/wiki/File:United_States_Minor_Outlying_Island_in_Oceania_(small_islands_magnified).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Midway Atoll"
+description = "Ring-shaped coral atoll with Sand Island and Eastern Island, an old US naval air station and now a wildlife refuge famous for its albatross colony. It was the site of the 1942 Battle of Midway."
+source = "https://commons.wikimedia.org/wiki/File:Midway_Atoll_aerial_photo_2008.JPG"
+author = "U.S. Fish and Wildlife Service"
 license = "Public domain"

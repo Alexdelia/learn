@@ -1,11 +1,23 @@
 id = "ethiopia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Obelisk_of_Axum",
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Ethiopia",
+	"https://en.wikipedia.org/wiki/Ethiopia",
+]
+script = ["Ge'ez", "Latin"]
+demonym = "Ethiopian"
 driving = "right"
 wikipedia = "Ethiopia"
 
 [name]
 official = "Ethiopia"
+long = "Federal Democratic Republic of Ethiopia"
+former = ["Abyssinia"]
+local = ["ኢትዮጵያ"]
 
 [code]
 alpha_2 = "ET"
@@ -71,3 +83,99 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia.svg"
 author = "Drawn by User:SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Ethiopia_(Africa_orthographic_projection).svg"
+author = "Africa (orthographic projection).svg: Martin23230 LocationEritrea.svg: User:Rei-artur derivative work Sémhur"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Bete Giyorgis / Church of Saint George, Lalibela"
+description = "Cross-shaped church carved down into the red rock of Lalibela in the 13th century, one of eleven rock-hewn churches. Orthodox pilgrims still worship there, above all at Genna, the Ethiopian Christmas."
+source = "https://commons.wikimedia.org/wiki/File:Bete_Giyorgis_01.jpg"
+author = "Bernard Gagnon"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Hawelti Akhsum / Aksum stelae"
+description = "Giant carved granite obelisks of the ancient Aksumite kingdom, up to about 25 m tall, that mark royal tombs about 1,700 years old. The tallest still stand in the town of Aksum, a UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:Axum_northern_stelea_park.jpg"
+author = "Jialiang Gao www.peace-on-earth.org"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Dallol"
+description = "Hot spring field in the Danakil Depression, 125 m below sea level, one of the hottest places on Earth. Yellow sulphur, green acid pools and salt crusts draw tourists with armed escorts."
+source = "https://commons.wikimedia.org/wiki/File:Dallol,_Danakil_Depression.jpg"
+author = "Barrowbob"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Addis Ababa"
+role = "official"
+
+[language]
+official = ["Amharic", "Oromo", "Somali", "Afar", "Tigrinya"]
+minority = ["Harari", "Sidama", "Berta", "Gumuz"]
+source = "https://en.wikipedia.org/wiki/Ethiopia"
+
+[[language.spoken]]
+name = "Oromo"
+share = 33.8
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+
+[[language.spoken]]
+name = "Amharic"
+share = 29.3
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+
+[[language.spoken]]
+name = "Somali"
+share = 6.2
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+
+[[language.spoken]]
+name = "Tigrinya"
+share = 5.9
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+
+[[language.spoken]]
+name = "Sidama"
+share = 4.0
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+
+[[language.spoken]]
+name = "Wolaytta"
+share = 2.2
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+
+[[language.spoken]]
+name = "Gurage"
+share = 2.0
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+
+[[language.spoken]]
+name = "Afar"
+share = 1.7
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"

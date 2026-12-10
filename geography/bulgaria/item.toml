@@ -1,11 +1,25 @@
 id = "bulgaria"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Bulgaria",
+	"https://en.wikipedia.org/wiki/Languages_of_Bulgaria",
+	"https://www.parliament.bg/en/const",
+	"https://census2021.bg",
+	"https://en.wikipedia.org/wiki/Rila_Monastery",
+	"https://en.wikipedia.org/wiki/Alexander_Nevsky_Cathedral,_Sofia",
+]
+script = ["Cyrillic"]
+demonym = "Bulgarian"
 driving = "right"
 wikipedia = "Bulgaria"
 
 [name]
 official = "Bulgaria"
+long = "Republic of Bulgaria"
+local = ["България", "Република България"]
 
 [code]
 alpha_2 = "BG"
@@ -77,3 +91,50 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria.svg"
 author = "SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Bulgaria_(orthographic_projection).svg"
+author = "Matankic"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Rilski manastir / Rila Monastery"
+description = "The largest Eastern Orthodox monastery in Bulgaria, founded in the 10th century in the Rila Mountains, with striped arches and painted walls around a central church. Pilgrims and visitors come to see its frescoes; it is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Rila_Monastery,_August_2013.jpg"
+author = "Raggatt2000"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Hram-pametnik Sveti Aleksandar Nevski / Alexander Nevsky Cathedral"
+description = "A gold-domed Orthodox cathedral in Sofia, built between 1882 and 1912 as a memorial to the Russian soldiers who died freeing Bulgaria from Ottoman rule. Visitors can see the icon museum in its crypt."
+source = "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Cathedral,_Sofia_(by_Pudelek).JPG"
+author = "Pudelek (Marcin Szala)"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Sofia"
+role = "official"
+
+[language]
+official = ["Bulgarian"]
+source = "https://www.parliament.bg/en/const"
+
+[[language.spoken]]
+name = "Bulgarian"
+share = 86.2
+year = 2021
+source = "https://census2021.bg"
+
+[independence]
+date = "1908-09-22"
+from = "Ottoman Empire"

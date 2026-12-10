@@ -1,11 +1,23 @@
 id = "benin"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Benin",
+	"https://en.wikipedia.org/wiki/Languages_of_Benin",
+	"http://web.archive.org/web/20260106181537/https://www.cia.gov/the-world-factbook/countries/benin/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Beninese"
 driving = "right"
 wikipedia = "Benin"
 
 [name]
 official = "Benin"
+long = "Republic of Benin"
+former = ["Dahomey"]
+local = ["République du Bénin"]
 
 [code]
 alpha_2 = "BJ"
@@ -70,3 +82,50 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Benin.svg"
 author = "Drawn by User:SKopp, rewritten by User:Gabbe"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Benin_(orthographic_projection_with_inset).svg"
+author = "Flappiefh"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Ganvié"
+description = "Stilt village on Lake Nokoué, built over the water by people who fled slave raiders, home to about 20,000 people who move and trade by pirogue. Visitors tour its floating markets, and it is called the Venice of Africa."
+source = "https://commons.wikimedia.org/wiki/File:The_village_of_Ganvi%C3%A9_on_Lake_Nokou%C3%A9.jpg"
+author = "Dr. Ondřej Havelka (cestovatel)"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Palais royaux d'Abomey / Royal Palaces of Abomey"
+description = "Walled complex of the kings of Dahomey, who ruled from the 17th to the 19th century, with clay bas-reliefs telling the deeds of each king. It is a UNESCO World Heritage Site and holds a history museum."
+source = "https://commons.wikimedia.org/wiki/File:Abomey_royal_palace_wall.jpg"
+author = "Willem Heerbaart"
+license = "CC BY 2.0"
+
+[[capital]]
+city = "Porto-Novo"
+role = "official"
+
+[[capital]]
+city = "Cotonou"
+role = "seat of government"
+note = "economic capital, seat of government"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Benin"
+
+[independence]
+date = "1960-08-01"
+from = "France"

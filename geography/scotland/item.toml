@@ -1,0 +1,153 @@
+id = "scotland"
+kind = "movement"
+host = ["United Kingdom of Great Britain and Northern Ireland"]
+demonym = "Scottish"
+sources = [
+	"https://en.wikipedia.org/wiki/Scotland",
+	"https://en.wikipedia.org/wiki/2014_Scottish_independence_referendum",
+	"https://en.wikipedia.org/wiki/Scottish_Government",
+	"https://en.wikipedia.org/wiki/Scottish_Languages_Act_2025",
+	"https://www.legislation.gov.uk/asp/2025/10/contents",
+	"https://en.wikipedia.org/wiki/Demographics_of_Scotland",
+	"https://en.wikipedia.org/wiki/United_Kingdom",
+]
+script = ["Latin"]
+wikipedia = "Scotland"
+driving = "left"
+
+[name]
+official = "Scotland"
+local = ["Alba"]
+
+[[capital]]
+city = "Edinburgh"
+role = "official"
+
+[language]
+official = ["English", "Scottish Gaelic", "Scots"]
+source = "https://en.wikipedia.org/wiki/Scottish_Languages_Act_2025"
+
+[[host_share]]
+host = "United Kingdom of Great Britain and Northern Ireland"
+population = 8.0
+area = 32.9
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[referendum]]
+date = "2014-09-18"
+question = "Should Scotland be an independent country?"
+recognized = true
+turnout = 84.6
+yes = 44.7
+source = "https://en.wikipedia.org/wiki/2014_Scottish_independence_referendum"
+
+[government]
+name = "Scottish Government"
+since = "1999-07-01"
+control = ["education", "health", "justice", "policing", "housing", "transport", "environment", "rural affairs", "some taxes"]
+source = "https://en.wikipedia.org/wiki/Scottish_Government"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
+symbol = "£"
+
+[population]
+value = 5439842
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[area]
+value = 80231.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[religion]]
+group = "christian"
+share = 38.8
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[religion]]
+group = "unaffiliated"
+share = 51.1
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[religion]]
+group = "muslim"
+share = 2.2
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[religion]]
+group = "hindu"
+share = 0.6
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[religion]]
+group = "buddhist"
+share = 0.3
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[religion]]
+group = "jewish"
+share = 0.1
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[religion]]
+group = "other"
+share = 0.8
+year = 2022
+source = "https://en.wikipedia.org/wiki/Scotland"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Scotland.svg"
+author = "none known"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Scotland_in_the_UK_and_Europe.svg"
+author = "Blank map of Europe (with disputed regions).svg: maix (talk) derivative work: Alphathon /'æɫfə.θɒn/ (talk)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Caisteal Dhùn Èideann / Edinburgh Castle"
+description = "A fortress on an extinct volcano above the capital, with parts dating back to the 12th century. Visitors see the Scottish crown jewels and hear the One O'Clock Gun fired every day."
+source = "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Esplanade_20211019.jpg"
+author = "Daniel Kraft"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Loch Nis / Loch Ness"
+description = "A long, deep freshwater lake in the Highlands with the ruins of Urquhart Castle on its shore. It is famous worldwide for the legend of the Loch Ness Monster."
+source = "https://commons.wikimedia.org/wiki/File:The_Loch_Ness_and_Urquhart_castle.jpg"
+author = "Eusebius"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Forth Bridge"
+description = "A red steel cantilever railway bridge over the Firth of Forth near Edinburgh, opened in 1890. It is on the UNESCO World Heritage list, and repainting it is a proverbial never-ending job."
+source = "https://commons.wikimedia.org/wiki/File:Forth_Bridge_2022.jpg"
+author = "MrMasterKeyboard"
+license = "CC BY-SA 4.0"

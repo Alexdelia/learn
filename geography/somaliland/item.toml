@@ -1,0 +1,95 @@
+id = "somaliland"
+kind = "country"
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Somaliland",
+	"https://en.wikipedia.org/wiki/International_recognition_of_Somaliland",
+	"https://en.wikipedia.org/wiki/Demographics_of_Somaliland",
+	"https://en.wikipedia.org/wiki/Languages_of_Somaliland",
+]
+demonym = "Somalilander"
+script = ["Latin"]
+driving = "right"
+wikipedia = "Somaliland"
+
+[independence]
+date = "1991-05-18"
+from = "Somalia"
+
+[name]
+official = "Somaliland"
+long = "Republic of Somaliland"
+local = ["Soomaaliland"]
+
+[recognition]
+not_recognized_by = []
+
+[recognition.count]
+value = 1
+year = 2025
+source = "https://en.wikipedia.org/wiki/International_recognition_of_Somaliland"
+
+[[claim]]
+claimant = "Somalia"
+scope = "whole"
+state = "disputed"
+since = "1991"
+
+[[capital]]
+city = "Hargeisa"
+role = "official"
+
+[language]
+official = ["Somali"]
+second = ["Arabic", "English"]
+source = "https://en.wikipedia.org/wiki/Somaliland"
+
+[[currency]]
+name = "Somaliland shilling"
+
+[population]
+value = 6200000
+year = 2024
+source = "https://en.wikipedia.org/wiki/Somaliland"
+
+[area]
+value = 176120.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Somaliland"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Somaliland.svg"
+author = "Government of Somaliland"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "inset"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Somaliland_(orthographic_projection).svg"
+author = "Flappiefh with some additional modifications by Offnfopt"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Laas_Geel.jpg"
+author = "Abdullah Geelah"
+license = "CC BY-SA 3.0"
+caption = "Laas Geel"
+description = "Cave complex near Hargeisa with some of the oldest rock art in the Horn of Africa, about 5,000 to 10,000 years old. Its red, white and ochre paintings mostly show decorated cattle with human figures."
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Hargeisa_War_Memorial.jpg"
+author = "Buufin"
+license = "CC0"
+caption = "Hargeisa War Memorial"
+description = "Monument in the centre of Hargeisa that mounts a MiG-17 fighter jet on a stone gateway, recalling the 1988 bombing of the city during the war against the Somali government. It is the best-known symbol of the Somaliland independence struggle."

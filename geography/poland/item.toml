@@ -1,11 +1,28 @@
 id = "poland"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Poland",
+	"https://en.wikipedia.org/wiki/Languages_of_Poland",
+	"https://stat.gov.pl/spisy-powszechne/nsp-2021/nsp-2021-wyniki-ostateczne/",
+	"http://ksng.gugik.gov.pl/english/files/act_on_national_minorities.pdf",
+	"https://www.constituteproject.org/constitution/Poland_2009",
+	"https://en.wikipedia.org/wiki/Malbork_Castle",
+	"https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine",
+	"https://en.wikipedia.org/wiki/Cloth_Hall,_Krak%C3%B3w",
+	"https://en.wikipedia.org/wiki/Frederic_Chopin",
+]
+script = ["Latin"]
+demonym = "Polish"
 driving = "right"
 wikipedia = "Poland"
 
 [name]
 official = "Poland"
+long = "Republic of Poland"
+local = ["Polska", "Rzeczpospolita Polska"]
 
 [code]
 alpha_2 = "PL"
@@ -63,5 +80,73 @@ kind = "flag"
 file = "picture-1.svg"
 caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg"
-author = "See below."
+author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Poland_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+caption = ""
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Zamek w Malborku / Malbork Castle"
+description = "A 13th-century brick castle on the Nogat river, built by the Teutonic Knights and the largest castle in the world by land area. Visitors walk its courtyards, halls and museums."
+source = "https://commons.wikimedia.org/wiki/File:High_Castle_and_bastions_in_Malbork.jpg"
+author = "DerHexer"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Kopalnia soli Wieliczka / Wieliczka Salt Mine"
+description = "A salt mine near Kraków worked since the 13th century, with chapels and statues carved from rock salt by miners. Visitors go down to walk its galleries and see the St. Kinga Chapel."
+source = "https://commons.wikimedia.org/wiki/File:Saint_Kinga_Chapel_in_Wieliczka_Salt_Mine.jpg"
+author = "Андрей Романенко"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Sukiennice / Cloth Hall"
+description = "A Renaissance trading hall in the middle of Kraków's Main Market Square, one of the largest medieval squares in Europe. Stalls inside sell amber, wooden boxes and souvenirs."
+source = "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall,_3_Main_Market_Square,_Old_Town,_Krak%C3%B3w,_Poland.jpg"
+author = "Igor123121"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 6
+kind = "person"
+file = "picture-6.jpg"
+caption = "Fryderyk Chopin / Frédéric Chopin"
+description = "Poland's best-known composer and pianist (1810-1849), born near Warsaw, who wrote mostly for the piano. The International Chopin Piano Competition takes place in Warsaw every five years."
+source = "https://commons.wikimedia.org/wiki/File:Fr%C3%A9d%C3%A9ric_Chopin_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1717.jpg"
+author = "Eugène Delacroix"
+license = "Public domain"
+
+[[capital]]
+city = "Warsaw"
+role = "official"
+
+[language]
+official = ["Polish"]
+minority = ["Kashubian"]
+source = "http://ksng.gugik.gov.pl/english/files/act_on_national_minorities.pdf"
+
+[[language.spoken]]
+name = "Polish"
+share = 99.6
+year = 2021
+source = "https://stat.gov.pl/spisy-powszechne/nsp-2021/nsp-2021-wyniki-ostateczne/"
+
+[independence]
+date = "1918-11-11"

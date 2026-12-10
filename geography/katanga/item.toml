@@ -1,0 +1,54 @@
+id = "katanga"
+kind = "movement"
+host = ["Democratic Republic of the Congo"]
+sources = [
+	"https://en.wikipedia.org/wiki/Katanga_Province",
+	"https://en.wikipedia.org/wiki/State_of_Katanga",
+	"https://en.wikipedia.org/wiki/Katanga_insurgency",
+	"https://en.wikipedia.org/wiki/Mai-Mai_Kata_Katanga",
+	"https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo",
+]
+wikipedia = "Katanga Province"
+demonym = "Katangese"
+script = ["Latin"]
+
+[name]
+official = "Katanga"
+variant = ["Katanga Province", "State of Katanga"]
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Katanga.svg"
+author = "Vectorized by Lexicon (2006-10-02) and User:Froztbyte (2010-01-25)"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Katanga_in_Democratic_Republic_of_the_Congo.svg"
+author = "Derivative work: User:Profoss - Original work:Uwe Dedering"
+license = "CC BY-SA 3.0"
+
+[[conflict]]
+start = "1963"
+side = ["Democratic Republic of the Congo", "Katangese rebel factions"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Katanga_insurgency"
+
+[[conflict]]
+start = "1960"
+end = "1963"
+side = ["State of Katanga", "Congo-Léopoldville", "United Nations"]
+outcome = "secession ended by UN forces"
+source = "https://en.wikipedia.org/wiki/State_of_Katanga"
+
+[[capital]]
+city = "Lubumbashi"
+role = "official"
+note = "capital of the State of Katanga, then Élisabethville"

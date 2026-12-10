@@ -1,11 +1,32 @@
 id = "uganda"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Uganda",
+	"https://en.wikipedia.org/wiki/Languages_of_Uganda",
+	"https://www.constituteproject.org/constitution/Uganda_2017",
+]
+demonym = "Ugandan"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Uganda"
 
+[independence]
+date = "1962-10-09"
+from = "United Kingdom"
+
 [name]
 official = "Uganda"
+long = "Republic of Uganda"
+
+[[capital]]
+city = "Kampala"
+role = "official"
+
+[language]
+official = ["English", "Swahili"]
+source = "https://www.constituteproject.org/constitution/Uganda_2017"
 
 [code]
 alpha_2 = "UG"
@@ -19,7 +40,7 @@ source = "https://www.wikidata.org/wiki/Q1036"
 [[currency]]
 name = "Ugandan shilling"
 code = "UGX"
-symbol = "UGX"
+symbol = "USh"
 
 [population]
 value = 51384894
@@ -67,7 +88,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Uganda.svg"
 author = "tobias"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Uganda_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "CC0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:The_Basillica_of_the_Uganda_Martyrs,_Namugongo_01.jpg"
+author = "Lebu Ayiga"
+license = "CC0"
+caption = "Uganda Martyrs Basilica"
+description = "Cone-shaped Catholic shrine at Namugongo near Kampala, built on the site where Christian converts were executed in the 1880s. Pilgrims from across Africa gather there every 3 June."
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Murchison_Falls_from_below.jpg"
+author = "Oliver Sedlacek"
+license = "Public domain"
+caption = "Murchison Falls"
+description = "Waterfall where the Nile is forced through a gap about 7 m wide and drops some 43 m, in Murchison Falls National Park. Visitors take boat trips up the river to its foot."
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Kampala_Kasubi_Tombs.jpg"
+author = "not not phil from SF, CA, US"
+license = "CC BY-SA 2.0"
+caption = "Kasubi Tombs"
+description = "Thatched royal burial ground of the Buganda kings in Kampala, a UNESCO World Heritage Site. Its main hall, a huge grass dome on wooden poles, burned in 2010 and was rebuilt."

@@ -1,11 +1,23 @@
 id = "ghana"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Ghana",
+	"https://en.wikipedia.org/wiki/Languages_of_Ghana",
+	"http://web.archive.org/web/20260105130433/https://www.cia.gov/the-world-factbook/countries/ghana/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Ghanaian"
 driving = "right"
 wikipedia = "Ghana"
 
 [name]
 official = "Ghana"
+long = "Republic of Ghana"
+former = ["Gold Coast"]
+local = ["Republic of Ghana"]
 
 [code]
 alpha_2 = "GH"
@@ -71,3 +83,55 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg"
 author = "Theodosia Okoh"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Ghana_(orthographic_projection).svg"
+author = "Image source: Martin23230; * Derivative work: by Marcos Elias de Oliveira Júnior talk! + — Marcos Elias de Oliveira Júnior fala! + (contact here)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Cape Coast Castle"
+description = "White fort on the Gulf of Guinea, built by the Swedes and later held by the British, where enslaved Africans were held before shipment across the Atlantic. Visitors tour its dungeons and the Door of No Return."
+source = "https://commons.wikimedia.org/wiki/File:Cape_Coast_Castle,_Cape_Coast,_Ghana.JPG"
+author = "Rjruiziii"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "Kwame Nkrumah"
+description = "First prime minister and president of Ghana, who led the Gold Coast to independence in 1957, the first in sub-Saharan Africa. His mausoleum and memorial park stand in Accra."
+source = "https://commons.wikimedia.org/wiki/File:Kwame_Nkrumah_Monument_at_the_Kwame_Nkrumah_Mausoleum_and_Memorial_Park,_Accra_01.jpg"
+author = "Nkansahrexford"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Kente"
+description = "Hand-woven silk and cotton cloth of the Akan and Ewe peoples, made of narrow strips sewn together in bright geometric patterns. It is worn at weddings, festivals and graduations."
+source = "https://commons.wikimedia.org/wiki/File:Ewe_kente_2,_Ghana.JPG"
+author = "ZSM"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Accra"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Ghana"
+
+[independence]
+date = "1957-03-06"
+from = "United Kingdom"

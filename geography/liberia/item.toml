@@ -1,11 +1,22 @@
 id = "liberia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Liberia",
+	"https://en.wikipedia.org/wiki/Languages_of_Liberia",
+	"http://web.archive.org/web/20251226162048/https://www.cia.gov/the-world-factbook/countries/liberia/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Liberian"
 driving = "right"
 wikipedia = "Liberia"
 
 [name]
 official = "Liberia"
+long = "Republic of Liberia"
+local = ["Republic of Liberia"]
 
 [code]
 alpha_2 = "LR"
@@ -20,6 +31,11 @@ source = "https://www.wikidata.org/wiki/Q1014"
 name = "Liberian dollar"
 code = "LRD"
 symbol = "L$"
+
+[[currency]]
+name = "United States dollar"
+code = "USD"
+symbol = "$"
 
 [population]
 value = 5731206
@@ -71,3 +87,45 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Liberia.svg"
 author = "Government of Liberia"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Liberia_(orthographic_projection).svg"
+author = "Imag source: Martin23230; * Derivative work: by Marcos Elias de Oliveira Júnior talk! + — Marcos Elias de Oliveira Júnior fala! + (contact here)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+caption = "Ellen Johnson Sirleaf"
+description = "President of Liberia from 2006 to 2018, the first elected female head of state in Africa, and a Nobel Peace Prize laureate in 2011."
+source = "https://commons.wikimedia.org/wiki/File:Ellen_Johnson-Sirleaf_(2022)_(cropped).jpg"
+author = "PMO Barbados"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "George Weah"
+description = "Former footballer, the only African to win the Ballon d'Or (1995), who became president of Liberia in 2018 and served until 2024."
+source = "https://commons.wikimedia.org/wiki/File:George_Weah_in_2019_(cropped).jpg"
+author = "U.S. Embassy in Monrovia, Liberia"
+license = "Public domain"
+
+[[capital]]
+city = "Monrovia"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Liberia"
+
+[independence]
+date = "1847-07-26"
+from = "American Colonization Society"

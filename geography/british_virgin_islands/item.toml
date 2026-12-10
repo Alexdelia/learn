@@ -1,11 +1,27 @@
 id = "british_virgin_islands"
-kind = "country"
-tags = ["todo"]
-driving = "left"
+kind = "territory"
+controller = "United Kingdom"
+demonym = "Virgin Islander"
+sources = [
+	"https://unterm.un.org/unterm2/en/country",
+	"https://web.archive.org/web/20251228175804/https://www.cia.gov/the-world-factbook/countries/british-virgin-islands",
+	"https://en.wikipedia.org/wiki/British_Virgin_Islands",
+]
+script = ["Latin"]
 wikipedia = "British Virgin Islands"
+driving = "left"
 
 [name]
 official = "British Virgin Islands"
+variant = ["BVI", "Virgin Islands (British)"]
+
+[[capital]]
+city = "Road Town"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://web.archive.org/web/20251228175804/https://www.cia.gov/the-world-factbook/countries/british-virgin-islands"
 
 [code]
 alpha_2 = "VG"
@@ -30,6 +46,30 @@ value = 151.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/VGB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[[religion]]
+group = "christian"
+share = 81.6
+year = 2010
+source = "https://web.archive.org/web/20251228175804/https://www.cia.gov/the-world-factbook/countries/british-virgin-islands"
+
+[[religion]]
+group = "unaffiliated"
+share = 7.9
+year = 2010
+source = "https://web.archive.org/web/20251228175804/https://www.cia.gov/the-world-factbook/countries/british-virgin-islands"
+
+[[religion]]
+group = "hindu"
+share = 1.9
+year = 2010
+source = "https://web.archive.org/web/20251228175804/https://www.cia.gov/the-world-factbook/countries/british-virgin-islands"
+
+[[religion]]
+group = "other"
+share = 6.2
+year = 2010
+source = "https://web.archive.org/web/20251228175804/https://www.cia.gov/the-world-factbook/countries/british-virgin-islands"
+
 [world_rank]
 population = 218
 area = 209
@@ -42,7 +82,25 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_British_Virgin_Islands.svg"
 author = "No machine-readable author provided. Dbenbenn assumed (based on copyright claims)."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:British_Virgin_Islands_in_its_region_(zoom).svg"
+author = "Saint_Kitts_and_Nevis_in_its_region.svg: TUBS Lesser_Antilles_location_map.svg: NordNordWest derivative work: Aplaice"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "The Baths"
+description = "Giant granite boulders on Virgin Gorda that form sea-filled caves and pools. People wade and snorkel through the passages to a sheltered beach."
+source = "https://commons.wikimedia.org/wiki/File:TheBaths_VirginGorda_BVI.jpg"
+author = "Jaro Nemčok"
+license = "CC BY-SA 3.0"

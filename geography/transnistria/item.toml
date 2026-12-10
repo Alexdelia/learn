@@ -1,0 +1,76 @@
+id = "transnistria"
+kind = "country"
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Transnistria",
+	"https://en.wikipedia.org/wiki/International_recognition_of_Transnistria",
+	"https://en.wikipedia.org/wiki/Transnistrian_Declaration_of_Independence",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Cyrillic"]
+demonym = "Transnistrian"
+driving = "right"
+wikipedia = "Transnistria"
+
+[name]
+official = "Transnistria"
+long = "Pridnestrovian Moldavian Republic"
+variant = ["Pridnestrovie", "Transdniestria"]
+local = ["Приднестровская Молдавская Республика", "Република Молдовеняскэ Нистрянэ", "Придністровська Молдавська Республіка"]
+
+[recognition]
+not_recognized_by = []
+
+[recognition.count]
+value = 0
+year = 2025
+source = "https://en.wikipedia.org/wiki/Transnistria"
+
+[[claim]]
+claimant = "Republic of Moldova"
+scope = "whole"
+state = "frozen"
+since = "1990"
+
+[independence]
+date = "1990-09-02"
+from = "Moldavian Soviet Socialist Republic"
+
+[[capital]]
+city = "Tiraspol"
+role = "official"
+
+[language]
+official = ["Russian", "Moldovan", "Ukrainian"]
+source = "https://en.wikipedia.org/wiki/Transnistria"
+
+[[currency]]
+name = "Transnistrian ruble"
+
+[population]
+value = 475373
+year = 2015
+source = "https://en.wikipedia.org/wiki/Transnistria"
+
+[area]
+value = 4163.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Transnistria"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Transnistria_(state).svg"
+author = ""
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.jpg"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Location_Transnistria_Europe.png"
+author = "CatJar"
+license = "Public domain"

@@ -1,11 +1,19 @@
 id = "jamaica"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Jamaica",
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/",
+]
+script = ["Latin"]
+demonym = "Jamaican"
 driving = "left"
 wikipedia = "Jamaica"
 
 [name]
 official = "Jamaica"
+local = ["Jumieka"]
 
 [code]
 alpha_2 = "JM"
@@ -61,7 +69,57 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Jamaica.svg"
-author = "The SVG code is valid. This vector image was created with Inkscape by SKopp, and then manually edited by Zscout370, Madden and others."
+author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Jamaica_(orthographic_projection).svg"
+author = "Connormah"
+license = "CC BY-SA 3.0"
+framing = "inset"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Bob_Marley_1976_press_photo.jpg"
+author = "Dennis Morris; Distributed by Island Records"
+license = "Public domain"
+caption = "Bob Marley"
+description = "Reggae singer-songwriter from Saint Ann, Jamaica, who brought reggae and Rastafari to the world with songs like One Love. He is Jamaica's best-known cultural figure."
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Usain_Bolt_2012_Olympics_1_cropped.jpg"
+author = "Nick Webb from London, United Kingdom"
+license = "CC BY 2.0"
+caption = "Usain Bolt"
+description = "Jamaican sprinter who holds the world records in the 100 m and 200 m. He won eight Olympic gold medals."
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Dunn%27s_River_Falls_%26_Park.jpg"
+author = "Artur Staszewski"
+license = "CC BY-SA 2.0"
+caption = "Dunn's River Falls"
+description = "Terraced waterfall near Ocho Rios that flows straight into the Caribbean Sea. Visitors climb it in chains, holding hands."
+
+[[capital]]
+city = "Kingston"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Jamaica"
+
+[independence]
+date = "6 August 1962"
+from = "United Kingdom"

@@ -1,11 +1,40 @@
 id = "norfolk_island"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "Australia"
+host = ["Australia"]
+sources = [
+	"https://en.wikipedia.org/wiki/Norfolk_Island",
+	"https://www.legislation.gov.au/C2015Q00190/latest/text",
+]
+demonym = "Norfolk Islander"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Norfolk Island"
 
 [name]
 official = "Norfolk Island"
+long = "Territory of Norfolk Island"
+local = ["Norf'k Ailen"]
+
+[[capital]]
+city = "Kingston"
+role = "official"
+
+[language]
+official = ["English", "Norfuk"]
+source = "https://www.legislation.gov.au/C2015Q00190/latest/text"
+
+[[language.spoken]]
+name = "English"
+share = 52.4
+year = 2021
+source = "https://en.wikipedia.org/wiki/Norfolk_Island"
+
+[[language.spoken]]
+name = "Norfuk"
+share = 30.5
+year = 2021
+source = "https://en.wikipedia.org/wiki/Norfolk_Island"
 
 [code]
 alpha_2 = "NF"
@@ -39,3 +68,52 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Norfolk_Island.svg"
 author = ""
 license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Australia_in_its_region_(Norfolk_Island_special).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Kingston and Arthur's Vale Historic Area"
+description = "Former convict settlement of Georgian buildings and ruins on the south coast, set among Norfolk Island pines. It is a UNESCO World Heritage Site and visitors tour its old barracks and gaol."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Norfolk_Island_jail1.jpg"
+author = "Steve Daggar"
+license = "CC BY 3.0"
+
+[area]
+value = 34.6
+year = 2026
+source = "https://en.wikipedia.org/wiki/Norfolk_Island"
+
+[[religion]]
+group = "christian"
+share = 56.0
+year = 2021
+source = "https://en.wikipedia.org/wiki/Norfolk_Island"
+
+[[religion]]
+group = "unaffiliated"
+share = 35.7
+year = 2021
+source = "https://en.wikipedia.org/wiki/Norfolk_Island"
+
+[[religion]]
+group = "hindu"
+share = 0.2
+year = 2021
+source = "https://en.wikipedia.org/wiki/Norfolk_Island"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2021
+source = "https://en.wikipedia.org/wiki/Norfolk_Island"

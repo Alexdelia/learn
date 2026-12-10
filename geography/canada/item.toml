@@ -1,11 +1,46 @@
 id = "canada"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Canada",
+	"https://en.wikipedia.org/wiki/Languages_of_Canada",
+	"https://en.wikipedia.org/wiki/Canadian_dollar",
+	"https://novascotia.ca/news/release/?id=20220407003",
+]
+script = ["Latin"]
+demonym = "Canadian"
 driving = "right"
 wikipedia = "Canada"
 
 [name]
 official = "Canada"
+
+[[capital]]
+city = "Ottawa"
+role = "official"
+
+[language]
+official = ["English", "French"]
+minority = ["Chipewyan", "Cree", "Gwich'in", "Inuinnaqtun", "Inuktitut", "Inuvialuktun", "Mi'kmaq", "North Slavey", "South Slavey", "Tłı̨chǫ"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Canada"
+
+[[language.spoken]]
+name = "English"
+share = 56.6
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Canada"
+
+[[language.spoken]]
+name = "French"
+share = 20.2
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Canada"
+
+[independence]
+date = "1867-07-01"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "CA"
@@ -85,7 +120,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(Pantone).svg"
 author = "Original: George F. G. Stanley Modified by: The original uploader was Illegitimate Barrister at Wikimedia Commons. The current SVG encoding is a rewrite performed by MapGrid."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Canada_(orthographic_projection).svg"
+author = "Ssolbergj"
+license = "GFDL"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "CN Tower"
+description = "A 553 m concrete communications tower in Toronto, the world's tallest free-standing structure until 2007. Visitors ride the glass-floored lifts and walk the outside ledge for views over the city and Lake Ontario."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:CN_Tower,_Toronto,_Canada.jpg"
+author = "Mcsarah1234"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+caption = "Moraine Lake"
+description = "A glacier-fed turquoise lake in Banff National Park, Alberta, below the Valley of the Ten Peaks. People paddle canoes on it and hike the nearby trails; it is one of the most photographed places in the Canadian Rockies."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg"
+author = "Gorgo"
+license = "Public domain"
+
+[[picture]]
+slot = 5
+kind = "use"
+caption = "Tire d'érable / maple taffy"
+description = "Hot maple syrup poured in lines onto packed snow, where it sets into taffy that people wind onto a stick. A Quebec sugar-shack tradition of the late-winter sugaring season; Canada makes most of the world's maple syrup."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Tirederable-MapleTaffy1.jpg"
+author = "John Barnett"
+license = "CC BY-SA 4.0"

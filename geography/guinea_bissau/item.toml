@@ -1,11 +1,23 @@
 id = "guinea_bissau"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Guinea-Bissau",
+	"https://en.wikipedia.org/wiki/Languages_of_Guinea-Bissau",
+	"http://web.archive.org/web/20251229185816/https://www.cia.gov/the-world-factbook/countries/guinea-bissau/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Bissau-Guinean"
 driving = "right"
 wikipedia = "Guinea-Bissau"
 
 [name]
 official = "Guinea-Bissau"
+long = "Republic of Guinea-Bissau"
+former = ["Portuguese Guinea"]
+local = ["República da Guiné-Bissau"]
 
 [code]
 alpha_2 = "GW"
@@ -69,3 +81,35 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Guinea-Bissau.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Guinea-Bissau_(orthographic_projection).svg"
+author = "M.Bitton"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Arquipélago dos Bijagós / Bijagós Archipelago"
+description = "Group of about 88 islands off the coast, a UNESCO biosphere reserve with mangroves, saltwater hippos and nesting sea turtles. The Bijagó people live on some of the islands."
+source = "https://commons.wikimedia.org/wiki/File:Bissagos_archipel-satellite.jpg"
+author = "NASA / Crew of STS-37"
+license = "Public domain"
+
+[[capital]]
+city = "Bissau"
+role = "official"
+
+[language]
+official = ["Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Guinea-Bissau"
+
+[independence]
+date = "1973-09-24"
+from = "Portugal"

@@ -1,11 +1,21 @@
 id = "gabon"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Gabon",
+	"https://en.wikipedia.org/wiki/Languages_of_Gabon",
+]
+script = ["Latin"]
+demonym = "Gabonese"
 driving = "right"
 wikipedia = "Gabon"
 
 [name]
 official = "Gabon"
+long = "Gabonese Republic"
+local = ["République gabonaise"]
 
 [code]
 alpha_2 = "GA"
@@ -70,3 +80,25 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Gabon.svg"
 author = "Léon Augé and Pierre Claver Eyeghe"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Gabon_(orthographic_projection).svg"
+author = "MSClaudiu"
+license = "Public domain"
+
+[[capital]]
+city = "Libreville"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Gabon"
+
+[independence]
+date = "1960-08-17"
+from = "France"

@@ -1,11 +1,34 @@
 id = "guatemala"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Guatemala",
+	"https://web.archive.org/web/20070927235237/http://www.oj.gob.gt/es/QueEsOJ/EstructuraOJ/UnidadesAdministrativas/CentroAnalisisDocumentacionJudicial/cds/CDs%20leyes/2003/Leyes%20en%20PDF/Decretos%202003/Decreto%2019-2003.pdf",
+	"https://en.wikipedia.org/wiki/Guatemala",
+]
+script = ["Latin"]
+demonym = "Guatemalan"
 driving = "right"
 wikipedia = "Guatemala"
 
 [name]
 official = "Guatemala"
+long = "Republic of Guatemala"
+
+[[capital]]
+city = "Guatemala City"
+role = "official"
+
+[language]
+official = ["Spanish"]
+minority = ["Achi'", "Akateko", "Awakateko", "Ch'orti'", "Chalchiteko", "Chuj", "Itza'", "Ixil", "Jakalteko", "K'iche'", "Kaqchikel", "Mam", "Mopan", "Poqomam", "Poqomchi'", "Q'anjob'al", "Q'eqchi'", "Sakapulteko", "Sipakapense", "Tektiteko", "Tz'utujil", "Uspanteko", "Garifuna", "Xinca"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Guatemala"
+
+[independence]
+date = "1821-09-15"
+from = "Spain"
 
 [code]
 alpha_2 = "GT"
@@ -61,7 +84,55 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Guatemala.svg"
 author = "K21edgo"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Guatemala_(orthographic_projection).svg"
+author = "Addicted04"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Templo I, Tikal / Temple I, Tikal"
+description = "Temple of the Great Jaguar, a steep Maya pyramid in the ancient city of Tikal in the northern jungle. Visitors climb nearby temples at sunrise to watch the jungle wake up."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Tikal_Temple_I.jpg"
+author = "Dave Jimison derivative work: MrPanyGoff"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+caption = "Lago de Atitlán / Lake Atitlán"
+description = "A deep volcanic lake in the highlands, ringed by three volcanoes and Maya villages. People travel between the villages by boat; the area is known for weaving and markets."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Lake_Atitl%C3%A1n.jpg"
+author = "Teomancimit"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Arco de Santa Catalina / Santa Catalina Arch"
+description = "A yellow colonial arch with a clock tower in Antigua Guatemala, built so nuns could cross the street unseen. The Volcán de Agua rises behind it, making it the best-known view of the town."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Volcan_y_Arco_de_Santa_Catalina.jpg"
+author = "Erik Cleves Kristensen"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+caption = "Quetzal / resplendent quetzal"
+description = "A bird of cloud forests with iridescent green feathers and, in males, a very long tail. It is the national bird of Guatemala and gives its name to the currency."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Resplendent_quetzal_san_gerardo_de_dota_3.31.24_DSC_3989-topaz-denoiseraw.jpg"
+author = "lwolfartist"
+license = "CC BY 2.0"

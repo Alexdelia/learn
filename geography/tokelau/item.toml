@@ -1,11 +1,34 @@
 id = "tokelau"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "New Zealand"
+sources = [
+	"https://en.wikipedia.org/wiki/Tokelau",
+	"https://en.wikipedia.org/wiki/Demographics_of_Tokelau",
+	"https://www.tokelau.org.nz/",
+]
+demonym = "Tokelauan"
+script = ["Latin"]
 driving = "left"
 wikipedia = "Tokelau"
 
 [name]
 official = "Tokelau"
+former = ["Union Islands"]
+
+[language]
+official = ["Tokelauan", "English"]
+source = "https://en.wikipedia.org/wiki/Tokelau"
+
+[area]
+value = 10.0
+year = 2025
+source = "https://en.wikipedia.org/wiki/Tokelau"
+
+[[religion]]
+group = "christian"
+share = 99.2
+year = 2016
+source = "https://en.wikipedia.org/wiki/Tokelau"
 
 [code]
 alpha_2 = "TK"
@@ -35,7 +58,15 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Tokelau.svg"
 author = "Original: Unknown Vector: Andrwsc"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Tokelau_on_the_globe_(French_Polynesia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

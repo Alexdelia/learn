@@ -1,11 +1,22 @@
 id = "north_korea"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/North_Korea",
+	"https://en.wikipedia.org/wiki/National_Liberation_Day_of_Korea",
+	"https://en.wikipedia.org/wiki/Korean_language",
+]
+script = ["Hangul"]
+demonym = "North Korean"
 driving = "right"
 wikipedia = "North Korea"
 
 [name]
-official = "North Korea"
+official = "Democratic People's Republic of Korea"
+variant = ["North Korea", "DPRK"]
+local = ["조선민주주의인민공화국"]
 
 [code]
 alpha_2 = "KP"
@@ -13,7 +24,6 @@ alpha_3 = "PRK"
 tld = [".kp"]
 ioc = "PRK"
 phone = "+850"
-vehicle = "KP"
 source = "https://www.wikidata.org/wiki/Q423"
 
 [[currency]]
@@ -71,3 +81,64 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea_(Naenara_Oct_2026).svg"
 author = "Original: Government of North Korea Vector: Victor Bing"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:North_Korea_(orthographic_projection).svg"
+author = "ASDFGHJ (talk) File:South Korea (orthographic projection).svg: User:Ksiom"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Chuch'e Sat'ap / Juche Tower"
+description = "A 170 m granite tower in Pyongyang, finished in 1982, built for the Juche self-reliance idea of Kim Il Sung. A lift takes visitors to a viewing deck below the red torch."
+source = "https://commons.wikimedia.org/wiki/File:Juche-Tower-2014.jpg"
+author = "Bjørn Christian Tørrissen"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Ryugyong Ryŏgwan / Ryugyong Hotel"
+description = "A 105-storey pyramid-shaped tower in Pyongyang, started in 1987 and left empty for decades. It is the tallest building in the country and dominates the skyline."
+source = "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_04.jpg"
+author = "Jan Engelhardt"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "event"
+file = "picture-5.jpg"
+caption = "Arirang / Arirang Mass Games"
+description = "A huge gymnastics and artistic show with tens of thousands of performers forming giant human mosaics. It was staged in Pyongyang's May Day Stadium most years from 2002 to 2013."
+source = "https://commons.wikimedia.org/wiki/File:Arirang_Mass_Games_16.JPG"
+author = "Nicor"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Kaeson-mun / Arch of Triumph"
+description = "A 60 m arch in Pyongyang, built in 1982 to honour Korea's resistance to Japanese rule. It is taller than the Arc de Triomphe in Paris."
+source = "https://commons.wikimedia.org/wiki/File:Pyongyang_Arch_of_Triumph_view.jpg"
+author = "David Clayton Ellsworth"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Pyongyang"
+role = "official"
+
+[language]
+official = ["Korean"]
+source = "https://en.wikipedia.org/wiki/Korean_language"
+
+[independence]
+date = "1945-08-15"
+from = "Japan"

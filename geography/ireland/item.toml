@@ -1,11 +1,25 @@
 id = "ireland"
 kind = "country"
-tags = ["todo"]
+un = "member"
 driving = "left"
+script = ["Latin"]
+demonym = "Irish"
 wikipedia = "Republic of Ireland"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://www.irishstatutebook.ie/eli/cons/en/html",
+	"https://en.wikipedia.org/wiki/Republic_of_Ireland",
+	"https://en.wikipedia.org/wiki/Irish_Free_State",
+]
+
+[[capital]]
+city = "Dublin"
+role = "official"
 
 [name]
 official = "Ireland"
+variant = ["Republic of Ireland"]
+local = ["Éire"]
 
 [code]
 alpha_2 = "IE"
@@ -85,7 +99,53 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg"
 author = "Éire"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.jpg"
+source = "https://commons.wikimedia.org/wiki/File:EU-Ireland_(orthographic_projection).svg"
+author = "Rob984"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Aillte an Mhothair / Cliffs of Moher"
+description = "Sea cliffs up to 214 metres high on the Atlantic coast of County Clare, running about 14 kilometres. Visitors walk the cliff path and look for puffins and seabirds."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Cliffs_of_Moher_20160818-1.jpg"
+author = "Suicasmo"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Sí an Bhrú / Newgrange"
+description = "5,000-year-old passage tomb in County Meath, older than Stonehenge and the pyramids of Giza. At the winter solstice sunrise a beam of light shines along its passage into the chamber."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Newgrange_Passage_Tomb_-_geograph.org.uk_-_2857133.jpg"
+author = "Graham Hogg"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+caption = "Guinness"
+description = "Dark stout brewed in Dublin since 1759 at St. James's Gate, shown here at the brewery gate. People drink it as a pint in pubs, and the Guinness Storehouse is one of the country's top visitor attractions."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Dublin_-_Guinness_Storehouse_-_20160507154420.jpg"
+author = "Dieglop"
+license = "CC BY-SA 4.0"
+
+[language]
+official = ["Irish", "English"]
+source = "https://www.irishstatutebook.ie/eli/cons/en/html"
+
+[independence]
+date = "1922-12-06"
+from = "United Kingdom"

@@ -1,11 +1,24 @@
 id = "kyrgyzstan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Kyrgyzstan",
+	"https://www.constituteproject.org/constitution/Kyrgyz_Republic_2021",
+	"https://en.wikipedia.org/wiki/Kyrgyzstan",
+]
+script = ["Cyrillic"]
+demonym = "Kyrgyzstani"
 driving = "right"
 wikipedia = "Kyrgyzstan"
 
 [name]
 official = "Kyrgyzstan"
+long = "Kyrgyz Republic"
+variant = ["Kirghizia"]
+former = ["Kirghiz SSR"]
+local = ["Кыргыз Республикасы"]
 
 [code]
 alpha_2 = "KG"
@@ -71,3 +84,62 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kyrgyzstan.svg"
 author = "Shakiev N.T., Primov U.B."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Kyrgyzstan_(orthographic_projection).svg"
+author = "UN, The original uploader was RaviC at English Wikipedia."
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Burana munarasy / Burana Tower"
+description = "A brick minaret left from the Silk Road city of Balasagun in the Chüy Valley. It once stood about 45 m tall, and earthquakes have left about 25 m."
+source = "https://commons.wikimedia.org/wiki/File:Burana_Tower,_Kyrgyzstan.jpg"
+author = "Bernard Gagnon"
+license = "CC0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Ak kalpak"
+description = "A tall white felt hat with a four-part crown and embroidered ornament, worn by Kyrgyz men. It is a national symbol of Kyrgyzstan."
+source = "https://commons.wikimedia.org/wiki/File:Kyrgyz_Hat.JPG"
+author = "Zeynel Cebeci"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Bishkek"
+role = "official"
+
+[language]
+official = ["Kyrgyz", "Russian"]
+source = "https://www.constituteproject.org/constitution/Kyrgyz_Republic_2021"
+
+[[language.spoken]]
+name = "Kyrgyz"
+share = 71.4
+year = 2009
+source = "https://en.wikipedia.org/wiki/Languages_of_Kyrgyzstan"
+
+[[language.spoken]]
+name = "Uzbek"
+share = 14.4
+year = 2009
+source = "https://en.wikipedia.org/wiki/Languages_of_Kyrgyzstan"
+
+[[language.spoken]]
+name = "Russian"
+share = 9.0
+year = 2009
+source = "https://en.wikipedia.org/wiki/Languages_of_Kyrgyzstan"
+
+[independence]
+date = "1991-08-31"
+from = "Soviet Union"

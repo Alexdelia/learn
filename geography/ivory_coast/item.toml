@@ -1,11 +1,23 @@
 id = "ivory_coast"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://en.wikipedia.org/wiki/Ivory_Coast",
+	"https://en.wikipedia.org/wiki/Languages_of_Ivory_Coast",
+	"http://web.archive.org/web/20260102140659/https://www.cia.gov/the-world-factbook/countries/cote-divoire/",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://www.un.org/en/about-us/member-states",
+]
+script = ["Latin"]
+demonym = "Ivorian"
 driving = "right"
 wikipedia = "Ivory Coast"
 
 [name]
-official = "Ivory Coast"
+official = "Côte d'Ivoire"
+long = "Republic of Côte d'Ivoire"
+variant = ["Ivory Coast"]
+local = ["République de Côte d'Ivoire"]
 
 [code]
 alpha_2 = "CI"
@@ -68,5 +80,52 @@ kind = "flag"
 file = "picture-1.svg"
 caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_C%C3%B4te_d%27Ivoire.svg"
-author = "See File history below for details."
+author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire_(orthographic_projection).svg"
+author = "Image source: Martin23230; * Derivative work: by Marcos Elias de Oliveira Júnior talk! + — Marcos Elias de Oliveira Júnior fala! + (contact here)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Basilique Notre-Dame de la Paix / Basilica of Our Lady of Peace"
+description = "Huge basilica in Yamoussoukro finished in 1989, modeled on St Peter's in Rome, with a dome over 150 m high, among the largest churches in the world. President Houphouët-Boigny had it built in his home town."
+source = "https://commons.wikimedia.org/wiki/File:Basilique_notre_Dame_de_la_Paix_de_Yamoussoukro_(2).jpg"
+author = "Didierwiki"
+license = "CC0"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "Didier Drogba"
+description = "Footballer, captain of the national team and Chelsea striker, who won the Champions League in 2012. After qualifying for the 2006 World Cup he asked on television for peace in the civil war."
+source = "https://commons.wikimedia.org/wiki/File:Didier_Drogba_(2019)_(cropped).jpg"
+author = "Y.Leclercq©"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Yamoussoukro"
+role = "official"
+
+[[capital]]
+city = "Abidjan"
+role = "seat of government"
+note = "economic capital, de facto seat of government"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Ivory_Coast"
+
+[independence]
+date = "1960-08-07"
+from = "France"

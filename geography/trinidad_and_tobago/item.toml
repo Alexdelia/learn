@@ -1,11 +1,31 @@
 id = "trinidad_and_tobago"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+demonym = "Trinidadian and Tobagonian"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Trinidad_and_Tobago",
+]
+script = ["Latin"]
 wikipedia = "Trinidad and Tobago"
+driving = "left"
 
 [name]
 official = "Trinidad and Tobago"
+long = "Republic of Trinidad and Tobago"
+
+[[capital]]
+city = "Port of Spain"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Trinidad_and_Tobago"
+
+[independence]
+date = "1962-08-31"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "TT"
@@ -77,3 +97,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg"
 author = "See File history, below, for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Trinidad_and_Tobago_on_the_globe_(Americas_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "event"
+file = "picture-3.jpg"
+caption = "Carnival"
+description = "Two-day street festival before Lent with costumed bands, soca music and dancing in the streets of Port of Spain. Trinidad's Carnival is the biggest in the Caribbean."
+source = "https://commons.wikimedia.org/wiki/File:Orange_Carnival_Masqueraders_in_Trinidad.jpg"
+author = "Jean-Marc /Jo BeLo/Jhon-John from Caracas, Venezuela"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Steelpan"
+description = "Tuned oil-drum instrument invented in Trinidad in the 1930s and 1940s, and the national instrument. Steel bands play it at Carnival and in the Panorama competition."
+source = "https://commons.wikimedia.org/wiki/File:Steelpan_Instruments_at_Trinidad_and_Tobago_Carnival.jpg"
+author = "Kip1234"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Pitch Lake"
+description = "Natural lake of asphalt at La Brea in the south of Trinidad, the largest natural deposit of asphalt in the world. Tourists walk on its surface and the asphalt has been mined for centuries."
+source = "https://commons.wikimedia.org/wiki/File:Pitch_Lake.JPG"
+author = "Martina Jackson"
+license = "CC BY-SA 3.0"

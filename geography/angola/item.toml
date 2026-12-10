@@ -1,11 +1,22 @@
 id = "angola"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Angola",
+	"https://en.wikipedia.org/wiki/Languages_of_Angola",
+	"https://en.wikipedia.org/wiki/Mausoleum_of_Ant%C3%B3nio_Agostinho_Neto",
+]
+script = ["Latin"]
+demonym = "Angolan"
 driving = "right"
 wikipedia = "Angola"
 
 [name]
 official = "Angola"
+long = "Republic of Angola"
+local = ["República de Angola"]
 
 [code]
 alpha_2 = "AO"
@@ -13,7 +24,6 @@ alpha_3 = "AGO"
 tld = [".ao"]
 ioc = "ANG"
 phone = "+244"
-vehicle = "ANG"
 source = "https://www.wikidata.org/wiki/Q916"
 
 [[currency]]
@@ -71,3 +81,45 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg"
 author = "Original: Henrique de Carvalho Santos Vector: SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Angola_(orthographic_projection).svg"
+author = "L'Américain"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Quedas de Kalandula / Kalandula Falls"
+description = "Wide waterfall of the Lucala River in Malanje province, about 105 m high, one of the largest waterfalls in Africa. People visit it for the view and swim in the pools near its foot."
+source = "https://commons.wikimedia.org/wiki/File:Kalandula_Falls_C.jpg"
+author = "Zorglub"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Memorial António Agostinho Neto / Agostinho Neto Memorial"
+description = "Rocket-shaped spire 120 m tall in Luanda, the mausoleum of Agostinho Neto, first president of independent Angola, whose remains lie in the pyramid at its base. It is one of the most visible landmarks of the capital."
+source = "https://commons.wikimedia.org/wiki/File:Memorial_Agostinho_Neto.JPG"
+author = "Pedro Pombal Viegas"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Luanda"
+role = "official"
+
+[language]
+official = ["Portuguese"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Angola"
+
+[independence]
+date = "1975-11-11"
+from = "Portugal"
