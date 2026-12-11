@@ -46,6 +46,19 @@ fn every_note_missing_names_the_subject_dir() {
 }
 
 #[test]
+fn edited_note_id_names_the_note_and_the_item() {
+	assert_eq!(
+		Error::EditedNoteId {
+			dir: "chemistry".to_owned(),
+			id: "Zinc".to_owned(),
+			item: "zinc".to_owned(),
+		}
+		.to_string(),
+		"chemistry: note id \"Zinc\" looks like item zinc: fix its id field in Anki; nothing changed"
+	);
+}
+
+#[test]
 fn store_shows_source() {
 	assert_eq!(
 		Error::Store(store::Error::NoItem("iron".to_owned())).to_string(),

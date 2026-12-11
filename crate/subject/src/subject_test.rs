@@ -44,6 +44,10 @@ impl Subject for Fake {
 		&["only"]
 	}
 
+	fn id_separator(&self) -> char {
+		'+'
+	}
+
 	fn load(&self, _store: &Store) -> Result<Vec<ItemView>, Error> {
 		Ok(vec![ItemView {
 			field: BTreeMap::new(),
@@ -104,6 +108,13 @@ fn card_and_text_field_lists_are_reachable() {
 
 	assert_eq!(subject.card_list(), ["only"]);
 	assert_eq!(subject.text_field_list(), ["hook"]);
+}
+
+#[test]
+fn id_separator_is_reachable_through_trait_object() {
+	let subject: &dyn Subject = &Fake;
+
+	assert_eq!(subject.id_separator(), '+');
 }
 
 #[test]

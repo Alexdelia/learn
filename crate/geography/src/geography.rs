@@ -45,6 +45,10 @@ impl Subject for Geography {
 		&CARD_LIST
 	}
 
+	fn id_separator(&self) -> char {
+		'_'
+	}
+
 	fn load(&self, store: &Store) -> Result<Vec<ItemView>, Error> {
 		load_all(store, self.name().model)
 	}

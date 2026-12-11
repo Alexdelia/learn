@@ -18,7 +18,6 @@ use crate::tag::{has_tag, is_item_tag};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum Applied {
-	Removed,
 	Reread(u64),
 	Unchanged(i64),
 }
@@ -47,8 +46,8 @@ pub(crate) fn apply(
 		&context.subject.text_field_list(),
 	);
 	let applied = match decision {
+		Decision::Delete => return remove(context, loaded, report),
 		Decision::Create => create(context, loaded, field.clone(), report),
-		Decision::Delete => remove(context, loaded, report),
 		Decision::Pull(found) => write_pulled(context, loaded, found, report),
 		Decision::Push(found) => push(context, loaded, found, field, report),
 		Decision::Same(found) => keep(context, loaded, found),
@@ -57,15 +56,18 @@ pub(crate) fn apply(
 		Applied::Reread(found) => {
 			fresh_modified(context.collection, found).map(ItemOutcome::Recorded)
 		}
-		Applied::Removed => Ok(ItemOutcome::Removed),
 		Applied::Unchanged(kept) => Ok(ItemOutcome::Recorded(kept)),
 	}
 }
 
-fn remove(context: &Context<'_>, loaded: &Loaded, report: &mut Report) -> Result<Applied, Error> {
+fn remove(
+	context: &Context<'_>,
+	loaded: &Loaded,
+	report: &mut Report,
+) -> Result<ItemOutcome, Error> {
 	context.subject.remove(context.store, &loaded.view.id)?;
 	report.deleted_in_repo.push(loaded.view.id.clone());
-	Ok(Applied::Removed)
+	Ok(ItemOutcome::Removed)
 }
 
 fn create(

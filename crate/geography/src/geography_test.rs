@@ -23,6 +23,11 @@ fn name_is_geography() {
 }
 
 #[test]
+fn id_separator_is_underscore() {
+	assert_eq!(Geography.id_separator(), '_');
+}
+
+#[test]
 fn card_list_is_every_card_in_order() {
 	assert_eq!(
 		Geography.card_list(),

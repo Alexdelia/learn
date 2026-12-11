@@ -18,6 +18,7 @@ pub trait Subject {
 		field: &BTreeMap<String, String>,
 	) -> Result<Result<Adoption, String>, Error>;
 	fn card_list(&self) -> &'static [&'static str];
+	fn id_separator(&self) -> char;
 	fn load(&self, store: &Store) -> Result<Vec<ItemView>, Error>;
 	fn model(&self, store: &Store) -> Result<anki::Model, Error>;
 	fn name(&self) -> SubjectName;

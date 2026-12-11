@@ -4,6 +4,9 @@ mod decision;
 #[cfg(test)]
 mod decision_test;
 mod deck_list;
+mod edited_note_id_guard;
+#[cfg(test)]
+mod edited_note_id_guard_test;
 mod emptied_slot;
 mod error;
 #[cfg(test)]
@@ -57,8 +60,6 @@ mod push;
 mod push_test;
 #[cfg(test)]
 mod real_setting_test;
-#[cfg(test)]
-mod removed_order_test;
 mod repo_media;
 #[cfg(test)]
 mod repo_media_test;
@@ -80,6 +81,8 @@ mod state_test;
 mod step;
 mod subject_scope;
 mod subject_sync;
+#[cfg(test)]
+mod subject_sync_test;
 mod tag;
 #[cfg(test)]
 mod tag_test;
@@ -91,5 +94,7 @@ mod unknown_note_step_test;
 
 pub use error::Error;
 pub use optimize_step::optimize;
-pub use report::{Adopted, FsrsOutcome, NotAdded, Report, SettingKey, render_report};
+pub use report::{
+	Adopted, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
+};
 pub use run::{Synced, World, run};

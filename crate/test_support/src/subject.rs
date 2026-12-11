@@ -68,6 +68,10 @@ impl Subject for FakeSubject {
 		&CARD_LIST
 	}
 
+	fn id_separator(&self) -> char {
+		'-'
+	}
+
 	fn load(&self, store: &Store) -> Result<Vec<ItemView>, Error> {
 		Ok(store.item_id_list()?.into_iter().map(view).collect())
 	}

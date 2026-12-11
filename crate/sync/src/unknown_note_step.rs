@@ -161,7 +161,7 @@ fn prepare(
 	note: &NoteInfo,
 ) -> Result<Result<Prepared, String>, Error> {
 	let note_id = note.field.get("id").map_or("", String::as_str);
-	if let Some(reason) = id_problem(store, note_id)? {
+	if let Some(reason) = id_problem(store, subject.id_separator(), note_id)? {
 		return Ok(Err(reason));
 	}
 	let adoption = match subject.adopt(store, &note.field)? {

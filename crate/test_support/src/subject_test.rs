@@ -32,6 +32,11 @@ fn note() -> NoteInfo {
 }
 
 #[test]
+fn id_separator_is_dash() {
+	assert_eq!(FakeSubject::alpha().id_separator(), '-');
+}
+
+#[test]
 fn alpha_and_beta_have_distinct_names() {
 	let alpha = FakeSubject::alpha().name();
 	let beta = FakeSubject::beta().name();

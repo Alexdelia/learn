@@ -2,7 +2,11 @@ use anki::MovedBack;
 use subject::Subject as _;
 use test_support::FakeSubject;
 
-use crate::report::{Adopted, FsrsOutcome, NotAdded, Report, SettingKey, render_report};
+use crate::error::Error;
+use crate::report::{
+	Adopted, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
+};
+use crate::run::Synced;
 
 fn id_list(list: &[&str]) -> Vec<String> {
 	list.iter().map(|name| (*name).to_owned()).collect()
@@ -75,6 +79,39 @@ fn render_report_names_upload() {
 		render_report(&report),
 		"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\ncreated iron\n"
 	);
+}
+
+#[test]
+fn failed_run_without_change_is_not_nothing_to_do() {
+	let synced = Synced {
+		outcome: Err(Error::Git("boom".to_owned())),
+		report: Report::default(),
+	};
+
+	assert_eq!(render_synced(&synced), "");
+}
+
+#[test]
+fn failed_run_still_renders_its_lines() {
+	let synced = Synced {
+		outcome: Err(Error::Git("boom".to_owned())),
+		report: Report {
+			deleted_in_repo: id_list(&["iron"]),
+			..Report::default()
+		},
+	};
+
+	assert_eq!(render_synced(&synced), "deleted in repo iron\n");
+}
+
+#[test]
+fn finished_run_without_change_is_nothing_to_do() {
+	let synced = Synced {
+		outcome: Ok(()),
+		report: Report::default(),
+	};
+
+	assert_eq!(render_synced(&synced), "nothing to do\n");
 }
 
 #[test]

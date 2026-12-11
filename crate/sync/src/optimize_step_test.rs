@@ -365,7 +365,7 @@ fn learn_optimize_syncs_fits_and_syncs_whatever_fsrs_flag() {
 
 	let synced = optimize_on(&store, &collection, &runner("")).unwrap();
 
-	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(synced.outcome, Ok(()));
 	assert_eq!(
 		synced.report.fsrs,
 		[(Chemistry.name(), FsrsOutcome::Optimized)]
@@ -439,7 +439,7 @@ fn learn_optimize_keeps_final_sync_failure() {
 
 	let synced = optimize_on(&store, &collection, &runner("")).unwrap();
 
-	assert!(matches!(synced.final_sync, Err(Error::Anki(_))));
+	assert!(matches!(synced.outcome, Err(Error::Anki(_))));
 	assert_eq!(
 		synced.report.fsrs,
 		[(Chemistry.name(), FsrsOutcome::Optimized)]

@@ -40,7 +40,7 @@ pub fn optimize(world: &World<'_>) -> Result<Synced, Error> {
 	base.last_fit = Some(world.clock.now().date());
 	save_base(world.setting_store, &base)?;
 	Ok(Synced {
-		final_sync: collection.sync().map_err(Error::from),
+		outcome: collection.sync().map_err(Error::from),
 		report: Report {
 			fsrs,
 			moved_back,

@@ -28,7 +28,7 @@ Every run:
     note or moves new cards.
   - Each subject folder and anki/ must be committed: sync refuses uncommitted
     changes because it overwrites item and setting files when it pulls an Anki
-    edit.
+    edit, and deletes items when their note is deleted in Anki.
 
 After a run:
   - Review `git diff` of each subject folder: a pulled item shows Anki's
@@ -135,7 +135,8 @@ Notes added in Anki:
     the repo becomes an item: sync writes chemistry/<id>/item.toml from its
     fields, each picture as picture-<slot>.<ext>, a row in index.tsv and
     one in sync.tsv, and reports \"<id> added from Anki\".
-  - The id must be kebab-case (zinc, stainless-steel) and no folder of
+  - The id style is the subject's own: kebab-case for chemistry (zinc,
+    stainless-steel), snake_case for geography (new_caledonia). No folder of
     that name, in any case, may exist; otherwise the note is left alone and
     reported as \"<id> not added: <reason>\".
   - Anki knows no sources, picture license, source or author, nor the
@@ -144,7 +145,7 @@ Notes added in Anki:
     index.tsv, and fill every empty picture field (caption, license,
     source, author) or replace the picture with `learn image`. Then run
     `learn rank`, commit.
-  - A failed run can leave chemistry/<id>/ without item.toml: delete that
+  - A failed run can leave <subject>/<id>/ without item.toml: delete that
     folder, then sync again.
   - From then on it is an ordinary item.
 
@@ -156,12 +157,22 @@ Deleting an item:
     \"deleted in repo <id>\". The tree is left changed, like after a pull:
     review it and commit. Git keeps the old item. A delete wins over an
     edit on the other side.
+  - To keep an item sync deleted in the repo: restore its folder and its
+    index.tsv, rank.tsv or order.tsv rows, but commit sync.tsv as written.
+    The next sync creates a new note: the review history is lost.
+    `git checkout .` restores the sync.tsv row too, and the next sync
+    deletes the item again.
+  - An id field edited in Anki (Zinc, a trailing space) makes the note look
+    unknown and the item deleted: sync stops before any change with
+    note id \"<raw>\" looks like item <id>. Fix the id field in Anki.
   - If every note of a subject recorded in sync.tsv is missing in Anki,
     sync stops before any change with
     \"every <subject> note is missing in Anki\" (wrong collection or
-    deleted note type). To delete a whole subject on purpose, delete its
-    notes in Anki, then its items and <subject>/sync.tsv in the repo, and
-    commit.
+    deleted note type).
+  - To delete a whole subject: delete its items in the repo and commit; sync
+    deletes the notes in Anki. Or in Anki first: delete its notes, then its
+    items and <subject>/sync.tsv in the repo, and commit; with sync.tsv kept,
+    sync stops on the missing notes.
 
 Note type extended:
   When the repo appends a field or a card to the note type, `learn sync`
@@ -201,7 +212,8 @@ Note type changed:
      in sync.tsv but no note in Anki it stops with
      \"every <subject> note is missing in Anki\".
   6. Run `learn sync`: it downloads the collection again, creates the note
-     type and every note, and writes sync.tsv again: commit it.
+     type and every note except items tagged todo, and writes sync.tsv
+     again: commit it.
   7. Sync Anki desktop. On AnkiDroid, sync and accept the download.
   8. Optional: Tools > Check Media in Anki desktop deletes unused pictures.
   9. If you added a temporary note, delete it in Anki desktop and sync.

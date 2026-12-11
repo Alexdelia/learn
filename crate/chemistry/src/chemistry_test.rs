@@ -23,6 +23,11 @@ fn name_is_chemistry() {
 }
 
 #[test]
+fn id_separator_is_dash() {
+	assert_eq!(Chemistry.id_separator(), '-');
+}
+
+#[test]
 fn card_list_is_the_eleven_cards() {
 	let card_list = Chemistry.card_list();
 

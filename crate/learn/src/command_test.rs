@@ -7,7 +7,7 @@ use std::io::Write;
 use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
-use anki::SettingMap;
+use anki::{Collection as _, NewNote, SettingMap};
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
@@ -446,6 +446,25 @@ fn sync_repo() -> tempfile::TempDir {
 	directory
 }
 
+fn add_gold(directory: &tempfile::TempDir) {
+	let chemistry = directory.path().join("chemistry");
+	let index = fs::read_to_string(chemistry.join("index.tsv")).unwrap();
+	fs::write(
+		chemistry.join("index.tsv"),
+		format!("{index}gold\telement\tGold\tAu\t79\tGold\n"),
+	)
+	.unwrap();
+	let item = fs::read_to_string(chemistry.join("iron/item.toml"))
+		.unwrap()
+		.replace("iron", "gold")
+		.replace("Iron", "Gold")
+		.replace("Fe", "Au")
+		.replace("26", "79");
+	fs::create_dir_all(chemistry.join("gold")).unwrap();
+	fs::write(chemistry.join("gold/item.toml"), item).unwrap();
+	fs::write(chemistry.join("gold/picture-1.jpg"), "gold").unwrap();
+}
+
 fn tree(path: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
 	let mut found = BTreeMap::new();
 	for entry in fs::read_dir(path).unwrap() {
@@ -654,6 +673,10 @@ fn sync_help_explains_notes_added_in_anki() {
 		"\"<id> added from Anki\"",
 		"\"<id> not added: <reason>\"",
 		"kebab-case",
+		"snake_case",
+		"new_caledonia",
+		"<subject>/<id>/ without item.toml",
+		"every note except items tagged todo",
 		"`learn image`",
 		"`learn rank`",
 		"add sources in item.toml and the wikipedia title in\n    index.tsv",
@@ -671,10 +694,89 @@ fn sync_help_explains_deletes_both_ways() {
 		"\"every <subject> note is missing in Anki\"",
 		"Delete <subject>/sync.tsv",
 		"<subject>/sync.tsv in the repo",
+		"To keep an item sync deleted in the repo",
+		"commit sync.tsv as written",
+		"`git checkout .` restores the sync.tsv row too",
+		"note id \"<raw>\" looks like item <id>",
+		"<subject>/sync.tsv in the repo, and commit",
+		"To delete a whole subject",
+		"delete its items in the repo and commit",
+		"and deletes items when their note is deleted in Anki",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}
 	assert!(!SYNC_LONG_ABOUT.contains("is never added back"));
+}
+
+#[test]
+fn later_subject_failure_still_prints_earlier_deletes() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = clean_runner();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+	add_gold(&directory);
+	run(argument_list(&["learn", "sync"]), &world, &mut Vec::new()).unwrap();
+	let found = collection.find_notes("note:learn-chemistry").unwrap();
+	let iron = collection
+		.notes_info(&found)
+		.unwrap()
+		.into_iter()
+		.find(|note| note.field["id"] == "iron")
+		.unwrap();
+	collection.delete_note(iron.note_id);
+	let _france = collection
+		.add_note(&NewNote {
+			deck: "learn::geography".to_owned(),
+			field: BTreeMap::from([
+				("id".to_owned(), "france".to_owned()),
+				("name".to_owned(), "France".to_owned()),
+			]),
+			model: "learn-geography".to_owned(),
+			tag_list: Vec::new(),
+		})
+		.unwrap();
+	let geography = directory.path().join("geography");
+	fs::set_permissions(&geography, Permissions::from_mode(0o555)).unwrap();
+	let mut out = Vec::new();
+
+	let result = run(argument_list(&["learn", "sync"]), &world, &mut out);
+
+	fs::set_permissions(&geography, Permissions::from_mode(0o755)).unwrap();
+	assert_eq!(String::from_utf8(out).unwrap(), "deleted in repo iron\n");
+	assert!(result.is_err());
+}
+
+#[test]
+fn first_subject_failure_without_change_prints_no_nothing_to_do() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	let runner = clean_runner();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+	add_gold(&directory);
+	run(argument_list(&["learn", "sync"]), &world, &mut Vec::new()).unwrap();
+	let found = collection.find_notes("note:learn-chemistry").unwrap();
+	let iron = collection
+		.notes_info(&found)
+		.unwrap()
+		.into_iter()
+		.find(|note| note.field["id"] == "iron")
+		.unwrap();
+	collection.delete_note(iron.note_id);
+	let chemistry = directory.path().join("chemistry");
+	fs::set_permissions(&chemistry, Permissions::from_mode(0o555)).unwrap();
+	let mut out = Vec::new();
+
+	let result = run(argument_list(&["learn", "sync"]), &world, &mut out);
+
+	fs::set_permissions(&chemistry, Permissions::from_mode(0o755)).unwrap();
+	assert_eq!(String::from_utf8(out).unwrap(), "");
+	assert!(result.is_err());
 }
 
 #[test]

@@ -149,6 +149,6 @@ fn sync_step_command(
 		setting_store: &setting_store,
 		subject_list: &SUBJECT_LIST,
 	})?;
-	write!(out, "{}", sync::render_report(&synced.report))?;
-	Ok(synced.final_sync?)
+	write!(out, "{}", sync::render_synced(&synced))?;
+	Ok(synced.outcome?)
 }

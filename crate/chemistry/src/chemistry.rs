@@ -30,6 +30,10 @@ impl Subject for Chemistry {
 		&CARD_LIST
 	}
 
+	fn id_separator(&self) -> char {
+		'-'
+	}
+
 	fn load(&self, store: &Store) -> Result<Vec<ItemView>, Error> {
 		load_all(store, self.name().model)
 	}

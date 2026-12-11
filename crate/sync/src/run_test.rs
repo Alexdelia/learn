@@ -115,7 +115,7 @@ fn synced_on(repo: &Repo, collection: &FakeCollection) -> Result<Synced, Error> 
 
 fn run_on(repo: &Repo, collection: &FakeCollection) -> Result<Report, Error> {
 	let synced = synced_on(repo, collection)?;
-	synced.final_sync?;
+	synced.outcome?;
 	Ok(synced.report)
 }
 
@@ -477,6 +477,121 @@ fn every_note_missing_stops_before_any_change() {
 		0
 	);
 	assert_eq!(collection.css_of("learn-chemistry"), None);
+}
+
+#[test]
+fn edited_note_id_stops_before_any_change() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	edit_note(&collection, "iron", "id", "Iron");
+	let state = read(&repo, "sync.tsv");
+	let note_before = note_of(&collection, "Iron");
+	collection.fail_call("set_settings", 0);
+
+	let outcome = run_on(&repo, &collection);
+
+	assert_eq!(
+		outcome,
+		Err(Error::EditedNoteId {
+			dir: "chemistry".to_owned(),
+			id: "Iron".to_owned(),
+			item: "iron".to_owned(),
+		})
+	);
+	assert!(repo.root.join("gold/item.toml").exists());
+	assert!(repo.root.join("iron/item.toml").exists());
+	assert_eq!(read(&repo, "index.tsv"), INDEX);
+	assert_eq!(read(&repo, "sync.tsv"), state);
+	assert_eq!(note_of(&collection, "Iron"), note_before);
+	assert_eq!(
+		collection.find_notes("note:learn-chemistry").unwrap().len(),
+		2
+	);
+}
+
+fn add_item(repo: &Repo, id: &str, name: &str, symbol: &str, number: u16) {
+	fs::create_dir_all(repo.root.join(id)).unwrap();
+	fs::write(
+		repo.root.join(id).join("item.toml"),
+		item_text(id, name, symbol, number),
+	)
+	.unwrap();
+	fs::write(repo.root.join(id).join("picture-1.jpg"), id).unwrap();
+	let index = read(repo, "index.tsv");
+	fs::write(
+		repo.root.join("index.tsv"),
+		format!("{index}{id}\telement\t{name}\t{symbol}\t{number}\t{name}\n"),
+	)
+	.unwrap();
+}
+
+fn drop_item(repo: &Repo, id: &str) {
+	fs::remove_dir_all(repo.root.join(id)).unwrap();
+	let kept: Vec<String> = read(repo, "index.tsv")
+		.lines()
+		.filter(|line| !line.starts_with(&format!("{id}\t")))
+		.map(str::to_owned)
+		.collect();
+	fs::write(
+		repo.root.join("index.tsv"),
+		format!("{}\n", kept.join("\n")),
+	)
+	.unwrap();
+}
+
+#[test]
+fn run_creates_adopts_and_deletes_on_both_sides_at_once() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	add_item(&repo, "copper", "Copper", "Cu", 29);
+	add_item(&repo, "tin", "Tin", "Sn", 50);
+	add_item(&repo, "lead", "Lead", "Pb", 82);
+	let _first = run_on(&repo, &collection).unwrap();
+	collection.delete_note(note_of(&collection, "copper").note_id);
+	drop_item(&repo, "tin");
+	drop_item(&repo, "lead");
+	collection.delete_note(note_of(&collection, "lead").note_id);
+	add_item(&repo, "nickel", "Nickel", "Ni", 28);
+	let _zinc = add_zinc_note(&collection);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			adopted: vec![Adopted {
+				id: "zinc".to_owned(),
+				hint: CHEMISTRY_ADOPTED_HINT,
+			}],
+			created: id_list(&["nickel"]),
+			deleted_in_anki: id_list(&["tin"]),
+			deleted_in_repo: id_list(&["copper"]),
+			..Report::default()
+		}
+	);
+	for id in ["copper", "tin", "lead"] {
+		assert!(!repo.root.join(id).exists(), "{id}");
+		assert!(!has_row(&repo, id), "{id}");
+	}
+	for id in ["gold", "iron", "nickel", "zinc"] {
+		assert!(repo.root.join(id).join("item.toml").exists(), "{id}");
+		assert!(has_row(&repo, id), "{id}");
+	}
+	assert_eq!(
+		read(&repo, "index.tsv"),
+		format!("{INDEX}nickel\telement\tNickel\tNi\t28\tNickel\nzinc\telement\tZinc\tZn\t30\t\n")
+	);
+	let note_id_list: Vec<String> = collection
+		.notes_info(&collection.find_notes("note:learn-chemistry").unwrap())
+		.unwrap()
+		.into_iter()
+		.map(|note| note.field["id"].clone())
+		.collect();
+	assert_eq!(note_id_list.len(), 4);
+	for id in ["gold", "iron", "nickel", "zinc"] {
+		assert!(note_id_list.contains(&id.to_owned()), "{id}");
+	}
 }
 
 fn add_zinc_note(collection: &FakeCollection) -> u64 {
@@ -1652,7 +1767,7 @@ fn failed_final_sync_still_reports() {
 			..Report::default()
 		}
 	);
-	assert!(matches!(synced.final_sync, Err(Error::Anki(_))));
+	assert!(matches!(synced.outcome, Err(Error::Anki(_))));
 	assert!(read(&repo, "sync.tsv").contains("gold\t"));
 }
 
@@ -1716,11 +1831,27 @@ fn run_uploads_after_append() {
 
 	let synced = synced_on(&repo, &collection).unwrap();
 
-	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(synced.outcome, Ok(()));
 	assert!(synced.report.note_type_uploaded);
 	assert_eq!(collection.upload_count(), 1);
 	assert_eq!(collection.sync_count(), 1);
 	assert_eq!(synced.report.created, id_list(&["gold", "iron"]));
+}
+
+#[test]
+fn early_upload_is_reported_when_a_later_subject_fails() {
+	let repo = repo();
+	let collection = stale_collection(&repo);
+	collection.fail_call("sync_with_upload", 0);
+	let _first = synced_on(&repo, &collection).unwrap();
+	collection.fail_call("never_called", 0);
+	fs::create_dir_all(repo.workspace.join("beta/one")).unwrap();
+	fs::write(repo.workspace.join("beta/one/item.toml"), "").unwrap();
+
+	let synced = run_chemistry_then_failing_beta(&repo, &collection).unwrap();
+
+	assert!(synced.outcome.is_err());
+	assert!(synced.report.note_type_uploaded);
 }
 
 #[test]
@@ -1729,13 +1860,13 @@ fn pending_schema_change_uploads_on_next_run() {
 	let collection = stale_collection(&repo);
 	collection.fail_call("sync_with_upload", 0);
 	let first = synced_on(&repo, &collection).unwrap();
-	assert!(matches!(first.final_sync, Err(Error::Anki(_))));
+	assert!(matches!(first.outcome, Err(Error::Anki(_))));
 	assert!(!first.report.note_type_uploaded);
 	collection.fail_call("never_called", 0);
 
 	let second = synced_on(&repo, &collection).unwrap();
 
-	assert_eq!(second.final_sync, Ok(()));
+	assert_eq!(second.outcome, Ok(()));
 	assert!(second.report.note_type_uploaded);
 	assert_eq!(collection.upload_count(), 1);
 	assert_eq!(collection.sync_count(), 2);
@@ -1816,7 +1947,7 @@ fn failed_upload_is_final_sync_error_and_not_reported_done() {
 
 	let synced = synced_on(&repo, &collection).unwrap();
 
-	assert!(matches!(synced.final_sync, Err(Error::Anki(_))));
+	assert!(matches!(synced.outcome, Err(Error::Anki(_))));
 	assert!(!synced.report.note_type_uploaded);
 	assert_eq!(collection.upload_count(), 0);
 }
@@ -2074,7 +2205,7 @@ fn conflict_written_and_reported_rest_of_run_done() {
 
 	let synced = synced_on(&repo, &collection).unwrap();
 
-	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(synced.outcome, Ok(()));
 	assert_eq!(synced.report.created, id_list(&["gold", "iron"]));
 	assert_eq!(
 		synced.report.setting_conflict,
@@ -2230,6 +2361,50 @@ fn leech_lookup_failure_fails_run() {
 	assert_eq!(collection.sync_count(), 1);
 }
 
+fn run_chemistry_then_failing_beta(
+	repo: &Repo,
+	collection: &FakeCollection,
+) -> Result<Synced, Error> {
+	let beta = FakeSubject::beta().with_order(Err(subject::Error::Load("order".to_owned())));
+	let runner = FakeRunner::new();
+	runner.respond(
+		"git status --porcelain --untracked-files=all -- chemistry beta anki",
+		Output {
+			success: true,
+			stdout: String::new(),
+			stderr: String::new(),
+		},
+	);
+	let clock = clock();
+	run(&World {
+		clock: &clock,
+		collection,
+		repo_root: &repo.workspace,
+		runner: &runner,
+		setting_store: &repo.setting_store,
+		subject_list: &[&Chemistry, &beta],
+	})
+}
+
+#[test]
+fn failing_later_subject_keeps_the_report_of_earlier_deletes() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	collection.delete_note(note_of(&collection, "iron").note_id);
+	fs::create_dir_all(repo.workspace.join("beta/one")).unwrap();
+	fs::write(repo.workspace.join("beta/one/item.toml"), "").unwrap();
+
+	let synced = run_chemistry_then_failing_beta(&repo, &collection).unwrap();
+
+	assert_eq!(
+		synced.outcome,
+		Err(Error::Subject(subject::Error::Load("order".to_owned())))
+	);
+	assert_eq!(synced.report.deleted_in_repo, ["iron"]);
+	assert!(!repo.root.join("iron").exists());
+}
+
 fn alpha_beta_repo(item_list: &[(&str, &str)]) -> (tempfile::TempDir, tempfile::TempDir) {
 	let directory = tempfile::tempdir().unwrap();
 	for &(dir, id) in item_list {
@@ -2271,7 +2446,7 @@ fn two_subjects_share_one_round_trip() {
 
 	let synced = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
 
-	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(synced.outcome, Ok(()));
 	assert_eq!(
 		synced.report,
 		Report {
@@ -2344,7 +2519,7 @@ fn missing_subject_dir_is_empty() {
 
 	let synced = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
 
-	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(synced.outcome, Ok(()));
 	assert_eq!(
 		synced.report,
 		Report {
@@ -2380,9 +2555,9 @@ fn second_subject_failure_still_records_the_first() {
 	fs::write(directory.path().join("beta/three/item.toml"), "").unwrap();
 	collection.fail_call("add_note", 0);
 
-	let result = run_alpha_beta(directory.path(), setting_directory.path(), &collection);
+	let synced = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
 
-	assert!(matches!(result, Err(Error::Anki(_))));
+	assert!(matches!(synced.outcome, Err(Error::Anki(_))));
 	assert!(directory.path().join("alpha/sync.tsv").is_file());
 }
 
@@ -2399,7 +2574,7 @@ fn repo_media_is_pushed_in_a_two_subject_run() {
 
 	let synced = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
 
-	assert_eq!(synced.final_sync, Ok(()));
+	assert_eq!(synced.outcome, Ok(()));
 	assert_eq!(
 		collection.retrieve_media_file("_learn-judge.wasm").unwrap(),
 		Some(b"wasm".to_vec())

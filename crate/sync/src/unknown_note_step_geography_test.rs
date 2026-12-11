@@ -177,3 +177,55 @@ fn refuses_geography_note_named_like_an_entry() {
 	);
 	assert!(!directory.path().join("republic").exists());
 }
+
+#[test]
+fn adopts_snake_case_geography_id() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	let collection = collection();
+	let note = add(&collection, "new_caledonia", "New Caledonia");
+	let mut report = Report::default();
+
+	handle_note_list(
+		&Geography,
+		&collection,
+		&store,
+		&[&note],
+		&State::default(),
+		&mut report,
+	)
+	.outcome
+	.unwrap();
+
+	assert_eq!(report.not_added, Vec::<NotAdded>::new());
+	assert!(directory.path().join("new_caledonia/item.toml").exists());
+}
+
+#[test]
+fn refuses_kebab_case_geography_id() {
+	let directory = tempfile::tempdir().unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+	let collection = collection();
+	let note = add(&collection, "new-caledonia", "New Caledonia");
+	let mut report = Report::default();
+
+	handle_note_list(
+		&Geography,
+		&collection,
+		&store,
+		&[&note],
+		&State::default(),
+		&mut report,
+	)
+	.outcome
+	.unwrap();
+
+	assert_eq!(
+		report.not_added,
+		[NotAdded {
+			id: "new-caledonia".to_owned(),
+			reason: "id is not snake_case (a-z, 0-9, words joined by single _)".to_owned(),
+		}]
+	);
+	assert!(!directory.path().join("new-caledonia").exists());
+}

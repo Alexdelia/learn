@@ -11,6 +11,7 @@ use store::Store;
 use subject::{Subject, SubjectName};
 
 use crate::anki_web_sync::{final_sync, first_sync};
+use crate::edited_note_id_guard::ensure_no_edited_note_id;
 use crate::error::Error;
 use crate::every_note_guard::ensure_some_note_left;
 use crate::gate::ensure_clean;
@@ -51,7 +52,7 @@ impl fmt::Debug for World<'_> {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Synced {
-	pub final_sync: Result<(), Error>,
+	pub outcome: Result<(), Error>,
 	pub report: Report,
 }
 
@@ -73,15 +74,34 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let collection = world.collection;
 	let uploaded_early = first_sync(collection)?;
 	let note_map_list = read_note_map_list(collection, &scope_list)?;
+	ensure_no_edited_note_id(&scope_list, &note_map_list)?;
 	ensure_some_note_left(&scope_list, &note_map_list)?;
 	let appended = prepare_note_type(collection, &scope_list)?;
 	push_repo_media(collection, &Store::new(world.repo_root.to_path_buf()))?;
 	let mut report = Report::default();
 	settle_setting(world, &name_list, &setting, every_days, &mut report)?;
-	for (scope, note_map) in scope_list.iter().zip(&note_map_list) {
-		sync_subject(world.clock, scope, note_map, &mut report)?;
+	match sync_every_subject(world.clock, &scope_list, &note_map_list, &mut report) {
+		Ok(()) => conclude(collection, &name_list, report, appended, uploaded_early),
+		Err(error) => {
+			report.note_type_uploaded = uploaded_early;
+			Ok(Synced {
+				outcome: Err(error),
+				report,
+			})
+		}
 	}
-	conclude(collection, &name_list, report, appended, uploaded_early)
+}
+
+fn sync_every_subject(
+	clock: &dyn Clock,
+	scope_list: &[Scope<'_>],
+	note_map_list: &[BTreeMap<String, NoteInfo>],
+	report: &mut Report,
+) -> Result<(), Error> {
+	for (scope, note_map) in scope_list.iter().zip(note_map_list) {
+		sync_subject(clock, scope, note_map, report)?;
+	}
+	Ok(())
 }
 
 fn conclude(
@@ -94,10 +114,7 @@ fn conclude(
 	report.leech = leech_list(collection, name_list)?;
 	let outcome = final_sync(collection, appended);
 	report.note_type_uploaded = uploaded_early || (appended && outcome.is_ok());
-	Ok(Synced {
-		final_sync: outcome,
-		report,
-	})
+	Ok(Synced { outcome, report })
 }
 
 fn read_note_map_list(

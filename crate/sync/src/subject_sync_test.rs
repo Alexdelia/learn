@@ -41,7 +41,7 @@ fn run_alpha(
 		subject_list: &[subject],
 	})
 	.unwrap();
-	synced.final_sync.unwrap();
+	synced.outcome.unwrap();
 	synced.report
 }
 

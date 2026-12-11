@@ -2,6 +2,7 @@ use anki::MovedBack;
 use subject::SubjectName;
 
 use crate::fsrs_path::fsrs_file;
+use crate::run::Synced;
 
 const SETTING_WRITTEN_LINE: &str = "settings written to anki/ from Anki: review and commit\n";
 const UPLOAD_LINE: &str =
@@ -56,17 +57,30 @@ pub struct Report {
 
 #[must_use]
 pub fn render_report(report: &Report) -> String {
-	let text: String = report
-		.note_type_uploaded
-		.then(|| UPLOAD_LINE.to_owned())
-		.into_iter()
-		.chain(group_line_list(report))
-		.collect();
+	let text = line_text(report);
 	if text.is_empty() {
 		"nothing to do\n".to_owned()
 	} else {
 		text
 	}
+}
+
+#[must_use]
+pub fn render_synced(synced: &Synced) -> String {
+	if synced.outcome.is_err() {
+		line_text(&synced.report)
+	} else {
+		render_report(&synced.report)
+	}
+}
+
+fn line_text(report: &Report) -> String {
+	report
+		.note_type_uploaded
+		.then(|| UPLOAD_LINE.to_owned())
+		.into_iter()
+		.chain(group_line_list(report))
+		.collect()
 }
 
 fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
