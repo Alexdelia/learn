@@ -95,6 +95,10 @@ impl Collection for Client<'_> {
 		call_unit(self.channel, "createModel", &params)
 	}
 
+	fn delete_notes(&self, note_list: &[u64]) -> Result<(), Error> {
+		call_unit(self.channel, "deleteNotes", &json!({"notes": note_list}))
+	}
+
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error> {
 		call(self.channel, "findNotes", &json!({"query": query}))
 	}

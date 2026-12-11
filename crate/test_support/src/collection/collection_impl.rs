@@ -45,6 +45,11 @@ impl Collection for FakeCollection {
 		model::create_model(&mut *self.open("create_model")?, model)
 	}
 
+	fn delete_notes(&self, note_list: &[u64]) -> Result<(), Error> {
+		note::delete_notes(&mut *self.open("delete_notes")?, note_list);
+		Ok(())
+	}
+
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error> {
 		note::find_notes(&*self.open("find_notes")?, query)
 	}

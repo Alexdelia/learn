@@ -5,6 +5,7 @@ use anki::{Error, Review, SettingMap};
 use crate::state::State;
 use crate::state::card::empty_cards;
 use crate::state::failure::{check_failure, count_toward_bridge_down};
+use crate::state::note::delete_notes;
 
 #[derive(Debug)]
 pub struct FakeCollection {
@@ -34,9 +35,7 @@ impl FakeCollection {
 	}
 
 	pub fn delete_note(&self, note: u64) {
-		let mut state = self.state.borrow_mut();
-		let _removed = state.note_map.remove(&note);
-		state.card_map.retain(|_, card| card.note_id != note);
+		delete_notes(&mut self.state.borrow_mut(), &[note]);
 	}
 
 	pub fn empty_cards(&self) {

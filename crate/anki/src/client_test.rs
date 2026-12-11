@@ -342,6 +342,16 @@ fn add_tags_sends_notes_and_tag() {
 }
 
 #[test]
+fn delete_notes_sends_notes() {
+	let fake = fake_reply(&Value::Null);
+	Client::new(&fake).delete_notes(&[1, 2]).unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "deleteNotes", "version": 6, "params": {"notes": [1, 2]}}"#)
+	);
+}
+
+#[test]
 fn remove_tags_sends_notes_and_tag() {
 	let fake = fake_reply(&Value::Null);
 	Client::new(&fake).remove_tags(&[1], "x").unwrap();

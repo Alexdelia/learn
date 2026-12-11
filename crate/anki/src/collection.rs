@@ -17,6 +17,7 @@ pub trait Collection {
 	fn cards_info(&self, card_list: &[u64]) -> Result<Vec<CardInfo>, Error>;
 	fn create_deck(&self, name: &str) -> Result<(), Error>;
 	fn create_model(&self, model: &Model) -> Result<(), Error>;
+	fn delete_notes(&self, note_list: &[u64]) -> Result<(), Error>;
 	fn find_notes(&self, query: &str) -> Result<Vec<u64>, Error>;
 	fn has_unsynced_schema_change(&self) -> Result<bool, Error>;
 	fn model_field_names(&self, model: &str) -> Result<Vec<String>, Error>;

@@ -5,6 +5,7 @@ import pytest
 from anki_bridge.action.model import create_model
 from anki_bridge.action.note import (
 	add_note,
+	delete_notes,
 	find_notes,
 	notes_info,
 	update_note_fields,
@@ -141,3 +142,19 @@ def test_update_note_fields_of_missing_note_fails(collection: Collection) -> Non
 	}
 	with pytest.raises(ValueError, match=f"note was not found: {MISSING_NOTE_ID}"):
 		update_note_fields(collection, params)
+
+
+def test_delete_notes_removes_note_and_cards(collection: Collection) -> None:
+	kept_id = add_note(collection, basic_note("iron", "Fe"))
+	note_id = add_note(collection, basic_note("gold", "Au"))
+	assert collection.find_cards(f"nid:{note_id}")
+	assert delete_notes(collection, {"notes": [note_id]}) is None
+	assert find_notes(collection, {"query": "tag:chem"}) == [kept_id]
+	assert notes_info(collection, {"notes": [note_id]}) == [{}]
+	assert collection.find_cards(f"nid:{note_id}") == []
+
+
+def test_delete_notes_of_missing_note_is_noop(collection: Collection) -> None:
+	note_id = add_note(collection, basic_note("gold", "Au"))
+	assert delete_notes(collection, {"notes": [MISSING_NOTE_ID]}) is None
+	assert find_notes(collection, {"query": "tag:chem"}) == [note_id]

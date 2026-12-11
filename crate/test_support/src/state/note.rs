@@ -43,6 +43,23 @@ pub(crate) fn add_tags(state: &mut State, note_list: &[u64], tag: &str) {
 	}
 }
 
+pub(crate) fn delete_notes(state: &mut State, note_list: &[u64]) {
+	for note in note_list {
+		let _removed = state.note_map.remove(note);
+		let _deck = state.deck_of.remove(note);
+	}
+	let gone_list: Vec<u64> = state
+		.card_map
+		.values()
+		.filter(|card| note_list.contains(&card.note_id))
+		.map(|card| card.card_id)
+		.collect();
+	for card in gone_list {
+		let _card = state.card_map.remove(&card);
+		let _position = state.position_map.remove(&card);
+	}
+}
+
 pub(crate) fn find_notes(state: &State, query: &str) -> Result<Vec<u64>, Error> {
 	let parsed = Query::parse(query)?;
 	Ok(state

@@ -124,3 +124,45 @@ fn delete_note_removes_note_and_its_cards() {
 	assert_eq!(fake.cards_info(&card_list).unwrap(), Vec::new());
 	assert_eq!(fake.find_notes("deck:Chem").unwrap(), Vec::<u64>::new());
 }
+
+#[test]
+fn delete_notes_removes_notes_and_their_cards() {
+	let fake = ready();
+	let gone = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	let kept = fake.add_note(&new_note("Salt", "NaCl")).unwrap();
+	let gone_card_list = fake.notes_info(&[gone]).unwrap()[0].card_list.clone();
+	let kept_card_list = fake.notes_info(&[kept]).unwrap()[0].card_list.clone();
+
+	fake.delete_notes(&[gone]).unwrap();
+
+	assert_eq!(fake.notes_info(&[gone]).unwrap(), Vec::new());
+	assert_eq!(fake.cards_info(&gone_card_list).unwrap(), Vec::new());
+	assert_eq!(fake.find_notes("").unwrap(), [kept]);
+	assert_eq!(
+		fake.cards_info(&kept_card_list).unwrap().len(),
+		kept_card_list.len()
+	);
+}
+
+#[test]
+fn delete_notes_ignores_unknown_id() {
+	let fake = ready();
+	let kept = fake.add_note(&new_note("Salt", "NaCl")).unwrap();
+
+	fake.delete_notes(&[404]).unwrap();
+
+	assert_eq!(fake.find_notes("").unwrap(), [kept]);
+}
+
+#[test]
+fn delete_notes_forgets_new_position_of_their_cards() {
+	let fake = ready();
+	let id = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	let card = fake.notes_info(&[id]).unwrap()[0].card_list[0];
+	fake.set_new_position(card, 9).unwrap();
+	assert_eq!(fake.position(card), Some(9));
+
+	fake.delete_notes(&[id]).unwrap();
+
+	assert_eq!(fake.position(card), None);
+}

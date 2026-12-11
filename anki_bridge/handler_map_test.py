@@ -23,6 +23,7 @@ from anki_bridge.action.model import (
 )
 from anki_bridge.action.note import (
 	add_note,
+	delete_notes,
 	find_notes,
 	notes_info,
 	update_note_fields,
@@ -50,6 +51,7 @@ def test_handler_map_holds_every_action(tmp_path: Path) -> None:
 		"findNotes": find_notes,
 		"notesInfo": notes_info,
 		"updateNoteFields": update_note_fields,
+		"deleteNotes": delete_notes,
 		"addTags": add_tags,
 		"removeTags": remove_tags,
 		"createDeck": create_deck,

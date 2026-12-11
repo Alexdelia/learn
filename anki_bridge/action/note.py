@@ -29,6 +29,12 @@ def add_note(collection: Collection, params: dict[str, object]) -> NoteId:
 	return note.id
 
 
+def delete_notes(collection: Collection, params: dict[str, object]) -> None:
+	collection.remove_notes(
+		[NoteId(note_id) for note_id in cast("list[int]", params["notes"])]
+	)
+
+
 def find_notes(collection: Collection, params: dict[str, object]) -> list[int]:
 	query = params.get("query")
 	if query is None:

@@ -7,30 +7,38 @@ use anki::{Collection as _, Error, SettingMap};
 use crate::collection::test_support::{bridge_down, model, new_note, ready, template};
 
 #[test]
-fn bridge_down_fails_every_call() {
+fn bridge_down_fails_every_note_and_card_call() {
 	let fake = ready();
 	fake.set_bridge_down();
 	let empty = BTreeMap::new();
+	assert_eq!(fake.add_note(&new_note("a", "b")), Err(bridge_down()));
+	assert_eq!(fake.add_tags(&[1], "t"), Err(bridge_down()));
+	assert_eq!(fake.cards_info(&[1]), Err(bridge_down()));
+	assert_eq!(fake.delete_notes(&[1]), Err(bridge_down()));
+	assert_eq!(fake.find_notes(""), Err(bridge_down()));
+	assert_eq!(fake.notes_info(&[1]), Err(bridge_down()));
+	assert_eq!(fake.remove_tags(&[1], "t"), Err(bridge_down()));
+	assert_eq!(fake.reviews_of_cards(&[1]), Err(bridge_down()));
+	assert_eq!(fake.set_new_position(1, 1), Err(bridge_down()));
+	assert_eq!(fake.update_note_fields(1, &empty), Err(bridge_down()));
+}
+
+#[test]
+fn bridge_down_fails_every_model_deck_and_setting_call() {
+	let fake = ready();
+	fake.set_bridge_down();
 	assert_eq!(fake.add_model_field("m", "f"), Err(bridge_down()));
 	assert_eq!(
 		fake.add_model_template("m", &template("t")),
 		Err(bridge_down())
 	);
-	assert_eq!(fake.add_note(&new_note("a", "b")), Err(bridge_down()));
-	assert_eq!(fake.add_tags(&[1], "t"), Err(bridge_down()));
-	assert_eq!(fake.cards_info(&[1]), Err(bridge_down()));
 	assert_eq!(fake.create_deck("d"), Err(bridge_down()));
 	assert_eq!(fake.create_model(&model()), Err(bridge_down()));
 	assert_eq!(fake.model_styling("m"), Err(bridge_down()));
 	assert_eq!(fake.model_templates("m"), Err(bridge_down()));
-	assert_eq!(fake.find_notes(""), Err(bridge_down()));
 	assert_eq!(fake.model_field_names("m"), Err(bridge_down()));
 	assert_eq!(fake.model_names(), Err(bridge_down()));
-	assert_eq!(fake.notes_info(&[1]), Err(bridge_down()));
-	assert_eq!(fake.remove_tags(&[1], "t"), Err(bridge_down()));
 	assert_eq!(fake.retrieve_media_file("m"), Err(bridge_down()));
-	assert_eq!(fake.reviews_of_cards(&[1]), Err(bridge_down()));
-	assert_eq!(fake.set_new_position(1, 1), Err(bridge_down()));
 	assert_eq!(
 		fake.set_settings(&[], &SettingMap::new()),
 		Err(bridge_down())
@@ -40,7 +48,6 @@ fn bridge_down_fails_every_call() {
 	assert_eq!(fake.sync(), Err(bridge_down()));
 	assert_eq!(fake.sync_with_upload(), Err(bridge_down()));
 	assert_eq!(fake.update_model(&model()), Err(bridge_down()));
-	assert_eq!(fake.update_note_fields(1, &empty), Err(bridge_down()));
 }
 
 #[test]
