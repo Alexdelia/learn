@@ -15,7 +15,7 @@ fn renders_each_group() {
 		deleted_in_anki: id_list(&["lead"]),
 		pulled: id_list(&["gold", "neon"]),
 		pushed: id_list(&["argon"]),
-		recreated: id_list(&["tin"]),
+		deleted_in_repo: id_list(&["tin"]),
 		setting_conflict: Vec::new(),
 		setting_pulled: Vec::new(),
 		setting_pushed: Vec::new(),
@@ -35,7 +35,7 @@ fn renders_each_group() {
 
 	assert_eq!(
 		render_report(&report),
-		"created iron\npushed argon\npulled gold\npulled neon\nrecreated tin\ndeleted in Anki lead\n\
+		"created iron\npushed argon\npulled gold\npulled neon\ndeleted in Anki lead\ndeleted in repo tin\n\
 		zinc added from Anki: add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank\n\
 		Tin not added: no id\n"
 	);

@@ -38,6 +38,14 @@ fn display_names_each_case() {
 }
 
 #[test]
+fn every_note_missing_names_the_subject_dir() {
+	assert_eq!(
+		Error::EveryNoteMissing("geography".to_owned()).to_string(),
+		"every geography note is missing in Anki: wrong collection or deleted note type; nothing changed; see learn sync --help, \"Note type changed\""
+	);
+}
+
+#[test]
 fn store_shows_source() {
 	assert_eq!(
 		Error::Store(store::Error::NoItem("iron".to_owned())).to_string(),

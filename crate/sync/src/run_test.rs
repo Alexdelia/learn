@@ -310,29 +310,23 @@ fn todo_item_is_created_once_tag_removed() {
 }
 
 #[test]
-fn held_item_with_state_row_is_recreated_once_tag_removed() {
+fn todo_item_with_row_and_no_note_is_deleted() {
 	let repo = repo();
-	let _first = run_on(&repo, &FakeCollection::new()).unwrap();
-	tag_iron_todo(&repo);
 	let collection = FakeCollection::new();
-	let held = run_on(&repo, &collection).unwrap();
-	assert_eq!(held.held, id_list(&["iron"]));
-	assert_eq!(held.recreated, id_list(&["gold"]));
-	fs::write(
-		repo.root.join("iron/item.toml"),
-		item_text("iron", "Iron", "Fe", 26),
-	)
-	.unwrap();
+	let _first = run_on(&repo, &collection).unwrap();
+	tag_iron_todo(&repo);
+	collection.delete_note(note_of(&collection, "iron").note_id);
 
 	let report = run_on(&repo, &collection).unwrap();
 
 	assert_eq!(
 		report,
 		Report {
-			recreated: id_list(&["iron"]),
+			deleted_in_repo: id_list(&["iron"]),
 			..Report::default()
 		}
 	);
+	assert!(!repo.root.join("iron").exists());
 }
 
 #[test]
@@ -408,24 +402,80 @@ fn note_without_record_is_pulled() {
 }
 
 #[test]
-fn recorded_note_missing_is_recreated() {
+fn note_deleted_in_anki_deletes_item() {
 	let repo = repo();
-	let _first = run_on(&repo, &FakeCollection::new()).unwrap();
 	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	collection.delete_note(note_of(&collection, "iron").note_id);
 
 	let report = run_on(&repo, &collection).unwrap();
 
 	assert_eq!(
 		report,
 		Report {
-			recreated: id_list(&["gold", "iron"]),
+			deleted_in_repo: id_list(&["iron"]),
 			..Report::default()
 		}
 	);
+	assert!(!repo.root.join("iron").exists());
+	assert!(!read(&repo, "index.tsv").contains("iron"));
+	assert!(!has_row(&repo, "iron"));
+	assert!(has_row(&repo, "gold"));
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+}
+
+#[test]
+fn one_note_missing_of_two_is_deleted() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	collection.delete_note(note_of(&collection, "gold").note_id);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			deleted_in_repo: id_list(&["gold"]),
+			..Report::default()
+		}
+	);
+	assert!(!repo.root.join("gold").exists());
+	assert!(!repo.root.join("rank.tsv").exists());
+	assert!(repo.root.join("iron/item.toml").exists());
 	assert_eq!(
 		collection.find_notes("note:learn-chemistry").unwrap().len(),
-		2
+		1
 	);
+}
+
+#[test]
+fn every_note_missing_stops_before_any_change() {
+	let repo = repo();
+	let _first = run_on(&repo, &FakeCollection::new()).unwrap();
+	let state = read(&repo, "sync.tsv");
+	fs::create_dir_all(repo.workspace.join("anki/media")).unwrap();
+	fs::write(repo.workspace.join("anki/media/pic.png"), "pic").unwrap();
+	let collection = FakeCollection::new();
+	collection.fail_call("create_deck", 0);
+	collection.fail_call("set_settings", 0);
+
+	let outcome = run_on(&repo, &collection);
+
+	assert_eq!(
+		outcome,
+		Err(Error::EveryNoteMissing("chemistry".to_owned()))
+	);
+	assert!(repo.root.join("gold/item.toml").exists());
+	assert!(repo.root.join("iron/item.toml").exists());
+	assert_eq!(read(&repo, "index.tsv"), INDEX);
+	assert_eq!(read(&repo, "sync.tsv"), state);
+	assert_eq!(collection.retrieve_media_file("pic.png").unwrap(), None);
+	assert_eq!(
+		collection.find_notes("note:learn-chemistry").unwrap().len(),
+		0
+	);
+	assert_eq!(collection.css_of("learn-chemistry"), None);
 }
 
 fn add_zinc_note(collection: &FakeCollection) -> u64 {
@@ -945,6 +995,22 @@ fn unwritable_item_on_pull_is_store_error() {
 		run_on(&repo, &collection),
 		Err(Error::Store(_))
 	)));
+}
+
+#[test]
+fn failed_item_removal_is_subject_error_and_keeps_the_row() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	collection.delete_note(note_of(&collection, "iron").note_id);
+	let index_file = repo.root.join("index.tsv");
+
+	assert!(with_mode(&index_file, 0o444, || matches!(
+		run_on(&repo, &collection),
+		Err(Error::Subject(_))
+	)));
+	assert!(has_row(&repo, "iron"));
+	assert!(repo.root.join("iron/item.toml").exists());
 }
 
 #[test]
@@ -2216,6 +2282,40 @@ fn two_subjects_share_one_round_trip() {
 	assert_eq!(collection.sync_count(), 2);
 	assert!(directory.path().join("alpha/sync.tsv").is_file());
 	assert!(directory.path().join("beta/sync.tsv").is_file());
+}
+
+#[test]
+fn every_note_missing_in_one_subject_stops_both_untouched() {
+	let (directory, setting_directory) = alpha_beta_repo(&[("alpha", "one"), ("beta", "two")]);
+	let collection = FakeCollection::new();
+	let _first = run_alpha_beta(directory.path(), setting_directory.path(), &collection).unwrap();
+	let beta_note = collection.find_notes("note:learn-beta").unwrap();
+	collection.delete_note(beta_note[0]);
+	let alpha_state = fs::read_to_string(directory.path().join("alpha/sync.tsv")).unwrap();
+	let beta_state = fs::read_to_string(directory.path().join("beta/sync.tsv")).unwrap();
+	let alpha_note = collection.find_notes("note:learn-alpha").unwrap();
+	fs::write(directory.path().join("alpha/one/item.toml"), "edited").unwrap();
+
+	let outcome = run_alpha_beta(directory.path(), setting_directory.path(), &collection);
+
+	assert_eq!(
+		outcome.unwrap_err(),
+		Error::EveryNoteMissing("beta".to_owned())
+	);
+	assert!(directory.path().join("beta/two/item.toml").exists());
+	assert!(directory.path().join("alpha/one/item.toml").exists());
+	assert_eq!(
+		fs::read_to_string(directory.path().join("alpha/sync.tsv")).unwrap(),
+		alpha_state
+	);
+	assert_eq!(
+		fs::read_to_string(directory.path().join("beta/sync.tsv")).unwrap(),
+		beta_state
+	);
+	assert_eq!(
+		collection.find_notes("note:learn-alpha").unwrap(),
+		alpha_note
+	);
 }
 
 #[test]

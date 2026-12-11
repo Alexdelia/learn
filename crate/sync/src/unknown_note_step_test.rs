@@ -10,10 +10,10 @@ use item::parse_item;
 use store::Store;
 use test_support::FakeCollection;
 
-use crate::adopt_step::{Adopted, adopt_all};
 use crate::error::Error;
 use crate::report::{NotAdded, Report};
 use crate::state::{Seen, State};
+use crate::unknown_note_step::{UnknownNoteOutcome, handle_note_list};
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	iron\telement\tIron\tFe\t26\tIron\n";
@@ -103,9 +103,9 @@ fn root_name_list(repo: &Repo) -> Vec<String> {
 		.collect()
 }
 
-fn seen_of(adopted: Adopted) -> BTreeMap<String, Seen> {
-	adopted.outcome.unwrap();
-	adopted.seen
+fn seen_of(result: UnknownNoteOutcome) -> BTreeMap<String, Seen> {
+	result.outcome.unwrap();
+	result.seen
 }
 
 fn not_added(id: &str, reason: &str) -> NotAdded {
@@ -127,7 +127,7 @@ fn adopt_writes_item_media_index_state() {
 	let current = collection.notes_info(&[stale.note_id]).unwrap()[0].modified;
 	let mut report = Report::default();
 
-	let recorded = seen_of(adopt_all(
+	let recorded = seen_of(handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -189,7 +189,7 @@ fn adopt_rejects_bad_or_taken_id() {
 	let note_ref_list: Vec<&NoteInfo> = note_list.iter().collect();
 	let mut report = Report::default();
 
-	let recorded = seen_of(adopt_all(
+	let recorded = seen_of(handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -227,7 +227,7 @@ fn adopt_rejects_bad_field_or_missing_media() {
 	let note_list = [add(&collection, rock), add(&collection, zinc_field("zinc"))];
 	let mut report = Report::default();
 
-	let recorded = seen_of(adopt_all(
+	let recorded = seen_of(handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -255,7 +255,7 @@ fn adopt_stops_on_unreadable_index() {
 	collection.store_media_file("phone.JPEG", b"roof").unwrap();
 	let note = add(&collection, zinc_field("zinc"));
 
-	let outcome = adopt_all(
+	let outcome = handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -280,7 +280,7 @@ fn adopt_stops_when_anki_fails() {
 	let note = add(&collection, zinc_field("zinc"));
 	collection.fail_call("retrieve_media_file", 0);
 
-	let outcome = adopt_all(
+	let outcome = handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -304,7 +304,7 @@ fn adopt_stops_when_repo_root_is_unreadable() {
 	let collection = collection();
 	let note = add(&collection, zinc_field("zinc"));
 
-	let outcome = adopt_all(
+	let outcome = handle_note_list(
 		&Chemistry,
 		&collection,
 		&store,
@@ -327,7 +327,7 @@ fn adopt_stops_when_index_is_not_a_file() {
 	let collection = collection();
 	let note = add(&collection, zinc_field("zinc"));
 
-	let outcome = adopt_all(
+	let outcome = handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -354,7 +354,7 @@ fn adopt_failure_leaves_no_item_and_blocks_retry_with_hint() {
 	let note = add(&collection, zinc_field("zinc"));
 	fs::set_permissions(&index_path, Permissions::from_mode(0o444)).unwrap();
 
-	let outcome = adopt_all(
+	let outcome = handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -370,7 +370,7 @@ fn adopt_failure_leaves_no_item_and_blocks_retry_with_hint() {
 	);
 	assert_eq!(repo.store.item_id_list().unwrap(), ["Copper"]);
 	let mut report = Report::default();
-	let recorded = seen_of(adopt_all(
+	let recorded = seen_of(handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -390,7 +390,7 @@ fn adopt_deletes_note_removed_from_repo() {
 	let note = add(&collection, zinc_field("zinc"));
 	let mut report = Report::default();
 
-	let recorded = seen_of(adopt_all(
+	let recorded = seen_of(handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -426,7 +426,7 @@ fn failed_delete_keeps_the_row_and_the_report_clean() {
 	let mut report = Report::default();
 	collection.fail_call("delete_notes", 0);
 
-	let adopted = adopt_all(
+	let result = handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -437,11 +437,8 @@ fn failed_delete_keeps_the_row_and_the_report_clean() {
 		&mut report,
 	);
 
-	assert!(
-		matches!(adopted.outcome, Err(Error::Anki(_))),
-		"{adopted:?}"
-	);
-	assert_eq!(adopted.seen["zinc"], kept);
+	assert!(matches!(result.outcome, Err(Error::Anki(_))), "{result:?}");
+	assert_eq!(result.seen["zinc"], kept);
 	assert_eq!(report.deleted_in_anki, Vec::<String>::new());
 }
 
@@ -470,7 +467,7 @@ fn batch_deletes_removed_note_and_adopts_unknown_one() {
 	let unknown = add(&collection, zinc_field("zinc"));
 	let mut report = Report::default();
 
-	let recorded = seen_of(adopt_all(
+	let recorded = seen_of(handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -496,7 +493,7 @@ fn second_failed_delete_keeps_first_deleted_and_later_row() {
 	let mut report = Report::default();
 	collection.fail_call("delete_notes", 1);
 
-	let adopted = adopt_all(
+	let result = handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -505,11 +502,8 @@ fn second_failed_delete_keeps_first_deleted_and_later_row() {
 		&mut report,
 	);
 
-	assert!(
-		matches!(adopted.outcome, Err(Error::Anki(_))),
-		"{adopted:?}"
-	);
-	assert_eq!(adopted.seen.keys().collect::<Vec<_>>(), ["tin", "zinc"]);
+	assert!(matches!(result.outcome, Err(Error::Anki(_))), "{result:?}");
+	assert_eq!(result.seen.keys().collect::<Vec<_>>(), ["tin", "zinc"]);
 	assert_eq!(report.deleted_in_anki, ["lead"]);
 	assert_eq!(collection.notes_info(&[first.note_id]).unwrap(), []);
 	assert_eq!(collection.notes_info(&[second.note_id]).unwrap().len(), 1);
@@ -523,7 +517,7 @@ fn adopt_stops_when_modified_cannot_be_read() {
 	let note = add(&collection, zinc_field("zinc"));
 	collection.fail_call("notes_info", 0);
 
-	let outcome = adopt_all(
+	let outcome = handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -555,7 +549,7 @@ fn failure_keeps_rows_recorded_before_it_and_removed_rows_after_it() {
 	};
 	collection.fail_call("notes_info", 1);
 
-	let adopted = adopt_all(
+	let result = handle_note_list(
 		&Chemistry,
 		&collection,
 		&repo.store,
@@ -564,10 +558,7 @@ fn failure_keeps_rows_recorded_before_it_and_removed_rows_after_it() {
 		&mut Report::default(),
 	);
 
-	assert!(
-		matches!(adopted.outcome, Err(Error::Anki(_))),
-		"{adopted:?}"
-	);
-	assert_eq!(adopted.seen.keys().collect::<Vec<_>>(), ["gone", "zinc"]);
-	assert_eq!(adopted.seen["gone"], kept);
+	assert!(matches!(result.outcome, Err(Error::Anki(_))), "{result:?}");
+	assert_eq!(result.seen.keys().collect::<Vec<_>>(), ["gone", "zinc"]);
+	assert_eq!(result.seen["gone"], kept);
 }

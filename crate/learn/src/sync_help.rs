@@ -140,12 +140,24 @@ Notes added in Anki:
     index.tsv, and fill every empty picture field (caption, license,
     source, author) or replace the picture with `learn image`. Then run
     `learn rank`, commit.
-  - A note whose item was removed or renamed in the repo (its row still in
-    sync.tsv) is never added back: delete the note in Anki or restore the
-    item.
   - A failed run can leave chemistry/<id>/ without item.toml: delete that
     folder, then sync again.
   - From then on it is an ordinary item.
+
+Deleting an item:
+  - Remove the item in the repo and commit: sync deletes its note in Anki
+    and reports \"deleted in Anki <id>\".
+  - Delete the note in Anki or on the phone: sync deletes the item folder
+    and its rows in index.tsv, rank.tsv or order.tsv, and reports
+    \"deleted in repo <id>\". The tree is left changed, like after a pull:
+    review it and commit. Git keeps the old item. A delete wins over an
+    edit on the other side.
+  - If every note of a subject recorded in sync.tsv is missing in Anki,
+    sync stops before any change with
+    \"every <subject> note is missing in Anki\" (wrong collection or
+    deleted note type). To delete a whole subject on purpose, delete its
+    notes in Anki, then its items and <subject>/sync.tsv in the repo, and
+    commit.
 
 Note type extended:
   When the repo appends a field or a card to the note type, `learn sync`
@@ -162,12 +174,14 @@ Note type extended:
 
 Note type changed:
   Before changing the note type, run `learn sync` once, so Anki edits
-  reach the repo: the rebuild below deletes the notes in Anki.
+  reach the repo: the rebuild below deletes the notes in Anki, and a sync
+  after that stops with \"every <subject> note is missing in Anki\" until
+  step 5.
   When sync stops with \"note type fields differ\" or \"note type card
   templates differ\", the repo changed a learn-<subject> note type by
   more than appending (a field or card removed, renamed or reordered).
   Rebuild it once; the review history of its cards is lost:
-  1. Sync AnkiDroid, then leave it unused until step 6.
+  1. Sync AnkiDroid, then leave it unused until step 7.
   2. Sync Anki desktop (or open it: it syncs on open), then
      Tools > Manage Note Types: delete learn-<subject>. Its notes and
      cards go with it. If the collection is now empty (no other notes),
@@ -178,11 +192,15 @@ Note type changed:
   4. Delete only $XDG_DATA_HOME/learn/collection.anki2 (default
      ~/.local/share/learn/), never collection.media or collection.media.db2:
      a media folder deleted without its db pushes media deletions to AnkiWeb.
-  5. Run `learn sync`: it downloads the collection again, then creates the
-     note type and every note.
-  6. Sync Anki desktop. On AnkiDroid, sync and accept the download.
-  7. Optional: Tools > Check Media in Anki desktop deletes unused pictures.
-  8. If you added a temporary note, delete it in Anki desktop and sync.
+  5. Delete <subject>/sync.tsv and commit that, and the note type change
+     if not yet committed: sync refuses uncommitted changes, and with rows
+     in sync.tsv but no note in Anki it stops with
+     \"every <subject> note is missing in Anki\".
+  6. Run `learn sync`: it downloads the collection again, creates the note
+     type and every note, and writes sync.tsv again: commit it.
+  7. Sync Anki desktop. On AnkiDroid, sync and accept the download.
+  8. Optional: Tools > Check Media in Anki desktop deletes unused pictures.
+  9. If you added a temporary note, delete it in Anki desktop and sync.
 
 Removing a picture:
   - After the sync that removes a picture, every run reports

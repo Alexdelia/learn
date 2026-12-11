@@ -8,6 +8,12 @@ use subject::ItemView;
 use crate::held::is_held;
 use crate::load::Loaded;
 use crate::repo_progress::RepoProgress;
+use crate::state::Seen;
+
+const SEEN: Seen = Seen {
+	mastered: false,
+	modified: 1,
+};
 
 fn loaded(id: &str, tag_list: &[&str]) -> Loaded {
 	Loaded {
@@ -43,21 +49,39 @@ fn note_map(id: &str) -> BTreeMap<String, NoteInfo> {
 fn todo_item_without_note_is_held() {
 	assert!(is_held(
 		&loaded("iron", &["metal", "todo"]),
-		&BTreeMap::new()
+		&BTreeMap::new(),
+		None
 	));
 }
 
 #[test]
 fn todo_item_with_note_is_not_held() {
-	assert!(!is_held(&loaded("iron", &["todo"]), &note_map("iron")));
+	assert!(!is_held(
+		&loaded("iron", &["todo"]),
+		&note_map("iron"),
+		None
+	));
 }
 
 #[test]
 fn item_without_todo_is_not_held() {
-	assert!(!is_held(&loaded("iron", &["metal"]), &BTreeMap::new()));
+	assert!(!is_held(
+		&loaded("iron", &["metal"]),
+		&BTreeMap::new(),
+		None
+	));
 }
 
 #[test]
 fn todo_in_other_case_is_held() {
-	assert!(is_held(&loaded("iron", &["ToDo"]), &BTreeMap::new()));
+	assert!(is_held(&loaded("iron", &["ToDo"]), &BTreeMap::new(), None));
+}
+
+#[test]
+fn todo_item_with_row_and_no_note_is_not_held() {
+	assert!(!is_held(
+		&loaded("iron", &["todo"]),
+		&BTreeMap::new(),
+		Some(&SEEN)
+	));
 }

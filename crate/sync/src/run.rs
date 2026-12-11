@@ -12,6 +12,7 @@ use subject::{Subject, SubjectName};
 
 use crate::anki_web_sync::{final_sync, first_sync};
 use crate::error::Error;
+use crate::every_note_guard::ensure_some_note_left;
 use crate::gate::ensure_clean;
 use crate::leech_step::leech_list;
 use crate::model::{ModelChange, ensure_model};
@@ -54,11 +55,6 @@ pub struct Synced {
 	pub report: Report,
 }
 
-struct Prepared {
-	appended: bool,
-	note_map_list: Vec<BTreeMap<String, NoteInfo>>,
-}
-
 pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let name_list = world.name_list();
 	ensure_clean(world.runner, world.repo_root, &name_list)?;
@@ -76,20 +72,16 @@ pub fn run(world: &World<'_>) -> Result<Synced, Error> {
 	let every_days = optimize_every_days(world.setting_store)?;
 	let collection = world.collection;
 	let uploaded_early = first_sync(collection)?;
-	let prepared = prepare_note_type(collection, &scope_list)?;
+	let note_map_list = read_note_map_list(collection, &scope_list)?;
+	ensure_some_note_left(&scope_list, &note_map_list)?;
+	let appended = prepare_note_type(collection, &scope_list)?;
 	push_repo_media(collection, &Store::new(world.repo_root.to_path_buf()))?;
 	let mut report = Report::default();
 	settle_setting(world, &name_list, &setting, every_days, &mut report)?;
-	for (scope, note_map) in scope_list.iter().zip(&prepared.note_map_list) {
+	for (scope, note_map) in scope_list.iter().zip(&note_map_list) {
 		sync_subject(world.clock, scope, note_map, &mut report)?;
 	}
-	conclude(
-		collection,
-		&name_list,
-		report,
-		prepared.appended,
-		uploaded_early,
-	)
+	conclude(collection, &name_list, report, appended, uploaded_early)
 }
 
 fn conclude(
@@ -108,22 +100,24 @@ fn conclude(
 	})
 }
 
-fn prepare_note_type(
+fn read_note_map_list(
 	collection: &dyn Collection,
 	scope_list: &[Scope<'_>],
-) -> Result<Prepared, Error> {
-	let mut prepared = Prepared {
-		appended: false,
-		note_map_list: Vec::new(),
-	};
+) -> Result<Vec<BTreeMap<String, NoteInfo>>, Error> {
+	scope_list
+		.iter()
+		.map(|scope| note_by_id(collection, &scope.context.name))
+		.collect()
+}
+
+fn prepare_note_type(collection: &dyn Collection, scope_list: &[Scope<'_>]) -> Result<bool, Error> {
+	let mut appended = false;
 	for scope in scope_list {
-		let name = &scope.context.name;
-		prepared.note_map_list.push(note_by_id(collection, name)?);
 		let change = ensure_model(collection, &scope.model)?;
-		prepared.appended |= change == ModelChange::Appended;
-		collection.create_deck(name.deck)?;
+		appended |= change == ModelChange::Appended;
+		collection.create_deck(scope.context.name.deck)?;
 	}
-	Ok(prepared)
+	Ok(appended)
 }
 
 fn settle_setting(

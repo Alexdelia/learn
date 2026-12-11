@@ -1,6 +1,3 @@
-mod adopt_step;
-#[cfg(test)]
-mod adopt_step_test;
 mod adoption_id;
 mod anki_web_sync;
 mod decision;
@@ -11,6 +8,9 @@ mod emptied_slot;
 mod error;
 #[cfg(test)]
 mod error_test;
+mod every_note_guard;
+#[cfg(test)]
+mod every_note_guard_test;
 mod fresh_modified;
 mod fsrs_path;
 #[cfg(test)]
@@ -21,6 +21,7 @@ mod gate_test;
 mod held;
 #[cfg(test)]
 mod held_test;
+mod item_outcome;
 mod leech_step;
 #[cfg(test)]
 mod leech_step_test;
@@ -56,6 +57,8 @@ mod push;
 mod push_test;
 #[cfg(test)]
 mod real_setting_test;
+#[cfg(test)]
+mod removed_order_test;
 mod repo_media;
 #[cfg(test)]
 mod repo_media_test;
@@ -80,6 +83,9 @@ mod subject_sync;
 mod tag;
 #[cfg(test)]
 mod tag_test;
+mod unknown_note_step;
+#[cfg(test)]
+mod unknown_note_step_test;
 
 pub use error::Error;
 pub use optimize_step::optimize;

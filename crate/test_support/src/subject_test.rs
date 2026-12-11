@@ -134,3 +134,21 @@ fn remove_of_unknown_item_is_error() {
 		Err(Error::Store(store::Error::NoItem("iron".to_owned())))
 	);
 }
+
+#[test]
+fn order_records_the_view_ids_it_was_given() {
+	let (_directory, store) = store_with(&["iron", "zinc"]);
+	let subject = FakeSubject::alpha();
+	let view_list = subject.load(&store).unwrap();
+
+	let _order = subject.order(&store, &view_list).unwrap();
+	let _again = subject.order(&store, &view_list[..1]).unwrap();
+
+	assert_eq!(
+		subject.order_view_id_list(),
+		[
+			vec!["iron".to_owned(), "zinc".to_owned()],
+			vec!["iron".to_owned()]
+		]
+	);
+}

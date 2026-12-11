@@ -13,6 +13,7 @@ pub enum Error {
 		count: usize,
 		id: String,
 	},
+	EveryNoteMissing(String),
 	FieldMismatch {
 		expected: Vec<String>,
 		found: Vec<String>,
@@ -51,6 +52,10 @@ impl fmt::Display for Error {
 			Self::DuplicateNote { count, id } => {
 				write!(f, "{count} Anki notes have id {id}: delete one in Anki")
 			}
+			Self::EveryNoteMissing(dir) => write!(
+				f,
+				"every {dir} note is missing in Anki: wrong collection or deleted note type; nothing changed{MISMATCH_HINT}"
+			),
 			Self::FieldMismatch { expected, found } => write!(
 				f,
 				"note type fields differ: expected [{}], found [{}]{MISMATCH_HINT}",

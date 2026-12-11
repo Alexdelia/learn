@@ -9,6 +9,7 @@ use subject::{Subject, SubjectName};
 use crate::decision::{Decision, decide};
 use crate::error::Error;
 use crate::fresh_modified::fresh_modified;
+use crate::item_outcome::ItemOutcome;
 use crate::load::Loaded;
 use crate::push::push_media;
 use crate::report::Report;
@@ -17,6 +18,7 @@ use crate::tag::{has_tag, is_item_tag};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum Applied {
+	Removed,
 	Reread(u64),
 	Unchanged(i64),
 }
@@ -35,7 +37,7 @@ pub(crate) fn apply(
 	note: Option<&NoteInfo>,
 	seen: Option<&Seen>,
 	report: &mut Report,
-) -> Result<i64, Error> {
+) -> Result<ItemOutcome, Error> {
 	let field = &loaded.view.field;
 	let decision = decide(
 		field,
@@ -44,23 +46,32 @@ pub(crate) fn apply(
 		&loaded.view.tag_list,
 		&context.subject.text_field_list(),
 	);
-	let applied = match (note, decision) {
-		(None, created) => create(context, loaded, field.clone(), created, report),
-		(Some(found), Decision::Push) => push(context, loaded, found, field, report),
-		(Some(found), Decision::Same) => keep(context, loaded, found),
-		(Some(found), _) => write_pulled(context, loaded, found, report),
+	let applied = match decision {
+		Decision::Create => create(context, loaded, field.clone(), report),
+		Decision::Delete => remove(context, loaded, report),
+		Decision::Pull(found) => write_pulled(context, loaded, found, report),
+		Decision::Push(found) => push(context, loaded, found, field, report),
+		Decision::Same(found) => keep(context, loaded, found),
 	}?;
 	match applied {
-		Applied::Reread(found) => fresh_modified(context.collection, found),
-		Applied::Unchanged(kept) => Ok(kept),
+		Applied::Reread(found) => {
+			fresh_modified(context.collection, found).map(ItemOutcome::Recorded)
+		}
+		Applied::Removed => Ok(ItemOutcome::Removed),
+		Applied::Unchanged(kept) => Ok(ItemOutcome::Recorded(kept)),
 	}
+}
+
+fn remove(context: &Context<'_>, loaded: &Loaded, report: &mut Report) -> Result<Applied, Error> {
+	context.subject.remove(context.store, &loaded.view.id)?;
+	report.deleted_in_repo.push(loaded.view.id.clone());
+	Ok(Applied::Removed)
 }
 
 fn create(
 	context: &Context<'_>,
 	loaded: &Loaded,
 	field: BTreeMap<String, String>,
-	decision: Decision,
 	report: &mut Report,
 ) -> Result<Applied, Error> {
 	let created = context.collection.add_note(&NewNote {
@@ -76,12 +87,7 @@ fn create(
 			.collect(),
 	})?;
 	push_media(context.collection, context.store, &loaded.view.media_list)?;
-	let group = if matches!(decision, Decision::Create { recreated: true }) {
-		&mut report.recreated
-	} else {
-		&mut report.created
-	};
-	group.push(loaded.view.id.clone());
+	report.created.push(loaded.view.id.clone());
 	Ok(Applied::Reread(created))
 }
 

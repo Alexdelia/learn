@@ -29,19 +29,19 @@ struct Prepared {
 }
 
 #[derive(Debug)]
-pub(crate) struct Adopted {
+pub(crate) struct UnknownNoteOutcome {
 	pub outcome: Result<(), Error>,
 	pub seen: BTreeMap<String, Seen>,
 }
 
-pub(crate) fn adopt_unknown(
+pub(crate) fn handle_unknown_note(
 	context: &Context<'_>,
 	note_map: &BTreeMap<String, NoteInfo>,
 	loaded_list: &[Loaded],
 	previous: &State,
 	report: &mut Report,
-) -> Adopted {
-	adopt_all(
+) -> UnknownNoteOutcome {
+	handle_note_list(
 		context.subject,
 		context.collection,
 		context.store,
@@ -62,24 +62,24 @@ fn unknown_note_list<'note>(
 		.collect()
 }
 
-pub(crate) fn adopt_all(
+pub(crate) fn handle_note_list(
 	subject: &dyn Subject,
 	collection: &dyn Collection,
 	store: &Store,
 	note_list: &[&NoteInfo],
 	previous: &State,
 	report: &mut Report,
-) -> Adopted {
+) -> UnknownNoteOutcome {
 	let mut seen = previous_row_map(note_list, previous);
 	let outcome = note_list.iter().try_for_each(|note| {
-		adopt_one(
+		handle_note(
 			subject, collection, store, note, previous, report, &mut seen,
 		)
 	});
-	Adopted { outcome, seen }
+	UnknownNoteOutcome { outcome, seen }
 }
 
-fn adopt_one(
+fn handle_note(
 	subject: &dyn Subject,
 	collection: &dyn Collection,
 	store: &Store,

@@ -33,6 +33,7 @@ pub struct Report {
 	pub adopted: Vec<String>,
 	pub created: Vec<String>,
 	pub deleted_in_anki: Vec<String>,
+	pub deleted_in_repo: Vec<String>,
 	pub emptied: Vec<(String, u8)>,
 	pub fsrs: Vec<(SubjectName, FsrsOutcome)>,
 	pub held: Vec<String>,
@@ -42,7 +43,6 @@ pub struct Report {
 	pub note_type_uploaded: bool,
 	pub pulled: Vec<String>,
 	pub pushed: Vec<String>,
-	pub recreated: Vec<String>,
 	pub setting_conflict: Vec<SettingKey>,
 	pub setting_pulled: Vec<SettingKey>,
 	pub setting_pushed: Vec<SettingKey>,
@@ -69,8 +69,8 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 		("created", &report.created),
 		("pushed", &report.pushed),
 		("pulled", &report.pulled),
-		("recreated", &report.recreated),
 		("deleted in Anki", &report.deleted_in_anki),
+		("deleted in repo", &report.deleted_in_repo),
 	]
 	.into_iter()
 	.flat_map(|(label, id_list)| id_list.iter().map(move |id| format!("{label} {id}\n")))

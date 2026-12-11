@@ -1,6 +1,7 @@
 extern crate alloc;
 
 use alloc::collections::BTreeMap;
+use core::cell::RefCell;
 
 use anki::{Model, NoteInfo, Template};
 use store::Store;
@@ -12,6 +13,7 @@ const CARD_LIST: [&str; 2] = ["flag", "map"];
 pub struct FakeSubject {
 	name: SubjectName,
 	order: Result<CardOrder, Error>,
+	order_view_id_list: RefCell<Vec<Vec<String>>>,
 }
 
 impl FakeSubject {
@@ -38,7 +40,13 @@ impl FakeSubject {
 		Self {
 			name,
 			order: Ok(CardOrder::ByNote(BTreeMap::new())),
+			order_view_id_list: RefCell::new(Vec::new()),
 		}
+	}
+
+	#[must_use]
+	pub fn order_view_id_list(&self) -> Vec<Vec<String>> {
+		self.order_view_id_list.borrow().clone()
 	}
 
 	#[must_use]
@@ -77,7 +85,10 @@ impl Subject for FakeSubject {
 		self.name
 	}
 
-	fn order(&self, _store: &Store, _view_list: &[ItemView]) -> Result<CardOrder, Error> {
+	fn order(&self, _store: &Store, view_list: &[ItemView]) -> Result<CardOrder, Error> {
+		self.order_view_id_list
+			.borrow_mut()
+			.push(view_list.iter().map(|view| view.id.clone()).collect());
 		self.order.clone()
 	}
 

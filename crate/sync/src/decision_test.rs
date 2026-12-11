@@ -7,12 +7,12 @@ use anki::NoteInfo;
 use crate::decision::{Decision, decide as decide_with};
 use crate::state::Seen;
 
-fn decide(
+fn decide<'note>(
 	repo: &BTreeMap<String, String>,
-	note: Option<&NoteInfo>,
+	note: Option<&'note NoteInfo>,
 	seen: Option<&Seen>,
 	item_tag_list: &[String],
-) -> Decision {
+) -> Decision<'note> {
 	let text_field_list = ["name".to_owned(), "uses".to_owned()];
 	decide_with(repo, note, seen, item_tag_list, &text_field_list)
 }
@@ -46,85 +46,70 @@ const fn seen(modified: i64) -> Seen {
 fn no_note_creates() {
 	assert_eq!(
 		decide(&map(&[("name", "Iron")]), None, None, &[]),
-		Decision::Create { recreated: false }
+		Decision::Create
 	);
 }
 
 #[test]
-fn no_note_with_record_recreates() {
+fn no_note_with_record_deletes() {
 	assert_eq!(
 		decide(&map(&[("name", "Iron")]), None, Some(&seen(5)), &[]),
-		Decision::Create { recreated: true }
+		Decision::Delete
 	);
 }
 
 #[test]
 fn note_without_record_is_pulled() {
 	let repo = map(&[("name", "Iron")]);
+	let found = note(5, &[("name", "Iron")]);
 
 	assert_eq!(
-		decide(&repo, Some(&note(5, &[("name", "Iron")])), None, &[]),
-		Decision::Pull
+		decide(&repo, Some(&found), None, &[]),
+		Decision::Pull(&found)
 	);
 }
 
 #[test]
 fn modified_note_is_pulled() {
 	let repo = map(&[("name", "Iron")]);
+	let found = note(6, &[("name", "Iron")]);
 
 	assert_eq!(
-		decide(
-			&repo,
-			Some(&note(6, &[("name", "Iron")])),
-			Some(&seen(5)),
-			&[]
-		),
-		Decision::Pull
+		decide(&repo, Some(&found), Some(&seen(5)), &[]),
+		Decision::Pull(&found)
 	);
 }
 
 #[test]
 fn unchanged_note_differing_repo_is_pushed() {
 	let repo = map(&[("name", "Iron")]);
+	let found = note(5, &[("name", "Fer")]);
 
 	assert_eq!(
-		decide(
-			&repo,
-			Some(&note(5, &[("name", "Fer")])),
-			Some(&seen(5)),
-			&[]
-		),
-		Decision::Push
+		decide(&repo, Some(&found), Some(&seen(5)), &[]),
+		Decision::Push(&found)
 	);
 }
 
 #[test]
 fn unchanged_and_equal_is_same() {
 	let repo = map(&[("name", "Iron")]);
+	let found = note(5, &[("name", "Iron")]);
 
 	assert_eq!(
-		decide(
-			&repo,
-			Some(&note(5, &[("name", "Iron")])),
-			Some(&seen(5)),
-			&[]
-		),
-		Decision::Same
+		decide(&repo, Some(&found), Some(&seen(5)), &[]),
+		Decision::Same(&found)
 	);
 }
 
 #[test]
 fn both_changed_pulls() {
 	let repo = map(&[("name", "Iron")]);
+	let found = note(6, &[("name", "Fer")]);
 
 	assert_eq!(
-		decide(
-			&repo,
-			Some(&note(6, &[("name", "Fer")])),
-			Some(&seen(5)),
-			&[]
-		),
-		Decision::Pull
+		decide(&repo, Some(&found), Some(&seen(5)), &[]),
+		Decision::Pull(&found)
 	);
 }
 
@@ -135,7 +120,7 @@ fn phone_div_html_equals_repo_text() {
 
 	assert_eq!(
 		decide(&repo, Some(&phone), Some(&seen(5)), &[]),
-		Decision::Same
+		Decision::Same(&phone)
 	);
 }
 
@@ -146,7 +131,7 @@ fn trailing_newline_is_ignored() {
 
 	assert_eq!(
 		decide(&repo, Some(&phone), Some(&seen(5)), &[]),
-		Decision::Same
+		Decision::Same(&phone)
 	);
 }
 
@@ -157,17 +142,18 @@ fn repo_owned_difference_is_pushed() {
 
 	assert_eq!(
 		decide(&repo, Some(&phone), Some(&seen(5)), &[]),
-		Decision::Push
+		Decision::Push(&phone)
 	);
 }
 
 #[test]
 fn missing_note_field_counts_as_empty() {
 	let repo = map(&[("uses", "tools")]);
+	let found = note(5, &[]);
 
 	assert_eq!(
-		decide(&repo, Some(&note(5, &[])), Some(&seen(5)), &[]),
-		Decision::Push
+		decide(&repo, Some(&found), Some(&seen(5)), &[]),
+		Decision::Push(&found)
 	);
 }
 
@@ -180,11 +166,11 @@ fn missing_item_tag_is_pushed() {
 
 	assert_eq!(
 		decide(&repo, Some(&tagged), Some(&seen(5)), &want),
-		Decision::Push
+		Decision::Push(&tagged)
 	);
 	assert_eq!(
 		decide(&repo, Some(&tagged), Some(&seen(5)), &want[..1]),
-		Decision::Same
+		Decision::Same(&tagged)
 	);
 }
 
@@ -197,6 +183,6 @@ fn tag_differing_only_in_case_is_same() {
 
 	assert_eq!(
 		decide(&repo, Some(&tagged), Some(&seen(5)), &want),
-		Decision::Same
+		Decision::Same(&tagged)
 	);
 }

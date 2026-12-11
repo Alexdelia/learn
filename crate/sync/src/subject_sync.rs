@@ -5,10 +5,11 @@ use alloc::collections::BTreeMap;
 use anki::NoteInfo;
 use clock::Clock;
 
-use crate::adopt_step::adopt_unknown;
 use crate::emptied_slot::emptied_slot_list;
 use crate::error::Error;
 use crate::held::is_held;
+use crate::item_outcome::ItemOutcome;
+use crate::load::Loaded;
 use crate::next_state::next_state;
 use crate::note_by_id::note_by_id;
 use crate::order_step::order_new_card;
@@ -17,6 +18,7 @@ use crate::report::Report;
 use crate::state::{State, save_state};
 use crate::step::apply;
 use crate::subject_scope::Scope;
+use crate::unknown_note_step::handle_unknown_note;
 
 pub(crate) fn sync_subject(
 	clock: &dyn Clock,
@@ -24,7 +26,7 @@ pub(crate) fn sync_subject(
 	note_map: &BTreeMap<String, NoteInfo>,
 	report: &mut Report,
 ) -> Result<(), Error> {
-	let adopted = adopt_unknown(
+	let unknown = handle_unknown_note(
 		&scope.context,
 		note_map,
 		&scope.loaded_list,
@@ -32,14 +34,14 @@ pub(crate) fn sync_subject(
 		report,
 	);
 	let mut applied = BTreeMap::new();
-	let finished = adopted
+	let finished = unknown
 		.outcome
 		.and_then(|()| apply_all(scope, note_map, report, &mut applied))
-		.and_then(|()| review_order_and_flag_emptied(clock, scope, report));
+		.and_then(|()| review_order_and_flag_emptied(clock, scope, &applied, report));
 	let unreviewed = BTreeMap::new();
 	let outcome_map = finished.as_ref().unwrap_or(&unreviewed);
 	let mut state = next_state(&scope.loaded_list, &applied, outcome_map, &scope.previous);
-	state.note.extend(adopted.seen);
+	state.note.extend(unknown.seen);
 	save_unless_unused(scope, &state)?;
 	finished.map(drop)
 }
@@ -55,22 +57,17 @@ fn apply_all(
 	scope: &Scope<'_>,
 	note_map: &BTreeMap<String, NoteInfo>,
 	report: &mut Report,
-	applied: &mut BTreeMap<String, i64>,
+	applied: &mut BTreeMap<String, ItemOutcome>,
 ) -> Result<(), Error> {
 	for loaded in &scope.loaded_list {
 		let id = &loaded.view.id;
-		if is_held(loaded, note_map) {
+		let seen = scope.previous.note.get(id);
+		if is_held(loaded, note_map, seen) {
 			report.held.push(id.clone());
 			continue;
 		}
-		let recorded = apply(
-			&scope.context,
-			loaded,
-			note_map.get(id),
-			scope.previous.note.get(id),
-			report,
-		)?;
-		applied.extend([(id.clone(), recorded)]);
+		let outcome = apply(&scope.context, loaded, note_map.get(id), seen, report)?;
+		applied.extend([(id.clone(), outcome)]);
 	}
 	Ok(())
 }
@@ -78,13 +75,15 @@ fn apply_all(
 fn review_order_and_flag_emptied(
 	clock: &dyn Clock,
 	scope: &Scope<'_>,
+	applied: &BTreeMap<String, ItemOutcome>,
 	report: &mut Report,
 ) -> Result<BTreeMap<String, Outcome>, Error> {
 	let context = &scope.context;
+	let loaded_list = kept_list(&scope.loaded_list, applied);
 	let note_map = note_by_id(context.collection, &context.name)?;
 	let outcome_map = review_all(
 		context,
-		&scope.loaded_list,
+		&loaded_list,
 		&note_map,
 		&scope.previous,
 		&clock.now(),
@@ -93,7 +92,7 @@ fn review_order_and_flag_emptied(
 		context.collection,
 		context.subject,
 		context.store,
-		&scope.loaded_list,
+		&loaded_list,
 		&outcome_map,
 	)?;
 	report.emptied.extend(emptied_slot_list(
@@ -102,4 +101,12 @@ fn review_order_and_flag_emptied(
 		context.subject.card_list(),
 	));
 	Ok(outcome_map)
+}
+
+fn kept_list(loaded_list: &[Loaded], applied: &BTreeMap<String, ItemOutcome>) -> Vec<Loaded> {
+	loaded_list
+		.iter()
+		.filter(|loaded| applied.get(&loaded.view.id) != Some(&ItemOutcome::Removed))
+		.cloned()
+		.collect()
 }

@@ -9,27 +9,30 @@ use crate::state::Seen;
 use crate::tag::{has_tag, is_item_tag};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum Decision {
-	Create { recreated: bool },
-	Pull,
-	Push,
-	Same,
+pub(crate) enum Decision<'note> {
+	Create,
+	Delete,
+	Pull(&'note NoteInfo),
+	Push(&'note NoteInfo),
+	Same(&'note NoteInfo),
 }
 
-pub(crate) fn decide(
+pub(crate) fn decide<'note>(
 	repo: &BTreeMap<String, String>,
-	note: Option<&NoteInfo>,
+	note: Option<&'note NoteInfo>,
 	seen: Option<&Seen>,
 	item_tag_list: &[String],
 	text_field_list: &[String],
-) -> Decision {
+) -> Decision<'note> {
 	let Some(found) = note else {
-		return Decision::Create {
-			recreated: seen.is_some(),
+		return if seen.is_some() {
+			Decision::Delete
+		} else {
+			Decision::Create
 		};
 	};
 	if seen.is_none_or(|record| record.modified != found.modified) {
-		Decision::Pull
+		Decision::Pull(found)
 	} else if repo
 		.iter()
 		.any(|(key, value)| differs(key, value, found, text_field_list))
@@ -38,9 +41,9 @@ pub(crate) fn decide(
 			.filter(|tag| is_item_tag(tag))
 			.any(|tag| !has_tag(&found.tag_list, tag))
 	{
-		Decision::Push
+		Decision::Push(found)
 	} else {
-		Decision::Same
+		Decision::Same(found)
 	}
 }
 

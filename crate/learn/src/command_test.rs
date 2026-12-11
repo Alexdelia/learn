@@ -650,6 +650,21 @@ fn sync_help_explains_notes_added_in_anki() {
 }
 
 #[test]
+fn sync_help_explains_deletes_both_ways() {
+	for needle in [
+		"Deleting an item:",
+		"\"deleted in Anki <id>\"",
+		"\"deleted in repo <id>\"",
+		"\"every <subject> note is missing in Anki\"",
+		"Delete <subject>/sync.tsv",
+		"<subject>/sync.tsv in the repo",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+	assert!(!SYNC_LONG_ABOUT.contains("is never added back"));
+}
+
+#[test]
 fn final_sync_failure_still_prints_report() {
 	let directory = sync_repo();
 	let fake = FakeTransport::new();
