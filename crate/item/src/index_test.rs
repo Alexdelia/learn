@@ -98,15 +98,12 @@ fn committed_index_holds_118_elements() {
 }
 
 #[test]
-fn committed_index_holds_20_alloys() {
-	let alloy_list: Vec<Entry> = committed()
-		.into_iter()
-		.filter(|entry| entry.kind == Kind::Alloy)
-		.collect();
+fn committed_index_holds_only_elements() {
+	let entry_list = committed();
 
-	assert_eq!(alloy_list.len(), 20);
-	assert!(alloy_list.iter().all(|entry| entry.symbol.is_none()));
-	assert!(alloy_list.iter().all(|entry| entry.number.is_none()));
+	assert!(entry_list.iter().all(|entry| entry.kind == Kind::Element));
+	assert!(entry_list.iter().all(|entry| entry.symbol.is_some()));
+	assert!(entry_list.iter().all(|entry| entry.number.is_some()));
 }
 
 #[test]
@@ -119,7 +116,7 @@ fn committed_ids_and_symbols_are_unique() {
 		.filter_map(|entry| entry.symbol.as_deref())
 		.collect();
 
-	assert_eq!(id_set.len(), 138);
+	assert_eq!(id_set.len(), 118);
 	assert_eq!(symbol_set.len(), 118);
 }
 
@@ -135,48 +132,6 @@ fn committed_ids_are_lowercase_hyphenated() {
 			entry.id
 		);
 	}
-}
-
-#[test]
-fn committed_elements_come_before_alloys() {
-	let kind_list: Vec<Kind> = committed().iter().map(|entry| entry.kind).collect();
-
-	assert!(kind_list.is_sorted());
-}
-
-#[test]
-fn committed_alloy_ids_in_spec_order() {
-	let id_list: Vec<String> = committed()
-		.into_iter()
-		.filter(|entry| entry.kind == Kind::Alloy)
-		.map(|entry| entry.id)
-		.collect();
-
-	assert_eq!(
-		id_list,
-		[
-			"steel",
-			"stainless-steel",
-			"cast-iron",
-			"brass",
-			"bronze",
-			"pewter",
-			"solder",
-			"sterling-silver",
-			"white-gold",
-			"rose-gold",
-			"electrum",
-			"amalgam",
-			"duralumin",
-			"nichrome",
-			"invar",
-			"cupronickel",
-			"nitinol",
-			"alnico",
-			"galinstan",
-			"inconel",
-		]
-	);
 }
 
 #[test]
