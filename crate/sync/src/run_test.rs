@@ -584,31 +584,36 @@ fn failed_setting_leaves_unknown_note_unadopted() {
 	assert!(!repo.root.join("zinc").exists());
 }
 
+fn has_row(repo: &Repo, id: &str) -> bool {
+	read(repo, "sync.tsv")
+		.lines()
+		.any(|line| line.starts_with(&format!("{id}\t")))
+}
+
 #[test]
-fn note_removed_from_repo_is_not_adopted_back() {
+fn item_removed_from_repo_deletes_its_note() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
+	let note_id = note_of(&collection, "iron").note_id;
 	fs::remove_dir_all(repo.root.join("iron")).unwrap();
+	let sync_before = collection.sync_count();
 
 	let report = run_on(&repo, &collection).unwrap();
 
 	assert_eq!(
-		report.not_added,
-		[NotAdded {
-			id: "iron".to_owned(),
-			reason: "removed from repo; delete the note in Anki or restore the item".to_owned(),
-		}]
+		report,
+		Report {
+			deleted_in_anki: id_list(&["iron"]),
+			..Report::default()
+		}
 	);
+	assert_eq!(collection.notes_info(&[note_id]).unwrap(), []);
 	assert!(!repo.root.join("iron").exists());
-	assert!(read(&repo, "sync.tsv").contains("\niron\t"));
-
-	let third = run_on(&repo, &collection).unwrap();
-
-	assert_eq!(third.not_added, report.not_added);
-	assert_eq!(third.adopted, Vec::<String>::new());
-	assert!(!repo.root.join("iron").exists());
-	assert!(read(&repo, "sync.tsv").contains("\niron\t"));
+	assert!(collection.sync_count() > sync_before);
+	assert!(!has_row(&repo, "iron"));
+	assert!(has_row(&repo, "gold"));
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
 }
 
 #[test]
@@ -617,13 +622,13 @@ fn removed_item_row_goes_once_note_is_deleted_in_anki() {
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
 	fs::remove_dir_all(repo.root.join("iron")).unwrap();
-	let _refused = run_on(&repo, &collection).unwrap();
 	collection.delete_note(note_of(&collection, "iron").note_id);
 
 	let report = run_on(&repo, &collection).unwrap();
 
 	assert_eq!(report, Report::default());
-	assert!(!read(&repo, "sync.tsv").contains("iron"));
+	assert!(!has_row(&repo, "iron"));
+	assert!(has_row(&repo, "gold"));
 }
 
 #[test]

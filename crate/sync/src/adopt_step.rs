@@ -16,8 +16,6 @@ use crate::report::{NotAdded, Report};
 use crate::state::{Seen, State};
 use crate::step::Context;
 
-const REMOVED: &str = "removed from repo; delete the note in Anki or restore the item";
-
 struct Media {
 	bytes: Vec<u8>,
 	path: String,
@@ -72,13 +70,12 @@ pub(crate) fn adopt_all(
 	previous: &State,
 	report: &mut Report,
 ) -> Adopted {
-	let mut seen = BTreeMap::new();
+	let mut seen = previous_row_map(note_list, previous);
 	let outcome = note_list.iter().try_for_each(|note| {
 		adopt_one(
 			subject, collection, store, note, previous, report, &mut seen,
 		)
 	});
-	keep_previous_row(note_list, previous, &mut seen);
 	Adopted { outcome, seen }
 }
 
@@ -93,11 +90,7 @@ fn adopt_one(
 ) -> Result<(), Error> {
 	let id = note_key(note);
 	if previous.note.contains_key(&id) {
-		report.not_added.push(NotAdded {
-			id,
-			reason: REMOVED.to_owned(),
-		});
-		return Ok(());
+		return delete_removed(collection, note, id, report, seen);
 	}
 	match prepare(subject, collection, store, note)? {
 		Ok(prepared) => {
@@ -109,11 +102,27 @@ fn adopt_one(
 	Ok(())
 }
 
-fn keep_previous_row(note_list: &[&NoteInfo], previous: &State, seen: &mut BTreeMap<String, Seen>) {
-	seen.extend(note_list.iter().filter_map(|note| {
-		let id = note_key(note);
-		previous.note.get(&id).map(|found| (id, *found))
-	}));
+fn delete_removed(
+	collection: &dyn Collection,
+	note: &NoteInfo,
+	id: String,
+	report: &mut Report,
+	seen: &mut BTreeMap<String, Seen>,
+) -> Result<(), Error> {
+	collection.delete_notes(&[note.note_id])?;
+	let _removed = seen.remove(&id);
+	report.deleted_in_anki.push(id);
+	Ok(())
+}
+
+fn previous_row_map(note_list: &[&NoteInfo], previous: &State) -> BTreeMap<String, Seen> {
+	note_list
+		.iter()
+		.filter_map(|note| {
+			let id = note_key(note);
+			previous.note.get(&id).map(|found| (id, *found))
+		})
+		.collect()
 }
 
 fn adopt(

@@ -32,6 +32,7 @@ pub enum FsrsOutcome {
 pub struct Report {
 	pub adopted: Vec<String>,
 	pub created: Vec<String>,
+	pub deleted_in_anki: Vec<String>,
 	pub emptied: Vec<(String, u8)>,
 	pub fsrs: Vec<(SubjectName, FsrsOutcome)>,
 	pub held: Vec<String>,
@@ -69,6 +70,7 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 		("pushed", &report.pushed),
 		("pulled", &report.pulled),
 		("recreated", &report.recreated),
+		("deleted in Anki", &report.deleted_in_anki),
 	]
 	.into_iter()
 	.flat_map(|(label, id_list)| id_list.iter().map(move |id| format!("{label} {id}\n")))

@@ -12,6 +12,7 @@ fn id_list(list: &[&str]) -> Vec<String> {
 fn renders_each_group() {
 	let report = Report {
 		created: id_list(&["iron"]),
+		deleted_in_anki: id_list(&["lead"]),
 		pulled: id_list(&["gold", "neon"]),
 		pushed: id_list(&["argon"]),
 		recreated: id_list(&["tin"]),
@@ -34,7 +35,7 @@ fn renders_each_group() {
 
 	assert_eq!(
 		render_report(&report),
-		"created iron\npushed argon\npulled gold\npulled neon\nrecreated tin\n\
+		"created iron\npushed argon\npulled gold\npulled neon\nrecreated tin\ndeleted in Anki lead\n\
 		zinc added from Anki: add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank\n\
 		Tin not added: no id\n"
 	);

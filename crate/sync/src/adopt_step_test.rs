@@ -383,20 +383,11 @@ fn adopt_failure_leaves_no_item_and_blocks_retry_with_hint() {
 }
 
 #[test]
-fn adopt_skips_note_removed_from_repo() {
+fn adopt_deletes_note_removed_from_repo() {
 	let repo = repo();
 	let collection = collection();
 	collection.store_media_file("phone.JPEG", b"roof").unwrap();
 	let note = add(&collection, zinc_field("zinc"));
-	let previous = State {
-		note: BTreeMap::from([(
-			"zinc".to_owned(),
-			Seen {
-				mastered: false,
-				modified: 1,
-			},
-		)]),
-	};
 	let mut report = Report::default();
 
 	let recorded = seen_of(adopt_all(
@@ -404,19 +395,124 @@ fn adopt_skips_note_removed_from_repo() {
 		&collection,
 		&repo.store,
 		&[&note],
-		&previous,
+		&State {
+			note: BTreeMap::from([(
+				"zinc".to_owned(),
+				Seen {
+					mastered: false,
+					modified: 1,
+				},
+			)]),
+		},
 		&mut report,
 	));
 
-	assert_eq!(recorded, previous.note);
-	assert_eq!(
-		report.not_added,
-		[not_added(
-			"zinc",
-			"removed from repo; delete the note in Anki or restore the item"
-		)]
-	);
+	assert_eq!(recorded, BTreeMap::new());
+	assert_eq!(report.deleted_in_anki, ["zinc"]);
+	assert_eq!(report.not_added, Vec::<NotAdded>::new());
+	assert_eq!(collection.notes_info(&[note.note_id]).unwrap(), []);
 	assert_eq!(root_name_list(&repo), ROOT_NAME_LIST);
+}
+
+#[test]
+fn failed_delete_keeps_the_row_and_the_report_clean() {
+	let repo = repo();
+	let collection = collection();
+	let note = add(&collection, zinc_field("zinc"));
+	let kept = Seen {
+		mastered: false,
+		modified: 1,
+	};
+	let mut report = Report::default();
+	collection.fail_call("delete_notes", 0);
+
+	let adopted = adopt_all(
+		&Chemistry,
+		&collection,
+		&repo.store,
+		&[&note],
+		&State {
+			note: BTreeMap::from([("zinc".to_owned(), kept)]),
+		},
+		&mut report,
+	);
+
+	assert!(
+		matches!(adopted.outcome, Err(Error::Anki(_))),
+		"{adopted:?}"
+	);
+	assert_eq!(adopted.seen["zinc"], kept);
+	assert_eq!(report.deleted_in_anki, Vec::<String>::new());
+}
+
+fn kept_row() -> Seen {
+	Seen {
+		mastered: false,
+		modified: 1,
+	}
+}
+
+fn previous_of(id_list: &[&str]) -> State {
+	State {
+		note: id_list
+			.iter()
+			.map(|id| ((*id).to_owned(), kept_row()))
+			.collect(),
+	}
+}
+
+#[test]
+fn batch_deletes_removed_note_and_adopts_unknown_one() {
+	let repo = repo();
+	let collection = collection();
+	collection.store_media_file("phone.JPEG", b"roof").unwrap();
+	let removed = add(&collection, zinc_field("lead"));
+	let unknown = add(&collection, zinc_field("zinc"));
+	let mut report = Report::default();
+
+	let recorded = seen_of(adopt_all(
+		&Chemistry,
+		&collection,
+		&repo.store,
+		&[&removed, &unknown],
+		&previous_of(&["lead"]),
+		&mut report,
+	));
+
+	assert_eq!(recorded.keys().collect::<Vec<_>>(), ["zinc"]);
+	assert_eq!(report.deleted_in_anki, ["lead"]);
+	assert_eq!(report.adopted, ["zinc"]);
+	assert_eq!(collection.notes_info(&[removed.note_id]).unwrap(), []);
+	assert_eq!(collection.notes_info(&[unknown.note_id]).unwrap().len(), 1);
+}
+
+#[test]
+fn second_failed_delete_keeps_first_deleted_and_later_row() {
+	let repo = repo();
+	let collection = collection();
+	let first = add(&collection, zinc_field("lead"));
+	let second = add(&collection, zinc_field("zinc"));
+	let third = add(&collection, zinc_field("tin"));
+	let mut report = Report::default();
+	collection.fail_call("delete_notes", 1);
+
+	let adopted = adopt_all(
+		&Chemistry,
+		&collection,
+		&repo.store,
+		&[&first, &second, &third],
+		&previous_of(&["lead", "zinc", "tin"]),
+		&mut report,
+	);
+
+	assert!(
+		matches!(adopted.outcome, Err(Error::Anki(_))),
+		"{adopted:?}"
+	);
+	assert_eq!(adopted.seen.keys().collect::<Vec<_>>(), ["tin", "zinc"]);
+	assert_eq!(report.deleted_in_anki, ["lead"]);
+	assert_eq!(collection.notes_info(&[first.note_id]).unwrap(), []);
+	assert_eq!(collection.notes_info(&[second.note_id]).unwrap().len(), 1);
 }
 
 #[test]
