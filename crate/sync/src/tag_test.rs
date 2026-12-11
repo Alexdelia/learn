@@ -30,3 +30,10 @@ fn mastered_is_not_an_item_tag_in_any_case() {
 	assert!(!is_item_tag("Mastered"));
 	assert!(is_item_tag("metal"));
 }
+
+#[test]
+fn todo_is_not_an_item_tag_in_any_case() {
+	assert!(!is_item_tag("todo"));
+	assert!(!is_item_tag("Todo"));
+	assert!(is_item_tag("metal"));
+}

@@ -18,6 +18,9 @@ mod fsrs_path_test;
 mod gate;
 #[cfg(test)]
 mod gate_test;
+mod held;
+#[cfg(test)]
+mod held_test;
 mod leech_step;
 #[cfg(test)]
 mod leech_step_test;

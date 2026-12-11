@@ -245,6 +245,120 @@ fn repo_edit_is_pushed() {
 	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
 }
 
+fn tag_iron_todo(repo: &Repo) {
+	let tagged =
+		item_text("iron", "Iron", "Fe", 26).replace("[\"metal\"]", "[\"metal\", \"todo\"]");
+	fs::write(repo.root.join("iron/item.toml"), tagged).unwrap();
+}
+
+#[test]
+fn todo_item_without_note_is_held_back() {
+	let repo = repo();
+	tag_iron_todo(&repo);
+	let collection = FakeCollection::new();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			created: id_list(&["gold"]),
+			held: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+	assert_eq!(
+		collection
+			.find_notes("deck:learn::chemistry")
+			.unwrap()
+			.len(),
+		1
+	);
+	assert_eq!(
+		collection
+			.retrieve_media_file("learn-chemistry-iron-1.jpg")
+			.unwrap(),
+		None
+	);
+	let state = read(&repo, "sync.tsv");
+	assert!(state.lines().any(|line| line.starts_with("gold\t")));
+	assert!(!state.lines().any(|line| line.starts_with("iron\t")));
+}
+
+#[test]
+fn todo_item_is_created_once_tag_removed() {
+	let repo = repo();
+	tag_iron_todo(&repo);
+	let collection = FakeCollection::new();
+	let held = run_on(&repo, &collection).unwrap();
+	assert_eq!(held.held, id_list(&["iron"]));
+	fs::write(
+		repo.root.join("iron/item.toml"),
+		item_text("iron", "Iron", "Fe", 26),
+	)
+	.unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			created: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+}
+
+#[test]
+fn held_item_with_state_row_is_recreated_once_tag_removed() {
+	let repo = repo();
+	let _first = run_on(&repo, &FakeCollection::new()).unwrap();
+	tag_iron_todo(&repo);
+	let collection = FakeCollection::new();
+	let held = run_on(&repo, &collection).unwrap();
+	assert_eq!(held.held, id_list(&["iron"]));
+	assert_eq!(held.recreated, id_list(&["gold"]));
+	fs::write(
+		repo.root.join("iron/item.toml"),
+		item_text("iron", "Iron", "Fe", 26),
+	)
+	.unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			recreated: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+}
+
+#[test]
+fn todo_item_with_note_still_syncs() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let edited = item_text("iron", "Iron", "Fe", 26)
+		.replace("hook of Fe", "Hard")
+		.replace("[\"metal\"]", "[\"metal\", \"todo\"]");
+	fs::write(repo.root.join("iron/item.toml"), edited).unwrap();
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(
+		report,
+		Report {
+			pushed: id_list(&["iron"]),
+			..Report::default()
+		}
+	);
+	let iron = note_of(&collection, "iron");
+	assert_eq!(iron.field["hook"], "Hard");
+	assert_eq!(iron.tag_list, ["metal"]);
+}
+
 #[test]
 fn anki_edit_is_pulled_not_pushed() {
 	let repo = repo();

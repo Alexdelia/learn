@@ -1,4 +1,5 @@
 pub(crate) const MASTERED: &str = "mastered";
+pub(crate) const TODO: &str = "todo";
 
 pub(crate) fn has_tag(tag_list: &[String], tag: &str) -> bool {
 	let wanted = tag.to_lowercase();
@@ -6,5 +7,6 @@ pub(crate) fn has_tag(tag_list: &[String], tag: &str) -> bool {
 }
 
 pub(crate) fn is_item_tag(tag: &str) -> bool {
-	tag.to_lowercase() != MASTERED
+	let lowered = tag.to_lowercase();
+	lowered != MASTERED && lowered != TODO
 }

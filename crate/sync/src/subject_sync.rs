@@ -8,6 +8,7 @@ use clock::Clock;
 use crate::adopt_step::adopt_unknown;
 use crate::emptied_slot::emptied_slot_list;
 use crate::error::Error;
+use crate::held::is_held;
 use crate::next_state::next_state;
 use crate::note_by_id::note_by_id;
 use crate::order_step::order_new_card;
@@ -58,6 +59,10 @@ fn apply_all(
 ) -> Result<(), Error> {
 	for loaded in &scope.loaded_list {
 		let id = &loaded.view.id;
+		if is_held(loaded, note_map) {
+			report.held.push(id.clone());
+			continue;
+		}
 		let recorded = apply(
 			&scope.context,
 			loaded,

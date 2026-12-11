@@ -26,6 +26,7 @@ fn renders_each_group() {
 		}],
 		emptied: Vec::new(),
 		fsrs: Vec::new(),
+		held: Vec::new(),
 		leech: Vec::new(),
 		moved_back: Vec::new(),
 		note_type_uploaded: false,
@@ -139,4 +140,28 @@ fn fsrs_line_is_rendered_for_each_deck() {
 		"FSRS optimized\n\
 		FSRS optimize skipped: resolve the conflict in anki/deck/beta/fsrs.toml first\n"
 	);
+}
+
+#[test]
+fn held_line_counts_items() {
+	let report = Report {
+		held: id_list(&["iron", "tin"]),
+		leech: id_list(&["gold"]),
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"gold leech: rework its hook, picture or caption\nheld back 2 items tagged todo\n"
+	);
+}
+
+#[test]
+fn held_alone_is_not_nothing_to_do() {
+	let report = Report {
+		held: id_list(&["iron"]),
+		..Report::default()
+	};
+
+	assert_eq!(render_report(&report), "held back 1 items tagged todo\n");
 }

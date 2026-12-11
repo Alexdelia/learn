@@ -34,6 +34,7 @@ pub struct Report {
 	pub created: Vec<String>,
 	pub emptied: Vec<(String, u8)>,
 	pub fsrs: Vec<(SubjectName, FsrsOutcome)>,
+	pub held: Vec<String>,
 	pub leech: Vec<String>,
 	pub moved_back: Vec<MovedBack>,
 	pub not_added: Vec<NotAdded>,
@@ -102,6 +103,12 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 			.iter()
 			.map(|id| format!("{id} leech: rework its hook, picture or caption\n")),
 	)
+	.chain(held_line(report))
+}
+
+fn held_line(report: &Report) -> Option<String> {
+	(!report.held.is_empty())
+		.then(|| format!("held back {} items tagged todo\n", report.held.len()))
 }
 
 fn fsrs_line(outcome: FsrsOutcome, name: &SubjectName) -> String {
