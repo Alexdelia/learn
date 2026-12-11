@@ -5,13 +5,15 @@ reviews = 6
 lapses = 0
 
 [picture_1]
+first_seen = 2026-12-09
 mature = false
-reviews = 0
+reviews = 3
 lapses = 0
 
 [picture_2]
+first_seen = 2026-12-10
 mature = false
-reviews = 0
+reviews = 3
 lapses = 0
 
 [picture_3]

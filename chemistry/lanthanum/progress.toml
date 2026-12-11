@@ -1,7 +1,8 @@
 [fact]
+first_seen = 2026-12-09
 mature = false
-reviews = 0
-lapses = 0
+reviews = 11
+lapses = 1
 
 [picture_1]
 mature = false

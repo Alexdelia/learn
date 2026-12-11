@@ -6,8 +6,9 @@ lapses = 1
 
 [picture_1]
 first_seen = 2026-11-30
-mature = false
-reviews = 3
+first_mature = 2026-12-10
+mature = true
+reviews = 4
 lapses = 0
 
 [picture_2]
@@ -19,8 +20,9 @@ lapses = 0
 
 [symbol]
 first_seen = 2026-11-30
-mature = false
-reviews = 3
+first_mature = 2026-12-09
+mature = true
+reviews = 4
 lapses = 0
 
 [table]

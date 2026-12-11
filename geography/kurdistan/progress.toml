@@ -8,3 +8,13 @@ lapses = 0
 mature = false
 reviews = 0
 lapses = 0
+
+[host]
+mature = false
+reviews = 0
+lapses = 0
+
+[name_map]
+mature = false
+reviews = 0
+lapses = 0
