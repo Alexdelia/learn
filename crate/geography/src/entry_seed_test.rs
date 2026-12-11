@@ -2,9 +2,10 @@ extern crate alloc;
 
 use alloc::collections::BTreeSet;
 
-use geography::{Kind, parse_item, validate};
-
 use crate::entry_seed::entry_seed;
+use crate::item::parse_item;
+use crate::kind::Kind;
+use crate::validate::{Problem, validate};
 
 #[test]
 fn seed_is_todo_country_named_by_label() {
@@ -26,6 +27,6 @@ fn seed_has_no_problem() {
 
 	assert_eq!(
 		validate(&item, "france", &BTreeSet::new()),
-		Vec::<geography::Problem>::new()
+		Vec::<Problem>::new()
 	);
 }

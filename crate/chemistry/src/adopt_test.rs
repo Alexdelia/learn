@@ -52,6 +52,10 @@ fn adoption_carries_item_text_index_and_media() {
 
 	assert_eq!(adoption.id, "zinc");
 	assert_eq!(
+		adoption.hint,
+		"add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank"
+	);
+	assert_eq!(
 		adoption.index_write,
 		Some(FileWrite {
 			path: "index.tsv".to_owned(),

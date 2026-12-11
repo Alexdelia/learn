@@ -20,6 +20,7 @@ tsv = { path = "../tsv", version = "0.1.0" }
 
 [dev-dependencies]
 chemistry = { path = "../chemistry", version = "0.1.0" }
+geography = { path = "../geography", version = "0.1.0" }
 item = { path = "../item", version = "0.1.0" }
 tempfile = "3"
 test_support = { path = "../test_support", version = "0.1.0" }

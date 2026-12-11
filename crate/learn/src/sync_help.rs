@@ -124,9 +124,13 @@ Mastered:
     Removing the tag only on the phone does not unmaster: sync adds it back.
 
 Notes added in Anki:
-  - Chemistry only: a learn-geography note made in Anki is never added;
-    sync reports
-    \"<id> not added: geography entries are created in the repo\".
+  - A learn-geography note added in Anki with an id not in the repo
+    becomes a todo entry: sync writes geography/<id>/item.toml with the
+    note's id and name (official), kind country and tag todo, and
+    reports
+    \"<id> added from Anki: finish the todo entry in the repo, then learn check\".
+    The note's other fields are not kept: the next sync pushes the
+    placeholder entry over them, so finish the entry in the repo.
   - A learn-chemistry note added in Anki or AnkiDroid with an id not in
     the repo becomes an item: sync writes chemistry/<id>/item.toml from its
     fields, each picture as picture-<slot>.<ext>, a row in index.tsv and

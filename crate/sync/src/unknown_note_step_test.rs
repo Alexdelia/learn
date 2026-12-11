@@ -11,7 +11,7 @@ use store::Store;
 use test_support::FakeCollection;
 
 use crate::error::Error;
-use crate::report::{NotAdded, Report};
+use crate::report::{Adopted, NotAdded, Report};
 use crate::state::{Seen, State};
 use crate::unknown_note_step::{UnknownNoteOutcome, handle_note_list};
 
@@ -108,6 +108,13 @@ fn seen_of(result: UnknownNoteOutcome) -> BTreeMap<String, Seen> {
 	result.seen
 }
 
+fn zinc_adopted() -> Adopted {
+	Adopted {
+		id: "zinc".to_owned(),
+		hint: "add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank",
+	}
+}
+
 fn not_added(id: &str, reason: &str) -> NotAdded {
 	NotAdded {
 		id: id.to_owned(),
@@ -161,7 +168,7 @@ fn adopt_writes_item_media_index_state() {
 	assert_eq!(
 		report,
 		Report {
-			adopted: vec!["zinc".to_owned()],
+			adopted: vec![zinc_adopted()],
 			..Report::default()
 		}
 	);
@@ -213,7 +220,7 @@ fn adopt_rejects_bad_or_taken_id() {
 			not_added("tin", "file tin already exists"),
 		]
 	);
-	assert_eq!(report.adopted, Vec::<String>::new());
+	assert_eq!(report.adopted, Vec::<Adopted>::new());
 	assert_eq!(read(&repo, "index.tsv"), INDEX);
 	assert_eq!(root_name_list(&repo), ROOT_NAME_LIST);
 }
@@ -478,7 +485,7 @@ fn batch_deletes_removed_note_and_adopts_unknown_one() {
 
 	assert_eq!(recorded.keys().collect::<Vec<_>>(), ["zinc"]);
 	assert_eq!(report.deleted_in_anki, ["lead"]);
-	assert_eq!(report.adopted, ["zinc"]);
+	assert_eq!(report.adopted, [zinc_adopted()]);
 	assert_eq!(collection.notes_info(&[removed.note_id]).unwrap(), []);
 	assert_eq!(collection.notes_info(&[unknown.note_id]).unwrap().len(), 1);
 }

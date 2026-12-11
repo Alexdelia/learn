@@ -1,3 +1,6 @@
+mod adopt;
+#[cfg(test)]
+mod adopt_test;
 mod area;
 #[cfg(test)]
 mod area_test;
@@ -53,6 +56,9 @@ mod distinct_test;
 mod driving;
 #[cfg(test)]
 mod driving_test;
+mod entry_seed;
+#[cfg(test)]
+mod entry_seed_test;
 mod field;
 #[cfg(test)]
 mod field_test;
@@ -195,6 +201,7 @@ pub use conflict::Conflict;
 pub use currency::Currency;
 pub use dated::Dated;
 pub use driving::Driving;
+pub use entry_seed::entry_seed;
 pub use field::{field_list, field_map};
 pub use geography::Geography;
 pub use government::Government;

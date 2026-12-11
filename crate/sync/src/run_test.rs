@@ -18,9 +18,10 @@ use subject::Subject as _;
 use test_support::{FakeClock, FakeCollection, FakeRunner, FakeSubject, write_card_fixture};
 
 use crate::error::Error;
-use crate::report::{FsrsOutcome, NotAdded, Report, SettingKey};
+use crate::report::{Adopted, FsrsOutcome, NotAdded, Report, SettingKey};
 use crate::run::{Synced, World, run};
 
+const CHEMISTRY_ADOPTED_HINT: &str = "add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank";
 const ALPHA_BETA_STATUS: &str = "git status --porcelain --untracked-files=all -- alpha beta anki";
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
@@ -543,7 +544,10 @@ fn run_reports_added_from_anki() {
 	assert_eq!(
 		report,
 		Report {
-			adopted: id_list(&["zinc"]),
+			adopted: vec![Adopted {
+				id: "zinc".to_owned(),
+				hint: CHEMISTRY_ADOPTED_HINT,
+			}],
 			..Report::default()
 		}
 	);

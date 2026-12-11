@@ -2,7 +2,7 @@ use anki::MovedBack;
 use subject::Subject as _;
 use test_support::FakeSubject;
 
-use crate::report::{FsrsOutcome, NotAdded, Report, SettingKey, render_report};
+use crate::report::{Adopted, FsrsOutcome, NotAdded, Report, SettingKey, render_report};
 
 fn id_list(list: &[&str]) -> Vec<String> {
 	list.iter().map(|name| (*name).to_owned()).collect()
@@ -20,7 +20,10 @@ fn renders_each_group() {
 		setting_pulled: Vec::new(),
 		setting_pushed: Vec::new(),
 		setting_written: false,
-		adopted: id_list(&["zinc"]),
+		adopted: vec![Adopted {
+			id: "zinc".to_owned(),
+			hint: "add the sources",
+		}],
 		not_added: vec![NotAdded {
 			id: "Tin".to_owned(),
 			reason: "no id".to_owned(),
@@ -36,7 +39,7 @@ fn renders_each_group() {
 	assert_eq!(
 		render_report(&report),
 		"created iron\npushed argon\npulled gold\npulled neon\ndeleted in Anki lead\ndeleted in repo tin\n\
-		zinc added from Anki: add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank\n\
+		zinc added from Anki: add the sources\n\
 		Tin not added: no id\n"
 	);
 }

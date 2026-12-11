@@ -612,10 +612,23 @@ fn sync_help_explains_geography_judge() {
 		"variant, official is <name>",
 		"within 15%",
 		"no answer",
-		"<id> not added: geography entries are created in the repo",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}
+}
+
+#[test]
+fn sync_help_explains_geography_note_added_in_anki() {
+	for needle in [
+		"A learn-geography note added in Anki",
+		"geography/<id>/item.toml",
+		"tag todo",
+		"finish the todo entry in the repo, then learn check",
+		"The note's other fields are not kept",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+	assert!(!SYNC_LONG_ABOUT.contains("geography entries are created in the repo"));
 }
 
 #[test]

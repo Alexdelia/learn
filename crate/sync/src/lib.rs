@@ -85,9 +85,11 @@ mod tag;
 mod tag_test;
 mod unknown_note_step;
 #[cfg(test)]
+mod unknown_note_step_geography_test;
+#[cfg(test)]
 mod unknown_note_step_test;
 
 pub use error::Error;
 pub use optimize_step::optimize;
-pub use report::{FsrsOutcome, NotAdded, Report, SettingKey, render_report};
+pub use report::{Adopted, FsrsOutcome, NotAdded, Report, SettingKey, render_report};
 pub use run::{Synced, World, run};

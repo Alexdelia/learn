@@ -319,6 +319,7 @@ dependencies = [
  "subject",
  "tempfile",
  "toml",
+ "toml_edit",
  "tsv",
 ]
 
@@ -977,6 +978,7 @@ dependencies = [
  "anki",
  "chemistry",
  "clock",
+ "geography",
  "html_text",
  "item",
  "jiff",

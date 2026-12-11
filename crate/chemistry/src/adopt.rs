@@ -9,6 +9,8 @@ use item::{
 use store::Store;
 use subject::{AdoptedMedia, Adoption, Error, FileWrite};
 
+const ADOPTED_HINT: &str = "add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank";
+
 pub(crate) fn adopt(
 	store: &Store,
 	field: &BTreeMap<String, String>,
@@ -29,6 +31,7 @@ fn adoption_of(
 ) -> Adoption {
 	let id = field.get("id").map_or("", String::as_str);
 	Adoption {
+		hint: ADOPTED_HINT,
 		id: id.to_owned(),
 		index_write: index_text.map(|text| FileWrite {
 			path: INDEX_FILE.to_owned(),

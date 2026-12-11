@@ -26,6 +26,7 @@ impl Subject for Fake {
 			|| Err("no id".to_owned()),
 			|id| {
 				Ok(Adoption {
+					hint: "fix it",
 					id: id.clone(),
 					index_write: None,
 					media_list: vec![AdoptedMedia {

@@ -18,9 +18,6 @@ mod entry_map;
 mod entry_match;
 #[cfg(test)]
 mod entry_match_test;
-mod entry_seed;
-#[cfg(test)]
-mod entry_seed_test;
 mod error;
 #[cfg(test)]
 mod error_test;

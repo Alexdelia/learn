@@ -1,6 +1,6 @@
+use geography::entry_seed;
 use toml_edit::{DocumentMut, Item, Table, TableLike, table};
 
-use crate::entry_seed::entry_seed;
 use crate::error::Error;
 use crate::row_label::row_label;
 use crate::wikidata_row::WikidataRow;

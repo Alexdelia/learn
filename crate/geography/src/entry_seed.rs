@@ -4,7 +4,8 @@ use toml_edit::{Array, DocumentMut, Item, Table, Value};
 const COUNTRY: &str = "country";
 const TODO_TAG: &str = "todo";
 
-pub(crate) fn entry_seed(id: &str, label: &str) -> DocumentMut {
+#[must_use]
+pub fn entry_seed(id: &str, label: &str) -> DocumentMut {
 	let mut name = Table::new();
 	set_value(&mut name, "official", Value::from(label));
 	let mut document = DocumentMut::new();

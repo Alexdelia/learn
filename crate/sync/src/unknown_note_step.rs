@@ -12,7 +12,7 @@ use crate::error::Error;
 use crate::fresh_modified::fresh_modified;
 use crate::load::Loaded;
 use crate::note_key::note_key;
-use crate::report::{NotAdded, Report};
+use crate::report::{Adopted, NotAdded, Report};
 use crate::state::{Seen, State};
 use crate::step::Context;
 
@@ -22,6 +22,7 @@ struct Media {
 }
 
 struct Prepared {
+	hint: &'static str,
 	id: String,
 	index_write: Option<FileWrite>,
 	media_list: Vec<Media>,
@@ -95,7 +96,10 @@ fn handle_note(
 	match prepare(subject, collection, store, note)? {
 		Ok(prepared) => {
 			seen.extend([(id.clone(), adopt(collection, store, note, &prepared)?)]);
-			report.adopted.push(id);
+			report.adopted.push(Adopted {
+				hint: prepared.hint,
+				id,
+			});
 		}
 		Err(reason) => report.not_added.push(NotAdded { id, reason }),
 	}
@@ -166,6 +170,7 @@ fn prepare(
 	};
 	let fetched = fetch_media(collection, &adoption.media_list)?;
 	Ok(fetched.map(|fetched_list| Prepared {
+		hint: adoption.hint,
 		id: adoption.id,
 		index_write: adoption.index_write,
 		media_list: fetched_list,

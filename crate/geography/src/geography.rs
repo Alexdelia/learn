@@ -6,13 +6,13 @@ use anki::{Model, NoteInfo};
 use store::Store;
 use subject::{Adoption, CardOrder, Error, ItemView, Subject, SubjectName};
 
+use crate::adopt::adopt;
 use crate::card_order::card_order;
 use crate::load::load_all;
 use crate::model::{CARD_LIST, load_model};
 use crate::pull::pull;
 use crate::remove::remove;
 
-const ADOPT_REFUSAL: &str = "geography entries are created in the repo";
 const TEXT_FIELD_LIST: [&str; 13] = [
 	"hook",
 	"caption_1",
@@ -35,10 +35,10 @@ pub struct Geography;
 impl Subject for Geography {
 	fn adopt(
 		&self,
-		_store: &Store,
-		_field: &BTreeMap<String, String>,
+		store: &Store,
+		field: &BTreeMap<String, String>,
 	) -> Result<Result<Adoption, String>, Error> {
-		Ok(Err(ADOPT_REFUSAL.to_owned()))
+		adopt(store, field)
 	}
 
 	fn card_list(&self) -> &'static [&'static str] {

@@ -9,6 +9,7 @@ pub struct AdoptedMedia {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Adoption {
+	pub hint: &'static str,
 	pub id: String,
 	pub index_write: Option<FileWrite>,
 	pub media_list: Vec<AdoptedMedia>,

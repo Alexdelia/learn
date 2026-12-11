@@ -4,7 +4,6 @@ use subject::SubjectName;
 use crate::fsrs_path::fsrs_file;
 
 const SETTING_WRITTEN_LINE: &str = "settings written to anki/ from Anki: review and commit\n";
-const ADDED_HINT: &str = "add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank";
 const UPLOAD_LINE: &str =
 	"note type changed: one-way upload done; sync Anki desktop and AnkiDroid and choose Download\n";
 
@@ -12,6 +11,12 @@ const UPLOAD_LINE: &str =
 pub struct SettingKey {
 	pub key: String,
 	pub path: String,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Adopted {
+	pub hint: &'static str,
+	pub id: String,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -30,7 +35,7 @@ pub enum FsrsOutcome {
 
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct Report {
-	pub adopted: Vec<String>,
+	pub adopted: Vec<Adopted>,
 	pub created: Vec<String>,
 	pub deleted_in_anki: Vec<String>,
 	pub deleted_in_repo: Vec<String>,
@@ -78,7 +83,7 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 		report
 			.adopted
 			.iter()
-			.map(|id| format!("{id} added from Anki: {ADDED_HINT}\n")),
+			.map(|adopted| format!("{} added from Anki: {}\n", adopted.id, adopted.hint)),
 	)
 	.chain(
 		report
