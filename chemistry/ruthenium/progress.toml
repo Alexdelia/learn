@@ -5,8 +5,9 @@ reviews = 14
 lapses = 1
 
 [picture_1]
+first_seen = 2026-12-11
 mature = false
-reviews = 0
+reviews = 4
 lapses = 0
 
 [symbol]
