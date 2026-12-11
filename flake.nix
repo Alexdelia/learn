@@ -99,6 +99,7 @@
               "^Cargo\\.lock$"
               "^LICENSE$"
               "^geography/source/.*\\.json$"
+              "^geography/order\\.tsv$"
             ];
           }
         ];
