@@ -421,6 +421,18 @@ fn number_front_hides_answer() {
 }
 
 #[test]
+fn typed_name_front_says_what_to_type() {
+	for (card, label) in [("name", "symbol"), ("number", "number")] {
+		let front = real_template(card).front;
+
+		assert!(
+			front.contains(&format!("<div class=\"ask\">{label}</div>")),
+			"{card}"
+		);
+	}
+}
+
+#[test]
 fn number_back_shows_grid_cell() {
 	let back = real_template("number").back;
 	let answer = back.find("<hr id=\"answer\">").unwrap();
@@ -453,6 +465,7 @@ fn real_typed_box_is_styled() {
 		".nightMode",
 		".variant",
 		".cue-name",
+		".ask",
 	] {
 		assert!(css.contains(needle), "{needle}");
 	}

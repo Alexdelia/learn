@@ -24,6 +24,12 @@
   font-weight: bold;
   overflow-wrap: anywhere;
 }
+.ask {
+  color: var(--soft);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .typed {
   margin: 0.8em auto 0.4em;
   max-width: 20em;
