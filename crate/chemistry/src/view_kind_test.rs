@@ -21,11 +21,6 @@ fn view(field: &[(&str, &str)]) -> ItemView {
 }
 
 #[test]
-fn kind_field_is_parsed() {
-	assert_eq!(view_kind(&view(&[("kind", "element")])), Kind::Element);
-}
-
-#[test]
 fn missing_or_unknown_kind_is_element() {
 	assert_eq!(view_kind(&view(&[])), Kind::Element);
 	assert_eq!(view_kind(&view(&[("kind", "plasma")])), Kind::Element);

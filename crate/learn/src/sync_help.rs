@@ -136,8 +136,8 @@ Notes added in Anki:
     fields, each picture as picture-<slot>.<ext>, a row in index.tsv and
     one in sync.tsv, and reports \"<id> added from Anki\".
   - The id style is the subject's own: kebab-case for chemistry (zinc,
-    stainless-steel), snake_case for geography (new_caledonia). No folder of
-    that name, in any case, may exist; otherwise the note is left alone and
+    rare-earth), snake_case for geography (new_caledonia). No folder of that
+    name, in any case, may exist; otherwise the note is left alone and
     reported as \"<id> not added: <reason>\".
   - Anki knows no sources, picture license, source or author, nor the
     wikipedia title: sync writes them empty, so the next run stops on that
