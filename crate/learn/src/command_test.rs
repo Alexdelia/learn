@@ -55,7 +55,7 @@ const THUMB: &str = "https://upload.wikimedia.org/thumb/X.jpg/500px-X.jpg";
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	iron\telement\tIron\tFe\t26\tIron\n\
 	gold\telement\tGold\tAu\t79\tGold\n\
-	bronze\talloy\tBronze\t\t\tBronze\n";
+	silver\telement\tSilver\tAg\t47\tSilver\n";
 
 struct Login {
 	account: FakeAccount,

@@ -142,21 +142,6 @@ fn entry(id: &str, kind: Kind, rank: u16, total: u16) -> OrderEntry<'_> {
 }
 
 #[test]
-fn kinds_keep_their_own_quartiles() {
-	let entry_list = [
-		entry("gold", Kind::Element, 1, 2),
-		entry("bronze", Kind::Alloy, 1, 1),
-		entry("zinc", Kind::Element, 2, 2),
-	];
-
-	let position = positions(&entry_list);
-
-	assert_eq!(position["gold"], 0);
-	assert_eq!(position["bronze"], 1);
-	assert_eq!(position["zinc"], 2);
-}
-
-#[test]
 fn zero_total_is_last_quartile() {
 	let entry_list = [
 		entry("gold", Kind::Element, 1, 0),

@@ -116,17 +116,6 @@ fn id_absent_from_index_is_reported() {
 }
 
 #[test]
-fn kind_mismatch_is_reported() {
-	let mut alloy = item();
-	alloy.kind = Kind::Alloy;
-
-	assert_eq!(
-		problem_list(&alloy, "iron"),
-		[Problem::IndexMismatch("kind")]
-	);
-}
-
-#[test]
 fn symbol_mismatch_is_reported() {
 	let mut wrong = item();
 	wrong.symbol = Some("Xx".to_owned());

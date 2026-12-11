@@ -45,9 +45,9 @@ slot = 5
 
 const BARE: &str = r#"
 hook = "Strong"
-id = "steel"
-kind = "alloy"
-name = "Steel"
+id = "silver"
+kind = "element"
+name = "Silver"
 "#;
 
 fn entry(kind: Kind, symbol: Option<&str>, number: Option<u16>) -> Entry {

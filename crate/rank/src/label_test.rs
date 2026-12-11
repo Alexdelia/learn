@@ -87,20 +87,6 @@ fn chemistry_kind_label_html() {
 }
 
 #[test]
-fn alloy_share_uses_top_alloy() {
-	let file = chemistry_file(vec![
-		chemistry_ranked("gold", Kind::Element, 1, 876_519),
-		chemistry_ranked("bronze", Kind::Alloy, 1, 100_000),
-		chemistry_ranked("brass", Kind::Alloy, 2, 50_000),
-	]);
-
-	assert_eq!(
-		label(Some(&file), "brass", Kind::Alloy),
-		"<span class=\"least\">1</span><span class=\"of\">2</span><span class=\"views\">50%</span>"
-	);
-}
-
-#[test]
 fn unranked_chemistry_item_has_empty_label() {
 	assert_eq!(label(Some(&element_file()), "iron", Kind::Element), "");
 	assert_eq!(label(None, "gold", Kind::Element), "");

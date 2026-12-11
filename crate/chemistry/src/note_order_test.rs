@@ -10,8 +10,7 @@ use crate::note_order::note_order;
 
 const RANK: &str = "id\tkind\tviews\trank\tfirst\tlast\n\
 	gold\telement\t10\t1\t2025-11-01\t2026-10-31\n\
-	iron\telement\t5\t2\t2025-11-01\t2026-10-31\n\
-	brass\talloy\t3\t1\t2025-11-01\t2026-10-31\n";
+	iron\telement\t5\t2\t2025-11-01\t2026-10-31\n";
 
 fn view(id: &str, kind: Option<&str>) -> ItemView {
 	ItemView {
@@ -36,20 +35,15 @@ fn store_with(rank: Option<&str>) -> (tempfile::TempDir, Store) {
 }
 
 #[test]
-fn ranked_views_are_placed_by_rank_inside_their_kind() {
+fn ranked_views_are_placed_by_rank() {
 	let (_directory, store) = store_with(Some(RANK));
-	let view_list = [
-		view("iron", Some("element")),
-		view("brass", Some("alloy")),
-		view("gold", Some("element")),
-	];
+	let view_list = [view("iron", Some("element")), view("gold", Some("element"))];
 
 	assert_eq!(
 		note_order(&store, &view_list).unwrap(),
 		CardOrder::ByNote(BTreeMap::from([
 			("gold".to_owned(), 0),
-			("brass".to_owned(), 1),
-			("iron".to_owned(), 2),
+			("iron".to_owned(), 1),
 		]))
 	);
 }

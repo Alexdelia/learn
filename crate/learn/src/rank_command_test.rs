@@ -11,8 +11,7 @@ use crate::test_support::{ClosedWriter, Idle, RefusingWriter};
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	iron\telement\tIron\tFe\t26\tIron\n\
-	gold\telement\tGold\tAu\t79\tGold\n\
-	bronze\talloy\tBronze\t\t\tBronze\n";
+	gold\telement\tGold\tAu\t79\tGold\n";
 const PERIOD: &str = "2025-12-01..2026-11-30";
 
 fn repo(item_list: Vec<(String, String)>) -> tempfile::TempDir {
@@ -46,7 +45,6 @@ fn respond_views(idle: &Idle) {
 	for (title, views) in [
 		("Iron", 5_u64),
 		("Gold", 10_u64),
-		("Bronze", 7_u64),
 		("France", 20_u64),
 		("Greenland", 3_u64),
 	] {
@@ -81,7 +79,7 @@ fn rank_covers_both_subjects() {
 	assert_eq!(
 		out,
 		format!(
-			"ranked 2 elements, 1 alloys over {PERIOD}\n\
+			"ranked 2 elements over {PERIOD}\n\
 			ranked 1 countries, 1 territories, 0 movements over {PERIOD}\n"
 		)
 	);
@@ -100,7 +98,7 @@ fn no_titled_geography_entry_skips_its_refresh() {
 	assert_eq!(
 		out,
 		format!(
-			"ranked 2 elements, 1 alloys over {PERIOD}\n\
+			"ranked 2 elements over {PERIOD}\n\
 			no geography entry has a wikipedia title\n"
 		)
 	);

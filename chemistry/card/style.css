@@ -105,9 +105,6 @@ img {
 .tag.pure::before {
   content: "pure sample";
 }
-.alloy .tag.pure::before {
-  content: "sample";
-}
 .tag.use::before {
   content: "in use";
 }

@@ -55,7 +55,7 @@ fn empty_anki_field_removes_key() {
 
 #[test]
 fn repo_owned_field_ignored() {
-	let pulled = pull(ITEM, &note(&[("symbol", "Xx"), ("kind", "alloy")])).unwrap();
+	let pulled = pull(ITEM, &note(&[("symbol", "Xx"), ("kind", "plasma")])).unwrap();
 
 	assert_eq!(pulled, ITEM);
 }

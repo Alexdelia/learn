@@ -27,9 +27,8 @@ fn rank_chemistry(
 	let file = rank::refresh(store, entry_list, world.transport, world.clock, out)?;
 	writeln!(
 		out,
-		"ranked {} elements, {} alloys over {}",
+		"ranked {} elements over {}",
 		file.total(&item::Kind::Element.to_string()),
-		file.total(&item::Kind::Alloy.to_string()),
 		period_text(&file),
 	)?;
 	Ok(())

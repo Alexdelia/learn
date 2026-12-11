@@ -16,14 +16,14 @@ fn read_index_reads_index_file() {
 	let (directory, store) = store();
 	fs::write(
 		directory.path().join("index.tsv"),
-		"id\tkind\tname\tsymbol\tnumber\twikipedia\nx\talloy\tX\t\t\tX\n",
+		"id\tkind\tname\tsymbol\tnumber\twikipedia\nx\telement\tX\t\t\tX\n",
 	)
 	.unwrap();
 
 	let entry_list = read_index(&store).unwrap();
 
 	assert_eq!(entry_list.len(), 1);
-	assert_eq!(entry_list[0].kind, Kind::Alloy);
+	assert_eq!(entry_list[0].kind, Kind::Element);
 }
 
 #[test]

@@ -3,14 +3,14 @@ use crate::index_remove::remove_index_entry;
 
 const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 	iron\telement\tIron\tFe\t26\tIron\n\
-	bronze\talloy\tBronze\t\t\tBronze\n\
+	silver\telement\tSilver\tAg\t47\tSilver\n\
 	gold\telement\tGold\tAu\t79\tGold\n";
 
 const REAL_INDEX: &str = include_str!("../../../chemistry/index.tsv");
 
 #[test]
 fn remove_index_entry_drops_the_row_of_the_id() {
-	let removed = remove_index_entry(INDEX, "bronze").unwrap();
+	let removed = remove_index_entry(INDEX, "silver").unwrap();
 
 	assert_eq!(
 		removed,
@@ -40,7 +40,7 @@ fn remove_index_entry_keeps_an_unterminated_last_row() {
 	assert_eq!(
 		remove_index_entry(unterminated, "iron").unwrap(),
 		"id\tkind\tname\tsymbol\tnumber\twikipedia\n\
-		bronze\talloy\tBronze\t\t\tBronze\n\
+		silver\telement\tSilver\tAg\t47\tSilver\n\
 		gold\telement\tGold\tAu\t79\tGold"
 	);
 }

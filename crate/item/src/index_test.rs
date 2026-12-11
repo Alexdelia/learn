@@ -31,24 +31,24 @@ fn parses_element_row() {
 }
 
 #[test]
-fn parses_alloy_row() {
+fn parses_row_without_symbol_and_number() {
 	let entry_list = parse_index(&index_text(&[
-		"stainless-steel\talloy\tStainless steel\t\t\tStainless steel",
+		"unobtainium\telement\tUnobtainium\t\t\tUnobtainium",
 	]))
 	.unwrap();
 
-	assert_eq!(entry_list[0].kind, Kind::Alloy);
+	assert_eq!(entry_list[0].kind, Kind::Element);
 	assert_eq!(entry_list[0].symbol, None);
 	assert_eq!(entry_list[0].number, None);
-	assert_eq!(entry_list[0].wikipedia, "Stainless steel");
+	assert_eq!(entry_list[0].wikipedia, "Unobtainium");
 }
 
 #[test]
 fn keeps_file_order() {
 	let entry_list = parse_index(&index_text(&[
-		"zinc\talloy\tZ\t\t\tZ",
-		"aaa\talloy\tA\t\t\tA",
-		"mmm\talloy\tM\t\t\tM",
+		"zinc\telement\tZ\t\t\tZ",
+		"aaa\telement\tA\t\t\tA",
+		"mmm\telement\tM\t\t\tM",
 	]))
 	.unwrap();
 
@@ -65,7 +65,7 @@ fn unknown_kind_is_error() {
 
 #[test]
 fn bad_number_names_line() {
-	let text = index_text(&["a\talloy\tA\t\t\tA", "b\telement\tB\tBb\t70000\tB"]);
+	let text = index_text(&["a\telement\tA\t\t\tA", "b\telement\tB\tBb\t70000\tB"]);
 
 	let error = parse_index(&text).unwrap_err();
 
@@ -81,7 +81,7 @@ fn wrong_header_is_error() {
 
 #[test]
 fn wrong_cell_count_names_line() {
-	let error = parse_index(&index_text(&["a\talloy"])).unwrap_err();
+	let error = parse_index(&index_text(&["a\telement"])).unwrap_err();
 
 	assert_eq!(error.to_string(), "index.tsv: line 2: 2 cells, expected 6");
 }

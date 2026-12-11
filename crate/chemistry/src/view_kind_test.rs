@@ -22,7 +22,6 @@ fn view(field: &[(&str, &str)]) -> ItemView {
 
 #[test]
 fn kind_field_is_parsed() {
-	assert_eq!(view_kind(&view(&[("kind", "alloy")])), Kind::Alloy);
 	assert_eq!(view_kind(&view(&[("kind", "element")])), Kind::Element);
 }
 

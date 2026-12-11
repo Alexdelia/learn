@@ -398,7 +398,7 @@ fn number_template_appended_in_place() {
 			tag_list: Vec::new(),
 		})
 		.unwrap();
-	let alloy = seed_note(&collection, "steel");
+	let numberless = seed_note(&collection, "unobtainium");
 	let reviewed = collection.notes_info(&[element]).unwrap()[0].card_list[0];
 	let review = Review {
 		ease: 3,
@@ -408,7 +408,7 @@ fn number_template_appended_in_place() {
 	collection.seed_reviews(reviewed, vec![review]);
 	let card_count = |note: u64| collection.notes_info(&[note]).unwrap()[0].card_list.len();
 	let element_before = card_count(element);
-	let alloy_before = card_count(alloy);
+	let numberless_before = card_count(numberless);
 
 	assert_eq!(ensure_model(&collection, &model), Ok(ModelChange::Appended));
 
@@ -417,7 +417,7 @@ fn number_template_appended_in_place() {
 		model.template_list
 	);
 	assert_eq!(card_count(element), element_before + 1);
-	assert_eq!(card_count(alloy), alloy_before);
+	assert_eq!(card_count(numberless), numberless_before);
 	assert_eq!(
 		collection.reviews_of_cards(&[reviewed]).unwrap()[&reviewed],
 		[review]

@@ -81,9 +81,9 @@ fn item_from_note_starts_with_identity() {
 #[test]
 fn item_from_note_keeps_radioactive_and_skips_empty_identity() {
 	let mut note = field(&[
-		("id", "bronze"),
-		("kind", "alloy"),
-		("name", "Bronze"),
+		("id", "silver"),
+		("kind", "element"),
+		("name", "Silver"),
 		("radioactive", "radioactive"),
 		("hook", "Bells"),
 	]);
@@ -91,7 +91,7 @@ fn item_from_note_keeps_radioactive_and_skips_empty_identity() {
 
 	let item = parse_item(&item_from_note(&note).unwrap().text).unwrap();
 
-	assert_eq!(item.kind, Kind::Alloy);
+	assert_eq!(item.kind, Kind::Element);
 	assert_eq!(item.radioactive, Some(true));
 	assert_eq!(item.symbol, None);
 	assert_eq!(item.number, None);

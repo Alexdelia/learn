@@ -9,7 +9,7 @@ fn index_entry_becomes_rank_entry() {
 	let directory = tempfile::tempdir().unwrap();
 	fs::write(
 		directory.path().join("index.tsv"),
-		"id\tkind\tname\tsymbol\tnumber\twikipedia\nbronze\talloy\tBronze\t\t\tBronze (alloy)\n",
+		"id\tkind\tname\tsymbol\tnumber\twikipedia\nsilver\telement\tSilver\t\t\tSilver\n",
 	)
 	.unwrap();
 
@@ -18,9 +18,9 @@ fn index_entry_becomes_rank_entry() {
 	assert_eq!(
 		list,
 		[rank::Entry {
-			id: "bronze".to_owned(),
-			kind: "alloy".to_owned(),
-			wikipedia: "Bronze (alloy)".to_owned(),
+			id: "silver".to_owned(),
+			kind: "element".to_owned(),
+			wikipedia: "Silver".to_owned(),
 		}]
 	);
 }
