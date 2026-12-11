@@ -12,6 +12,7 @@ use crate::load::load_all;
 use crate::model::{CARD_LIST, load_model};
 use crate::note_order::note_order;
 use crate::pull::pull;
+use crate::remove::remove;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub struct Chemistry;
@@ -51,6 +52,10 @@ impl Subject for Chemistry {
 
 	fn pull(&self, item_text: &str, note: &NoteInfo) -> Result<String, Error> {
 		pull(item_text, note)
+	}
+
+	fn remove(&self, store: &Store, id: &str) -> Result<(), Error> {
+		remove(store, id)
 	}
 
 	fn text_field_list(&self) -> Vec<String> {

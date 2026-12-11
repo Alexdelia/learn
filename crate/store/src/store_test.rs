@@ -310,3 +310,67 @@ fn file_tree_with_unlistable_subdir_is_error() {
 	fs::set_permissions(&subdir, Permissions::from_mode(0o755)).unwrap();
 	assert_io_error(result, &subdir);
 }
+
+#[test]
+fn remove_item_deletes_folder() {
+	let (directory, store) = store();
+	store.write_item_text("iron", "id = \"iron\"\n").unwrap();
+	store.write("iron/picture/a.jpg", b"x").unwrap();
+	store.write_item_text("zinc", "id = \"zinc\"\n").unwrap();
+
+	store.remove_item("iron").unwrap();
+
+	assert!(!directory.path().join("iron").exists());
+	assert_eq!(store.item_id_list().unwrap(), ["zinc"]);
+}
+
+#[test]
+fn remove_item_of_missing_item_is_error() {
+	let (directory, store) = store();
+	fs::create_dir_all(directory.path().join("card")).unwrap();
+
+	assert_eq!(
+		store.remove_item("iron"),
+		Err(Error::NoItem("iron".to_owned()))
+	);
+	assert_eq!(
+		store.remove_item("card"),
+		Err(Error::NoItem("card".to_owned()))
+	);
+	assert!(directory.path().join("card").exists());
+}
+
+#[test]
+fn remove_item_refuses_an_id_that_is_not_one_folder_name() {
+	let (directory, store) = store();
+	store.write_item_text("iron", "id = \"iron\"\n").unwrap();
+	fs::write(directory.path().join("item.toml"), "").unwrap();
+	let outside = tempfile::tempdir().unwrap();
+	fs::write(outside.path().join("item.toml"), "").unwrap();
+	let absolute = outside.path().to_string_lossy().into_owned();
+
+	for id in [
+		"..", ".", "", "iron/..", "iron/", "./iron", "a/b", &absolute,
+	] {
+		assert_eq!(
+			store.remove_item(id),
+			Err(Error::NoItem(id.to_owned())),
+			"{id}"
+		);
+	}
+
+	assert!(directory.path().join("iron/item.toml").exists());
+	assert!(outside.path().join("item.toml").exists());
+}
+
+#[test]
+fn check_item_accepts_an_item_and_refuses_the_rest() {
+	let (_directory, store) = store();
+	store.write_item_text("iron", "id = \"iron\"\n").unwrap();
+
+	assert_eq!(store.check_item("iron"), Ok(()));
+	assert_eq!(
+		store.check_item("zinc"),
+		Err(Error::NoItem("zinc".to_owned()))
+	);
+}

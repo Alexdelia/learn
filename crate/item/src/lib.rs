@@ -20,6 +20,9 @@ mod index_file_test;
 mod index_read;
 #[cfg(test)]
 mod index_read_test;
+mod index_remove;
+#[cfg(test)]
+mod index_remove_test;
 #[cfg(test)]
 mod index_test;
 mod index_write;
@@ -73,6 +76,7 @@ pub use image_html::image_html;
 pub use index::{Entry, parse_index};
 pub use index_file::{INDEX_FILE, index_text};
 pub use index_read::read_index;
+pub use index_remove::remove_index_entry;
 pub use index_write::append_index_entry;
 pub use item::{Discovery, Item, parse_item};
 pub use kind::Kind;

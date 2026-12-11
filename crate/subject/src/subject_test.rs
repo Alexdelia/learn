@@ -81,6 +81,10 @@ impl Subject for Fake {
 		Ok(format!("{item_text}{}", note.note_id))
 	}
 
+	fn remove(&self, _store: &Store, id: &str) -> Result<(), Error> {
+		Err(Error::Load(format!("removed {id}")))
+	}
+
 	fn text_field_list(&self) -> Vec<String> {
 		vec!["hook".to_owned()]
 	}
@@ -155,5 +159,16 @@ fn order_is_reachable_through_trait_object() {
 	assert_eq!(
 		subject.order(&store, &view_list).unwrap(),
 		CardOrder::ByCard(BTreeMap::from([(("x".to_owned(), "only".to_owned()), 3)]))
+	);
+}
+
+#[test]
+fn remove_is_reachable_through_trait_object() {
+	let subject: &dyn Subject = &Fake;
+	let store = Store::new(PathBuf::new());
+
+	assert_eq!(
+		subject.remove(&store, "x").unwrap_err(),
+		Error::Load("removed x".to_owned())
 	);
 }

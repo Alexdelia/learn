@@ -142,6 +142,9 @@ mod religion_test;
 mod religion_text;
 #[cfg(test)]
 mod religion_text_test;
+mod remove;
+#[cfg(test)]
+mod remove_test;
 mod share;
 #[cfg(test)]
 mod share_test;

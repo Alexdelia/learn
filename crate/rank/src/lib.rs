@@ -23,6 +23,9 @@ mod ranking_test;
 mod refresh;
 #[cfg(test)]
 mod refresh_test;
+mod remove;
+#[cfg(test)]
+mod remove_test;
 mod views_share;
 #[cfg(test)]
 mod views_share_test;
@@ -36,3 +39,4 @@ pub use period::{Period, last_twelve_months};
 pub use rank_file::{RankFile, parse, render};
 pub use ranking::{Ranked, Views, rank};
 pub use refresh::refresh;
+pub use remove::remove;

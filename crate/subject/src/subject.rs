@@ -23,5 +23,6 @@ pub trait Subject {
 	fn name(&self) -> SubjectName;
 	fn order(&self, store: &Store, view_list: &[ItemView]) -> Result<CardOrder, Error>;
 	fn pull(&self, item_text: &str, note: &NoteInfo) -> Result<String, Error>;
+	fn remove(&self, store: &Store, id: &str) -> Result<(), Error>;
 	fn text_field_list(&self) -> Vec<String>;
 }

@@ -114,3 +114,23 @@ fn load_fails_when_the_root_is_unreadable() {
 
 	assert!(matches!(result, Err(Error::Store(_))));
 }
+
+#[test]
+fn remove_deletes_the_item_folder_only() {
+	let (directory, store) = store_with(&["iron", "zinc"]);
+
+	FakeSubject::alpha().remove(&store, "iron").unwrap();
+
+	assert!(!directory.path().join("iron").exists());
+	assert!(directory.path().join("zinc/item.toml").exists());
+}
+
+#[test]
+fn remove_of_unknown_item_is_error() {
+	let (_directory, store) = store_with(&[]);
+
+	assert_eq!(
+		FakeSubject::alpha().remove(&store, "iron"),
+		Err(Error::Store(store::Error::NoItem("iron".to_owned())))
+	);
+}

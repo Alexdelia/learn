@@ -25,6 +25,9 @@ mod pull_test;
 mod rank_entry;
 #[cfg(test)]
 mod rank_entry_test;
+mod remove;
+#[cfg(test)]
+mod remove_test;
 mod view_kind;
 #[cfg(test)]
 mod view_kind_test;

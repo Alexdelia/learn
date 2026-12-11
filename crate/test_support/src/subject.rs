@@ -85,6 +85,10 @@ impl Subject for FakeSubject {
 		Ok(item_text.to_owned())
 	}
 
+	fn remove(&self, store: &Store, id: &str) -> Result<(), Error> {
+		Ok(store.remove_item(id)?)
+	}
+
 	fn text_field_list(&self) -> Vec<String> {
 		Vec::new()
 	}

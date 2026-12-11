@@ -10,6 +10,7 @@ use crate::card_order::card_order;
 use crate::load::load_all;
 use crate::model::{CARD_LIST, load_model};
 use crate::pull::pull;
+use crate::remove::remove;
 
 const ADOPT_REFUSAL: &str = "geography entries are created in the repo";
 const TEXT_FIELD_LIST: [&str; 13] = [
@@ -66,6 +67,10 @@ impl Subject for Geography {
 
 	fn pull(&self, item_text: &str, note: &NoteInfo) -> Result<String, Error> {
 		pull(item_text, note)
+	}
+
+	fn remove(&self, store: &Store, id: &str) -> Result<(), Error> {
+		remove(store, id)
 	}
 
 	fn text_field_list(&self) -> Vec<String> {

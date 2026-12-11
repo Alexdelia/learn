@@ -1,6 +1,6 @@
 use std::fs::{self, DirEntry};
 use std::io::{self, ErrorKind};
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use crate::error::Error;
 use crate::root_entry::{RootEntry, RootEntryKind};
@@ -13,6 +13,14 @@ pub struct Store {
 }
 
 impl Store {
+	pub fn check_item(&self, id: &str) -> Result<(), Error> {
+		if is_folder_name(id) && self.root.join(item_path(id)).is_file() {
+			Ok(())
+		} else {
+			Err(Error::NoItem(id.to_owned()))
+		}
+	}
+
 	pub fn file_tree(&self, relative_dir: &str) -> Result<Vec<String>, Error> {
 		let mut path_list = Vec::new();
 		collect_file(&self.root, relative_dir, &mut path_list)?;
@@ -79,6 +87,12 @@ impl Store {
 		at(&path, fs::remove_file(&path))
 	}
 
+	pub fn remove_item(&self, id: &str) -> Result<(), Error> {
+		self.check_item(id)?;
+		let path = self.root.join(id);
+		at(&path, fs::remove_dir_all(&path))
+	}
+
 	pub fn root_entry_list(&self) -> Result<Vec<RootEntry>, Error> {
 		let mut root_entry_list: Vec<RootEntry> = entry_list_or_empty(&self.root)?
 			.iter()
@@ -111,6 +125,12 @@ fn root_entry_kind(path: &Path) -> RootEntryKind {
 	} else {
 		RootEntryKind::File
 	}
+}
+
+fn is_folder_name(id: &str) -> bool {
+	let mut component_list = Path::new(id).components();
+	matches!(component_list.next(), Some(Component::Normal(name)) if name == id)
+		&& component_list.next().is_none()
 }
 
 fn item_path(id: &str) -> String {
