@@ -37,6 +37,7 @@ fn template(name: &str) -> Template {
 fn loaded(id: &str) -> Loaded {
 	Loaded {
 		progress: RepoProgress {
+			flag: BTreeMap::new(),
 			mastered: None,
 			text: None,
 		},
@@ -76,6 +77,7 @@ fn scene(id_list: &[&str]) -> Scene {
 			(*id).to_owned(),
 			Outcome {
 				card_list: collection.cards_info(&card_id_list).unwrap(),
+				flag: BTreeMap::new(),
 				mastered: false,
 				modified: None,
 			},

@@ -34,7 +34,10 @@ pub(crate) fn next_state(
 
 fn applied_seen(recorded: i64, outcome: Option<&Outcome>, previous: Option<&Seen>) -> Seen {
 	Seen {
-		flag: previous.map_or_default(|seen| seen.flag.clone()),
+		flag: outcome.map_or_else(
+			|| previous.map_or_default(|seen| seen.flag.clone()),
+			|known| known.flag.clone(),
+		),
 		mastered: outcome.map_or_else(
 			|| previous.is_some_and(|seen| seen.mastered),
 			|known| known.mastered,

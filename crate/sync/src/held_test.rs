@@ -19,6 +19,7 @@ const SEEN: Seen = Seen {
 fn loaded(id: &str, tag_list: &[&str]) -> Loaded {
 	Loaded {
 		progress: RepoProgress {
+			flag: BTreeMap::new(),
 			mastered: None,
 			text: None,
 		},

@@ -14,6 +14,12 @@ mod error_test;
 mod every_note_guard;
 #[cfg(test)]
 mod every_note_guard_test;
+mod flag;
+mod flag_step;
+#[cfg(test)]
+mod flag_step_test;
+#[cfg(test)]
+mod flag_test;
 mod fresh_modified;
 mod fsrs_path;
 #[cfg(test)]

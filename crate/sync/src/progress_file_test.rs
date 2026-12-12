@@ -10,8 +10,13 @@ use subject::Subject as _;
 use crate::error::Error;
 use crate::progress::CardProgress;
 use crate::progress_file::{
-	read_mastered as read_mastered_of, write_progress as write_progress_of,
+	read_flag as read_flag_of, read_mastered as read_mastered_of,
+	write_progress as write_progress_of,
 };
+
+fn read_flag(text: Option<&str>) -> Result<BTreeMap<String, Flag>, Error> {
+	read_flag_of(text, Chemistry.card_list())
+}
 
 fn read_mastered(text: Option<&str>) -> Result<Option<Date>, Error> {
 	read_mastered_of(text, Chemistry.card_list())
@@ -263,4 +268,50 @@ fn write_keeps_existing_flag_key_accepted() {
 
 	assert!(!text.contains("flag"));
 	assert_eq!(read_mastered(Some(before)).unwrap(), None);
+}
+
+#[test]
+fn read_flag_lists_flagged_cards() {
+	let text = "[fact]\nflag = \"red\"\nmature = false\n\n[name]\nmature = false\n\n[table]\nflag = \"turquoise\"\n";
+
+	assert_eq!(
+		read_flag(Some(text)).unwrap(),
+		BTreeMap::from([
+			("fact".to_owned(), Flag::Red),
+			("table".to_owned(), Flag::Turquoise),
+		])
+	);
+}
+
+#[test]
+fn read_flag_of_missing_text_is_empty() {
+	assert_eq!(read_flag(None).unwrap(), BTreeMap::new());
+}
+
+#[test]
+fn unknown_flag_color_is_error() {
+	let error = read_flag(Some("[fact]\nflag = \"crimson\"\n")).unwrap_err();
+
+	assert_eq!(
+		error.to_string(),
+		"progress.toml: flag \"crimson\" in [fact] is not a flag color"
+	);
+}
+
+#[test]
+fn flag_not_a_string_is_error() {
+	let error = read_flag(Some("[symbol]\nflag = 1\n")).unwrap_err();
+
+	assert_eq!(
+		error.to_string(),
+		"progress.toml: flag in [symbol] is not a string"
+	);
+}
+
+#[test]
+fn read_flag_rejects_unparsable_text() {
+	for text in ["[fact", "[fact]\nnote = 1\n"] {
+		let error = read_flag(Some(text)).unwrap_err();
+		assert!(error.to_string().starts_with("progress.toml: "), "{text}");
+	}
 }

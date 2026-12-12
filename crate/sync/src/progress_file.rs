@@ -3,6 +3,7 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 use core::fmt::Display;
 
+use anki::Flag;
 use jiff::civil::Date;
 use toml_edit::{DocumentMut, Item, Table, Value, value};
 
@@ -11,8 +12,9 @@ use crate::progress::CardProgress;
 
 const FILE: &str = "progress.toml";
 const MASTERED: &str = "mastered";
+const FLAG: &str = "flag";
 const KEY_LIST: [&str; 6] = [
-	"flag",
+	FLAG,
 	"first_seen",
 	"first_mature",
 	"mature",
@@ -38,6 +40,33 @@ fn mastered_of(document: &DocumentMut) -> Result<Option<Date>, Error> {
 				.ok_or_else(|| error(&"mastered is not a date"))
 		})
 		.transpose()
+}
+
+pub(crate) fn read_flag(
+	progress_text: Option<&str>,
+	card_list: &[&str],
+) -> Result<BTreeMap<String, Flag>, Error> {
+	let document = parse_document(progress_text, card_list)?;
+	card_list
+		.iter()
+		.filter_map(|card| {
+			document
+				.get(card)
+				.and_then(|table| table.get(FLAG))
+				.map(|item| flag_of(card, item).map(|flag| ((*card).to_owned(), flag)))
+		})
+		.collect()
+}
+
+fn flag_of(card: &str, item: &Item) -> Result<Flag, Error> {
+	let name = item
+		.as_str()
+		.ok_or_else(|| error(&format!("{FLAG} in [{card}] is not a string")))?;
+	Flag::from_name(name).ok_or_else(|| {
+		error(&format!(
+			"{FLAG} \"{name}\" in [{card}] is not a flag color"
+		))
+	})
 }
 
 pub(crate) fn write_progress(
@@ -88,7 +117,7 @@ fn check_card_table(document: &DocumentMut, card_list: &[&str]) -> Result<(), Er
 fn card_table(progress: &CardProgress) -> Result<Table, Error> {
 	let mut table = Table::new();
 	if let Some(flag) = progress.flag {
-		set(&mut table, "flag", value(flag.name()));
+		set(&mut table, FLAG, value(flag.name()));
 	}
 	if let Some(date) = progress.first_seen {
 		set(&mut table, "first_seen", value(date_value(date)?));

@@ -5,7 +5,7 @@ use std::fs::{self, Permissions};
 use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
-use anki::{Collection as _, Error as AnkiError, NewNote, NoteInfo, Review};
+use anki::{Collection as _, Error as AnkiError, Flag, NewNote, NoteInfo, Review};
 use chemistry::Chemistry;
 use item::SLOT_LIST;
 use jiff::civil::date;
@@ -1275,7 +1275,7 @@ fn tag_list_of(collection: &FakeCollection, id: &str) -> Vec<String> {
 	note_of(collection, id).tag_list
 }
 
-fn set_repo_mastered(repo: &Repo, id: &str, text: &str) {
+fn set_repo_progress(repo: &Repo, id: &str, text: &str) {
 	fs::write(repo.root.join(id).join("progress.toml"), text).unwrap();
 }
 
@@ -1357,7 +1357,7 @@ fn repo_mastered_adds_tag() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
-	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+	set_repo_progress(&repo, "gold", "mastered = 2026-11-01\n");
 
 	let report = run_on(&repo, &collection).unwrap();
 
@@ -1373,7 +1373,7 @@ fn mastered_change_then_quiet_run() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
-	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+	set_repo_progress(&repo, "gold", "mastered = 2026-11-01\n");
 	let _second = run_on(&repo, &collection).unwrap();
 	let before = snapshot(&repo);
 
@@ -1388,9 +1388,9 @@ fn repo_unmaster_removes_tag() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
-	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+	set_repo_progress(&repo, "gold", "mastered = 2026-11-01\n");
 	let _second = run_on(&repo, &collection).unwrap();
-	set_repo_mastered(&repo, "gold", "");
+	set_repo_progress(&repo, "gold", "");
 
 	let report = run_on(&repo, &collection).unwrap();
 
@@ -1408,7 +1408,7 @@ fn tag_removed_only_in_anki_is_re_added() {
 	let repo = repo();
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
-	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+	set_repo_progress(&repo, "gold", "mastered = 2026-11-01\n");
 	let _second = run_on(&repo, &collection).unwrap();
 	let gold = note_of(&collection, "gold");
 	collection.remove_tags(&[gold.note_id], "mastered").unwrap();
@@ -1431,6 +1431,185 @@ fn item_tag_named_mastered_is_never_applied() {
 	assert_eq!(tag_list_of(&collection, "gold"), Vec::<String>::new());
 	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
 	assert_eq!(tag_list_of(&collection, "gold"), Vec::<String>::new());
+}
+
+fn set_repo_fact_flag(repo: &Repo, flag: Option<&str>) {
+	let mut cleared = read(repo, "gold/progress.toml")
+		.lines()
+		.filter(|line| !line.starts_with("flag = "))
+		.collect::<Vec<_>>()
+		.join("\n");
+	cleared.push('\n');
+	let text = flag.map_or_else(
+		|| cleared.clone(),
+		|color| cleared.replacen("[fact]\n", &format!("[fact]\nflag = \"{color}\"\n"), 1),
+	);
+	set_repo_progress(repo, "gold", &text);
+}
+
+fn flag_phone_fact(collection: &FakeCollection, flag: Option<Flag>) -> u64 {
+	let card = card_of(collection, "gold", 0);
+	collection.flag_card(card, flag);
+	card
+}
+
+#[test]
+fn phone_flag_writes_repo_flag() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let card = flag_phone_fact(&collection, Some(Flag::Red));
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert!(read(&repo, "gold/progress.toml").starts_with("[fact]\nflag = \"red\"\n"));
+	assert!(state_row(&repo, "gold").ends_with("\tfact:red"));
+	assert_eq!(collection.flag_of(card), Some(Flag::Red));
+}
+
+#[test]
+fn repo_flag_removal_clears_anki_flag() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let card = flag_phone_fact(&collection, Some(Flag::Red));
+	let _second = run_on(&repo, &collection).unwrap();
+	set_repo_fact_flag(&repo, None);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(collection.flag_of(card), None);
+	assert!(!read(&repo, "gold/progress.toml").contains("flag"));
+	assert!(state_row(&repo, "gold").ends_with("\tfalse\t"));
+}
+
+#[test]
+fn review_after_repo_removal_keeps_flag_cleared() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let card = flag_phone_fact(&collection, Some(Flag::Red));
+	let _second = run_on(&repo, &collection).unwrap();
+	set_repo_fact_flag(&repo, None);
+	let _third = run_on(&repo, &collection).unwrap();
+	collection.set_card_state(card, false, 3, 0);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(collection.flag_of(card), None);
+	assert!(!read(&repo, "gold/progress.toml").contains("flag"));
+	assert!(state_row(&repo, "gold").ends_with("\tfalse\t"));
+}
+
+#[test]
+fn repo_flag_added_sets_anki_flag() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	set_repo_fact_flag(&repo, Some("purple"));
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(
+		collection.flag_of(card_of(&collection, "gold", 0)),
+		Some(Flag::Purple)
+	);
+	assert!(read(&repo, "gold/progress.toml").starts_with("[fact]\nflag = \"purple\"\n"));
+	assert!(state_row(&repo, "gold").ends_with("\tfact:purple"));
+}
+
+#[test]
+fn flag_change_then_quiet_run() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	set_repo_fact_flag(&repo, Some("green"));
+	let _second = run_on(&repo, &collection).unwrap();
+	let before = snapshot(&repo);
+
+	let third = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(third, Report::default());
+	assert_eq!(snapshot(&repo), before);
+}
+
+#[test]
+fn flag_push_keeps_note_mod() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let modified = note_of(&collection, "gold").modified;
+	set_repo_fact_flag(&repo, Some("orange"));
+	let _second = run_on(&repo, &collection).unwrap();
+
+	let third = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(note_of(&collection, "gold").modified, modified);
+	assert_eq!(third, Report::default());
+}
+
+#[test]
+fn both_changed_flag_anki_wins() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let card = flag_phone_fact(&collection, Some(Flag::Red));
+	let _second = run_on(&repo, &collection).unwrap();
+	set_repo_fact_flag(&repo, Some("green"));
+	let _flagged = flag_phone_fact(&collection, Some(Flag::Blue));
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(collection.flag_of(card), Some(Flag::Blue));
+	assert!(read(&repo, "gold/progress.toml").starts_with("[fact]\nflag = \"blue\"\n"));
+	assert!(state_row(&repo, "gold").ends_with("\tfact:blue"));
+}
+
+#[test]
+fn bad_flag_in_progress_names_its_path() {
+	let repo = repo();
+	set_repo_progress(&repo, "gold", "[fact]\nflag = \"crimson\"\n");
+	let collection = FakeCollection::new();
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert_eq!(
+		error.to_string(),
+		"gold/progress.toml: flag \"crimson\" in [fact] is not a flag color"
+	);
+	assert_eq!(collection.sync_count(), 0);
+	assert!(repo.store.read("sync.tsv").unwrap().is_none());
+}
+
+#[test]
+fn bad_flag_after_repo_edit_pushes_nothing() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let edited = item_text("gold", "Gold", "Au", 79).replace("hook of Au", "Shiny");
+	fs::write(repo.root.join("gold/item.toml"), edited).unwrap();
+	set_repo_fact_flag(&repo, Some("crimson"));
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert!(error.to_string().starts_with("gold/progress.toml: "));
+	assert_eq!(note_of(&collection, "gold").field["hook"], "hook of Au");
+}
+
+#[test]
+fn failed_flag_push_is_reported() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	set_repo_fact_flag(&repo, Some("red"));
+	collection.fail_call("set_card_flag", 0);
+
+	assert!(fails(&repo, &collection));
 }
 
 #[test]
@@ -1483,7 +1662,7 @@ fn missing_rank_file_orders_every_item_unranked() {
 #[test]
 fn invalid_progress_file_names_its_path() {
 	let repo = repo();
-	set_repo_mastered(&repo, "gold", "mastered = [");
+	set_repo_progress(&repo, "gold", "mastered = [");
 	let collection = FakeCollection::new();
 
 	let error = run_on(&repo, &collection).unwrap_err();
@@ -1497,7 +1676,7 @@ fn unwritable_progress_file_is_store_error() {
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
 	let path = repo.root.join("gold/progress.toml");
-	set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+	set_repo_progress(&repo, "gold", "mastered = 2026-11-01\n");
 
 	assert!(with_mode(&path, 0o444, || {
 		matches!(run_on(&repo, &collection), Err(Error::Store(_)))
@@ -1519,7 +1698,7 @@ fn progress_phase_anki_failures_are_reported() {
 		let collection = FakeCollection::new();
 		if mastered {
 			let _first = run_on(&repo, &collection).unwrap();
-			set_repo_mastered(&repo, "gold", "mastered = 2026-11-01\n");
+			set_repo_progress(&repo, "gold", "mastered = 2026-11-01\n");
 		}
 		collection.fail_call(action, skip);
 
@@ -1535,7 +1714,7 @@ fn failed_tag_removal_is_reported() {
 	let gold = note_of(&collection, "gold");
 	collection.add_tags(&[gold.note_id], "mastered").unwrap();
 	let _second = run_on(&repo, &collection).unwrap();
-	set_repo_mastered(&repo, "gold", "");
+	set_repo_progress(&repo, "gold", "");
 	collection.fail_call("remove_tags", 0);
 
 	assert!(fails(&repo, &collection));
@@ -1588,7 +1767,7 @@ fn mastered_inside_card_table_is_error() {
 	let collection = FakeCollection::new();
 	let _first = run_on(&repo, &collection).unwrap();
 	let text = "[fact]\nmastered = 2026-12-01\n";
-	set_repo_mastered(&repo, "gold", text);
+	set_repo_progress(&repo, "gold", text);
 
 	let error = run_on(&repo, &collection).unwrap_err();
 
@@ -1682,7 +1861,7 @@ fn phone_emptied_hook_is_restored_not_pulled() {
 #[test]
 fn invalid_progress_file_stops_before_anki() {
 	let repo = repo();
-	set_repo_mastered(&repo, "gold", "mastered = 29-11-2026\n");
+	set_repo_progress(&repo, "gold", "mastered = 29-11-2026\n");
 	let collection = FakeCollection::new();
 
 	let error = run_on(&repo, &collection).unwrap_err();

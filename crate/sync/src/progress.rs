@@ -17,6 +17,7 @@ pub(crate) struct CardProgress {
 
 pub(crate) fn card_progress(
 	card: &CardInfo,
+	flag: Option<Flag>,
 	review_list: &[Review],
 	zone: &TimeZone,
 ) -> CardProgress {
@@ -34,7 +35,7 @@ pub(crate) fn card_progress(
 		first_seen: chronological
 			.first()
 			.and_then(|review| local_date(review.time_ms, zone)),
-		flag: card.flag,
+		flag,
 		lapses: card.lapses,
 		mature: card.interval >= MATURE_INTERVAL,
 		reviews: u32::try_from(chronological.len()).unwrap_or(u32::MAX),

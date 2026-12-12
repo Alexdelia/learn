@@ -8,12 +8,14 @@ use subject::ItemView;
 use crate::item_outcome::ItemOutcome;
 use crate::load::Loaded;
 use crate::next_state::next_state;
+use crate::progress_step::Outcome;
 use crate::repo_progress::RepoProgress;
 use crate::state::{Seen, State};
 
 fn loaded(id: &str) -> Loaded {
 	Loaded {
 		progress: RepoProgress {
+			flag: BTreeMap::new(),
 			mastered: None,
 			text: None,
 		},
@@ -65,4 +67,25 @@ fn recorded_note_without_previous_has_no_flag() {
 	);
 
 	assert!(next.note["gold"].flag.is_empty());
+}
+
+#[test]
+fn reviewed_note_takes_outcome_flag() {
+	let applied = BTreeMap::from([("gold".to_owned(), ItemOutcome::Recorded(5))]);
+	let outcome_map = BTreeMap::from([(
+		"gold".to_owned(),
+		Outcome {
+			card_list: Vec::new(),
+			flag: BTreeMap::from([("fact".to_owned(), Flag::Blue)]),
+			mastered: false,
+			modified: None,
+		},
+	)]);
+
+	let next = next_state(&[loaded("gold")], &applied, &outcome_map, &previous());
+
+	assert_eq!(
+		next.note["gold"].flag,
+		BTreeMap::from([("fact".to_owned(), Flag::Blue)])
+	);
 }
