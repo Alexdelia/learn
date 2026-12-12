@@ -39,6 +39,7 @@ reviews = 0
 lapses = 0
 
 [map_name]
+flag = "red"
 mature = false
 reviews = 0
 lapses = 0
