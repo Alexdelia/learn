@@ -12,6 +12,7 @@ use crate::state::{Seen, State};
 use crate::subject_scope::{Scope, load_scope};
 
 const SEEN: Seen = Seen {
+	flag: BTreeMap::new(),
 	mastered: false,
 	modified: 1,
 };

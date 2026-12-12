@@ -187,8 +187,8 @@ fn first_run_creates_every_note() {
 		Some(b"iron".to_vec())
 	);
 	let state = read(&repo, "sync.tsv");
-	assert!(state.starts_with("id\tmodified\tmastered\ngold\t"));
-	assert!(state.contains("\tfalse\niron\t"));
+	assert!(state.starts_with("id\tmodified\tmastered\tflag\ngold\t"));
+	assert!(state.contains("\tfalse\t\niron\t"));
 }
 
 #[test]
@@ -672,7 +672,7 @@ fn run_reports_added_from_anki() {
 		b"roof"
 	);
 	assert!(read(&repo, "index.tsv").ends_with("zinc\telement\tZinc\tZn\t30\t\n"));
-	assert!(read(&repo, "sync.tsv").contains(&format!("zinc\t{modified}\tfalse\n")));
+	assert!(read(&repo, "sync.tsv").contains(&format!("zinc\t{modified}\tfalse\t\n")));
 	let message = run_on(&repo, &collection).unwrap_err().to_string();
 	assert!(message.starts_with("zinc: "), "{message}");
 	for needle in ["picture 1 license is missing", "no source"] {
@@ -1345,7 +1345,7 @@ fn phone_tag_writes_mastered_date() {
 	assert_eq!(report, Report::default());
 	assert!(read(&repo, "gold/progress.toml").starts_with("mastered = 2026-11-29\n"));
 	assert!(read(&repo, "sync.tsv").contains("gold\t"));
-	assert!(read(&repo, "sync.tsv").contains("\ttrue\n"));
+	assert!(read(&repo, "sync.tsv").contains("\ttrue\t\n"));
 	assert_eq!(tag_list_of(&collection, "gold"), ["metal", "mastered"]);
 	let before = snapshot(&repo);
 	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
@@ -1365,7 +1365,7 @@ fn repo_mastered_adds_tag() {
 	assert_eq!(tag_list_of(&collection, "gold"), ["metal", "mastered"]);
 	assert!(read(&repo, "gold/progress.toml").starts_with("mastered = 2026-11-01\n"));
 	assert!(read(&repo, "sync.tsv").contains("gold\t"));
-	assert!(read(&repo, "sync.tsv").contains("\ttrue\niron\t"));
+	assert!(read(&repo, "sync.tsv").contains("\ttrue\t\niron\t"));
 }
 
 #[test]
@@ -2011,7 +2011,7 @@ fn failure_inside_apply_keeps_rows_of_unreached_items() {
 	assert_eq!(gold.field["hook"], "Edited");
 	assert_eq!(
 		state_row(&repo, "gold"),
-		format!("gold\t{}\tfalse", gold.modified)
+		format!("gold\t{}\tfalse\t", gold.modified)
 	);
 	assert_eq!(state_row(&repo, "iron"), iron_row);
 }

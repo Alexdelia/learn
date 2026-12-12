@@ -35,8 +35,9 @@ fn note(modified: i64, pair_list: &[(&str, &str)]) -> NoteInfo {
 	}
 }
 
-const fn seen(modified: i64) -> Seen {
+fn seen(modified: i64) -> Seen {
 	Seen {
+		flag: BTreeMap::new(),
 		mastered: false,
 		modified,
 	}

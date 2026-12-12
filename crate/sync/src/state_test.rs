@@ -1,5 +1,9 @@
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
 use std::fs;
 
+use anki::Flag;
 use store::Store;
 
 use crate::error::Error;
@@ -11,6 +15,11 @@ fn state() -> State {
 			(
 				"gold".to_owned(),
 				Seen {
+					flag: [
+						("outline_name".to_owned(), Flag::Red),
+						("map_name".to_owned(), Flag::Red),
+					]
+					.into(),
 					mastered: true,
 					modified: 1_764_300_001,
 				},
@@ -18,6 +27,7 @@ fn state() -> State {
 			(
 				"germanium".to_owned(),
 				Seen {
+					flag: BTreeMap::new(),
 					mastered: false,
 					modified: 1_764_300_000,
 				},
@@ -37,7 +47,7 @@ fn render_then_parse_round_trips() {
 
 	assert_eq!(
 		text,
-		"id\tmodified\tmastered\ngermanium\t1764300000\tfalse\ngold\t1764300001\ttrue\n"
+		"id\tmodified\tmastered\tflag\ngermanium\t1764300000\tfalse\t\ngold\t1764300001\ttrue\tmap_name:red,outline_name:red\n"
 	);
 	assert_eq!(parse_state(&text).unwrap(), state());
 }
@@ -98,6 +108,7 @@ fn tab_in_id_is_refused_on_save() {
 		note: [(
 			"a\tb".to_owned(),
 			Seen {
+				flag: BTreeMap::new(),
 				mastered: false,
 				modified: 1,
 			},
@@ -114,6 +125,7 @@ fn tab_in_id_is_refused() {
 		note: [(
 			"a\tb".to_owned(),
 			Seen {
+				flag: BTreeMap::new(),
 				mastered: false,
 				modified: 1,
 			},
@@ -123,5 +135,45 @@ fn tab_in_id_is_refused() {
 
 	assert!(
 		matches!(render_state(&state), Err(error) if error.to_string().starts_with("sync.tsv:"))
+	);
+}
+
+#[test]
+fn old_header_reads_without_flag() {
+	let old = "id\tmodified\tmastered\ngermanium\t1764300000\tfalse\ngold\t1764300001\ttrue\n";
+
+	let parsed = parse_state(old).unwrap();
+
+	assert!(parsed.note.values().all(|seen| seen.flag.is_empty()));
+	assert_eq!(
+		render_state(&parsed).unwrap(),
+		"id\tmodified\tmastered\tflag\ngermanium\t1764300000\tfalse\t\ngold\t1764300001\ttrue\t\n"
+	);
+}
+
+#[test]
+fn bad_flag_color_names_the_line() {
+	assert_eq!(
+		bad("id\tmodified\tmastered\tflag\ngold\t1\ttrue\tmap_name:mauve\n"),
+		"sync.tsv: line 2: flag: unknown color `mauve`"
+	);
+}
+
+#[test]
+fn flag_pair_without_colon_names_the_line() {
+	assert_eq!(
+		bad("id\tmodified\tmastered\tflag\ngold\t1\ttrue\tmap_name\n"),
+		"sync.tsv: line 2: flag: pair without `:`: map_name"
+	);
+}
+
+#[test]
+fn unknown_card_name_is_kept() {
+	let parsed =
+		parse_state("id\tmodified\tmastered\tflag\ngold\t1\ttrue\tno_such_card:blue\n").unwrap();
+
+	assert_eq!(
+		parsed.note["gold"].flag,
+		BTreeMap::from([("no_such_card".to_owned(), Flag::Blue)])
 	);
 }

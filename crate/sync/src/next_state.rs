@@ -18,7 +18,7 @@ pub(crate) fn next_state(
 		.filter_map(|loaded| {
 			let id = &loaded.view.id;
 			let seen = match applied.get(id).copied() {
-				None => previous.note.get(id).copied(),
+				None => previous.note.get(id).cloned(),
 				Some(ItemOutcome::Removed) => None,
 				Some(ItemOutcome::Recorded(recorded)) => Some(applied_seen(
 					recorded,
@@ -34,6 +34,7 @@ pub(crate) fn next_state(
 
 fn applied_seen(recorded: i64, outcome: Option<&Outcome>, previous: Option<&Seen>) -> Seen {
 	Seen {
+		flag: previous.map_or_default(|seen| seen.flag.clone()),
 		mastered: outcome.map_or_else(
 			|| previous.is_some_and(|seen| seen.mastered),
 			|known| known.mastered,

@@ -5,19 +5,24 @@ use core::fmt::Display;
 use core::num::ParseIntError;
 use core::str::ParseBoolError;
 
+use anki::Flag;
 use store::Store;
 use tsv::Row;
 
 use crate::error::Error;
+use crate::state_flag::{parse_flag_cell, render_flag_cell};
 
 const FILE: &str = "sync.tsv";
 const ID: &str = "id";
 const MASTERED: &str = "mastered";
 const MODIFIED: &str = "modified";
-const HEADER: [&str; 3] = [ID, MODIFIED, MASTERED];
+const FLAG: &str = "flag";
+const HEADER: [&str; 4] = [ID, MODIFIED, MASTERED, FLAG];
+const HEADER_WITHOUT_FLAG: [&str; 3] = [ID, MODIFIED, MASTERED];
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub(crate) struct Seen {
+	pub flag: BTreeMap<String, Flag>,
 	pub mastered: bool,
 	pub modified: i64,
 }
@@ -34,8 +39,10 @@ pub(crate) fn load_state(store: &Store) -> Result<State, Error> {
 }
 
 pub(crate) fn parse_state(text: &str) -> Result<State, Error> {
-	let note = tsv::parse(text, &HEADER)
-		.map_err(|error| parse_error(&error))?
+	let row_list = tsv::parse(text, &HEADER).or_else(|error| {
+		tsv::parse(text, &HEADER_WITHOUT_FLAG).map_err(|_without_flag| parse_error(&error))
+	})?;
+	let note = row_list
 		.iter()
 		.map(|row| {
 			parse_row(row)
@@ -54,6 +61,7 @@ pub(crate) fn render_state(state: &State) -> Result<String, Error> {
 				id.clone(),
 				seen.modified.to_string(),
 				seen.mastered.to_string(),
+				render_flag_cell(&seen.flag),
 			]
 		})
 		.collect();
@@ -81,5 +89,13 @@ fn parse_row(row: &Row) -> Result<(String, Seen), String> {
 		.cell(MASTERED)
 		.parse()
 		.map_err(|error: ParseBoolError| format!("mastered: {error}"))?;
-	Ok((row.cell(ID).to_owned(), Seen { mastered, modified }))
+	let flag = parse_flag_cell(row.cell(FLAG))?;
+	Ok((
+		row.cell(ID).to_owned(),
+		Seen {
+			flag,
+			mastered,
+			modified,
+		},
+	))
 }

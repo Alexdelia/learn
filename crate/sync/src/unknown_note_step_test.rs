@@ -148,6 +148,7 @@ fn adopt_writes_item_media_index_state() {
 		BTreeMap::from([(
 			"zinc".to_owned(),
 			Seen {
+				flag: BTreeMap::new(),
 				mastered: false,
 				modified: current,
 			}
@@ -406,6 +407,7 @@ fn adopt_deletes_note_removed_from_repo() {
 			note: BTreeMap::from([(
 				"zinc".to_owned(),
 				Seen {
+					flag: BTreeMap::new(),
 					mastered: false,
 					modified: 1,
 				},
@@ -427,6 +429,7 @@ fn failed_delete_keeps_the_row_and_the_report_clean() {
 	let collection = collection();
 	let note = add(&collection, zinc_field("zinc"));
 	let kept = Seen {
+		flag: BTreeMap::new(),
 		mastered: false,
 		modified: 1,
 	};
@@ -439,7 +442,7 @@ fn failed_delete_keeps_the_row_and_the_report_clean() {
 		&repo.store,
 		&[&note],
 		&State {
-			note: BTreeMap::from([("zinc".to_owned(), kept)]),
+			note: BTreeMap::from([("zinc".to_owned(), kept.clone())]),
 		},
 		&mut report,
 	);
@@ -451,6 +454,7 @@ fn failed_delete_keeps_the_row_and_the_report_clean() {
 
 fn kept_row() -> Seen {
 	Seen {
+		flag: BTreeMap::new(),
 		mastered: false,
 		modified: 1,
 	}
@@ -548,11 +552,12 @@ fn failure_keeps_rows_recorded_before_it_and_removed_rows_after_it() {
 	let lead = add(&collection, zinc_field("lead"));
 	let gone = add(&collection, zinc_field("gone"));
 	let kept = Seen {
+		flag: BTreeMap::new(),
 		mastered: true,
 		modified: 1,
 	};
 	let previous = State {
-		note: BTreeMap::from([("gone".to_owned(), kept)]),
+		note: BTreeMap::from([("gone".to_owned(), kept.clone())]),
 	};
 	collection.fail_call("notes_info", 1);
 

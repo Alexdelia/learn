@@ -11,6 +11,7 @@ use crate::repo_progress::RepoProgress;
 use crate::state::Seen;
 
 const SEEN: Seen = Seen {
+	flag: BTreeMap::new(),
 	mastered: false,
 	modified: 1,
 };

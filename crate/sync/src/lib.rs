@@ -37,6 +37,8 @@ mod model;
 #[cfg(test)]
 mod model_test;
 mod next_state;
+#[cfg(test)]
+mod next_state_test;
 mod note_by_id;
 mod note_key;
 mod optimize_interval;
@@ -76,6 +78,9 @@ mod setting_step;
 #[cfg(test)]
 mod setting_step_test;
 mod state;
+mod state_flag;
+#[cfg(test)]
+mod state_flag_test;
 #[cfg(test)]
 mod state_test;
 mod step;

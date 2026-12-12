@@ -124,7 +124,7 @@ fn previous_row_map(note_list: &[&NoteInfo], previous: &State) -> BTreeMap<Strin
 		.iter()
 		.filter_map(|note| {
 			let id = note_key(note);
-			previous.note.get(&id).map(|found| (id, *found))
+			previous.note.get(&id).map(|found| (id, found.clone()))
 		})
 		.collect()
 }
@@ -149,6 +149,7 @@ fn adopt(
 		.chain(item_write)
 		.collect::<Result<(), _>>()?;
 	Ok(Seen {
+		flag: BTreeMap::new(),
 		mastered: false,
 		modified: fresh_modified(collection, note.note_id)?,
 	})
