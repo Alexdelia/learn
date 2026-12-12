@@ -1,7 +1,10 @@
+use crate::flag::Flag;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct CardInfo {
 	pub card_id: u64,
 	pub due: i64,
+	pub flag: Option<Flag>,
 	pub interval: i64,
 	pub lapses: u32,
 	pub new: bool,

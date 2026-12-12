@@ -8,6 +8,7 @@ use crate::account::Account as _;
 use crate::client::Client;
 use crate::collection::Collection as _;
 use crate::error::Error;
+use crate::flag::Flag;
 use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::NewNote;
@@ -424,6 +425,43 @@ fn cards_info_maps_card_fields() {
 	assert_eq!(
 		sent(&fake),
 		parse(r#"{"action": "cardsInfo", "version": 6, "params": {"cards": [3, 4]}}"#)
+	);
+}
+
+#[test]
+fn cards_info_reads_flag() {
+	let fake = fake_reply(&parse(
+		r#"[
+		{"cardId": 3, "note": 7, "ord": 1, "type": 0, "due": 12, "interval": 0, "lapses": 0, "flag": 4},
+		{"cardId": 4, "note": 7, "ord": 2, "type": 0, "due": 13, "interval": 0, "lapses": 0},
+		{"cardId": 5, "note": 7, "ord": 3, "type": 0, "due": 14, "interval": 0, "lapses": 0, "flag": 0}
+	]"#,
+	));
+	let result = Client::new(&fake).cards_info(&[3, 4, 5]).unwrap();
+	assert_eq!(result[0].flag, Some(Flag::Blue));
+	assert_eq!(result[1].flag, None);
+	assert_eq!(result[2].flag, None);
+}
+
+#[test]
+fn set_card_flag_sends_number() {
+	let fake = fake_reply(&parse("null"));
+	Client::new(&fake)
+		.set_card_flag(3, Some(Flag::Red))
+		.unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "setCardFlag", "version": 6, "params": {"cards": [3], "flag": 1}}"#)
+	);
+}
+
+#[test]
+fn set_card_flag_none_sends_zero() {
+	let fake = fake_reply(&parse("null"));
+	Client::new(&fake).set_card_flag(3, None).unwrap();
+	assert_eq!(
+		sent(&fake),
+		parse(r#"{"action": "setCardFlag", "version": 6, "params": {"cards": [3], "flag": 0}}"#)
 	);
 }
 

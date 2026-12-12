@@ -1,4 +1,4 @@
-use anki::{Collection as _, Model, Template};
+use anki::{Collection as _, Flag, Model, Template};
 
 use crate::collection::FakeCollection;
 use crate::collection::test_support::{field, guarded, model, new_note, ord_list, ready, template};
@@ -51,6 +51,45 @@ fn set_card_state_ignores_unknown_card() {
 	let fake = FakeCollection::new();
 	fake.set_card_state(404, false, 1, 1);
 	assert_eq!(fake.cards_info(&[404]).unwrap(), Vec::new());
+}
+
+#[test]
+fn set_card_flag_reads_back() {
+	let fake = ready();
+	let id = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	let card = fake.notes_info(&[id]).unwrap()[0].card_list[0];
+	assert_eq!(fake.flag_of(card), None);
+
+	fake.set_card_flag(card, Some(Flag::Green)).unwrap();
+
+	assert_eq!(fake.cards_info(&[card]).unwrap()[0].flag, Some(Flag::Green));
+	assert_eq!(fake.flag_of(card), Some(Flag::Green));
+
+	fake.set_card_flag(card, None).unwrap();
+
+	assert_eq!(fake.flag_of(card), None);
+}
+
+#[test]
+fn flag_card_sets_flag_without_a_bridge_call() {
+	let fake = ready();
+	let id = fake.add_note(&new_note("Water", "H2O")).unwrap();
+	let card = fake.notes_info(&[id]).unwrap()[0].card_list[0];
+	fake.fail_call("set_card_flag", 0);
+
+	fake.flag_card(card, Some(Flag::Pink));
+
+	assert_eq!(fake.flag_of(card), Some(Flag::Pink));
+	assert_eq!(fake.cards_info(&[card]).unwrap()[0].flag, Some(Flag::Pink));
+}
+
+#[test]
+fn flag_of_unknown_card_is_none() {
+	let fake = FakeCollection::new();
+	fake.flag_card(404, Some(Flag::Red));
+	assert_eq!(fake.flag_of(404), None);
+	fake.set_card_flag(404, Some(Flag::Red)).unwrap();
+	assert_eq!(fake.flag_of(404), None);
 }
 
 #[test]

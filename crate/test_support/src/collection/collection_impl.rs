@@ -3,7 +3,7 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 
 use anki::{
-	CardInfo, Collection, Error, FsrsFit, Model, NewNote, NoteInfo, Review, SettingMap,
+	CardInfo, Collection, Error, Flag, FsrsFit, Model, NewNote, NoteInfo, Review, SettingMap,
 	SettingRead, Template,
 };
 
@@ -121,6 +121,11 @@ impl Collection for FakeCollection {
 				)
 			})
 			.collect())
+	}
+
+	fn set_card_flag(&self, card: u64, flag: Option<Flag>) -> Result<(), Error> {
+		card::set_card_flag(&mut *self.open("set_card_flag")?, card, flag);
+		Ok(())
 	}
 
 	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error> {

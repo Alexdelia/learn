@@ -12,6 +12,9 @@ mod envelope;
 mod error;
 #[cfg(test)]
 mod error_test;
+mod flag;
+#[cfg(test)]
+mod flag_test;
 mod fsrs_fit;
 mod model;
 mod note;
@@ -30,6 +33,7 @@ pub use channel::Channel;
 pub use client::Client;
 pub use collection::Collection;
 pub use error::Error;
+pub use flag::Flag;
 pub use fsrs_fit::FsrsFit;
 pub use model::{Model, Template};
 pub use note::{NewNote, NoteInfo};

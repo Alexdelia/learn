@@ -1,4 +1,4 @@
-use anki::{CardInfo, NoteInfo};
+use anki::{CardInfo, Flag, NoteInfo};
 
 use crate::card_rule::makes_card;
 use crate::state::State;
@@ -11,6 +11,7 @@ pub(super) fn attach_cards(state: &mut State, info: &mut NoteInfo) {
 			let card = CardInfo {
 				card_id,
 				due: i64::try_from(card_id).unwrap_or_default(),
+				flag: None,
 				interval: 0,
 				lapses: 0,
 				new: true,
@@ -65,6 +66,12 @@ fn has_card(state: &State, info: &NoteInfo, ord: u32) -> bool {
 			.get(card)
 			.is_some_and(|found| found.ord == ord)
 	})
+}
+
+pub(crate) fn set_card_flag(state: &mut State, card: u64, flag: Option<Flag>) {
+	if let Some(info) = state.card_map.get_mut(&card) {
+		info.flag = flag;
+	}
 }
 
 pub(crate) fn set_new_position(state: &mut State, card: u64, position: u32) {

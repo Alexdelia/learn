@@ -7,6 +7,7 @@ use serde::Deserialize;
 use serde::de::{Deserializer, MapAccess, Visitor};
 
 use crate::card::{CardInfo, Review};
+use crate::flag::Flag;
 use crate::fsrs_fit::FsrsFit;
 use crate::model::Template;
 use crate::note::NoteInfo;
@@ -50,6 +51,8 @@ pub(crate) struct WireCard {
 	#[serde(rename = "cardId")]
 	card_id: u64,
 	due: i64,
+	#[serde(default)]
+	flag: u8,
 	interval: i64,
 	#[serde(rename = "type")]
 	kind: u8,
@@ -152,6 +155,7 @@ impl From<WireCard> for CardInfo {
 		Self {
 			card_id: wire.card_id,
 			due: wire.due,
+			flag: Flag::from_number(wire.flag),
 			note_id: wire.note,
 			ord: wire.ord,
 			new: wire.kind == NEW_CARD_TYPE,

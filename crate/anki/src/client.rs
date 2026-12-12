@@ -13,6 +13,7 @@ use crate::channel::Channel;
 use crate::collection::Collection;
 use crate::envelope::{call, call_unit};
 use crate::error::Error;
+use crate::flag::Flag;
 use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
@@ -180,6 +181,11 @@ impl Collection for Client<'_> {
 				Ok((card, wire_list.into_iter().map(Review::from).collect()))
 			})
 			.collect()
+	}
+
+	fn set_card_flag(&self, card: u64, flag: Option<Flag>) -> Result<(), Error> {
+		let params = json!({"cards": [card], "flag": flag.map_or(0, Flag::number)});
+		call_unit(self.channel, "setCardFlag", &params)
 	}
 
 	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error> {

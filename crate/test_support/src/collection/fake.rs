@@ -1,9 +1,9 @@
 use core::cell::{RefCell, RefMut};
 
-use anki::{Error, Review, SettingMap};
+use anki::{Error, Flag, Review, SettingMap};
 
 use crate::state::State;
-use crate::state::card::empty_cards;
+use crate::state::card::{empty_cards, set_card_flag};
 use crate::state::failure::{check_failure, count_toward_bridge_down};
 use crate::state::note::delete_notes;
 
@@ -44,6 +44,15 @@ impl FakeCollection {
 
 	pub fn fail_call(&self, action: &str, skip: u32) {
 		self.state.borrow_mut().failure = Some((action.to_owned(), skip));
+	}
+
+	pub fn flag_card(&self, card: u64, flag: Option<Flag>) {
+		set_card_flag(&mut self.state.borrow_mut(), card, flag);
+	}
+
+	#[must_use]
+	pub fn flag_of(&self, card: u64) -> Option<Flag> {
+		self.state.borrow().card_map.get(&card)?.flag
 	}
 
 	pub fn move_off_own_preset(&self, deck: &str, preset: &str) {

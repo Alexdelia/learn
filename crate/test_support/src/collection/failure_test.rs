@@ -19,6 +19,7 @@ fn bridge_down_fails_every_note_and_card_call() {
 	assert_eq!(fake.notes_info(&[1]), Err(bridge_down()));
 	assert_eq!(fake.remove_tags(&[1], "t"), Err(bridge_down()));
 	assert_eq!(fake.reviews_of_cards(&[1]), Err(bridge_down()));
+	assert_eq!(fake.set_card_flag(1, None), Err(bridge_down()));
 	assert_eq!(fake.set_new_position(1, 1), Err(bridge_down()));
 	assert_eq!(fake.update_note_fields(1, &empty), Err(bridge_down()));
 }

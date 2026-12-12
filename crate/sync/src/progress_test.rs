@@ -11,6 +11,7 @@ fn card(new: bool, interval: i64, lapses: u32) -> CardInfo {
 	CardInfo {
 		card_id: 1,
 		due: 0,
+		flag: None,
 		interval,
 		lapses,
 		new,

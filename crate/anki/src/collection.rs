@@ -4,6 +4,7 @@ use alloc::collections::BTreeMap;
 
 use crate::card::{CardInfo, Review};
 use crate::error::Error;
+use crate::flag::Flag;
 use crate::fsrs_fit::FsrsFit;
 use crate::model::{Model, Template};
 use crate::note::{NewNote, NoteInfo};
@@ -29,6 +30,7 @@ pub trait Collection {
 	fn remove_tags(&self, note_list: &[u64], tag: &str) -> Result<(), Error>;
 	fn retrieve_media_file(&self, name: &str) -> Result<Option<Vec<u8>>, Error>;
 	fn reviews_of_cards(&self, card_list: &[u64]) -> Result<BTreeMap<u64, Vec<Review>>, Error>;
+	fn set_card_flag(&self, card: u64, flag: Option<Flag>) -> Result<(), Error>;
 	fn set_new_position(&self, card: u64, position: u32) -> Result<(), Error>;
 	fn set_settings(&self, deck_list: &[&str], setting: &SettingMap) -> Result<(), Error>;
 	fn settings(&self, deck_list: &[&str]) -> Result<SettingRead, Error>;
