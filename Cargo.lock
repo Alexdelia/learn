@@ -313,6 +313,7 @@ dependencies = [
  "html_text",
  "item",
  "jiff",
+ "judge",
  "rank",
  "serde",
  "store",
