@@ -8,6 +8,7 @@ if TYPE_CHECKING:
 	from anki.dbproxy import DBProxy
 
 CLOSED_MESSAGE = "collection is closed"
+FLAG_RANGE = range(8)
 
 REVIEW_KEY_LIST = ["id", "usn", "ease", "ivl", "lastIvl", "factor", "time", "type"]
 REVIEW_QUERY = (
@@ -74,6 +75,15 @@ def set_specific_value_of_card(
 	return [True]
 
 
+def set_card_flag(collection: Collection, params: dict[str, object]) -> None:
+	flag = cast("int", params["flag"])
+	if flag not in FLAG_RANGE:
+		message = f"flag out of range: {flag}"
+		raise ValueError(message)
+	card_id_list = [CardId(card_id) for card_id in cast("list[int]", params["cards"])]
+	collection.set_user_flag_for_cards(flag, card_id_list)
+
+
 def _is_accepted(params: dict[str, object]) -> bool:
 	key_list = params["keys"]
 	value_list = params["newValues"]
@@ -108,4 +118,5 @@ def _card_info(collection: Collection, card_id: CardId) -> dict[str, object]:
 		"due": card.due,
 		"interval": card.ivl,
 		"lapses": card.lapses,
+		"flag": card.user_flag(),
 	}

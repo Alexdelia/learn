@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from anki_bridge.action.card import (
 	cards_info,
 	reviews_of_cards,
+	set_card_flag,
 	set_specific_value_of_card,
 )
 from anki_bridge.action.deck import create_deck
@@ -64,6 +65,7 @@ def handler_map(
 		"cardsInfo": cards_info,
 		"getReviewsOfCards": reviews_of_cards,
 		"setSpecificValueOfCard": set_specific_value_of_card,
+		"setCardFlag": set_card_flag,
 		"storeMediaFile": store_media_file,
 		"retrieveMediaFile": retrieve_media_file,
 		"login": partial(login, directory),

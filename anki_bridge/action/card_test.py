@@ -11,6 +11,7 @@ from anki.scheduler.v3 import Scheduler as V3Scheduler
 from anki_bridge.action.card import (
 	cards_info,
 	reviews_of_cards,
+	set_card_flag,
 	set_specific_value_of_card,
 )
 from anki_bridge.action.note import add_note
@@ -26,6 +27,9 @@ DISTINCT_INTERVAL = 17
 DISTINCT_LAPSE_COUNT = 3
 EASY_EASE = 4
 EASY_INTERVAL_RANGE = range(3, 6)
+GREEN_FLAG = 3
+RED_FLAG = 1
+OUT_OF_RANGE_FLAG = 8
 
 
 def add_card(collection: Collection, front: str) -> int:
@@ -68,8 +72,18 @@ def test_cards_info_shape_of_new_card(collection: Collection) -> None:
 			"due": SECOND_POSITION,
 			"interval": 0,
 			"lapses": 0,
+			"flag": 0,
 		}
 	]
+
+
+def test_cards_info_reads_flag(collection: Collection) -> None:
+	card_id = add_card(collection, "gold")
+	[fresh] = cards_info(collection, {"cards": [card_id]})
+	assert fresh["flag"] == 0
+	collection.set_user_flag_for_cards(GREEN_FLAG, [CardId(card_id)])
+	[flagged] = cards_info(collection, {"cards": [card_id]})
+	assert flagged["flag"] == GREEN_FLAG
 
 
 def test_cards_info_of_suspended_new_card_is_new(collection: Collection) -> None:
@@ -202,3 +216,26 @@ def test_set_value_of_missing_card_reports_why(collection: Collection) -> None:
 	assert set_specific_value_of_card(collection, params) == [
 		[False, f"card was not found: {MISSING_CARD_ID}"]
 	]
+
+
+def test_set_card_flag_sets_and_clears(collection: Collection) -> None:
+	card_id = add_card(collection, "gold")
+	set_card_flag(collection, {"cards": [card_id], "flag": RED_FLAG})
+	assert collection.get_card(CardId(card_id)).user_flag() == RED_FLAG
+	set_card_flag(collection, {"cards": [card_id], "flag": 0})
+	assert collection.get_card(CardId(card_id)).user_flag() == 0
+
+
+def test_set_card_flag_keeps_note_mod(collection: Collection) -> None:
+	card_id = add_card(collection, "gold")
+	note_id = collection.get_card(CardId(card_id)).nid
+	before = collection.get_note(note_id).mod
+	set_card_flag(collection, {"cards": [card_id], "flag": RED_FLAG})
+	assert collection.get_note(note_id).mod == before
+
+
+def test_set_card_flag_out_of_range_fails(collection: Collection) -> None:
+	card_id = add_card(collection, "gold")
+	with pytest.raises(ValueError, match="flag"):
+		set_card_flag(collection, {"cards": [card_id], "flag": OUT_OF_RANGE_FLAG})
+	assert collection.get_card(CardId(card_id)).user_flag() == 0
