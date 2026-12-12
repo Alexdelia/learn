@@ -1,4 +1,4 @@
-use anki::{CardInfo, Review};
+use anki::{CardInfo, Flag, Review};
 use jiff::Timestamp;
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
@@ -9,6 +9,7 @@ const MATURE_INTERVAL: i64 = 21;
 pub(crate) struct CardProgress {
 	pub first_mature: Option<Date>,
 	pub first_seen: Option<Date>,
+	pub flag: Option<Flag>,
 	pub lapses: u32,
 	pub mature: bool,
 	pub reviews: u32,
@@ -33,6 +34,7 @@ pub(crate) fn card_progress(
 		first_seen: chronological
 			.first()
 			.and_then(|review| local_date(review.time_ms, zone)),
+		flag: card.flag,
 		lapses: card.lapses,
 		mature: card.interval >= MATURE_INTERVAL,
 		reviews: u32::try_from(chronological.len()).unwrap_or(u32::MAX),

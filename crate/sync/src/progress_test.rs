@@ -1,4 +1,4 @@
-use anki::{CardInfo, Review};
+use anki::{CardInfo, Flag, Review};
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 
@@ -39,6 +39,7 @@ fn unseen_card_is_empty() {
 		CardProgress {
 			first_mature: None,
 			first_seen: None,
+			flag: None,
 			lapses: 0,
 			mature: false,
 			reviews: 0,
@@ -119,4 +120,21 @@ fn manual_entries_are_not_reviews() {
 	assert_eq!(progress.reviews, 1);
 	assert_eq!(progress.first_seen, Some(date(2026, 11, 29)));
 	assert_eq!(progress.first_mature, None);
+}
+
+#[test]
+fn card_progress_copies_flag() {
+	let flagged = CardInfo {
+		flag: Some(Flag::Purple),
+		..card(false, 1, 0)
+	};
+
+	assert_eq!(
+		card_progress(&flagged, &[], &TimeZone::UTC).flag,
+		Some(Flag::Purple)
+	);
+	assert_eq!(
+		card_progress(&card(false, 1, 0), &[], &TimeZone::UTC).flag,
+		None
+	);
 }

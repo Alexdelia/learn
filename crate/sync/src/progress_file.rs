@@ -11,7 +11,14 @@ use crate::progress::CardProgress;
 
 const FILE: &str = "progress.toml";
 const MASTERED: &str = "mastered";
-const KEY_LIST: [&str; 5] = ["first_seen", "first_mature", "mature", "reviews", "lapses"];
+const KEY_LIST: [&str; 6] = [
+	"flag",
+	"first_seen",
+	"first_mature",
+	"mature",
+	"reviews",
+	"lapses",
+];
 
 pub(crate) fn read_mastered(
 	progress_text: Option<&str>,
@@ -80,6 +87,9 @@ fn check_card_table(document: &DocumentMut, card_list: &[&str]) -> Result<(), Er
 
 fn card_table(progress: &CardProgress) -> Result<Table, Error> {
 	let mut table = Table::new();
+	if let Some(flag) = progress.flag {
+		set(&mut table, "flag", value(flag.name()));
+	}
 	if let Some(date) = progress.first_seen {
 		set(&mut table, "first_seen", value(date_value(date)?));
 	}

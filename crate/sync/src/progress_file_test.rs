@@ -2,6 +2,7 @@ extern crate alloc;
 
 use alloc::collections::BTreeMap;
 
+use anki::Flag;
 use chemistry::Chemistry;
 use jiff::civil::{Date, date};
 use subject::Subject as _;
@@ -28,6 +29,7 @@ fn seen() -> CardProgress {
 	CardProgress {
 		first_mature: Some(date(2027, 1, 10)),
 		first_seen: Some(date(2026, 11, 29)),
+		flag: None,
 		lapses: 1,
 		mature: true,
 		reviews: 7,
@@ -38,6 +40,7 @@ fn unseen() -> CardProgress {
 	CardProgress {
 		first_mature: None,
 		first_seen: None,
+		flag: None,
 		lapses: 0,
 		mature: false,
 		reviews: 0,
@@ -222,4 +225,42 @@ fn write_drops_table_of_absent_card() {
 		text,
 		"mastered = 2026-11-28\n\n[fact]\nmature = false\nreviews = 0\nlapses = 0\n\n[notes]\nkept = true\n"
 	);
+}
+
+#[test]
+fn write_puts_flag_first_in_card_table() {
+	let card = BTreeMap::from([(
+		"outline_name",
+		CardProgress {
+			flag: Some(Flag::Red),
+			..unseen()
+		},
+	)]);
+
+	let text = write_progress(None, &card, None).unwrap();
+
+	assert_eq!(
+		text,
+		"[outline_name]\nflag = \"red\"\nmature = false\nreviews = 0\nlapses = 0\n"
+	);
+}
+
+#[test]
+fn write_without_flag_has_no_flag_key() {
+	let card = BTreeMap::from([("fact", seen())]);
+
+	let text = write_progress(None, &card, None).unwrap();
+
+	assert!(!text.contains("flag"));
+}
+
+#[test]
+fn write_keeps_existing_flag_key_accepted() {
+	let before = "[fact]\nflag = \"red\"\nmature = false\n";
+	let card = BTreeMap::from([("fact", unseen())]);
+
+	let text = write_progress(Some(before), &card, None).unwrap();
+
+	assert!(!text.contains("flag"));
+	assert_eq!(read_mastered(Some(before)).unwrap(), None);
 }
