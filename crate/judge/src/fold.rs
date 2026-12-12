@@ -14,23 +14,28 @@ const WITHOUT_DECOMPOSITION: [(char, &str); 8] = [
 	('\u{2019}', "'"),
 ];
 
-pub(crate) fn fold(text: &str) -> String {
+pub(crate) fn fold_letter(letter: char) -> String {
 	let mut folded = String::new();
-	for letter in text
-		.chars()
-		.flat_map(char::to_lowercase)
+	for part in letter
+		.to_lowercase()
 		.nfd()
-		.filter(|letter| !COMBINING_MARK.contains(letter))
+		.filter(|part| !COMBINING_MARK.contains(part))
 	{
 		match WITHOUT_DECOMPOSITION
 			.iter()
-			.find(|&&(from, _)| from == letter)
+			.find(|&&(from, _)| from == part)
 		{
 			Some(&(_, replacement)) => folded.push_str(replacement),
-			None => folded.push(letter),
+			None => folded.push(part),
 		}
 	}
 	folded
+}
+
+pub(crate) fn fold(text: &str) -> String {
+	text.chars()
+		.map(fold_letter)
+		.collect::<String>()
 		.trim_matches(|letter: char| letter.is_whitespace() || letter == ',')
 		.split_whitespace()
 		.collect::<Vec<_>>()

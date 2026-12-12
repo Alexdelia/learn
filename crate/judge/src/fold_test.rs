@@ -1,4 +1,4 @@
-use crate::fold::fold;
+use crate::fold::{fold, fold_letter};
 
 #[test]
 fn lowercases_and_strips_accent() {
@@ -76,4 +76,21 @@ fn drops_modifier_letter_turned_comma() {
 fn spells_letters_without_decomposition() {
 	assert_eq!(fold("Stra\u{df}e"), "strasse");
 	assert_eq!(fold("\u{e6}\u{f8}\u{142}\u{111}\u{131}"), "aeoldi");
+}
+
+#[test]
+fn fold_letter_drops_accent() {
+	assert_eq!(fold_letter('\u{fc}'), "u");
+	assert_eq!(fold_letter('\u{130}'), "i");
+}
+
+#[test]
+fn fold_letter_maps_without_decomposition() {
+	assert_eq!(fold_letter('\u{df}'), "ss");
+	assert_eq!(fold_letter('\u{2bb}'), "");
+}
+
+#[test]
+fn fold_letter_lowercases() {
+	assert_eq!(fold_letter('Q'), "q");
 }
