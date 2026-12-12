@@ -18,7 +18,9 @@ use subject::Subject as _;
 use test_support::{FakeClock, FakeCollection, FakeRunner, FakeSubject, write_card_fixture};
 
 use crate::error::Error;
-use crate::report::{Adopted, FsrsOutcome, NotAdded, Report, SettingKey};
+use crate::report::{
+	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
+};
 use crate::run::{Synced, World, run};
 
 const CHEMISTRY_ADOPTED_HINT: &str = "add sources in item.toml and the wikipedia title in index.tsv, fill every empty picture field (caption, license, source, author) or replace with learn image, and run learn rank";
@@ -1462,7 +1464,17 @@ fn phone_flag_writes_repo_flag() {
 
 	let report = run_on(&repo, &collection).unwrap();
 
-	assert_eq!(report, Report::default());
+	assert_eq!(
+		report,
+		Report {
+			flagged: vec![Flagged {
+				id: "gold".to_owned(),
+				card: "fact".to_owned(),
+				flag: Flag::Red,
+			}],
+			..Report::default()
+		}
+	);
 	assert!(read(&repo, "gold/progress.toml").starts_with("[fact]\nflag = \"red\"\n"));
 	assert!(state_row(&repo, "gold").ends_with("\tfact:red"));
 	assert_eq!(collection.flag_of(card), Some(Flag::Red));
@@ -1513,7 +1525,17 @@ fn repo_flag_added_sets_anki_flag() {
 
 	let report = run_on(&repo, &collection).unwrap();
 
-	assert_eq!(report, Report::default());
+	assert_eq!(
+		report,
+		Report {
+			flagged: vec![Flagged {
+				id: "gold".to_owned(),
+				card: "fact".to_owned(),
+				flag: Flag::Purple,
+			}],
+			..Report::default()
+		}
+	);
 	assert_eq!(
 		collection.flag_of(card_of(&collection, "gold", 0)),
 		Some(Flag::Purple)
@@ -1533,7 +1555,17 @@ fn flag_change_then_quiet_run() {
 
 	let third = run_on(&repo, &collection).unwrap();
 
-	assert_eq!(third, Report::default());
+	assert_eq!(
+		third,
+		Report {
+			flagged: vec![Flagged {
+				id: "gold".to_owned(),
+				card: "fact".to_owned(),
+				flag: Flag::Green,
+			}],
+			..Report::default()
+		}
+	);
 	assert_eq!(snapshot(&repo), before);
 }
 
@@ -1549,7 +1581,17 @@ fn flag_push_keeps_note_mod() {
 	let third = run_on(&repo, &collection).unwrap();
 
 	assert_eq!(note_of(&collection, "gold").modified, modified);
-	assert_eq!(third, Report::default());
+	assert_eq!(
+		third,
+		Report {
+			flagged: vec![Flagged {
+				id: "gold".to_owned(),
+				card: "fact".to_owned(),
+				flag: Flag::Orange,
+			}],
+			..Report::default()
+		}
+	);
 }
 
 #[test]
@@ -1564,7 +1606,17 @@ fn both_changed_flag_anki_wins() {
 
 	let report = run_on(&repo, &collection).unwrap();
 
-	assert_eq!(report, Report::default());
+	assert_eq!(
+		report,
+		Report {
+			flagged: vec![Flagged {
+				id: "gold".to_owned(),
+				card: "fact".to_owned(),
+				flag: Flag::Blue,
+			}],
+			..Report::default()
+		}
+	);
 	assert_eq!(collection.flag_of(card), Some(Flag::Blue));
 	assert!(read(&repo, "gold/progress.toml").starts_with("[fact]\nflag = \"blue\"\n"));
 	assert!(state_row(&repo, "gold").ends_with("\tfact:blue"));
@@ -2776,4 +2828,31 @@ fn repo_media_failure_fails_run_before_any_note() {
 
 	assert!(matches!(result, Err(Error::Anki(_))));
 	assert_eq!(collection.find_notes("note:learn-alpha").unwrap().len(), 0);
+}
+
+#[test]
+fn phone_flag_is_reported() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let _card = flag_phone_fact(&collection, Some(Flag::Red));
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(render_report(&report), "gold fact flagged red\n");
+}
+
+#[test]
+fn failed_final_sync_prints_no_flag_line() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let _card = flag_phone_fact(&collection, Some(Flag::Red));
+	collection.fail_call("sync", 1);
+
+	let synced = synced_on(&repo, &collection).unwrap();
+
+	assert_eq!(synced.report.flagged.len(), 1);
+	assert!(synced.outcome.is_err());
+	assert_eq!(render_synced(&synced), "");
 }

@@ -14,7 +14,7 @@ use crate::next_state::next_state;
 use crate::note_by_id::note_by_id;
 use crate::order_step::order_new_card;
 use crate::progress_step::{Outcome, review_all};
-use crate::report::Report;
+use crate::report::{Flagged, Report};
 use crate::state::{State, save_state};
 use crate::step::apply;
 use crate::subject_scope::Scope;
@@ -100,7 +100,18 @@ fn review_order_and_flag_emptied(
 		&outcome_map,
 		context.subject.card_list(),
 	));
+	report.flagged.extend(flagged_list(&outcome_map));
 	Ok(outcome_map)
+}
+
+fn flagged_list(outcome_map: &BTreeMap<String, Outcome>) -> impl Iterator<Item = Flagged> {
+	outcome_map.iter().flat_map(|(id, outcome)| {
+		outcome.flag.iter().map(|(card, &flag)| Flagged {
+			id: id.clone(),
+			card: card.clone(),
+			flag,
+		})
+	})
 }
 
 fn kept_list(loaded_list: &[Loaded], applied: &BTreeMap<String, ItemOutcome>) -> Vec<Loaded> {

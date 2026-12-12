@@ -667,6 +667,21 @@ fn sync_help_explains_phone_unmaster() {
 }
 
 #[test]
+fn sync_help_explains_flags() {
+	for needle in [
+		"progress, mastered, flags,",
+		"Flags:",
+		"`flag = \"red\"`",
+		"\"<id> <card> flagged <color>\"",
+		"delete the flag line and commit: the next sync clears the",
+		"Adding or changing the flag line in progress.toml sets it in Anki",
+		"Anki's flag wins",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+}
+
+#[test]
 fn sync_help_explains_notes_added_in_anki() {
 	for needle in [
 		"Notes added in Anki:",

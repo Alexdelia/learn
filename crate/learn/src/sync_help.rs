@@ -2,8 +2,8 @@ pub(crate) const SYNC_ABOUT: &str = "Sync each subject folder and anki/ with Ank
 
 pub(crate) const SYNC_LONG_ABOUT: &str = "\
 Sync each subject folder and anki/ with Anki, both ways: item content,
-progress, mastered, new-card order and Anki settings. Sync keeps its own Anki
-collection in $XDG_DATA_HOME/learn/collection.anki2 (default
+progress, mastered, flags, new-card order and Anki settings. Sync keeps its
+own Anki collection in $XDG_DATA_HOME/learn/collection.anki2 (default
 ~/.local/share/learn/) and syncs it with AnkiWeb: Anki desktop does not need
 to be open.
 
@@ -122,6 +122,15 @@ Mastered:
   - On the phone, tag the card `mastered`; sync writes the date in the repo.
   - To unmaster, delete the date in progress.toml; sync removes the tag.
     Removing the tag only on the phone does not unmaster: sync adds it back.
+
+Flags:
+  - A flag set on the phone (any color) shows up as `flag = \"red\"` in the
+    card's [table] of <subject>/<id>/progress.toml, and every run reports
+    \"<id> <card> flagged <color>\" while the card stays flagged.
+  - Fix the card, delete the flag line and commit: the next sync clears the
+    flag in Anki.
+  - Adding or changing the flag line in progress.toml sets it in Anki.
+  - Changed on both sides since the last sync: Anki's flag wins.
 
 Notes added in Anki:
   - A learn-geography note added in Anki with an id not in the repo

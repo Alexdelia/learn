@@ -1,4 +1,4 @@
-use anki::MovedBack;
+use anki::{Flag, MovedBack};
 use subject::SubjectName;
 
 use crate::fsrs_path::fsrs_file;
@@ -26,6 +26,13 @@ pub struct NotAdded {
 	pub reason: String,
 }
 
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Flagged {
+	pub card: String,
+	pub flag: Flag,
+	pub id: String,
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum FsrsOutcome {
 	Conflict,
@@ -41,6 +48,7 @@ pub struct Report {
 	pub deleted_in_anki: Vec<String>,
 	pub deleted_in_repo: Vec<String>,
 	pub emptied: Vec<(String, u8)>,
+	pub flagged: Vec<Flagged>,
 	pub fsrs: Vec<(SubjectName, FsrsOutcome)>,
 	pub held: Vec<String>,
 	pub leech: Vec<String>,
@@ -68,7 +76,10 @@ pub fn render_report(report: &Report) -> String {
 #[must_use]
 pub fn render_synced(synced: &Synced) -> String {
 	if synced.outcome.is_err() {
-		line_text(&synced.report)
+		line_text(&Report {
+			flagged: Vec::new(),
+			..synced.report.clone()
+		})
 	} else {
 		render_report(&synced.report)
 	}
@@ -123,6 +134,12 @@ fn group_line_list(report: &Report) -> impl Iterator<Item = String> {
 			.leech
 			.iter()
 			.map(|id| format!("{id} leech: rework its hook, picture or caption\n")),
+	)
+	.chain(
+		report
+			.flagged
+			.iter()
+			.map(|flagged| format!("{} {} flagged {}\n", flagged.id, flagged.card, flagged.flag)),
 	)
 	.chain(held_line(report))
 }

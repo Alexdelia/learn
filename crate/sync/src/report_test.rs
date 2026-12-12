@@ -1,10 +1,10 @@
-use anki::MovedBack;
+use anki::{Flag, MovedBack};
 use subject::Subject as _;
 use test_support::FakeSubject;
 
 use crate::error::Error;
 use crate::report::{
-	Adopted, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
+	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
 };
 use crate::run::Synced;
 
@@ -33,6 +33,7 @@ fn renders_each_group() {
 			reason: "no id".to_owned(),
 		}],
 		emptied: Vec::new(),
+		flagged: Vec::new(),
 		fsrs: Vec::new(),
 		held: Vec::new(),
 		leech: Vec::new(),
@@ -97,6 +98,20 @@ fn failed_run_still_renders_its_lines() {
 		outcome: Err(Error::Git("boom".to_owned())),
 		report: Report {
 			deleted_in_repo: id_list(&["iron"]),
+			..Report::default()
+		},
+	};
+
+	assert_eq!(render_synced(&synced), "deleted in repo iron\n");
+}
+
+#[test]
+fn failed_run_drops_flagged_lines() {
+	let synced = Synced {
+		outcome: Err(Error::Git("boom".to_owned())),
+		report: Report {
+			deleted_in_repo: id_list(&["iron"]),
+			flagged: vec![flagged("iceland", "outline_name", Flag::Red)],
 			..Report::default()
 		},
 	};
@@ -205,4 +220,43 @@ fn held_alone_is_not_nothing_to_do() {
 	};
 
 	assert_eq!(render_report(&report), "held back 1 items tagged todo\n");
+}
+
+fn flagged(id: &str, card: &str, flag: Flag) -> Flagged {
+	Flagged {
+		id: id.to_owned(),
+		card: card.to_owned(),
+		flag,
+	}
+}
+
+#[test]
+fn flagged_line_after_leech() {
+	let report = Report {
+		flagged: vec![
+			flagged("iceland", "outline_name", Flag::Red),
+			flagged("iceland", "flag", Flag::Turquoise),
+		],
+		held: id_list(&["iron"]),
+		leech: id_list(&["gold"]),
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"gold leech: rework its hook, picture or caption\n\
+		iceland outline_name flagged red\n\
+		iceland flag flagged turquoise\n\
+		held back 1 items tagged todo\n"
+	);
+}
+
+#[test]
+fn flagged_card_means_something_to_do() {
+	let report = Report {
+		flagged: vec![flagged("iceland", "outline_name", Flag::Red)],
+		..Report::default()
+	};
+
+	assert_eq!(render_report(&report), "iceland outline_name flagged red\n");
 }

@@ -106,6 +106,6 @@ mod unknown_note_step_test;
 pub use error::Error;
 pub use optimize_step::optimize;
 pub use report::{
-	Adopted, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
+	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
 };
 pub use run::{Synced, World, run};
