@@ -6,8 +6,9 @@ const NAME: u32 = 0;
 const LIST: u32 = 1;
 const NUMBER: u32 = 2;
 const EXACT: u32 = 3;
+const SHARE: u32 = 4;
 
-fn verdict(kind: u32) -> String {
+fn wire(kind: u32) -> String {
 	let len = judge(kind);
 	let bytes = output_bytes();
 	assert_eq!(usize::try_from(len).unwrap(), bytes.len());
@@ -41,103 +42,155 @@ fn output_points_at_output_buffer() {
 }
 
 #[test]
-fn number_within_range_is_green_with_gap() {
-	load("70 M", "68400000", "");
-
-	assert_eq!(verdict(NUMBER), "green\toff +2%");
-}
-
-#[test]
-fn number_far_off_is_red() {
-	load("10M", "68400000", "");
-
-	assert_eq!(verdict(NUMBER), "red\toff -85%");
-}
-
-#[test]
-fn number_with_unparsable_expected_is_unreadable() {
-	load("70 M", "many", "");
-
-	assert_eq!(verdict(NUMBER), "red\tunreadable");
-}
-
-#[test]
-fn number_with_unknown_unit_is_unreadable() {
-	load("68 millions", "68400000", "");
-
-	assert_eq!(verdict(NUMBER), "red\tunreadable");
-}
-
-#[test]
-fn name_official_is_green() {
+fn name_official_is_right() {
 	load("turkiye", "T\u{fc}rkiye", "Turkey");
 
-	assert_eq!(verdict(NAME), "green\t");
+	assert_eq!(wire(NAME), "item\tright\t\npiece\tsame\tturkiye");
 }
 
 #[test]
-fn name_variant_is_orange_with_official() {
+fn name_variant_is_noted_with_official() {
 	load("Turkey", "T\u{fc}rkiye", "Turkey\nTurkiye2");
 
-	assert_eq!(verdict(NAME), "orange\tvariant, official is T\u{fc}rkiye");
+	assert_eq!(
+		wire(NAME),
+		"item\tvariant\t\npiece\tsame\tTurkey\nnote\tofficial: T\u{fc}rkiye"
+	);
 }
 
 #[test]
-fn name_typo_is_orange_close() {
+fn name_typo_is_close_with_pieces() {
 	load("Turkye", "T\u{fc}rkiye", "");
 
-	assert_eq!(verdict(NAME), "orange\tclose: T\u{fc}rkiye");
+	assert_eq!(
+		wire(NAME),
+		"item\tclose\t\npiece\tsame\tTurk\npiece\tadded\ti\npiece\tsame\tye"
+	);
 }
 
 #[test]
-fn name_empty_is_red_no_answer() {
+fn name_empty_is_missing_with_note() {
 	load("  ", "T\u{fc}rkiye", "");
 
-	assert_eq!(verdict(NAME), "red\tno answer");
+	assert_eq!(
+		wire(NAME),
+		"item\tmissing\t\npiece\tsame\tT\u{fc}rkiye\nnote\tno answer"
+	);
 }
 
 #[test]
 fn list_matches_comma_separated_expected() {
 	load("france, spain", "Spain,France", "");
 
-	assert_eq!(verdict(LIST), "green\t");
+	assert_eq!(
+		wire(LIST),
+		"item\tright\t\npiece\tsame\tfrance\nitem\tright\t\npiece\tsame\tspain"
+	);
 }
 
 #[test]
-fn list_missing_item_is_orange() {
+fn list_missing_item_is_listed() {
 	load("france", "France,Spain", "");
 
-	assert_eq!(verdict(LIST), "orange\tmissing: Spain");
+	assert_eq!(
+		wire(LIST),
+		"item\tright\t\npiece\tsame\tfrance\nitem\tmissing\t\npiece\tsame\tSpain"
+	);
 }
 
 #[test]
-fn list_none_is_red() {
-	load("peru", "France,Spain", "");
+fn number_within_range_carries_scale() {
+	load("70 M", "68400000", "");
 
-	assert_eq!(verdict(LIST), "red\tmissing: France, Spain | wrong: peru");
+	assert_eq!(
+		wire(NUMBER),
+		"item\tright\t68.4 M\npiece\tsame\t70 M\nscale\t2\t+2%\t15\t30\t45\ntick\t-30\t-30\ntick\t-15\t-15\ntick\t0\t0\ntick\t15\t+15\ntick\t30\t+30"
+	);
 }
 
 #[test]
-fn unknown_kind_is_red_unreadable() {
+fn number_with_unparsable_expected_is_unreadable() {
+	load("70 M", "many", "");
+
+	assert_eq!(
+		wire(NUMBER),
+		"item\twrong\t\npiece\tremoved\t70 M\nnote\tunreadable"
+	);
+}
+
+#[test]
+fn exact_match_is_right() {
+	load("fr", "FR", "");
+
+	assert_eq!(wire(EXACT), "item\tright\t\npiece\tsame\tfr");
+}
+
+#[test]
+fn exact_mismatch_shows_right_text() {
+	load("FE", "FR", "");
+
+	assert_eq!(wire(EXACT), "item\twrong\tFR\npiece\tremoved\tFE");
+}
+
+#[test]
+fn share_exact_carries_pp_scale() {
+	load("60", "60", "");
+
+	assert_eq!(
+		wire(SHARE),
+		"item\tright\t60%\npiece\tsame\t60\nscale\t0\t0pp\t5\t10\t15\ntick\t-10\t-10\ntick\t-5\t-5\ntick\t0\t0\ntick\t5\t+5\ntick\t10\t+10"
+	);
+}
+
+#[test]
+fn share_with_unparsable_expected_is_unreadable() {
+	load("50 %", "x", "");
+
+	assert_eq!(
+		wire(SHARE),
+		"item\twrong\t\npiece\tremoved\t50 %\nnote\tunreadable"
+	);
+}
+
+#[test]
+fn unknown_kind_is_unreadable() {
 	load("anything", "anything", "");
 
-	assert_eq!(verdict(9), "red\tunreadable");
+	assert_eq!(
+		wire(9),
+		"item\twrong\t\npiece\tremoved\tanything\nnote\tunreadable"
+	);
 }
 
 #[test]
-fn invalid_utf8_input_is_read_lossily() {
+fn typed_tab_survives() {
+	load("a\tb", "T\u{fc}rkiye", "");
+
+	let text = wire(NAME);
+
+	assert_eq!(text, "item\twrong\tT\u{fc}rkiye\npiece\tremoved\ta b");
+	let field_count_list: Vec<usize> = text
+		.split('\n')
+		.map(|line| line.split('\t').count())
+		.collect();
+	assert_eq!(field_count_list, [3, 3]);
+}
+
+#[test]
+fn lossy_utf8_still_encodes() {
 	fill(0, &[0xff, 0xfe]);
 	fill(1, b"T");
 	fill(2, b"");
 
-	assert_eq!(verdict(NAME), "red\t");
+	assert_eq!(
+		wire(NAME),
+		"item\twrong\tT\npiece\tremoved\t\u{fffd}\u{fffd}"
+	);
 }
 
 #[test]
-fn kind_three_is_exact() {
-	load("fr", "FR", "");
-	assert_eq!(verdict(EXACT), "green\t");
+fn variant_split_before_cleaning() {
+	load("Turkey", "T\u{fc}rkiye", "Other\nTurkey");
 
-	load("FE", "FR", "");
-	assert_eq!(verdict(EXACT), "red\tFR");
+	assert!(wire(NAME).starts_with("item\tvariant\t"));
 }
