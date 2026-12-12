@@ -18,6 +18,9 @@ mod letter_diff;
 #[cfg(test)]
 mod letter_diff_test;
 mod letter_unit;
+mod list_feedback;
+#[cfg(test)]
+mod list_feedback_test;
 mod list_verdict;
 #[cfg(test)]
 mod list_verdict_test;
@@ -50,6 +53,7 @@ pub use exact_feedback::exact_feedback;
 pub use exact_verdict::judge_exact;
 pub use feedback::{Feedback, Item, Mark, Scale, Tick};
 pub use letter_diff::letter_diff;
+pub use list_feedback::list_feedback;
 pub use list_verdict::judge_list;
 pub use name_feedback::name_feedback;
 pub use name_verdict::judge_name;
