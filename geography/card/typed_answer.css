@@ -71,6 +71,7 @@
   text-decoration-line: underline;
   text-decoration-style: solid;
   text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
 }
 #verdict .piece.removed {
   color: var(--soft);
@@ -99,8 +100,7 @@
   max-width: 100%;
   width: 320px;
 }
-#verdict .scale.mark-close,
-#verdict .scale.mark-variant {
+#verdict .scale.mark-close {
   --mark: var(--mark-close);
 }
 #verdict .scale.mark-wrong {
@@ -126,6 +126,12 @@
   height: 100%;
   opacity: 0.5;
 }
+#verdict .band:nth-child(1) {
+  border-radius: 6px 0 0 6px;
+}
+#verdict .band:nth-child(5) {
+  border-radius: 0 6px 6px 0;
+}
 #verdict .band.wrong {
   background: var(--mark-wrong);
 }
@@ -137,6 +143,7 @@
 }
 #verdict .marker {
   background: currentColor;
+  border-radius: 2px;
   bottom: -4px;
   position: absolute;
   top: -4px;

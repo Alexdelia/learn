@@ -3,6 +3,7 @@
 	const STORAGE_KEY = "learn-typed";
 	const WASM_FILE = "_learn-judge.wasm";
 	const KIND = { name: 0, list: 1, number: 2, exact: 3, share: 4 };
+	const UNKNOWN_KIND = 255;
 	const TYPED = 0;
 	const EXPECTED = 1;
 	const VARIANT = 2;
@@ -16,7 +17,7 @@
 		wrong: "M6 6l12 12M18 6L6 18",
 		missing: "M12 5v14M5 12h14",
 	};
-	const PIECE_KIND = ["same", "added", "removed"];
+	const PIECE_KIND_LIST = ["same", "added", "removed"];
 	const encoder = new TextEncoder();
 	const decoder = new TextDecoder();
 
@@ -36,6 +37,10 @@
 
 	function track(input) {
 		input.addEventListener("input", () => save(input.value));
+	}
+
+	function kindCode(name) {
+		return Object.prototype.hasOwnProperty.call(KIND, name) ? KIND[name] : UNKNOWN_KIND;
 	}
 
 	function put(exports, slot, text) {
@@ -78,33 +83,33 @@
 			if (line === "") {
 				continue;
 			}
-			const [tag, ...field] = line.split("\t");
+			const [tag, ...fieldList] = line.split("\t");
 			if (tag === "item") {
-				if (!Object.prototype.hasOwnProperty.call(ICON_PATH, field[0])) {
+				if (!Object.prototype.hasOwnProperty.call(ICON_PATH, fieldList[0])) {
 					throw new Error("mark");
 				}
-				feedback.itemList.push({ mark: field[0], right: unescape(field[1] || ""), pieceList: [] });
+				feedback.itemList.push({ mark: fieldList[0], right: unescape(fieldList[1] || ""), pieceList: [] });
 			} else if (tag === "piece") {
-				if (!PIECE_KIND.includes(field[0])) {
+				if (!PIECE_KIND_LIST.includes(fieldList[0])) {
 					throw new Error("piece");
 				}
-				lastOf(feedback.itemList).pieceList.push({ kind: field[0], text: unescape(field[1] || "") });
+				lastOf(feedback.itemList).pieceList.push({ kind: fieldList[0], text: unescape(fieldList[1] || "") });
 			} else if (tag === "note") {
-				feedback.note = unescape(field[0] || "");
+				feedback.note = unescape(fieldList[0] || "");
 			} else if (tag === "scale") {
 				feedback.scale = {
-					gap: number(field[0]),
-					label: unescape(field[1] || ""),
-					closeLimit: number(field[2]),
-					wrongLimit: number(field[3]),
-					range: number(field[4]),
+					gap: number(fieldList[0]),
+					label: unescape(fieldList[1] || ""),
+					closeLimit: number(fieldList[2]),
+					wrongLimit: number(fieldList[3]),
+					range: number(fieldList[4]),
 					tickList: [],
 				};
 			} else if (tag === "tick") {
 				if (feedback.scale === null) {
 					throw new Error("order");
 				}
-				feedback.scale.tickList.push({ value: number(field[0]), label: unescape(field[1] || "") });
+				feedback.scale.tickList.push({ value: number(fieldList[0]), label: unescape(fieldList[1] || "") });
 			} else {
 				throw new Error("tag");
 			}
@@ -261,7 +266,7 @@
 			put(exports, TYPED, saved());
 			put(exports, EXPECTED, target.dataset.expected || "");
 			put(exports, VARIANT, target.dataset.variant || "");
-			const length = exports.judge(KIND[target.dataset.kind]);
+			const length = exports.judge(kindCode(target.dataset.kind));
 			const bytes = new Uint8Array(exports.memory.buffer, exports.output(), length);
 			draw(target, read(decoder.decode(bytes)));
 		} catch (error) {

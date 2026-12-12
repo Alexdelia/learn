@@ -1,6 +1,7 @@
 use crate::feedback::Feedback;
 use crate::fold::fold;
 use crate::gap_feedback::{Limit, gap_feedback};
+use crate::shown_text::shown_text;
 
 const LIMIT: Limit = Limit {
 	close: 5,
@@ -21,8 +22,8 @@ pub fn share_feedback(typed: &str, real: u64) -> Feedback {
 }
 
 fn parse_share(typed: &str) -> Option<i64> {
-	let trimmed = typed.trim();
-	let digit_string = trimmed.strip_suffix('%').unwrap_or(trimmed).trim_end();
+	let shown = shown_text(typed);
+	let digit_string = shown.strip_suffix('%').unwrap_or(&shown).trim_end();
 	if digit_string.is_empty() || !digit_string.chars().all(|letter| letter.is_ascii_digit()) {
 		return None;
 	}

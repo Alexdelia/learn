@@ -85,6 +85,22 @@ fn empty_is_no_answer_with_every_missing() {
 }
 
 #[test]
+fn empty_answer_lists_shown_expected_without_leading_space() {
+	assert_eq!(
+		list_feedback("", &["Pretoria", " Cape Town", " Bloemfontein "]),
+		Feedback::no_answer(&["Pretoria", "Cape Town", "Bloemfontein"])
+	);
+}
+
+#[test]
+fn empty_answer_drops_empty_expected_item() {
+	assert_eq!(
+		list_feedback("", &["Pretoria", "", " , "]),
+		Feedback::no_answer(&["Pretoria"])
+	);
+}
+
+#[test]
 fn empty_expected_with_answer_is_all_wrong() {
 	assert_eq!(
 		list_feedback("Paris", &[]),

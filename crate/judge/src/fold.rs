@@ -2,6 +2,8 @@ use core::ops::RangeInclusive;
 
 use unicode_normalization::UnicodeNormalization as _;
 
+use crate::shown_text::shown_text;
+
 const COMBINING_MARK: RangeInclusive<char> = '\u{300}'..='\u{36f}';
 const WITHOUT_DECOMPOSITION: [(char, &str); 8] = [
 	('\u{f8}', "o"),
@@ -33,11 +35,5 @@ pub(crate) fn fold_letter(letter: char) -> String {
 }
 
 pub(crate) fn fold(text: &str) -> String {
-	text.chars()
-		.map(fold_letter)
-		.collect::<String>()
-		.trim_matches(|letter: char| letter.is_whitespace() || letter == ',')
-		.split_whitespace()
-		.collect::<Vec<_>>()
-		.join(" ")
+	shown_text(&text.chars().map(fold_letter).collect::<String>())
 }

@@ -54,6 +54,54 @@ fn typo_is_close_with_added_letter() {
 }
 
 #[test]
+fn typed_case_is_kept_on_close() {
+	assert_eq!(
+		name_feedback("swizerland", "Switzerland", &[]),
+		close(vec![
+			piece(PieceKind::Same, "swi"),
+			piece(PieceKind::Added, "t"),
+			piece(PieceKind::Same, "zerland"),
+		])
+	);
+}
+
+#[test]
+fn doubled_letter_is_struck() {
+	assert_eq!(
+		name_feedback("Phillippines", "Philippines", &[]),
+		close(vec![
+			piece(PieceKind::Same, "Phil"),
+			piece(PieceKind::Removed, "l"),
+			piece(PieceKind::Same, "ippines"),
+		])
+	);
+}
+
+#[test]
+fn swapped_letters_are_removed_then_added() {
+	assert_eq!(
+		name_feedback("Icelnad", "Iceland", &[]),
+		close(vec![
+			piece(PieceKind::Same, "Icel"),
+			piece(PieceKind::Removed, "na"),
+			piece(PieceKind::Added, "an"),
+			piece(PieceKind::Same, "d"),
+		])
+	);
+}
+
+#[test]
+fn missing_okina_is_close_with_added_letter() {
+	assert_eq!(
+		name_feedback("Hawai", "Hawai\u{2bb}i", &[]),
+		close(vec![
+			piece(PieceKind::Same, "Hawai"),
+			piece(PieceKind::Added, "i"),
+		])
+	);
+}
+
+#[test]
 fn typo_is_close_with_removed_and_added_letters() {
 	assert_eq!(
 		name_feedback("Pors", "Paris", &[]),

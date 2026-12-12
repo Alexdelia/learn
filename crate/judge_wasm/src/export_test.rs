@@ -99,6 +99,16 @@ fn list_missing_item_is_listed() {
 }
 
 #[test]
+fn list_empty_answer_misses_shown_items() {
+	load("", "Pretoria, Cape Town", "");
+
+	assert_eq!(
+		wire(LIST),
+		"item\tmissing\t\npiece\tsame\tPretoria\nitem\tmissing\t\npiece\tsame\tCape Town\nnote\tno answer"
+	);
+}
+
+#[test]
 fn number_within_range_carries_scale() {
 	load("70 M", "68400000", "");
 

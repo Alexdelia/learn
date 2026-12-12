@@ -87,6 +87,14 @@ fn spaced_percent_is_accepted() {
 }
 
 #[test]
+fn trailing_comma_is_readable() {
+	assert_eq!(
+		share_feedback("40,", 35),
+		readable(Mark::Right, "40", "35%", 5, "+5pp")
+	);
+}
+
+#[test]
 fn real_zero_is_judged() {
 	assert_eq!(
 		share_feedback("3", 0),

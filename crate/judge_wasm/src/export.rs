@@ -38,17 +38,18 @@ fn feedback_of(kind: u32) -> Feedback {
 	match kind {
 		KIND_NAME => name_of(&typed, &expected),
 		KIND_LIST => list_feedback(&typed, &expected.split(',').collect::<Vec<_>>()),
-		KIND_NUMBER => expected.trim().parse::<u64>().map_or_else(
-			|_invalid| Feedback::unreadable(&typed),
-			|real| number_feedback(&typed, real),
-		),
+		KIND_NUMBER => counted(&typed, &expected, number_feedback),
 		KIND_EXACT => exact_feedback(&typed, &expected),
-		KIND_SHARE => expected.trim().parse::<u64>().map_or_else(
-			|_invalid| Feedback::unreadable(&typed),
-			|real| share_feedback(&typed, real),
-		),
+		KIND_SHARE => counted(&typed, &expected, share_feedback),
 		_ => Feedback::unreadable(&typed),
 	}
+}
+
+fn counted(typed: &str, expected: &str, judge_count: fn(&str, u64) -> Feedback) -> Feedback {
+	expected.trim().parse::<u64>().map_or_else(
+		|_invalid| Feedback::unreadable(typed),
+		|real| judge_count(typed, real),
+	)
 }
 
 fn name_of(typed: &str, expected: &str) -> Feedback {

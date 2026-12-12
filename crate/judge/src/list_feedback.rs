@@ -26,10 +26,14 @@ struct Expected {
 #[must_use]
 pub fn list_feedback(typed: &str, expected_list: &[&str]) -> Feedback {
 	let mut typed_list = typed_list(typed);
-	if typed_list.is_empty() {
-		return Feedback::no_answer(expected_list);
-	}
 	let mut missing_list = expected_list_of(expected_list);
+	if typed_list.is_empty() {
+		let shown_list: Vec<&str> = missing_list
+			.iter()
+			.map(|expected| expected.shown.as_str())
+			.collect();
+		return Feedback::no_answer(&shown_list);
+	}
 	pair_off(
 		&mut missing_list,
 		&mut typed_list,
