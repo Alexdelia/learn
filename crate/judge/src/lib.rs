@@ -14,6 +14,7 @@ mod feedback_test;
 mod fold;
 #[cfg(test)]
 mod fold_test;
+mod gap_feedback;
 mod letter_diff;
 #[cfg(test)]
 mod letter_diff_test;
@@ -30,11 +31,20 @@ mod name_feedback_test;
 mod name_verdict;
 #[cfg(test)]
 mod name_verdict_test;
+mod number_feedback;
+#[cfg(test)]
+mod number_feedback_test;
 mod number_verdict;
 #[cfg(test)]
 mod number_verdict_test;
 mod piece;
 mod piece_builder;
+mod scale;
+#[cfg(test)]
+mod scale_test;
+mod share_feedback;
+#[cfg(test)]
+mod share_feedback_test;
 mod short_number;
 #[cfg(test)]
 mod short_number_test;
@@ -57,7 +67,9 @@ pub use list_feedback::list_feedback;
 pub use list_verdict::judge_list;
 pub use name_feedback::name_feedback;
 pub use name_verdict::judge_name;
+pub use number_feedback::number_feedback;
 pub use number_verdict::judge_number;
 pub use piece::{Piece, PieceKind};
+pub use share_feedback::share_feedback;
 pub use short_number::short_number;
 pub use verdict::{Color, Verdict};
