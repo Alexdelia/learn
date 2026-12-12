@@ -93,9 +93,9 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
-framing = "globe"
+framing = "region"
 file = "picture-2.png"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Kiribati_on_the_globe_(small_islands_magnified)_(Polynesia_centered).svg"
+source = "https://commons.wikimedia.org/wiki/File:Kiribati_in_its_region.svg"
 author = "TUBS"
 license = "CC BY-SA 3.0"

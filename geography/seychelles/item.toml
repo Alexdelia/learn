@@ -108,11 +108,12 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
-framing = "inset"
+framing = "region"
 file = "picture-2.png"
-source = "https://commons.wikimedia.org/wiki/File:Seychelles_(orthographic_projection).svg"
-author = "M.Bitton"
-license = "CC BY-SA 4.0"
+source = "https://commons.wikimedia.org/wiki/File:Seychelles_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+caption = ""
 
 [[picture]]
 slot = 3

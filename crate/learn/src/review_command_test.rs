@@ -129,22 +129,18 @@ fn closed_output_is_error() {
 }
 
 #[test]
-fn page_shows_small_area_on_globe_warning() {
+fn page_shows_map_without_framing_warning() {
 	let directory = tempfile::tempdir().unwrap();
 	let root = directory.path();
 	fs::create_dir_all(root.join("geography/malta")).unwrap();
 	fs::write(
 		root.join("geography/malta/item.toml"),
-		"id = \"malta\"\nkind = \"country\"\nun = \"member\"\n\n[name]\nofficial = \"Malta\"\n\n[area]\nvalue = 316\nyear = 2024\n\n[[picture]]\nslot = 2\nkind = \"map\"\nfile = \"picture-2.png\"\nframing = \"globe\"\n",
+		"id = \"malta\"\nkind = \"country\"\nun = \"member\"\n\n[name]\nofficial = \"Malta\"\n\n[area]\nvalue = 316\nyear = 2024\n\n[[picture]]\nslot = 2\nkind = \"map\"\nfile = \"picture-2.png\"\n",
 	)
 	.unwrap();
 
 	drop(review(root, &[]).unwrap());
 
 	let html = fs::read_to_string(root.join(".cache/geography-review.html")).unwrap();
-	assert!(
-		html.contains(
-			"<li class=\"warning\">316 km2 is too small for a globe map, use an inset</li>"
-		)
-	);
+	assert!(html.contains("<li class=\"warning\">map has no framing</li>"));
 }

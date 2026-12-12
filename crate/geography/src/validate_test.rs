@@ -601,6 +601,51 @@ fn framing_on_map_is_allowed() {
 	assert_eq!(problem_list(&changed, "france"), []);
 }
 
+fn with_map(area_tenth: Option<u64>, framing: item::Framing) -> Item {
+	let mut map = picture_at(2, item::PictureKind::Map);
+	map.framing = Some(framing);
+	let mut changed = item();
+	changed.picture_list.push(map);
+	changed.area = area_tenth.map(|tenth| dated(Tenth(tenth)));
+	changed
+}
+
+#[test]
+fn small_area_on_globe_refused() {
+	assert_eq!(
+		problem_list(&with_map(Some(299_999), item::Framing::Globe), "france"),
+		[Problem::SmallOnGlobe { area: 29_999 }]
+	);
+}
+
+#[test]
+fn small_area_on_inset_or_region_is_valid() {
+	for framing in [item::Framing::Inset, item::Framing::Region] {
+		assert_eq!(
+			problem_list(&with_map(Some(299_999), framing), "france"),
+			[]
+		);
+	}
+}
+
+#[test]
+fn large_area_or_unknown_area_on_globe_is_valid() {
+	for area_tenth in [Some(300_000), None] {
+		assert_eq!(
+			problem_list(&with_map(area_tenth, item::Framing::Globe), "france"),
+			[]
+		);
+	}
+}
+
+#[test]
+fn small_on_globe_text_names_the_fix() {
+	assert_eq!(
+		Problem::SmallOnGlobe { area: 12 }.to_string(),
+		"12 km2 is too small for a globe map, use an inset or region map"
+	);
+}
+
 #[test]
 fn plain_problem_text_names_the_slot() {
 	assert_eq!(

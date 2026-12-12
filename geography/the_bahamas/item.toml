@@ -104,8 +104,8 @@ slot = 2
 kind = "map"
 file = "picture-2.png"
 caption = ""
-framing = "globe"
-source = "https://commons.wikimedia.org/wiki/File:The_Bahamas_on_the_globe_(Americas_centered).svg"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Bahamas_in_its_region.svg"
 author = "TUBS"
 license = "CC BY-SA 3.0"
 

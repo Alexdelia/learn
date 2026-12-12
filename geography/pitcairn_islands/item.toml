@@ -68,10 +68,11 @@ license = "Public domain"
 slot = 2
 kind = "map"
 file = "picture-2.png"
-framing = "globe"
-source = "https://commons.wikimedia.org/wiki/File:Pitcairn_Islands_on_the_globe_(French_Polynesia_centered).svg"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Pitcairn_Islands_in_its_region.svg"
 author = "TUBS"
 license = "CC BY-SA 3.0"
+caption = ""
 
 [[picture]]
 slot = 3

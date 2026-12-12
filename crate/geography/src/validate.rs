@@ -35,6 +35,7 @@ pub enum Problem {
 	Picture(item::Problem),
 	Quote(&'static str),
 	ShareOverHundred(&'static str),
+	SmallOnGlobe { area: u64 },
 	TerritoryWithoutController,
 	TextOnPlain { field: &'static str, slot: u8 },
 	WrongPictureKind { expected: PictureKind, slot: u8 },
@@ -68,6 +69,10 @@ impl fmt::Display for Problem {
 			Self::Picture(problem) => write!(f, "{problem}"),
 			Self::Quote(field) => write!(f, "{field} contains a double quote"),
 			Self::ShareOverHundred(field) => write!(f, "{field} shares add up to over 100%"),
+			Self::SmallOnGlobe { area } => write!(
+				f,
+				"{area} km2 is too small for a globe map, use an inset or region map"
+			),
 			Self::TerritoryWithoutController => f.write_str("territory has no controller"),
 			Self::TextOnPlain { field, slot } => {
 				write!(

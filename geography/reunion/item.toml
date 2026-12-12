@@ -104,11 +104,12 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 [[picture]]
 slot = 2
 kind = "map"
-framing = "globe"
+framing = "region"
 file = "picture-2.png"
-source = "https://commons.wikimedia.org/wiki/File:Reunion_on_the_globe_(Madagascar_centered).svg"
+source = "https://commons.wikimedia.org/wiki/File:Reunion_in_its_region.svg"
 author = "TUBS"
 license = "CC BY-SA 3.0"
+caption = ""
 
 [[picture]]
 slot = 3

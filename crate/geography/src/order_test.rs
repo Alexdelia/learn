@@ -130,6 +130,22 @@ fn seed_list() -> impl Iterator<Item = u64> {
 	0..SEED_COUNT
 }
 
+#[test]
+fn outline_after_map_within_entry() {
+	let view_list = [view("france", &["picture_1", "picture_2", "outline"])];
+
+	for seed in seed_list() {
+		let file = order_for(&view_list, &[], seed);
+		let map_last = position_list(&file, "france", &["map_name", "name_map"])
+			.into_iter()
+			.max();
+		let outline = position_list(&file, "france", &["outline_name"])
+			.into_iter()
+			.min();
+		assert!(outline > map_last, "seed {seed}: {outline:?} {map_last:?}");
+	}
+}
+
 fn order_for(view_list: &[ItemView], pair_list: &[(&str, &str)], seed: u64) -> OrderFile {
 	order(&OrderFile::default(), view_list, &host_map(pair_list), seed)
 }

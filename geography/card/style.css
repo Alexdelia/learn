@@ -41,6 +41,12 @@ img {
 .photo img {
   max-height: 55vh;
 }
+.card.nightMode .photo.outline img,
+.card.night_mode .photo.outline img,
+.nightMode .card .photo.outline img,
+.night_mode .card .photo.outline img {
+  filter: invert(1);
+}
 .cue-name {
   font-size: 40px;
   font-weight: bold;

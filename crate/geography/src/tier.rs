@@ -20,12 +20,12 @@ const CARD_TIER_LIST: [CardTier; 25] = [
 	CardTier {
 		card: "capital",
 		guard: "capital_list_typed",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "population",
 		guard: "population_value",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "name_map",
@@ -35,102 +35,102 @@ const CARD_TIER_LIST: [CardTier; 25] = [
 	CardTier {
 		card: "outline_name",
 		guard: "outline",
-		tier: 1,
+		tier: 2,
 	},
 	CardTier {
 		card: "picture_name_3",
 		guard: "picture_3",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "picture_name_4",
 		guard: "picture_4",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "picture_name_5",
 		guard: "picture_5",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "picture_name_6",
 		guard: "picture_6",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "alpha_2",
 		guard: "alpha_2",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "alpha_2_name",
 		guard: "alpha_2",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "tld_name",
 		guard: "tld_cue",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "ioc_name",
 		guard: "ioc_cue",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "script",
 		guard: "script_typed",
-		tier: 3,
+		tier: 4,
 	},
 	CardTier {
 		card: "capital_name_1",
 		guard: "capital_city_1",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "capital_name_2",
 		guard: "capital_city_2",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "capital_name_3",
 		guard: "capital_city_3",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "language",
 		guard: "language_typed",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "religion",
 		guard: "religion_typed",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "currency",
 		guard: "currency_typed",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "status",
 		guard: "status_typed",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "host",
 		guard: "host_typed",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "host_population",
 		guard: "host_population",
-		tier: 2,
+		tier: 3,
 	},
 	CardTier {
 		card: "host_area",
 		guard: "host_area",
-		tier: 2,
+		tier: 3,
 	},
 ];
 

@@ -90,11 +90,12 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
-framing = "globe"
+framing = "region"
 file = "picture-2.png"
-source = "https://commons.wikimedia.org/wiki/File:New_Caledonia_on_the_globe_(Oceania_centered).svg"
+source = "https://commons.wikimedia.org/wiki/File:New_Caledonia_in_its_region.svg"
 author = "TUBS"
 license = "CC BY-SA 3.0"
+caption = ""
 
 [[picture]]
 slot = 3

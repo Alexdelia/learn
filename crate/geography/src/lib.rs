@@ -222,5 +222,5 @@ pub use spoken_language::SpokenLanguage;
 pub use status::{Recognition, UnStatus};
 pub use tenth::Tenth;
 pub use validate::{Problem, validate};
-pub use warning::{SMALL_AREA_KM2, Warning, warning_list};
+pub use warning::{Warning, warning_list};
 pub use world_rank::WorldRank;
