@@ -250,7 +250,7 @@
 			childList.push(element("div", "note", feedback.note));
 		}
 		const mark = feedback.itemList.length > 0 ? feedback.itemList[0].mark : "right";
-		if (feedback.scale !== null && mark !== "right") {
+		if (feedback.scale !== null && feedback.scale.gap !== 0) {
 			childList.push(drawScale(feedback.scale, mark));
 		}
 		show(target, childList);

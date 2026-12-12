@@ -100,6 +100,9 @@
   max-width: 100%;
   width: 320px;
 }
+#verdict .scale.mark-right {
+  --mark: var(--mark-right);
+}
 #verdict .scale.mark-close {
   --mark: var(--mark-close);
 }
