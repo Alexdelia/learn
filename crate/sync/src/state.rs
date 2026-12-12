@@ -39,9 +39,7 @@ pub(crate) fn load_state(store: &Store) -> Result<State, Error> {
 }
 
 pub(crate) fn parse_state(text: &str) -> Result<State, Error> {
-	let row_list = tsv::parse(text, &HEADER).or_else(|error| {
-		tsv::parse(text, &HEADER_WITHOUT_FLAG).map_err(|_without_flag| parse_error(&error))
-	})?;
+	let row_list = tsv::parse(text, header_of(text)).map_err(|error| parse_error(&error))?;
 	let note = row_list
 		.iter()
 		.map(|row| {
@@ -50,6 +48,14 @@ pub(crate) fn parse_state(text: &str) -> Result<State, Error> {
 		})
 		.collect::<Result<_, _>>()?;
 	Ok(State { note })
+}
+
+fn header_of(text: &str) -> &'static [&'static str] {
+	if text.lines().next() == Some(HEADER_WITHOUT_FLAG.join("\t").as_str()) {
+		&HEADER_WITHOUT_FLAG
+	} else {
+		&HEADER
+	}
 }
 
 pub(crate) fn render_state(state: &State) -> Result<String, Error> {

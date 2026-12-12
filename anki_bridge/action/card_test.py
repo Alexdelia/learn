@@ -30,6 +30,9 @@ EASY_INTERVAL_RANGE = range(3, 6)
 GREEN_FLAG = 3
 RED_FLAG = 1
 OUT_OF_RANGE_FLAG = 8
+SYNCED_USN = 5
+PENDING_USN = -1
+OLD_NOTE_MOD = 1000
 
 
 def add_card(collection: Collection, front: str) -> int:
@@ -232,6 +235,28 @@ def test_set_card_flag_keeps_note_mod(collection: Collection) -> None:
 	before = collection.get_note(note_id).mod
 	set_card_flag(collection, {"cards": [card_id], "flag": RED_FLAG})
 	assert collection.get_note(note_id).mod == before
+
+
+def test_set_card_flag_marks_card_and_not_note_for_upload(
+	collection: Collection,
+) -> None:
+	card_id = add_card(collection, "gold")
+	note_id = collection.get_card(CardId(card_id)).nid
+	database = collection.db
+	assert database is not None
+	database.execute(
+		"update notes set usn = ?, mod = ? where id = ?",
+		SYNCED_USN,
+		OLD_NOTE_MOD,
+		note_id,
+	)
+	for flag in (RED_FLAG, 0):
+		database.execute("update cards set usn = ? where id = ?", SYNCED_USN, card_id)
+		assert collection.get_card(CardId(card_id)).usn == SYNCED_USN
+		set_card_flag(collection, {"cards": [card_id], "flag": flag})
+		assert collection.get_card(CardId(card_id)).usn == PENDING_USN
+		note_after = collection.get_note(note_id)
+		assert (note_after.usn, note_after.mod) == (SYNCED_USN, OLD_NOTE_MOD)
 
 
 def test_set_card_flag_out_of_range_fails(collection: Collection) -> None:

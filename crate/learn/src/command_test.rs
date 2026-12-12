@@ -676,6 +676,8 @@ fn sync_help_explains_flags() {
 		"delete the flag line and commit: the next sync clears the",
 		"Adding or changing the flag line in progress.toml sets it in Anki",
 		"Anki's flag wins",
+		"Sync the phone with AnkiWeb before and after `learn sync`",
+		"(Anki keeps the newer card)",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}

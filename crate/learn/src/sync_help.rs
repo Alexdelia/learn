@@ -131,6 +131,9 @@ Flags:
     flag in Anki.
   - Adding or changing the flag line in progress.toml sets it in Anki.
   - Changed on both sides since the last sync: Anki's flag wins.
+  - Sync the phone with AnkiWeb before and after `learn sync`: a card the
+    phone changed meanwhile wins (Anki keeps the newer card), so a cleared
+    flag can come back and a new flag can be lost.
 
 Notes added in Anki:
   - A learn-geography note added in Anki with an id not in the repo

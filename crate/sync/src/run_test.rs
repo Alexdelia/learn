@@ -1517,6 +1517,25 @@ fn review_after_repo_removal_keeps_flag_cleared() {
 }
 
 #[test]
+fn review_before_the_sync_that_pushes_removal_keeps_flag_cleared() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let _first = run_on(&repo, &collection).unwrap();
+	let card = flag_phone_fact(&collection, Some(Flag::Red));
+	let _second = run_on(&repo, &collection).unwrap();
+	set_repo_fact_flag(&repo, None);
+	collection.set_card_state(card, false, 3, 0);
+
+	let report = run_on(&repo, &collection).unwrap();
+
+	assert_eq!(report, Report::default());
+	assert_eq!(collection.flag_of(card), None);
+	assert!(!read(&repo, "gold/progress.toml").contains("flag"));
+	assert!(state_row(&repo, "gold").ends_with("\tfalse\t"));
+	assert_eq!(run_on(&repo, &collection).unwrap(), Report::default());
+}
+
+#[test]
 fn repo_flag_added_sets_anki_flag() {
 	let repo = repo();
 	let collection = FakeCollection::new();
@@ -1827,6 +1846,23 @@ fn mastered_inside_card_table_is_error() {
 		error.to_string(),
 		"gold/progress.toml: mastered must be above the first [table]"
 	);
+	assert_eq!(read(&repo, "gold/progress.toml"), text);
+}
+
+#[test]
+fn flag_above_first_table_stops_before_anki() {
+	let repo = repo();
+	let text = "flag = \"red\"\n\n[fact]\nreviews = 0\n";
+	set_repo_progress(&repo, "gold", text);
+	let collection = FakeCollection::new();
+
+	let error = run_on(&repo, &collection).unwrap_err();
+
+	assert_eq!(
+		error.to_string(),
+		"gold/progress.toml: flag belongs in a card table, not above the first [table]"
+	);
+	assert_eq!(collection.sync_count(), 0);
 	assert_eq!(read(&repo, "gold/progress.toml"), text);
 }
 

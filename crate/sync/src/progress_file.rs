@@ -101,6 +101,11 @@ fn parse_document(text: Option<&str>, card_list: &[&str]) -> Result<DocumentMut,
 }
 
 fn check_card_table(document: &DocumentMut, card_list: &[&str]) -> Result<(), Error> {
+	if document.get(FLAG).is_some_and(|item| !item.is_table()) {
+		return Err(error(
+			&"flag belongs in a card table, not above the first [table]",
+		));
+	}
 	let stray = card_list
 		.iter()
 		.filter_map(|name| document.get(name).and_then(Item::as_table))

@@ -152,6 +152,14 @@ fn old_header_reads_without_flag() {
 }
 
 #[test]
+fn old_header_with_bad_row_names_the_row_not_the_header() {
+	assert_eq!(
+		bad("id\tmodified\tmastered\ngold\t1\n"),
+		"sync.tsv: line 2: 2 cells, expected 3"
+	);
+}
+
+#[test]
 fn bad_flag_color_names_the_line() {
 	assert_eq!(
 		bad("id\tmodified\tmastered\tflag\ngold\t1\ttrue\tmap_name:mauve\n"),

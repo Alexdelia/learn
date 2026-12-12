@@ -203,6 +203,22 @@ fn mastered_inside_card_table_is_rejected() {
 }
 
 #[test]
+fn flag_above_first_table_is_rejected() {
+	let text = "flag = \"red\"\n\n[fact]\nmature = false\n";
+
+	for error in [
+		read_flag(Some(text)).unwrap_err(),
+		read_mastered(Some(text)).unwrap_err(),
+		write_progress(Some(text), &BTreeMap::new(), None).unwrap_err(),
+	] {
+		assert_eq!(
+			error.to_string(),
+			"progress.toml: flag belongs in a card table, not above the first [table]"
+		);
+	}
+}
+
+#[test]
 fn unknown_key_inside_card_table_is_rejected() {
 	let error = read_mastered(Some("[table]\nnote = 1\n")).unwrap_err();
 
