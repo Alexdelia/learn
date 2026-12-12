@@ -42,7 +42,7 @@ const SLOTTED_SOURCE_LIST: [SlottedSource; 2] = [
 		slot_list: &[1, 2, 3],
 	},
 ];
-const CSS_LIST: [&str; 3] = ["style.css", "movement.css", "rank.css"];
+const CSS_LIST: [&str; 4] = ["style.css", "typed_answer.css", "movement.css", "rank.css"];
 
 struct SlottedSource {
 	name: &'static str,

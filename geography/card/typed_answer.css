@@ -1,0 +1,157 @@
+.card {
+  --mark-close: #c2410c;
+  --mark-right: #2e7d32;
+  --mark-wrong: #c62828;
+}
+.card.nightMode,
+.card.night_mode,
+.nightMode .card,
+.night_mode .card {
+  --mark-close: #fb923c;
+  --mark-right: #4ade80;
+  --mark-wrong: #f87171;
+}
+#verdict {
+  margin: 0.6em auto;
+}
+#verdict .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  justify-content: center;
+}
+#verdict .entry {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+}
+#verdict .item {
+  --mark: var(--soft);
+  align-items: center;
+  border: 2px solid var(--mark);
+  border-radius: 8px;
+  display: inline-flex;
+  font-size: 20px;
+  gap: 6px;
+  padding: 2px 10px;
+}
+#verdict .item.mark-right {
+  --mark: var(--mark-right);
+}
+#verdict .item.mark-close,
+#verdict .item.mark-variant {
+  --mark: var(--mark-close);
+}
+#verdict .item.mark-wrong {
+  --mark: var(--mark-wrong);
+}
+#verdict .item.mark-missing {
+  border-style: dashed;
+}
+#verdict .icon {
+  color: var(--mark);
+  flex: none;
+}
+#verdict .mark-word {
+  clip: rect(0 0 0 0);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+#verdict .text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#verdict .piece.added {
+  color: var(--mark-right);
+  font-weight: bold;
+  text-decoration-color: var(--mark-right);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 3px;
+}
+#verdict .piece.removed {
+  color: var(--soft);
+  text-decoration-color: var(--mark-wrong);
+  text-decoration-line: line-through;
+  text-decoration-style: solid;
+  text-decoration-thickness: 3px;
+}
+#verdict .arrow {
+  color: var(--soft);
+}
+#verdict .answer {
+  font-weight: bold;
+}
+#verdict .note {
+  color: var(--soft);
+  font-size: 16px;
+  margin-top: 8px;
+}
+#verdict .note.failure {
+  color: var(--mark-wrong);
+}
+#verdict .scale {
+  --mark: var(--soft);
+  margin: 8px auto 0;
+  max-width: 100%;
+  width: 320px;
+}
+#verdict .scale.mark-close,
+#verdict .scale.mark-variant {
+  --mark: var(--mark-close);
+}
+#verdict .scale.mark-wrong {
+  --mark: var(--mark-wrong);
+}
+#verdict .gap {
+  height: 26px;
+  position: relative;
+}
+#verdict .gap-label {
+  color: var(--mark);
+  font-size: 18px;
+  font-weight: bold;
+  position: absolute;
+  white-space: nowrap;
+}
+#verdict .bar {
+  display: flex;
+  height: 12px;
+  position: relative;
+}
+#verdict .band {
+  height: 100%;
+  opacity: 0.5;
+}
+#verdict .band.wrong {
+  background: var(--mark-wrong);
+}
+#verdict .band.close {
+  background: var(--mark-close);
+}
+#verdict .band.right {
+  background: var(--mark-right);
+}
+#verdict .marker {
+  background: currentColor;
+  bottom: -4px;
+  position: absolute;
+  top: -4px;
+  transform: translateX(-50%);
+  width: 4px;
+}
+#verdict .tick-row {
+  height: 18px;
+  margin-top: 4px;
+  position: relative;
+}
+#verdict .tick {
+  color: var(--soft);
+  font-size: 12px;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

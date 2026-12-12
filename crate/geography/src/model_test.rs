@@ -105,8 +105,8 @@ fn typed_basic_cards_judge_their_own_field() {
 		("currency", "list", "currency_typed"),
 		("status", "list", "status_typed"),
 		("host", "list", "host_typed"),
-		("host_population", "number", "host_population"),
-		("host_area", "number", "host_area"),
+		("host_population", "share", "host_population"),
+		("host_area", "share", "host_area"),
 	];
 	for (card, kind, field) in judge_list {
 		let template = template_of(&model, card);
@@ -156,10 +156,24 @@ fn picture_name_slot_expanded() {
 }
 
 #[test]
-fn model_css_joins_style_then_movement() {
+fn model_css_joins_style_then_typed_answer_then_movement() {
 	let css = Geography.model(&real_store()).unwrap().css;
 
-	assert!(css.find(".sheet").unwrap() < css.find(".government").unwrap());
+	assert!(css.find(".sheet").unwrap() < css.find(".item").unwrap());
+	assert!(css.find(".item").unwrap() < css.find(".government").unwrap());
+}
+
+#[test]
+fn model_without_typed_answer_css_is_an_error() {
+	let directory = tempfile::tempdir().unwrap();
+	fs::create_dir_all(directory.path().join("card")).unwrap();
+	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	let store = Store::new(directory.path().to_path_buf());
+
+	assert!(matches!(
+		Geography.model(&store),
+		Err(Error::MissingFile(file)) if file == "card/typed_answer.css"
+	));
 }
 
 #[test]
@@ -167,6 +181,7 @@ fn model_without_movement_css_is_an_error() {
 	let directory = tempfile::tempdir().unwrap();
 	fs::create_dir_all(directory.path().join("card")).unwrap();
 	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	fs::write(directory.path().join("card/typed_answer.css"), "css").unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 
 	assert!(matches!(
@@ -221,6 +236,7 @@ fn model_without_rank_css_is_an_error() {
 	let directory = tempfile::tempdir().unwrap();
 	fs::create_dir_all(directory.path().join("card")).unwrap();
 	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	fs::write(directory.path().join("card/typed_answer.css"), "css").unwrap();
 	fs::write(directory.path().join("card/movement.css"), "css").unwrap();
 	let store = Store::new(directory.path().to_path_buf());
 
@@ -246,6 +262,7 @@ fn model_without_template_is_an_error() {
 	let directory = tempfile::tempdir().unwrap();
 	fs::create_dir_all(directory.path().join("card")).unwrap();
 	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	fs::write(directory.path().join("card/typed_answer.css"), "css").unwrap();
 	fs::write(directory.path().join("card/movement.css"), "css").unwrap();
 	fs::write(directory.path().join("card/rank.css"), "css").unwrap();
 	let store = Store::new(directory.path().to_path_buf());
@@ -261,6 +278,7 @@ fn model_without_front_is_an_error() {
 	let directory = tempfile::tempdir().unwrap();
 	fs::create_dir_all(directory.path().join("card")).unwrap();
 	fs::write(directory.path().join("card/style.css"), "css").unwrap();
+	fs::write(directory.path().join("card/typed_answer.css"), "css").unwrap();
 	fs::write(directory.path().join("card/movement.css"), "css").unwrap();
 	fs::write(directory.path().join("card/rank.css"), "css").unwrap();
 	fs::write(directory.path().join("card/flag_name_back.html"), "back").unwrap();

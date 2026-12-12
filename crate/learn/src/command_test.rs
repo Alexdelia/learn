@@ -418,6 +418,7 @@ fn clean_runner() -> FakeRunner {
 fn write_geography_card(card_dir: &Path) {
 	fs::create_dir_all(card_dir).unwrap();
 	fs::write(card_dir.join("style.css"), "css").unwrap();
+	fs::write(card_dir.join("typed_answer.css"), "css").unwrap();
 	fs::write(card_dir.join("movement.css"), "css").unwrap();
 	fs::write(card_dir.join("rank.css"), "css").unwrap();
 	for card in GEOGRAPHY_CARD_FILE_LIST {
