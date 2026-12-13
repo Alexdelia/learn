@@ -1,4 +1,4 @@
-last_fit = "2026-12-08"
+last_fit = "2026-12-13"
 
 ["collection/backup"]
 daily = 12
@@ -82,7 +82,7 @@ desired_retention = 0.9
 historical_retention = 0.9
 ignore_before_date = ""
 param_search = ""
-weight = []
+weight = [0.25098237, 5.2365856, 5.2365856, 5.236586, 6.4144006, 0.7885006, 3.0390322, 0.004857517, 1.8277439, 0.12329974, 0.7515878, 1.4946923, 0.07314948, 0.2963752, 1.6564599, 0.5564706, 1.8729, 0.5433805, 0.107827485, 0.05963309, 0.1]
 
 ["deck/chemistry/lapse"]
 leech_action = "tag"
