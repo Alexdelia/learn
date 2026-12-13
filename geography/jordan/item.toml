@@ -1,11 +1,32 @@
 id = "jordan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Jordan",
+	"https://www.constituteproject.org/constitution/Jordan_2016",
+]
+script = ["Arabic"]
+demonym = "Jordanian"
 driving = "right"
 wikipedia = "Jordan"
 
 [name]
 official = "Jordan"
+long = "Hashemite Kingdom of Jordan"
+local = ["الأردن"]
+
+[independence]
+date = "25 May 1946"
+from = "United Kingdom"
+
+[[capital]]
+city = "Amman"
+role = "official"
+
+[language]
+official = ["Arabic"]
+source = "https://www.constituteproject.org/constitution/Jordan_2016"
 
 [code]
 alpha_2 = "JO"
@@ -65,3 +86,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Jordan.svg"
 author = "Unknown"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Jordan_(orthographic_projection).svg"
+author = "Rob984"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Al-Khazneh"
+description = "The rock-cut facade at the end of the siq in Petra, carved by the Nabataeans two thousand years ago. It is lit by hundreds of candles for the Petra by Night shows."
+source = "https://commons.wikimedia.org/wiki/File:Al_khazneh.jpg"
+author = "Susanahajer"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Wadi Rum"
+description = "A desert of red sandstone mountains and dunes in the south, famously used as the setting for Mars in films. Visitors sleep in Bedouin camps and ride camels or jeeps between the cliffs."
+source = "https://commons.wikimedia.org/wiki/File:Mountain_in_Wadi_Rum,_Jordan.jpg"
+author = "Daniel Case"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Jarash / Jerash"
+description = "A Roman city in the north with an oval plaza, colonnaded street and two theatres still standing. It is one of the best-preserved provincial Roman sites in the region."
+source = "https://commons.wikimedia.org/wiki/File:Oval_Plaza_(Forum_Romanum,_Gerasa_-_Jerash,_Jordan)_-_%D8%B3%D8%A7%D8%AD%D8%A9_%D8%A7%D9%84%D9%86%D8%AF%D9%88%D8%A9,_%D8%AC%D8%B1%D8%B4.jpg"
+author = "Petar Milošević"
+license = "CC BY-SA 4.0"

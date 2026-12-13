@@ -1,11 +1,32 @@
 id = "venezuela"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Venezuela",
+	"https://en.wikipedia.org/wiki/Languages_of_Venezuela",
+	"https://www.asambleanacional.gob.ve/storage/documentos/leyes/ley-de-reforma-parcial-de-la-ley-de-idiomas-indigenas-20211019154450.pdf",
+	"https://en.wikipedia.org/wiki/Guyana%E2%80%93Venezuela_territorial_dispute",
+]
+script = ["Latin"]
+demonym = "Venezuelan"
 driving = "right"
 wikipedia = "Venezuela"
 
 [name]
-official = "Venezuela"
+official = "Venezuela (Bolivarian Republic of)"
+long = "Bolivarian Republic of Venezuela"
+variant = ["Venezuela"]
+
+[[capital]]
+city = "Caracas"
+role = "official"
+
+[language]
+official = ["Spanish"]
+minority = ["Akawayo", "Amorúa", "Añu", "Lokono", "Ayamán", "Baniwa", "Baré", "Barí", "Chaima", "Kubeo", "Kumanagoto", "E'ñepá", "Jodü", "Jivi", "Japreria", "Kari'ña", "Kurripako", "Kuiva", "Mako", "Makushi", "Ñengatú", "Pemón", "Piapoco", "Puinave", "Pumé", "Sáliva", "Sanemá", "Sapé", "Timote", "Arutani", "Piaroa", "Mapoyo", "Warekena", "Warao", "Wayuu", "Yanomami", "Yavarana", "Ye'kuana", "Yukpa"]
+source = "https://www.asambleanacional.gob.ve/storage/documentos/leyes/ley-de-reforma-parcial-de-la-ley-de-idiomas-indigenas-20211019154450.pdf"
 
 [code]
 alpha_2 = "VE"
@@ -71,3 +92,46 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela.svg"
 author = "Various, see File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:VEN_orthographic.svg"
+author = "Addicted04"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Salto Ángel / Angel Falls"
+description = "The world's highest uninterrupted waterfall, dropping 979 m from Auyán-tepui in Canaima National Park. Visitors reach it by boat and light aircraft from Ciudad Bolívar."
+source = "https://commons.wikimedia.org/wiki/File:SaltoAngel1.jpg"
+author = "Rich Childs"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Monte Roraima / Mount Roraima"
+description = "A flat-topped tepui on the border with Brazil and Guyana, its cliff face rising 400 m above the rainforest. Hikers climb a natural ramp to the summit, which inspired Arthur Conan Doyle's The Lost World."
+source = "https://commons.wikimedia.org/wiki/File:Mount_Roraima,_Venezuela_(12371474504).jpg"
+author = "M M from Switzerland"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Cayo de Agua"
+description = "A sandbar in the Los Roques archipelago, where two beaches meet a shallow turquoise lagoon. Boats from Gran Roque bring day visitors to swim and snorkel."
+source = "https://commons.wikimedia.org/wiki/File:Cayo_de_Agua_in_Los_Roques.jpg"
+author = "Tucanrecords"
+license = "CC BY-SA 3.0"
+
+[independence]
+date = "1811-07-05"
+from = "Spain"

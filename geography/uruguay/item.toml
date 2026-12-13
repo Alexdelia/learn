@@ -1,11 +1,31 @@
 id = "uruguay"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Uruguay",
+	"https://en.wikipedia.org/wiki/Languages_of_Uruguay",
+	"https://www.impo.com.uy/bases/leyes/18437-2008/40",
+	"https://www.impo.com.uy/bases/leyes/17378-2001/1",
+]
+script = ["Latin"]
+demonym = "Uruguayan"
 driving = "right"
 wikipedia = "Uruguay"
 
 [name]
 official = "Uruguay"
+long = "Oriental Republic of Uruguay"
+
+[[capital]]
+city = "Montevideo"
+role = "official"
+
+[language]
+official = ["Spanish"]
+minority = ["Portuguese", "Uruguayan Sign Language"]
+source = "https://www.impo.com.uy/bases/leyes/18437-2008/40"
 
 [code]
 alpha_2 = "UY"
@@ -77,3 +97,46 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:URY_orthographic.svg"
+author = "Addicted04"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Portón de Campo / Field Gate"
+description = "The stone gate and drawbridge of the old city wall of Colonia del Sacramento, a Portuguese colonial town founded in 1680. Its cobbled streets are a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Colo_do_sac_1.jpg"
+author = "The original uploader was Leandro Palacios at Spanish Wikipedia."
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Estadio Centenario / Centenary Stadium"
+description = "The football stadium in Montevideo built for the 1930 World Cup, the first ever. It hosted the final, which Uruguay won, and is home to the national team."
+source = "https://commons.wikimedia.org/wiki/File:Estadio_Centenario_2021.jpg"
+author = "Marcelo Campi"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "La Mano / The Hand"
+description = "A giant concrete hand rising from the sand at Punta del Este, made by the Chilean artist Mario Irarrázabal in 1982. Bathers pose beside its fingers on Brava beach."
+source = "https://commons.wikimedia.org/wiki/File:Thehandofpuntadeleste.jpg"
+author = "Coolcaesar"
+license = "CC BY-SA 3.0"
+
+[independence]
+date = "1825-08-25"
+from = "Empire of Brazil"

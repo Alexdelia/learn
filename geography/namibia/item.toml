@@ -1,11 +1,76 @@
 id = "namibia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Namibia",
+	"https://en.wikipedia.org/wiki/Languages_of_Namibia",
+	"https://nsa.org.na/cms-media/api/media/file/Namibia-2011-Population-and-Housing-Census-Main-Report-1.pdf",
+]
+script = ["Latin"]
+demonym = "Namibian"
 driving = "left"
 wikipedia = "Namibia"
 
 [name]
 official = "Namibia"
+long = "Republic of Namibia"
+former = ["South West Africa"]
+local = ["Namibië"]
+
+[[capital]]
+city = "Windhoek"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Namibia"
+
+[[language.spoken]]
+name = "Oshiwambo"
+share = 48.9
+year = 2011
+source = "https://nsa.org.na/cms-media/api/media/file/Namibia-2011-Population-and-Housing-Census-Main-Report-1.pdf"
+
+[[language.spoken]]
+name = "Khoekhoegowab"
+share = 11.3
+year = 2011
+source = "https://nsa.org.na/cms-media/api/media/file/Namibia-2011-Population-and-Housing-Census-Main-Report-1.pdf"
+
+[[language.spoken]]
+name = "Afrikaans"
+share = 10.4
+year = 2011
+source = "https://nsa.org.na/cms-media/api/media/file/Namibia-2011-Population-and-Housing-Census-Main-Report-1.pdf"
+
+[[language.spoken]]
+name = "Otjiherero"
+share = 8.6
+year = 2011
+source = "https://nsa.org.na/cms-media/api/media/file/Namibia-2011-Population-and-Housing-Census-Main-Report-1.pdf"
+
+[[language.spoken]]
+name = "Rukwangali"
+share = 8.5
+year = 2011
+source = "https://nsa.org.na/cms-media/api/media/file/Namibia-2011-Population-and-Housing-Census-Main-Report-1.pdf"
+
+[[language.spoken]]
+name = "Silozi"
+share = 4.8
+year = 2011
+source = "https://nsa.org.na/cms-media/api/media/file/Namibia-2011-Population-and-Housing-Census-Main-Report-1.pdf"
+
+[[language.spoken]]
+name = "English"
+share = 3.4
+year = 2011
+source = "https://nsa.org.na/cms-media/api/media/file/Namibia-2011-Population-and-Housing-Census-Main-Report-1.pdf"
+
+[independence]
+date = "1990-03-21"
+from = "South Africa"
 
 [code]
 alpha_2 = "NA"
@@ -17,14 +82,14 @@ vehicle = "NAM"
 source = "https://www.wikidata.org/wiki/Q1030"
 
 [[currency]]
-name = "rand"
-code = "ZAR"
-symbol = "R"
-
-[[currency]]
 name = "Namibian dollar"
 code = "NAD"
 symbol = "N$"
+
+[[currency]]
+name = "rand"
+code = "ZAR"
+symbol = "R"
 
 [population]
 value = 3092816
@@ -78,7 +143,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Namibia.svg"
 author = "SVG by Vzb83~commonswiki et al."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Namibia_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Sossusvlei"
+description = "A white clay pan among the red dunes of the Namib, the world's oldest desert. The dunes around it rise over 300 metres, and the pan holds water only in rare good rains."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Sossusvlei.jpg"
+author = "Ikiwaner"
+license = "GFDL 1.2"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Kolmanskop"
+description = "A deserted German colonial diamond town near Lüderitz, abandoned in 1956. Wind-blown sand has buried the rooms and drifts through the doorways, and guided tours walk through the ruins."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Kolmanskop_-_ghost_town_in_Namibia2.jpg"
+author = "Ralf Hüsges"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+caption = "Fish River Canyon"
+description = "The Fish River has cut the largest canyon in Africa, about 160 kilometres long and up to 550 metres deep. Hikers walk the five-day trail down the river bed in the dry season."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Fish_River_Canyon_Namibia.jpg"
+author = "Thomas Schoch"
+license = "CC BY-SA 3.0"

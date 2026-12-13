@@ -1,11 +1,35 @@
 id = "malta"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Malta",
+	"https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf",
+]
+script = ["Latin"]
+demonym = "Maltese"
 wikipedia = "Malta"
+driving = "left"
 
 [name]
 official = "Malta"
+long = "Republic of Malta"
+
+[[capital]]
+city = "Valletta"
+role = "official"
+
+[language]
+official = ["Maltese", "English"]
+second = ["English"]
+source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
+
+[[language.spoken]]
+name = "Maltese"
+share = 97.0
+year = 2012
+source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
 
 [code]
 alpha_2 = "MT"
@@ -30,6 +54,18 @@ source = "https://api.worldbank.org/v2/country/MLT/indicator/SP.POP.TOTL?format=
 value = 315.2
 year = 2024
 source = "https://api.worldbank.org/v2/country/MLT/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 173
+area = 201
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[independence]
+date = "1964-09-21"
+from = "United Kingdom"
 
 [[religion]]
 group = "buddhist"
@@ -73,14 +109,6 @@ share = 5.3
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
-[world_rank]
-population = 173
-area = 201
-
-[outline]
-file = "outline.svg"
-source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
-
 [[picture]]
 slot = 1
 kind = "flag"
@@ -89,3 +117,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Malta_in_Europe.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Valletta"
+description = "The fortified capital built by the Knights of St John in the 16th century, a UNESCO site. Its bastions look over the Grand Harbour."
+source = "https://commons.wikimedia.org/wiki/File:St_Sebastian_Curtain_(cropped).jpg"
+author = "Mandyy88"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Ħaġar Qim"
+description = "A megalithic temple complex of about 3600–3200 BC, older than the pyramids. Its largest stone weighs about 20 tonnes."
+source = "https://commons.wikimedia.org/wiki/File:Facade_Hagar_Qim.jpg"
+author = "Hamelin de Guettelet"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Mdina"
+description = "The old walled capital in the middle of the island, with narrow lanes and Norman and Baroque buildings. It is nicknamed the Silent City."
+source = "https://commons.wikimedia.org/wiki/File:Malta_-_Mdina_(Triq_San_Oswald)_02_ies.jpg"
+author = "Frank Vincentz"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Kemmuna / Comino"
+description = "A small island between Malta and Gozo, with the Blue Lagoon's clear shallow water. It has few residents and no cars."
+source = "https://commons.wikimedia.org/wiki/File:Sudika_Kemmuna.jpg"
+author = "Sudika"
+license = "CC BY-SA 3.0"

@@ -4,12 +4,31 @@ host = ["Türkiye", "Iraq", "Iran (Islamic Republic of)", "Syrian Arab Republic"
 sources = [
 	"https://en.wikipedia.org/wiki/Kurdistan",
 	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/2017_Kurdistan_Region_independence_referendum",
+	"https://en.wikipedia.org/wiki/Kurdish%E2%80%93Turkish_conflict_(1978%E2%80%93present)",
 ]
+script = ["Latin", "Arabic", "Cyrillic"]
+demonym = "Kurdish"
 wikipedia = "Kurdistan"
 
 [name]
 official = "Kurdistan"
 variant = ["Greater Kurdistan"]
+local = ["کوردستان"]
+
+[[referendum]]
+date = "2017-09-25"
+question = "Do you want the Kurdistan Region and the Kurdistani areas outside the Region to become an independent state?"
+recognized = false
+turnout = 72.2
+yes = 92.7
+source = "https://en.wikipedia.org/wiki/2017_Kurdistan_Region_independence_referendum"
+
+[[conflict]]
+start = "1978-11-27"
+outcome = "ongoing"
+side = ["PKK", "Türkiye"]
+source = "https://en.wikipedia.org/wiki/Kurdish%E2%80%93Turkish_conflict_(1978%E2%80%93present)"
 
 [[picture]]
 slot = 1
@@ -22,7 +41,28 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
+framing = "inset"
 file = "picture-2.png"
 source = "https://commons.wikimedia.org/wiki/File:Kurdish-inhabited_areas_(orthographic_projection_with_inset).svg"
 author = "Isochrone"
 license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Qelay Hewlêr / Erbil Citadel"
+description = "A walled mound in the centre of Erbil, built up over thousands of years of settlement. Its old houses and gate are a UNESCO World Heritage site and the symbol of the Kurdistan Region."
+source = "https://commons.wikimedia.org/wiki/File:Hawler_Castle.jpg"
+author = "jan kurdistani"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+file = "picture-4.jpg"
+caption = "Newroz"
+description = "The Kurdish new year in March, celebrated with bonfires, dancing and picnics in the mountains. Fire is jumped and torches are carried to mark the end of winter."
+source = "https://commons.wikimedia.org/wiki/File:Iranian_Kurds_celebrating_Nowruz.jpg"
+author = "Keyvan Firouzei"
+license = "CC BY 4.0"

@@ -1,11 +1,47 @@
 id = "togo"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Togo",
+	"https://en.wikipedia.org/wiki/Languages_of_Togo",
+	"http://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/to_r7_sor_fr.pdf",
+]
+script = ["Latin"]
+demonym = "Togolese"
 driving = "right"
 wikipedia = "Togo"
 
 [name]
 official = "Togo"
+long = "Togolese Republic"
+local = ["République togolaise"]
+
+[[capital]]
+city = "Lomé"
+role = "official"
+
+[language]
+official = ["French"]
+minority = ["Ewe", "Kabiyé"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Togo"
+
+[[language.spoken]]
+name = "Ewe"
+share = 29
+year = 2017
+source = "http://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/to_r7_sor_fr.pdf"
+
+[[language.spoken]]
+name = "Kabiyé"
+share = 14
+year = 2017
+source = "http://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/to_r7_sor_fr.pdf"
+
+[independence]
+date = "1960-04-27"
+from = "France"
 
 [code]
 alpha_2 = "TG"
@@ -70,3 +106,33 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Togo_(3-2).svg"
 author = "Sangjinhwa"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Togo_(orthographic_projection).svg"
+author = "M.Bitton"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Koutammakou"
+description = "Landscape of the Batammariba people with earthen Takienta tower houses, some two storeys high, farmed and kept by families; a UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:Tata_Somba_de_Nadoba.jpg"
+author = "Step may"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Monument de l'Indépendance / Independence Monument"
+description = "A monument on the Place de l'Indépendance in Lomé, marking Togo's independence from France in 1960."
+source = "https://commons.wikimedia.org/wiki/File:Lom%C3%A9-Monument_de_l%27Ind%C3%A9pendance.jpg"
+author = "twohundred 2010"
+license = "CC BY-SA 2.0"

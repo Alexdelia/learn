@@ -1,6 +1,6 @@
 id = "british_virgin_islands"
 kind = "territory"
-controller = "United Kingdom"
+controller = "United Kingdom of Great Britain and Northern Ireland"
 demonym = "Virgin Islander"
 sources = [
 	"https://unterm.un.org/unterm2/en/country",

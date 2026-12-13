@@ -1,11 +1,43 @@
 id = "croatia"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Croatia",
+	"https://en.wikipedia.org/wiki/Demographics_of_Croatia",
+]
+script = ["Latin"]
+demonym = "Croatian"
 wikipedia = "Croatia"
+driving = "right"
 
 [name]
 official = "Croatia"
+long = "Republic of Croatia"
+former = ["Socialist Republic of Croatia"]
+local = ["Hrvatska"]
+
+[[capital]]
+city = "Zagreb"
+role = "official"
+
+[language]
+official = ["Croatian"]
+minority = ["Italian", "Serbian", "Hungarian", "Czech", "Slovak", "Ruthenian"]
+source = "https://en.wikipedia.org/wiki/Demographics_of_Croatia"
+
+[[language.spoken]]
+name = "Croatian"
+share = 95.2
+year = 2021
+source = "https://en.wikipedia.org/wiki/Demographics_of_Croatia"
+
+[[language.spoken]]
+name = "Serbian"
+share = 1.2
+year = 2021
+source = "https://en.wikipedia.org/wiki/Demographics_of_Croatia"
 
 [code]
 alpha_2 = "HR"
@@ -31,6 +63,18 @@ value = 88070.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/HRV/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[world_rank]
+population = 131
+area = 116
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[independence]
+date = "1991-06-25"
+from = "Yugoslavia"
+
 [[religion]]
 group = "christian"
 share = 90.8
@@ -55,14 +99,6 @@ share = 6.7
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
-[world_rank]
-population = 131
-area = 116
-
-[outline]
-file = "outline.svg"
-source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
-
 [[picture]]
 slot = 1
 kind = "flag"
@@ -71,3 +107,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg"
 author = "Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370, MaGa (based on Decision of the Parliament)"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Croatia_in_Europe.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Dubrovačke gradske zidine / Dubrovnik city walls"
+description = "The medieval city walls of Dubrovnik, a UNESCO site, run about 2 km around the old town above the Adriatic. Walking the full circuit is the city's classic sight."
+source = "https://commons.wikimedia.org/wiki/File:The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg"
+author = "Zysko serhii"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Plitvička jezera / Plitvice Lakes"
+description = "Sixteen terraced lakes linked by waterfalls in a forested karst valley, Croatia's oldest national park. Boardwalks let visitors walk over the water."
+source = "https://commons.wikimedia.org/wiki/File:View_in_Plitvice_Lakes_National_Park.jpg"
+author = "Zysko serhii"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Dioklecijanova palača / Diocletian's Palace"
+description = "The Roman palace built for Emperor Diocletian around AD 300, now the centre of Split. Its peristyle and cellars are part of the living city."
+source = "https://commons.wikimedia.org/wiki/File:Croatia-01239_-_The_Peristil_(9551533404).jpg"
+author = "Dennis G. Jarvis"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Zagrebačka katedrala / Zagreb Cathedral"
+description = "The neo-Gothic cathedral of the capital, with two 108 m spires. It is the tallest church in Croatia."
+source = "https://commons.wikimedia.org/wiki/File:Zagreb_Cathedral_02.jpg"
+author = "Bernard Gagnon"
+license = "CC BY-SA 4.0"

@@ -1,11 +1,28 @@
 id = "paraguay"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Paraguay",
+	"https://www.constituteproject.org/constitution/Paraguay_2011",
+]
+script = ["Latin"]
+demonym = "Paraguayan"
 driving = "right"
 wikipedia = "Paraguay"
 
 [name]
 official = "Paraguay"
+long = "Republic of Paraguay"
+
+[[capital]]
+city = "Asunción"
+role = "official"
+
+[language]
+official = ["Spanish", "Guaraní"]
+source = "https://www.constituteproject.org/constitution/Paraguay_2011"
 
 [code]
 alpha_2 = "PY"
@@ -65,3 +82,46 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay.svg"
 author = "Republica del Paraguay"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:PRY_orthographic.svg"
+author = "Addicted04"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Represa de Itaipú / Itaipu Dam"
+description = "A huge hydroelectric dam on the Paraná River, built jointly by Paraguay and Brazil and opened in 1984. Its spillway and powerhouse are among the largest in the world, and guided tours cross the dam."
+source = "https://commons.wikimedia.org/wiki/File:Itaipu_geral.jpg"
+author = "Jonas de Carvalho"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Palacio de los López / López Palace"
+description = "The presidential palace of Paraguay on the waterfront of Asunción, a neo-classical building finished in 1892. It is the seat of the presidency and a landmark of the old city."
+source = "https://commons.wikimedia.org/wiki/File:Palacio_de_los_L%C3%B3pez_Asunci%C3%B3n_1.jpg"
+author = "MosheA"
+license = "CC0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "La Santísima Trinidad de Paraná"
+description = "The ruins of a 17th-century Jesuit mission in southern Paraguay, a UNESCO World Heritage Site. Its stone church, bell tower and rows of houses for the Guaraní survive in a grass field."
+source = "https://commons.wikimedia.org/wiki/File:General_view_of_the_Jesuit_mission_of_La_Sant%C3%ADsima_Trinidad_de_Paran%C3%A1,_Paraguay.jpg"
+author = "Josep M. Gracia"
+license = "CC BY-SA 4.0"
+
+[independence]
+date = "1811-05-14"
+from = "Spain"

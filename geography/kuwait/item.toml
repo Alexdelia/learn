@@ -1,11 +1,32 @@
 id = "kuwait"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Kuwait",
+	"https://www.constituteproject.org/constitution/Kuwait_1992",
+]
+script = ["Arabic"]
+demonym = "Kuwaiti"
 driving = "right"
 wikipedia = "Kuwait"
 
 [name]
 official = "Kuwait"
+long = "State of Kuwait"
+local = ["الكويت"]
+
+[independence]
+date = "19 June 1961"
+from = "United Kingdom"
+
+[[capital]]
+city = "Kuwait City"
+role = "official"
+
+[language]
+official = ["Arabic"]
+source = "https://www.constituteproject.org/constitution/Kuwait_1992"
 
 [code]
 alpha_2 = "KW"
@@ -83,3 +104,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kuwait.svg"
 author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Kuwait_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Abraj al-Kuwait / Kuwait Towers"
+description = "Three concrete towers on the seafront, one with a viewing deck and a revolving restaurant in blue-green spheres. They were built in the 1970s and are the country's symbol."
+source = "https://commons.wikimedia.org/wiki/File:Kuwait_Towers_(158990699).jpg"
+author = "Em and Ernie from Calgary, Canada"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Al-Masjid al-Kabir / Grand Mosque of Kuwait"
+description = "The largest mosque in the country, opened in 1986, with a wide sand-coloured facade and a tall minaret. Its prayer hall holds tens of thousands of worshippers."
+source = "https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Exterior_South_Facade_5.jpg"
+author = "Zairon"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Souq Al-Mubarakiya"
+description = "An old covered market in central Kuwait City, with alleys of spices, dates, perfumes and food stalls. It is busiest in the evening, when families come to eat and shop."
+source = "https://commons.wikimedia.org/wiki/File:Kuwait_City_Souq_al-Mubarakeya_at_Night_01.jpg"
+author = "Zairon"
+license = "CC BY 4.0"

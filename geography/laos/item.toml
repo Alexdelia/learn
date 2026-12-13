@@ -1,11 +1,32 @@
 id = "laos"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Laos",
+]
+script = ["Lao"]
+demonym = "Laotian"
 driving = "right"
 wikipedia = "Laos"
 
 [name]
-official = "Laos"
+official = "Lao People's Democratic Republic"
+variant = ["Laos"]
+local = ["ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ"]
+
+[[capital]]
+city = "Vientiane"
+role = "official"
+
+[language]
+official = ["Lao"]
+source = "https://en.wikipedia.org/wiki/Laos"
+
+[independence]
+date = "1953-10-22"
+from = "France"
 
 [code]
 alpha_2 = "LA"
@@ -71,3 +92,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Laos.svg"
 author = "SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Laos_(orthographic_projection).svg"
+author = "Source file: Ssolbergj This file: Svenskbygderna (talk)"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Pha That Luang"
+description = "The gilded great stupa of Vientiane, the national symbol of Laos and its most sacred monument. Its gold spire rises above a square cloister, and the annual That Luang festival fills the grounds."
+source = "https://commons.wikimedia.org/wiki/File:Pha_That_Luang_Vientiane_Laos_Wikimedia_Commons.jpg"
+author = "Benh LIEU SONG"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Plain of Jars"
+description = "Hundreds of carved stone jars spread over the hills of Xiangkhouang Province, left by an unknown Iron Age culture. The largest jars weigh several tonnes, and the plain is still dotted with craters from the bombing of the Vietnam War era."
+source = "https://commons.wikimedia.org/wiki/File:20171115_Plain_of_Jars_Laos_2540_DxO.jpg"
+author = "Jakub Hałun"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Sai Bat / alms giving"
+description = "Buddhist monks of Luang Prabang walk the streets at dawn to collect sticky rice from kneeling villagers. The daily alms round is the best-known ritual of the former royal capital."
+source = "https://commons.wikimedia.org/wiki/File:Luang-Prabang_Laos_Buddhist-Monks-01.jpg"
+author = "CEphoto, Uwe Aranas"
+license = "CC BY-SA 3.0"

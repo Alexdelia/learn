@@ -1,11 +1,33 @@
 id = "afghanistan"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Afghanistan",
+	"https://www.constituteproject.org/constitution/Afghanistan_2004",
+]
 wikipedia = "Afghanistan"
+driving = "right"
+script = ["Arabic"]
+demonym = "Afghan"
 
 [name]
 official = "Afghanistan"
+long = "Islamic Emirate of Afghanistan"
+local = ["افغانستان"]
+
+[[capital]]
+city = "Kabul"
+role = "official"
+
+[language]
+official = ["Pashto", "Dari"]
+minority = ["Uzbek", "Turkmen", "Balochi", "Pashayi", "Nuristani", "Pamiri"]
+source = "https://www.constituteproject.org/constitution/Afghanistan_2004"
+
+[independence]
+date = "1919-08-19"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "AF"
@@ -59,3 +81,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Taliban.svg"
 author = "Original: Taliban Vector: Lexicon"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Afghanistan_(orthographic_projection).svg"
+author = "Shahid Parvez"
+license = "GFDL"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Band-e Amir"
+description = "A chain of deep blue lakes held back by natural travertine dams in the Hindu Kush, and Afghanistan's first national park. Families come to picnic and to boat on Band-e Haibat, the largest lake."
+source = "https://commons.wikimedia.org/wiki/File:Lake_Band-e-Amir.jpg"
+author = "Carl Montgomery"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Minar-e Jam / Minaret of Jam"
+description = "A 12th-century brick minaret, 62 metres tall, standing alone in the Hari Rud valley of Ghor. Its bands of Kufic script and geometric brickwork made it a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Minaret_jam_ghor_province_Afghanistan.jpg"
+author = "AhmadElhan"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "namesake"
+file = "picture-5.jpg"
+caption = "Tāžī Spay / Afghan hound"
+description = "A tall sighthound with a long silky coat and a curled tail, bred for hunting in the mountains of Afghanistan. The breed is named after the country and is now shown at dog shows worldwide."
+source = "https://commons.wikimedia.org/wiki/File:Afghan_Hound.jpg"
+author = "Photo by Sannse at the City of Birmingham Championship Dog Show, 29th August 2003"
+license = "CC BY-SA 3.0"

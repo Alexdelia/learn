@@ -1,6 +1,6 @@
 id = "pitcairn_islands"
 kind = "territory"
-controller = "United Kingdom"
+controller = "United Kingdom of Great Britain and Northern Ireland"
 sources = [
 	"https://en.wikipedia.org/wiki/Pitcairn_Islands",
 	"https://www.gov.pn/",

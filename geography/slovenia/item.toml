@@ -1,11 +1,26 @@
 id = "slovenia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Slovenia",
+	"https://www.constituteproject.org/constitution/Slovenia_2013",
+	"https://en.wikipedia.org/wiki/Languages_of_Slovenia",
+	"https://www.stat.si/StatWeb/en/news/Index/11375",
+]
+script = ["Latin"]
+demonym = "Slovene"
 driving = "right"
 wikipedia = "Slovenia"
 
 [name]
 official = "Slovenia"
+long = "Republic of Slovenia"
+local = ["Republika Slovenija"]
+
+[[capital]]
+city = "Ljubljana"
+role = "official"
 
 [code]
 alpha_2 = "SI"
@@ -69,6 +84,21 @@ area = 152
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[language]
+official = ["Slovene"]
+minority = ["Italian", "Hungarian"]
+source = "https://www.constituteproject.org/constitution/Slovenia_2013"
+
+[[language.spoken]]
+name = "Slovene"
+share = 84.0
+year = 2023
+source = "https://www.stat.si/StatWeb/en/news/Index/11375"
+
+[independence]
+date = "1991-06-25"
+from = "Yugoslavia"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -77,3 +107,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg"
 author = "Original: Marko Pogačnik Vector: Achim1999"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:EU-Slovenia.svg"
+author = "NuclearVacuum"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Blejsko jezero / Lake Bled"
+description = "A lake in the Julian Alps with a small island church in the middle and a castle on a cliff above the shore. Visitors row out to the island and walk the path around the water."
+source = "https://commons.wikimedia.org/wiki/File:Lake_Bled_from_the_Mountain.jpg"
+author = "Canadianhockey91"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Zmajski most / Dragon Bridge"
+description = "A bridge over the Ljubljanica in the centre of Ljubljana, guarded by four copper dragons, the symbol of the city. Built in the early 20th century, it was one of the first large reinforced-concrete bridges in Europe."
+source = "https://commons.wikimedia.org/wiki/File:Dragons_Bridge,_Ljubljana_2.jpg"
+author = "Thomas Ledl"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Postojnska jama / Postojna Cave"
+description = "A 24 km karst cave system and the most visited cave in Europe, with halls of stalactites and stalagmites. A small train carries visitors into the cave and walkways lead through the chambers."
+source = "https://commons.wikimedia.org/wiki/File:Postojna_(22206343750).jpg"
+author = "Ivan Ivankovic from Dubrovnik, Croatia"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Triglav"
+description = "Slovenia's highest mountain at 2,864 m, in the Julian Alps, and the peak shown on the national flag and coat of arms. Climbers reach the summit by a protected via ferrata, in a national park."
+source = "https://commons.wikimedia.org/wiki/File:Triglav.jpg"
+author = "Andrej Jakobčič"
+license = "CC BY-SA 3.0"

@@ -1,11 +1,53 @@
 id = "andorra"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Andorra",
+	"https://www.ari.ad/noticies/lestudi-coneixements-usos-linguistics-indica-catala",
+	"https://www.thearda.com/world-religion/national-profiles?u=6c",
+]
+script = ["Latin"]
+demonym = "Andorran"
 wikipedia = "Andorra"
+driving = "right"
 
 [name]
 official = "Andorra"
+long = "Principality of Andorra"
+
+[[capital]]
+city = "Andorra la Vella"
+role = "official"
+
+[language]
+official = ["Catalan"]
+source = "https://www.ari.ad/noticies/lestudi-coneixements-usos-linguistics-indica-catala"
+
+[[language.spoken]]
+name = "Catalan"
+share = 44.0
+year = 2022
+source = "https://www.ari.ad/noticies/lestudi-coneixements-usos-linguistics-indica-catala"
+
+[[language.spoken]]
+name = "Spanish"
+share = 40.3
+year = 2022
+source = "https://www.ari.ad/noticies/lestudi-coneixements-usos-linguistics-indica-catala"
+
+[[language.spoken]]
+name = "Portuguese"
+share = 13.5
+year = 2022
+source = "https://www.ari.ad/noticies/lestudi-coneixements-usos-linguistics-indica-catala"
+
+[[language.spoken]]
+name = "French"
+share = 10.0
+year = 2022
+source = "https://www.ari.ad/noticies/lestudi-coneixements-usos-linguistics-indica-catala"
 
 [code]
 alpha_2 = "AD"
@@ -39,6 +81,24 @@ area = 191
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[[religion]]
+group = "christian"
+share = 90.8
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=6c"
+
+[[religion]]
+group = "other"
+share = 2.3
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=6c"
+
+[[religion]]
+group = "unaffiliated"
+share = 6.9
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=6c"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -46,4 +106,44 @@ file = "picture-1.png"
 caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg"
 author = "Original: Napoleon III Vector: HansenBCN"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Andorra_in_Europe.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Refugi de Perafita / Perafita refuge"
+description = "A stone mountain refuge at about 2,200 m in the Madriu-Perafita-Claror valley, Andorra's only UNESCO site. Hikers cross the valley on footpaths between the ski resorts."
+source = "https://commons.wikimedia.org/wiki/File:Refuge_perafita_andorra.jpg"
+author = "Aliento Más Allá"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Sant Joan de Caselles"
+description = "A Romanesque church of the 11th and 12th centuries near Canillo, with a tall square bell tower and frescoes inside. It is one of the best-preserved churches in the Pyrenees."
+source = "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Joan_de_Caselles_-_7.jpg"
+author = "MARIA ROSA FERRE"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Soldeu"
+description = "A ski village in the Grandvalira ski area, the largest in the Pyrenees. In winter it hosts World Cup races and fills with skiers."
+source = "https://commons.wikimedia.org/wiki/File:AndorraSoldeuView.JPG"
+author = "Ire2500"
 license = "Public domain"

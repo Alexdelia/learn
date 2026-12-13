@@ -1,11 +1,27 @@
 id = "montenegro"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Montenegro",
+	"https://www.constituteproject.org/constitution/Montenegro_2007",
+	"https://monstat.org/uploads/files/popis%202021/saopstenja/SAOPSTENJE_Popis%20stanovnistva%202023%20II_cg.pdf",
+	"https://rtcg.me/vijesti/drustvo/612761/srpskim-jezikom-govori-4318-odsto-crnogorskim-3452-odsto.html",
+	"https://en.wikipedia.org/wiki/Languages_of_Montenegro",
+]
+script = ["Latin", "Cyrillic"]
+demonym = "Montenegrin"
 driving = "right"
 wikipedia = "Montenegro"
 
 [name]
 official = "Montenegro"
+local = ["Crna Gora", "Црна Гора"]
+
+[[capital]]
+city = "Podgorica"
+role = "official"
+note = "administrative capital; Cetinje is the old royal capital"
 
 [code]
 alpha_2 = "ME"
@@ -63,6 +79,27 @@ area = 158
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[language]
+official = ["Montenegrin"]
+minority = ["Serbian", "Bosnian", "Albanian", "Croatian"]
+source = "https://www.constituteproject.org/constitution/Montenegro_2007"
+
+[[language.spoken]]
+name = "Serbian"
+share = 43.2
+year = 2023
+source = "https://rtcg.me/vijesti/drustvo/612761/srpskim-jezikom-govori-4318-odsto-crnogorskim-3452-odsto.html"
+
+[[language.spoken]]
+name = "Montenegrin"
+share = 34.5
+year = 2023
+source = "https://rtcg.me/vijesti/drustvo/612761/srpskim-jezikom-govori-4318-odsto-crnogorskim-3452-odsto.html"
+
+[independence]
+date = "2006-06-03"
+from = "Serbia and Montenegro"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -71,3 +108,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg"
 author = "B1mbo, Froztbyte, Great Brightstar"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:LocationMontenegro.svg"
+author = "By Rei-artur pt en Rei-artur blog"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Boka Kotorska / Bay of Kotor"
+description = "A winding, fjord-like bay on the Adriatic coast, hemmed in by steep limestone mountains with the walled town of Kotor at its head. Visitors come for the scenery, the old town and the climb to the fortress above it."
+source = "https://commons.wikimedia.org/wiki/File:Kotor_aerial_1.jpg"
+author = "kallerna"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Sveti Stefan"
+description = "A tiny islet resort joined to the shore by a narrow stone causeway, once a fishing village and now a hotel. Its red-tiled roofs and walls rising straight from the sea are one of Montenegro's best-known views."
+source = "https://commons.wikimedia.org/wiki/File:Sveti_Stefan_(06).jpg"
+author = "Marcin Konsek"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Manastir Ostrog / Ostrog Monastery"
+description = "A Serbian Orthodox monastery cut into a nearly vertical cliff above the Bjelopavlićka plain, founded in the 17th century. Pilgrims of several faiths climb up to it, making it the most visited monastery in Montenegro."
+source = "https://commons.wikimedia.org/wiki/File:Monasterio_de_Ostrog,_Montenegro,_2014-04-14,_DD_14.JPG"
+author = "Diego Delso"
+license = "CC BY-SA 3.0"

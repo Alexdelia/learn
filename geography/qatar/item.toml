@@ -1,11 +1,22 @@
 id = "qatar"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Qatar",
+	"https://www.gco.gov.qa/wp-content/uploads/2016/09/GCO-Constitution-English.pdf",
+	"https://en.wikipedia.org/wiki/Languages_of_Qatar",
+	"https://qm.org.qa/en/visit/heritage-sites/barzan-towers/",
+]
+script = ["Arabic"]
+demonym = "Qatari"
 driving = "right"
 wikipedia = "Qatar"
 
 [name]
 official = "Qatar"
+long = "State of Qatar"
+local = ["دولة قطر"]
 
 [code]
 alpha_2 = "QA"
@@ -83,3 +94,56 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Qatar.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Qatar_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Mathaf al-Fann al-Islami / Museum of Islamic Art"
+description = "Building by I. M. Pei on its own island off the Doha corniche, opened in 2008, with a collection of Islamic art from three continents. Its pale stone cube and dome are the city's best-known sight."
+source = "https://commons.wikimedia.org/wiki/File:IslamicArtMuseumDohaSkyline.jpg"
+author = "Mohamod Fasil"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Hisn az-Zubarah / Zubarah Fort"
+description = "Restored fort beside the ruined trading and pearl-diving town of Zubarah on the north-west coast. The walled site is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Zubarah_Fort1.jpg"
+author = "G Vishnu Gopal"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Abraj Barzan / Barzan Towers"
+description = "Pair of watchtowers at Umm Salal Mohammed, built by Sheikh Mohammed bin Jassim Al Thani, founder of the village, and restored beside the old mosque. Barzan, the western tower, stands 14 m high on three levels with a T-shaped plan; the eastern tower is rectangular, of stone clad in mud. They are thought to have guarded the village wells and farmland."
+source = "https://commons.wikimedia.org/wiki/File:Barzan_towers_3.jpg"
+author = "Ziad Hunesh"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Doha"
+role = "official"
+
+[language]
+official = ["Arabic"]
+second = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Qatar"
+
+[independence]
+date = "1971-09-03"
+from = "United Kingdom"

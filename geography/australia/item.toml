@@ -5,7 +5,6 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
 	"https://en.wikipedia.org/wiki/Australia",
-	"https://www.abs.gov.au/census/find-census-data/quickstats/2021/AUS",
 	"https://www.directory.gov.au/about-australia/federation",
 ]
 demonym = "Australian"
@@ -28,12 +27,6 @@ role = "official"
 [language]
 official = ["English"]
 source = "https://en.wikipedia.org/wiki/Languages_of_Australia"
-
-[[language.spoken]]
-name = "English"
-share = 72.0
-year = 2021
-source = "https://www.abs.gov.au/census/find-census-data/quickstats/2021/AUS"
 
 [code]
 alpha_2 = "AU"

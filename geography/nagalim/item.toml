@@ -1,0 +1,59 @@
+id = "nagalim"
+kind = "movement"
+host = ["India", "Myanmar"]
+sources = [
+	"https://en.wikipedia.org/wiki/Naga_nationalism",
+	"https://en.wikipedia.org/wiki/Naga_conflict",
+	"https://en.wikipedia.org/wiki/Naga_languages",
+]
+wikipedia = "Naga nationalism"
+script = ["Latin"]
+demonym = "Naga"
+
+[name]
+official = "Nagalim"
+
+[[conflict]]
+start = "1958-09-11"
+outcome = "ongoing low-level insurgency"
+side = ["India", "Myanmar", "Naga nationalist groups"]
+source = "https://en.wikipedia.org/wiki/Naga_conflict"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Unofficial_flag_of_Nagaland.svg"
+author = "Ch1902"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Nagaland_in_India_(disputed_hatched).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "event"
+file = "picture-3.jpg"
+caption = "Hornbill Festival"
+description = "The Hornbill Festival, held each December at Kisama near Kohima, where Naga tribes gather in traditional dress to dance, sing and compete."
+source = "https://commons.wikimedia.org/wiki/File:Hornbill_Festival_Nagaland_01.jpg"
+author = "Kaushik Mishra"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Morung"
+description = "A morung, the traditional Naga men's house, rebuilt at the Kisama heritage village with carved posts and a steep thatched roof."
+source = "https://commons.wikimedia.org/wiki/File:Naga_Morung,_Kisama_heritage_village.jpg"
+author = "JyotiPN"
+license = "CC BY-SA 4.0"

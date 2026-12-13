@@ -1,0 +1,68 @@
+id = "sindhudesh"
+kind = "movement"
+host = ["Pakistan"]
+sources = [
+	"https://en.wikipedia.org/wiki/Sindhudesh_movement",
+	"https://en.wikipedia.org/wiki/Insurgency_in_Sindh",
+	"https://en.wikipedia.org/wiki/Sindh",
+	"https://www.un.org/en/about-us/member-states",
+]
+wikipedia = "Sindhudesh movement"
+script = ["Arabic"]
+demonym = "Sindhi"
+
+[name]
+official = "Sindhudesh"
+local = ["سنڌوديش"]
+
+[[host_share]]
+host = "Pakistan"
+population = 23.1
+area = 17.7
+year = 2023
+source = "https://en.wikipedia.org/wiki/Sindh"
+
+[[conflict]]
+start = "2003"
+outcome = "ongoing"
+side = ["Pakistan", "Sindhudesh Revolutionary Army"]
+source = "https://en.wikipedia.org/wiki/Insurgency_in_Sindh"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Sindhudesh.svg"
+author = "Bandera_Sindhu_Desh.png: jolle derivative work: Mnmazur (talk)"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Sindh_in_Pakistan.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "use"
+file = "picture-3.jpg"
+caption = "Ajrak"
+description = "A block-printed shawl in deep red and indigo, made in Sindh and worn across the province. The dyeing and printing are done by hand with wooden blocks, and the cloth is a symbol of Sindhi identity."
+source = "https://commons.wikimedia.org/wiki/File:Ajrak.jpg"
+author = "Ahub1988"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Shah Jahan Masjid / Shah Jahan Mosque"
+description = "A 17th-century mosque in Thatta, covered in blue and turquoise tilework and crowned with 93 domes. Its acoustics let a speaker be heard across the prayer hall without amplification."
+source = "https://commons.wikimedia.org/wiki/File:Shah_jahan_mosque_-Thatta_7(asad_aman).jpg"
+author = "Amanasad83"
+license = "CC BY-SA 4.0"

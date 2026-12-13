@@ -1,6 +1,6 @@
 id = "turks_and_caicos_islands"
 kind = "territory"
-controller = "United Kingdom"
+controller = "United Kingdom of Great Britain and Northern Ireland"
 demonym = "Turks and Caicos Islander"
 sources = [
 	"https://unterm.un.org/unterm2/en/country",

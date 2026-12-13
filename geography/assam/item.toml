@@ -1,0 +1,68 @@
+id = "assam"
+kind = "movement"
+host = ["India"]
+sources = [
+	"https://en.wikipedia.org/wiki/Assam_separatist_movements",
+	"https://en.wikipedia.org/wiki/United_Liberation_Front_of_Asom",
+	"https://en.wikipedia.org/wiki/Assam",
+	"https://en.wikipedia.org/wiki/Assamese_language",
+]
+wikipedia = "Assam separatist movements"
+script = ["Bengali-Assamese"]
+demonym = "Assamese"
+
+[name]
+official = "Assam"
+
+[[host_share]]
+host = "India"
+population = 2.6
+area = 2.4
+year = 2011
+source = "https://en.wikipedia.org/wiki/Assam"
+
+[[conflict]]
+start = "1990-11-27"
+outcome = "ongoing low-level insurgency"
+side = ["India", "ULFA and other separatist groups"]
+source = "https://en.wikipedia.org/wiki/Assam_separatist_movements"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Assam_in_India_(disputed_hatched).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Gor / one-horned rhinoceros"
+description = "The Indian one-horned rhinoceros in Kaziranga National Park, Assam's best-known animal and the reason for the park's World Heritage status."
+source = "https://commons.wikimedia.org/wiki/File:Indian_rhinoceros_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_06.jpg"
+author = "Tisha Mukherjee"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+file = "picture-4.jpg"
+caption = "Bihu"
+description = "Bihu dancers with dhol drums and pepa horns at the spring festival, Assam's biggest celebration."
+source = "https://commons.wikimedia.org/wiki/File:Bihu_dance_of_Assam.jpg"
+author = "Diganta Talukdar"
+license = "CC0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Kamakhya Temple"
+description = "The Kamakhya Temple in Guwahati, one of India's oldest Shakti temples, known for its beehive-shaped tower and the Ambubachi Mela."
+source = "https://commons.wikimedia.org/wiki/File:Kamakhya_Temple,_Guwahati.jpg"
+author = "Kunal Dalui"
+license = "CC BY-SA 3.0"

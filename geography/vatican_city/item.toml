@@ -1,11 +1,24 @@
 id = "vatican_city"
 kind = "country"
-tags = ["todo"]
+un = "observer"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Vatican_City",
+	"https://en.wikipedia.org/wiki/Holy_See",
+	"https://unterm.un.org/unterm2/en/country",
+]
+script = ["Latin"]
 driving = "right"
 wikipedia = "Vatican City"
 
 [name]
-official = "Vatican City"
+official = "Holy See"
+variant = ["Vatican City", "Vatican"]
+local = ["Santa Sede", "Stato della Città del Vaticano"]
+
+[[capital]]
+city = "Vatican City"
+role = "official"
 
 [code]
 alpha_2 = "VA"
@@ -25,12 +38,25 @@ value = 949
 year = 2024
 source = "https://www.wikidata.org/wiki/Q237"
 
+[area]
+value = 0.4
+year = 2024
+source = "https://www.wikidata.org/wiki/Q237"
+
 [world_rank]
 population = 242
 
 [outline]
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[language]
+official = ["Italian"]
+source = "https://en.wikipedia.org/wiki/Vatican_City"
+
+[independence]
+date = "1929-02-11"
+from = "Italy"
 
 [[picture]]
 slot = 1
@@ -40,3 +66,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Vatican_City_(2023%E2%80%93present).svg"
 author = "Goran_tek-en"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Location_of_the_Vatican_City_in_Europe.svg"
+author = "Elevatorrailfan"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Basilica di San Pietro / St. Peter's Basilica"
+description = "The Renaissance church in Vatican City, built over the tomb of Saint Peter, with a dome by Michelangelo and a colonnaded square in front. It is the largest church in the world and the centre of the Catholic Church."
+source = "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg"
+author = "Alvesgaspar"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Cappella Sistina / Sistine Chapel"
+description = "The pope's private chapel, whose ceiling Michelangelo painted between 1508 and 1512 with scenes from Genesis, including the Creation of Adam. The cardinals meet here to elect a new pope."
+source = "https://commons.wikimedia.org/wiki/File:Sistine_Chapel_ceiling_02_(brightened).jpg"
+author = "Antoine Taveneaux"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Piazza San Pietro / St. Peter's Square"
+description = "A vast elliptical square in front of St. Peter's Basilica, enclosed by Bernini's four rows of columns and centred on an obelisk from Egypt. Crowds gather here for the pope's blessing and for mass."
+source = "https://commons.wikimedia.org/wiki/File:St_Peter%27s_Square,_Vatican_City_-_April_2007.jpg"
+author = "Diliff"
+license = "CC BY-SA 3.0"

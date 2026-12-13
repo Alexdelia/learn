@@ -1,11 +1,51 @@
 id = "peru"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Peru",
+	"https://en.wikipedia.org/wiki/Languages_of_Peru",
+	"https://cdn.www.gob.pe/uploads/document/file/105178/_29735_-_15-10-2012_05_05_08_-LEY_29735.pdf?v=1673977790",
+	"https://cdn.www.gob.pe/uploads/document/file/9736328/7961520-resolucion-ministerial-n-000084-2026-mc.pdf?v=1775138057",
+	"https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1806/files/basic-html/page23.html",
+	"https://www.bcrp.gob.pe/",
+]
+script = ["Latin"]
+demonym = "Peruvian"
 driving = "right"
 wikipedia = "Peru"
 
 [name]
 official = "Peru"
+long = "Republic of Peru"
+
+[[capital]]
+city = "Lima"
+role = "official"
+
+[language]
+official = ["Spanish"]
+minority = ["Achuar", "Aymara", "Amahuaca", "Arabela", "Ashaninka", "Asheninka", "Awajún", "Bora", "Cashinahua", "Ese Eja", "Harakbut", "Ikitu", "Jaqaru", "Kakataibo", "Kakinte", "Kandozi-Chapra", "Kapanawa", "Kukama Kukamiria", "Madija", "Maijiki", "Matsés", "Matsigenka", "Murui-Muinani", "Nahua", "Nomatsigenga", "Ocaina", "Quechua", "Secoya", "Sharanahua", "Shawi", "Shipibo-Konibo", "Shiwilu", "Ticuna", "Urarina", "Wampis", "Yagua", "Yaminahua", "Yanesha", "Yine"]
+source = "https://cdn.www.gob.pe/uploads/document/file/105178/_29735_-_15-10-2012_05_05_08_-LEY_29735.pdf?v=1673977790"
+
+[[language.spoken]]
+name = "Spanish"
+share = 82.9
+year = 2017
+source = "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1806/files/basic-html/page23.html"
+
+[[language.spoken]]
+name = "Quechua"
+share = 13.6
+year = 2017
+source = "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1806/files/basic-html/page23.html"
+
+[[language.spoken]]
+name = "Aymara"
+share = 1.6
+year = 2017
+source = "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1806/files/basic-html/page23.html"
 
 [code]
 alpha_2 = "PE"
@@ -17,7 +57,7 @@ vehicle = "PE"
 source = "https://www.wikidata.org/wiki/Q419"
 
 [[currency]]
-name = "Nuevo sol"
+name = "Peruvian sol"
 code = "PEN"
 symbol = "S/"
 
@@ -65,3 +105,56 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Peru.svg"
 author = "David Benbennick"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Peru_(orthographic_projection).svg"
+author = "Addicted04, Connormah"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Machu Picchu"
+description = "An Inca city on a ridge above the Urubamba valley, built in the 15th century and abandoned a century later. Its terraces and stone temples are reached by train or on the Inca Trail."
+source = "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG"
+author = "Diego Delso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Líneas de Nazca / Nazca Lines"
+description = "Large figures scratched into the desert floor of southern Peru between 500 BC and AD 500. The monkey, hummingbird and other shapes are best seen from a small plane."
+source = "https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_49.JPG"
+author = "Diego Delso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Vinicunca / Rainbow Mountain"
+description = "A ridge of striped red, yellow and green rock in the Andes near Cusco, coloured by minerals. Hikers reach it on a day trip at over 5,000 m."
+source = "https://commons.wikimedia.org/wiki/File:Monta%C3%B1aarcoirisperuabanto.jpg"
+author = "Diego Aldrin Abanto Ricce"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Cañón del Colca / Colca Canyon"
+description = "A deep canyon in the Andes near Arequipa, twice as deep as the Grand Canyon. Condors ride the morning updraughts at the Cruz del Condor viewpoint."
+source = "https://commons.wikimedia.org/wiki/File:ColcaCanyon.jpg"
+author = "Leon Petrosyan"
+license = "CC BY-SA 3.0"
+
+[independence]
+date = "1821-07-28"
+from = "Spain"

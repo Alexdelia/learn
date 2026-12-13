@@ -19,25 +19,6 @@ long = "Territory of Christmas Island"
 city = "Flying Fish Cove"
 role = "official"
 
-[language]
-[[language.spoken]]
-name = "English"
-share = 29.3
-year = 2021
-source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
-
-[[language.spoken]]
-name = "Mandarin"
-share = 13.9
-year = 2021
-source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
-
-[[language.spoken]]
-name = "Malay"
-share = 18.4
-year = 2021
-source = "https://abs.gov.au/census/find-census-data/quickstats/2021/90101"
-
 [code]
 alpha_2 = "CX"
 alpha_3 = "CXR"

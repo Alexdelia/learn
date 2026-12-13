@@ -1,11 +1,41 @@
 id = "bangladesh"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Bangladesh",
+	"https://en.wikipedia.org/wiki/Languages_of_Bangladesh",
+	"https://bdlaws.minlaw.gov.bd/act-details-367.html",
+	"https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2026/4/ab294617-988e-4afd-ad84-edc58abde8bb.pdf",
+]
 wikipedia = "Bangladesh"
+driving = "left"
+script = ["Bengali"]
+demonym = "Bangladeshi"
 
 [name]
 official = "Bangladesh"
+long = "People's Republic of Bangladesh"
+local = ["বাংলাদেশ"]
+
+[[capital]]
+city = "Dhaka"
+role = "official"
+
+[language]
+official = ["Bengali"]
+second = ["English"]
+source = "https://bdlaws.minlaw.gov.bd/act-details-367.html"
+
+[[language.spoken]]
+name = "Bengali"
+share = 99.2
+year = 2023
+source = "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2026/4/ab294617-988e-4afd-ad84-edc58abde8bb.pdf"
+
+[independence]
+date = "1971-03-26"
+from = "Pakistan"
 
 [code]
 alpha_2 = "BD"
@@ -77,3 +107,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Bangladesh_(orthographic_projection).svg"
+author = "Shahid Parvez. Based on a file by User:Ssolbergj"
+license = "GFDL"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Shaheed Minar"
+description = "The Central Shaheed Minar in Dhaka, built to remember the students killed in the 1952 Bengali language movement. Every 21 February, Language Movement Day, people walk to it in bare feet with flowers."
+source = "https://commons.wikimedia.org/wiki/File:Central_Shaheed_Minar_-_Dhaka_Medical_College_Campus_-_Dhaka_2015-05-31_2577.JPG"
+author = "Biswarup Ganguly"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Shaṭ Gombuj Masjid / Sixty Dome Mosque"
+description = "A 15th-century mosque in Bagerhat with sixty domes over a wide prayer hall, built during the Bengal Sultanate. It is the largest historic mosque in Bangladesh and part of a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque_at_Bagerhat_(2).jpg"
+author = "Anup Sadi"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Padma Setu / Padma Bridge"
+description = "A six-kilometre road and rail bridge across the Padma, the lower Ganges, opened in 2022. It links the southwest of the country to Dhaka and is the longest bridge in Bangladesh."
+source = "https://commons.wikimedia.org/wiki/File:Padma_Multipurpose_Bridge.jpg"
+author = "Jubair Bin Iqbal"
+license = "CC BY-SA 4.0"

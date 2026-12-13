@@ -1,11 +1,54 @@
 id = "senegal"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Senegal",
+	"https://en.wikipedia.org/wiki/Languages_of_Senegal",
+	"https://www.constituteproject.org/constitution/Senegal_2016.pdf?lang=en",
+	"https://www.vie-publique.sn/docs/f5ae8d48-de94-4dea-882b-990bdfa1958d/etat-structure-urbanisation-caracteristiques-socioculturelles-population-rgph-5-2023-ansd.pdf",
+]
+script = ["Latin"]
+demonym = "Senegalese"
 driving = "right"
 wikipedia = "Senegal"
 
 [name]
 official = "Senegal"
+long = "Republic of Senegal"
+local = ["République du Sénégal"]
+
+[[capital]]
+city = "Dakar"
+role = "official"
+
+[language]
+official = ["French"]
+minority = ["Wolof", "Pulaar", "Serer", "Diola", "Mandinka", "Soninke"]
+source = "https://www.constituteproject.org/constitution/Senegal_2016.pdf?lang=en"
+
+[[language.spoken]]
+name = "Wolof"
+share = 53.5
+year = 2023
+source = "https://www.vie-publique.sn/docs/f5ae8d48-de94-4dea-882b-990bdfa1958d/etat-structure-urbanisation-caracteristiques-socioculturelles-population-rgph-5-2023-ansd.pdf"
+
+[[language.spoken]]
+name = "Pulaar"
+share = 26.3
+year = 2023
+source = "https://www.vie-publique.sn/docs/f5ae8d48-de94-4dea-882b-990bdfa1958d/etat-structure-urbanisation-caracteristiques-socioculturelles-population-rgph-5-2023-ansd.pdf"
+
+[[language.spoken]]
+name = "Serer"
+share = 9.6
+year = 2023
+source = "https://www.vie-publique.sn/docs/f5ae8d48-de94-4dea-882b-990bdfa1958d/etat-structure-urbanisation-caracteristiques-socioculturelles-population-rgph-5-2023-ansd.pdf"
+
+[independence]
+date = "1960-04-04"
+from = "France"
 
 [code]
 alpha_2 = "SN"
@@ -58,3 +101,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Senegal.svg"
 author = "Original upload by Nightstallion"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Senegal_(orthographic_projection).svg"
+author = "Flappiefh"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Île de Gorée / Gorée Island"
+description = "A small car-free island off Dakar with colourful colonial houses and the House of Slaves, a memorial to the Atlantic slave trade and a UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:Gor%C3%A9e_-_Maison_des_esclaves_(2).JPG"
+author = "HaguardDuNord"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Monument de la Renaissance africaine / African Renaissance Monument"
+description = "A 49-metre bronze statue of a family on a hill above Dakar, unveiled in 2010 and taller than the Statue of Liberty."
+source = "https://commons.wikimedia.org/wiki/File:African_Renaissance_Monument_Dakar_2025.jpg"
+author = "Gromane"
+license = "CC0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Lac Rose / Pink Lake"
+description = "A salt lake near Dakar whose water turns pink from salt-loving algae; workers still harvest salt by hand from its shore."
+source = "https://commons.wikimedia.org/wiki/File:Lac_Rose_in_Senegal.jpg"
+author = "Arnault"
+license = "CC BY-SA 2.0"

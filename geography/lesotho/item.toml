@@ -1,11 +1,40 @@
 id = "lesotho"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Lesotho",
+	"https://www.budgetportal.gov.ls:7024/PDFDocuments/Act%20No.%202%20of%202025%2010th%20Amendment%20to%20the%20Constitution%20Act%202025-638913739294040040.pdf",
+	"https://www.afrobarometer.org/wp-content/uploads/2022/08/Les.R7_Summary-of-Results_7june18.pdf",
+]
+script = ["Latin"]
+demonym = "Mosotho"
 driving = "left"
 wikipedia = "Lesotho"
 
 [name]
 official = "Lesotho"
+long = "Kingdom of Lesotho"
+former = ["Basutoland"]
+local = ["Naha ea Lesotho"]
+
+[[capital]]
+city = "Maseru"
+role = "official"
+
+[language]
+official = ["Sesotho", "English", "isiXhosa", "isiPhuthi", "Lesotho Sign Language"]
+source = "https://www.budgetportal.gov.ls:7024/PDFDocuments/Act%20No.%202%20of%202025%2010th%20Amendment%20to%20the%20Constitution%20Act%202025-638913739294040040.pdf"
+
+[[language.spoken]]
+name = "Sesotho"
+share = 99.0
+year = 2017
+source = "https://www.afrobarometer.org/wp-content/uploads/2022/08/Les.R7_Summary-of-Results_7june18.pdf"
+
+[independence]
+date = "1966-10-04"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "LS"
@@ -17,14 +46,14 @@ vehicle = "LS"
 source = "https://www.wikidata.org/wiki/Q1013"
 
 [[currency]]
-name = "rand"
-code = "ZAR"
-symbol = "R"
-
-[[currency]]
 name = "loti"
 code = "LSL"
 symbol = "M"
+
+[[currency]]
+name = "rand"
+code = "ZAR"
+symbol = "R"
 
 [population]
 value = 2363325
@@ -78,7 +107,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Lesotho.svg"
 author = "See File history below for details."
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "inset"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Lesotho_(orthographic_projection_with_inset).svg"
+author = "Flappiefh"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Maletsunyane Falls"
+description = "A single free fall of about 190 metres over basalt cliffs near Semonkong, one of the highest single-drop waterfalls in Africa. The gorge below is reached on foot or by pony, and an abseil runs down beside the falls."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Lesotho_maletsunyane_falls.jpg"
+author = "Tim Sandell"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+caption = "Kobo ea Basotho / Basotho blanket"
+description = "A Mosotho rider wears a thick woollen blanket, the traditional dress of the highlands, on a sure-footed Basotho pony. Ponies remain the usual transport where roads do not reach the villages."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Basotho_blanket_lesotho.jpg"
+author = "Martina Buchmann Schärli"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Katse Dam"
+description = "The concrete arch dam on the Malibamatso River is the centrepiece of the Lesotho Highlands Water Project, which sends water through tunnels to South Africa and generates hydropower. Its reservoir is the largest lake in the country."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Katse_Dam-001.jpg"
+author = "Amada44"
 license = "Public domain"

@@ -1,11 +1,59 @@
 id = "singapore"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Singapore",
+	"https://en.wikipedia.org/wiki/Languages_of_Singapore",
+	"https://sso.agc.gov.sg/Constitution/Art153A",
+]
+script = ["Latin", "Chinese characters", "Tamil"]
+demonym = "Singaporean"
 driving = "left"
 wikipedia = "Singapore"
 
 [name]
 official = "Singapore"
+long = "Republic of Singapore"
+local = ["Singapura", "新加坡", "சிங்கப்பூர்"]
+
+[[capital]]
+city = "Singapore"
+role = "official"
+note = "city-state"
+
+[language]
+official = ["English", "Malay", "Mandarin", "Tamil"]
+source = "https://sso.agc.gov.sg/Constitution/Art153A"
+
+[[language.spoken]]
+name = "English"
+share = 48.3
+year = 2020
+source = "https://en.wikipedia.org/wiki/Languages_of_Singapore"
+
+[[language.spoken]]
+name = "Mandarin"
+share = 29.9
+year = 2020
+source = "https://en.wikipedia.org/wiki/Languages_of_Singapore"
+
+[[language.spoken]]
+name = "Malay"
+share = 9.2
+year = 2020
+source = "https://en.wikipedia.org/wiki/Languages_of_Singapore"
+
+[[language.spoken]]
+name = "Tamil"
+share = 2.5
+year = 2020
+source = "https://en.wikipedia.org/wiki/Languages_of_Singapore"
+
+[independence]
+date = "1965-08-09"
+from = "Malaysia"
 
 [code]
 alpha_2 = "SG"
@@ -83,3 +131,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg"
 author = "Original: Government of Singapore Vector: Zscout370"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Location_Singapore_ASEAN.svg"
+author = "ASDFGHJ"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Merlion"
+description = "The half-lion, half-fish statue at Marina Bay, the symbol of Singapore. It spouts water into the bay and visitors pose in front of it with the skyline behind."
+source = "https://commons.wikimedia.org/wiki/File:Merli%C3%B3n,_Marina_Bay,_Singapur,_2023-08-18,_DD_45-47_HDR.jpg"
+author = "Diego Delso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Marina Bay Sands"
+description = "The three-towered hotel, casino and mall with a ship-shaped SkyPark on top, opened in 2010. It anchors the Marina Bay skyline and its observation deck looks over the city."
+source = "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Dusk_2018-02-27.jpg"
+author = "Benh LIEU SONG (Flickr)"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Supertree Grove"
+description = "The steel and planting supertrees of Gardens by the Bay, up to 50 metres tall. A walkway links the trees and a light show runs each evening."
+source = "https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore1.jpg"
+author = "Mustang Joe"
+license = "CC0"
+
+[[picture]]
+slot = 6
+kind = "use"
+file = "picture-6.jpg"
+caption = "Hawker centre"
+description = "An open-air food court where stalls sell cheap local dishes such as chicken rice, laksa and char kway teow. Singapore's hawker culture is on the UNESCO intangible heritage list."
+source = "https://commons.wikimedia.org/wiki/File:Singapore_Hawker_Alexandra_Food_Centre.jpg"
+author = "Exec8"
+license = "CC BY-SA 4.0"

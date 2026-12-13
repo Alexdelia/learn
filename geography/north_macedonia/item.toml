@@ -1,11 +1,28 @@
 id = "north_macedonia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/North_Macedonia",
+	"https://www.constituteproject.org/constitution/Macedonia_2011",
+	"https://en.wikipedia.org/wiki/Languages_of_North_Macedonia",
+	"https://en.wikipedia.org/wiki/Demographics_of_North_Macedonia",
+	"https://www.stat.gov.mk/PrikaziSoopstenie_en.aspx?rbrtxt=146",
+]
+script = ["Cyrillic", "Latin"]
+demonym = "Macedonian"
 driving = "right"
 wikipedia = "North Macedonia"
 
 [name]
 official = "North Macedonia"
+long = "Republic of North Macedonia"
+former = ["Macedonia", "Republic of Macedonia"]
+local = ["Северна Македонија", "Republika e Maqedonisë së Veriut"]
+
+[[capital]]
+city = "Skopje"
+role = "official"
 
 [code]
 alpha_2 = "MK"
@@ -63,6 +80,27 @@ area = 147
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[language]
+official = ["Macedonian"]
+minority = ["Albanian"]
+source = "https://en.wikipedia.org/wiki/Languages_of_North_Macedonia"
+
+[[language.spoken]]
+name = "Macedonian"
+share = 61.4
+year = 2021
+source = "https://en.wikipedia.org/wiki/Demographics_of_North_Macedonia"
+
+[[language.spoken]]
+name = "Albanian"
+share = 24.3
+year = 2021
+source = "https://en.wikipedia.org/wiki/Demographics_of_North_Macedonia"
+
+[independence]
+date = "1991-09-08"
+from = "Yugoslavia"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -71,3 +109,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg"
 author = "User:SKopp, redrawn by User:Gabbe"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:LocationNorthMacedonia.svg"
+author = "By Rei-artur pt en Rei-artur blog"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Crkva Sveti Jovan Kaneo / Church of St. John at Kaneo"
+description = "A small Orthodox church on a cliff above Lake Ohrid, built in the 13th century. Its terrace looks over the lake towards the Albanian shore and is the most photographed spot in North Macedonia."
+source = "https://commons.wikimedia.org/wiki/File:Church_of_St._John_at_Kaneo_6.jpg"
+author = "kallerna"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Kanjon Matka / Matka Canyon"
+description = "A steep limestone gorge on the Treska river west of Skopje, where a green lake winds between the cliffs. Boats take visitors up the canyon to caves and to the monastery of St. Andrew."
+source = "https://commons.wikimedia.org/wiki/File:Matka_Canyon_Skopje_3.jpg"
+author = "kallerna"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Kameni most / Stone Bridge"
+description = "A stone bridge of six arches across the Vardar in the centre of Skopje, built under the Ottomans in the 15th century. It links the old bazaar with the modern square and is the city's symbol."
+source = "https://commons.wikimedia.org/wiki/File:08_Skopje.jpg"
+author = "Делфина"
+license = "CC BY-SA 3.0"

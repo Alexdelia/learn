@@ -1,0 +1,88 @@
+id = "biafra"
+kind = "movement"
+host = ["Nigeria"]
+sources = [
+	"https://en.wikipedia.org/wiki/Biafra",
+	"https://en.wikipedia.org/wiki/Nigerian_Civil_War",
+	"https://en.wikipedia.org/wiki/Insurgency_in_Southeastern_Nigeria",
+	"https://en.wikipedia.org/wiki/Indigenous_People_of_Biafra",
+	"https://en.wikipedia.org/wiki/Eastern_Region,_Nigeria",
+	"https://en.wikipedia.org/wiki/Nigeria",
+	"https://api.worldbank.org/v2/country/NGA/indicator/SP.POP.TOTL?format=json&date=1965",
+]
+script = ["Latin"]
+demonym = "Biafran"
+wikipedia = "Biafra"
+
+[name]
+official = "Biafra"
+long = "Republic of Biafra"
+local = ["Bịafra"]
+
+[[capital]]
+city = "Enugu"
+role = "official"
+note = "1967"
+
+[[capital]]
+city = "Umuahia"
+role = "seat of government"
+note = "1967-1969"
+
+[[capital]]
+city = "Owerri"
+role = "seat of government"
+note = "1969-1970"
+
+[[host_share]]
+host = "Nigeria"
+population = 24.0
+area = 8.2
+year = 1965
+source = "https://en.wikipedia.org/wiki/Eastern_Region,_Nigeria"
+
+[independence]
+date = "1967-05-30"
+from = "Nigeria"
+
+[[conflict]]
+start = "1967-07-06"
+end = "1970-01-15"
+side = ["Nigeria", "Biafra"]
+outcome = "Biafra surrendered and rejoined Nigeria"
+source = "https://en.wikipedia.org/wiki/Nigerian_Civil_War"
+
+[[conflict]]
+start = "2021-01-16"
+side = ["Nigeria", "Indigenous People of Biafra"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Insurgency_in_Southeastern_Nigeria"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Biafra.svg"
+author = "Mysid"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Biafra_in_its_region.svg"
+author = "Milenioscuro"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "person"
+file = "picture-3.jpg"
+caption = "Odumegwu Ojukwu"
+description = "The Igbo colonel who led the Republic of Biafra during its secession and the Nigerian Civil War, and remained a symbol of the movement after his exile."
+source = "https://commons.wikimedia.org/wiki/File:Emeka_Ojukwu.jpg"
+author = "Satilijay"
+license = "CC0"

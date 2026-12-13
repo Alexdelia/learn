@@ -1,16 +1,26 @@
 id = "saudi_arabia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Saudi_Arabia",
+	"https://www.constituteproject.org/constitution/Saudi_Arabia_2005",
+]
+script = ["Arabic"]
+demonym = "Saudi"
 driving = "right"
 wikipedia = "Saudi Arabia"
 
 [name]
 official = "Saudi Arabia"
+long = "Kingdom of Saudi Arabia"
+variant = ["KSA"]
+local = ["المملكة العربية السعودية"]
 
 [code]
 alpha_2 = "SA"
 alpha_3 = "SAU"
-tld = [".sa", "AlSaudiah"]
+tld = [".sa"]
 ioc = "KSA"
 phone = "+966"
 vehicle = "KSA"
@@ -83,3 +93,64 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia.svg"
 author = "The Shura Council"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_(orthographic_projection).svg"
+author = "Keepscases, perlshaper"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Al-Masjid al-Haram / Great Mosque of Mecca"
+description = "The mosque built around the Kaaba in Mecca, the holiest site of Islam and the goal of the Hajj and umrah pilgrimages. It is the largest mosque in the world and is continually expanded to hold millions of worshippers."
+source = "https://commons.wikimedia.org/wiki/File:Supplicating_Pilgrim_at_Masjid_Al_Haram._Mecca,_Saudi_Arabia.jpg"
+author = "Ali Mansuri"
+license = "CC BY-SA 2.5"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Al-Masjid an-Nabawi / Prophet's Mosque"
+description = "Mosque in Medina built on the site of Muhammad's house, with the green dome over his tomb. It is the second holiest site of Islam, and pilgrims usually visit it after the Hajj."
+source = "https://commons.wikimedia.org/wiki/File:Masjid_Nabawi_The_Prophet%27s_Mosque,_Madina.jpg"
+author = "Muhammad Mahdi Karim"
+license = "GFDL 1.2"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Qasr al-Farid / Hegra tomb"
+description = "Rock-cut tomb of the Nabataean city of Hegra at Mada'in Salih, carved as a single block out of a sandstone outcrop. The site is Saudi Arabia's first UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Qasr_al_Farid.JPG"
+author = "Richard.hargas"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Dir'iyah / Diriyah"
+description = "Mud-brick capital of the first Saudi state, in the Wadi Hanifa on the edge of Riyadh. Its At-Turaif quarter, a UNESCO World Heritage Site, has been restored with its palaces and mosques."
+source = "https://commons.wikimedia.org/wiki/File:Dira_Square.JPG"
+author = "BroadArrow at English Wikipedia"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Riyadh"
+role = "official"
+
+[language]
+official = ["Arabic"]
+source = "https://en.wikipedia.org/wiki/Saudi_Arabia"
+
+[independence]
+date = "1932-09-23"

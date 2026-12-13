@@ -1,11 +1,41 @@
 id = "austria"
 kind = "country"
-tags = ["todo"]
+un = "member"
 driving = "right"
+script = ["Latin"]
+demonym = "Austrian"
 wikipedia = "Austria"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
+	"https://en.wikipedia.org/wiki/Austria",
+	"https://en.wikipedia.org/wiki/Languages_of_Austria",
+	"https://en.wikipedia.org/wiki/Austrian_State_Treaty",
+]
 
 [name]
 official = "Austria"
+long = "Republic of Austria"
+local = ["Österreich"]
+
+[[capital]]
+city = "Vienna"
+role = "official"
+
+[language]
+official = ["German"]
+minority = ["Burgenland Croatian", "Czech", "Hungarian", "Romani", "Slovak", "Slovene"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Austria"
+
+[[language.spoken]]
+name = "German"
+share = 93.0
+year = 2012
+source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
+
+[independence]
+date = "1955-07-27"
+from = "Allied occupation"
 
 [code]
 alpha_2 = "AT"
@@ -85,7 +115,56 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Austria.svg"
 author = "Bundesministerium für Landesverteidigung"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Austria_(orthographic_projection).svg"
+author = "NordNordWest"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Schloss Schönbrunn / Schönbrunn Palace"
+description = "Baroque palace that served as the summer residence of the Habsburg emperors, set in formal gardens west of Vienna. It is one of Austria's most visited sights and a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Schloss_Sch%C3%B6nbrunn_Wien_2014_(Zuschnitt_1).jpg"
+author = "Thomas Wolf, www.foto-tw.de"
+license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Hallstatt"
+description = "Small lakeside village in the Salzkammergut Alps, known for its salt mine and wooden houses stacked between the lake and the mountain. The Hallstatt culture of the early Iron Age is named after it."
+source = "https://commons.wikimedia.org/wiki/File:Hallstatt_village_and_mountain_reflections_on_Lake_Hallstatt,_Austria.jpg"
+author = "Gopavasanth"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "person"
+file = "picture-5.jpg"
+caption = "Wolfgang Amadeus Mozart"
+description = "Portrait of the Salzburg-born composer of The Marriage of Figaro and The Magic Flute, painted by Barbara Krafft in 1819. It is the best-known image of Mozart."
+source = "https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg"
+author = "Barbara Krafft"
+license = "Public domain"
+
+[[picture]]
+slot = 6
+kind = "use"
+file = "picture-6.jpg"
+caption = "Apfelstrudel"
+description = "Austrian apple strudel: thin pastry rolled around apples, sugar, cinnamon and raisins, served warm and often with vanilla sauce or whipped cream. It is a standard dessert in Viennese coffee houses."
+source = "https://commons.wikimedia.org/wiki/File:2015_0731_Apfelstrudel_Vanilleso%C3%9Fe_Edelweissh%C3%BCtte_S%C3%B6lden.jpg"
+author = "Takeaway"
+license = "CC BY-SA 4.0"

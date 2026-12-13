@@ -1,11 +1,35 @@
 id = "maldives"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Maldives",
+	"https://en.wikipedia.org/wiki/Demographics_of_the_Maldives",
+	"https://www.constituteproject.org/constitution/Maldives_2008",
+]
 wikipedia = "Maldives"
+driving = "left"
+script = ["Thaana"]
+demonym = "Maldivian"
 
 [name]
 official = "Maldives"
+long = "Republic of Maldives"
+former = ["Maldive Islands"]
+local = ["ދިވެހިރާއްޖެ"]
+
+[[capital]]
+city = "Malé"
+role = "official"
+
+[language]
+official = ["Dhivehi"]
+second = ["English"]
+source = "https://www.constituteproject.org/constitution/Maldives_2008"
+
+[independence]
+date = "1965-07-26"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "MV"
@@ -78,3 +102,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Maldives.svg"
 author = "See File history, below, for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Maldives_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Malé"
+description = "The capital of the Maldives, one of the most densely built small islands in the world, its colourful blocks packed between the harbour and the reef. Ferries and speedboats leave from here for the resort islands and atolls."
+source = "https://commons.wikimedia.org/wiki/File:Mal%C3%A9_Maldives_(2).jpg"
+author = "Gzzz"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Hukuru Miskiy / Friday Mosque"
+description = "The oldest mosque in Malé, built in 1658 with walls of carved coral stone. Its lacquered wooden ceiling and coral tombstones make it a national monument."
+source = "https://commons.wikimedia.org/wiki/File:Male%27_Hukuru_Miskiy_4.jpg"
+author = "Zairon"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Dhoni / Maldivian boat"
+description = "The traditional Maldivian sailing boat, with a curved bow and a tall lateen sail. Fishermen and islanders still use dhonis, and boat races are held during festivals."
+source = "https://commons.wikimedia.org/wiki/File:Traditional_Maldivian_Dhoni.jpg"
+author = "BadrNaseem"
+license = "CC BY-SA 2.0"

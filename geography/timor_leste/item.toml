@@ -1,11 +1,61 @@
 id = "timor_leste"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Timor-Leste",
+	"https://timor-leste.gov.tl/wp-content/uploads/2010/03/Constitution_RDTL_ENG.pdf",
+	"http://www.mof.gov.tl/wp-content/uploads/2011/06/Publication-2-English-Web.pdf",
+]
+script = ["Latin"]
+demonym = "Timorese"
 driving = "left"
 wikipedia = "Timor-Leste"
 
 [name]
 official = "Timor-Leste"
+long = "Democratic Republic of Timor-Leste"
+variant = ["East Timor"]
+local = ["Timór-Leste", "Timor Lorosa'e"]
+
+[[capital]]
+city = "Dili"
+role = "official"
+
+[language]
+official = ["Portuguese", "Tetum"]
+second = ["Indonesian", "English"]
+minority = ["Atauru", "Baikeno", "Bekais", "Bunak", "Fataluku", "Galoli", "Habun", "Idalaka", "Kawaimina", "Kemak", "Makalero", "Makasae", "Makuva", "Mambai", "Tokodede"]
+source = "https://timor-leste.gov.tl/wp-content/uploads/2010/03/Constitution_RDTL_ENG.pdf"
+
+[[language.spoken]]
+name = "Tetun-Dili/Prasa"
+share = 36.6
+year = 2010
+source = "http://www.mof.gov.tl/wp-content/uploads/2011/06/Publication-2-English-Web.pdf"
+
+[[language.spoken]]
+name = "Mambai"
+share = 12.5
+year = 2010
+source = "http://www.mof.gov.tl/wp-content/uploads/2011/06/Publication-2-English-Web.pdf"
+
+[[language.spoken]]
+name = "Makasae"
+share = 9.7
+year = 2010
+source = "http://www.mof.gov.tl/wp-content/uploads/2011/06/Publication-2-English-Web.pdf"
+
+[[language.spoken]]
+name = "Tetun-Terik"
+share = 6.0
+year = 2010
+source = "http://www.mof.gov.tl/wp-content/uploads/2011/06/Publication-2-English-Web.pdf"
+
+[independence]
+date = "2002-05-20"
+from = "Portugal and Indonesia"
 
 [code]
 alpha_2 = "TL"
@@ -20,9 +70,6 @@ source = "https://www.wikidata.org/wiki/Q574"
 name = "United States dollar"
 code = "USD"
 symbol = "$"
-
-[[currency]]
-name = "East Timor centavo coins"
 
 [population]
 value = 1418517
@@ -74,3 +121,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_East_Timor.svg"
 author = "See File history, below, for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Location_Timor-Leste_ASEAN.svg"
+author = "Ratherous"
+license = "CC0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Cristo Rei / Christ the King"
+description = "The 27-metre statue of Christ on a hill at Dili, with arms outstretched over the sea. It was built in 1996 during Indonesian rule and is the city's landmark."
+source = "https://commons.wikimedia.org/wiki/File:Cristo_Rei_of_Dili,_Timor-Leste.jpg"
+author = "Naval Surface Warriors"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Tais"
+description = "The woven cloth of Timor-Leste, made on backstrap looms in bright bands and used for sarongs, blankets and ceremonies. Weaving is a village craft passed down through generations."
+source = "https://commons.wikimedia.org/wiki/File:Tais_weaving_from_Timor_Leste.jpg"
+author = "Rahmaziz"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Uma Lulik / sacred house"
+description = "The sacred ancestral house of the Timorese, with a steep thatched roof and carved posts. It stores clan heirlooms and is used for ceremonies."
+source = "https://commons.wikimedia.org/wiki/File:Uma_lulik_Sorodou.jpg"
+author = "Isabel Nolasco"
+license = "CC BY-SA 4.0"

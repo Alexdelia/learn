@@ -1,11 +1,67 @@
 id = "philippines"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Philippines",
+	"https://en.wikipedia.org/wiki/Languages_of_the_Philippines",
+	"https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing",
+	"https://www.officialgazette.gov.ph/constitutions/1987-constitution/",
+]
+script = ["Latin"]
+demonym = "Filipino"
 driving = "right"
 wikipedia = "Philippines"
 
 [name]
 official = "Philippines"
+long = "Republic of the Philippines"
+local = ["Pilipinas"]
+
+[[capital]]
+city = "Manila"
+role = "official"
+note = "seat of government is Metro Manila"
+
+[language]
+official = ["Filipino", "English"]
+minority = ["Aklanon", "Bikol", "Cebuano", "Chavacano", "Hiligaynon", "Ibanag", "Ilocano", "Ivatan", "Kapampangan", "Kinaray-a", "Maguindanao", "Maranao", "Pangasinan", "Sambal", "Surigaonon", "Tagalog", "Tausug", "Waray", "Yakan"]
+source = "https://www.officialgazette.gov.ph/constitutions/1987-constitution/"
+
+[[language.spoken]]
+name = "Tagalog"
+share = 39.9
+year = 2020
+source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
+
+[[language.spoken]]
+name = "Bisaya/Binisaya"
+share = 16.0
+year = 2020
+source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
+
+[[language.spoken]]
+name = "Hiligaynon"
+share = 7.3
+year = 2020
+source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
+
+[[language.spoken]]
+name = "Ilocano"
+share = 7.1
+year = 2020
+source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
+
+[[language.spoken]]
+name = "Cebuano"
+share = 6.5
+year = 2020
+source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
+
+[independence]
+date = "1946-07-04"
+from = "United States"
 
 [code]
 alpha_2 = "PH"
@@ -65,3 +121,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:PHL_orthographic.svg"
+author = "Addicted04"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Banaue Rice Terraces"
+description = "The terraced rice fields of the Ifugao in the Cordillera, carved into the mountains over two thousand years. The Batad cluster is a UNESCO World Heritage Site and farmers still grow rice on the terraces."
+source = "https://commons.wikimedia.org/wiki/File:Banaue_Philippines_Batad-Rice-Terraces-02.jpg"
+author = "CEphoto, Uwe Aranas"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Chocolate Hills"
+description = "Hundreds of symmetrical grassy hills on Bohol that turn brown in the dry season, hence the name. They are a national geological monument and the island's best-known sight."
+source = "https://commons.wikimedia.org/wiki/File:Chocolate_Hills_-_edit.jpg"
+author = "Ramir Borja derivative work: MrPanyGoff"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Jeepney"
+description = "The converted minibus that serves as the Philippines' main public transport, decorated with chrome, paintings and slogans. It began after the Second World War from surplus US army jeeps."
+source = "https://commons.wikimedia.org/wiki/File:Manila,_Jeepney,_Philippines.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Bulkang Mayon / Mayon Volcano"
+description = "A near-perfect conical stratovolcano in Albay, the most active volcano in the Philippines. Its eruptions draw crowds and its symmetrical shape is a national symbol."
+source = "https://commons.wikimedia.org/wiki/File:Mayon_Volcano_as_of_March_2020.jpg"
+author = "Marisa Mercado"
+license = "CC BY-SA 4.0"

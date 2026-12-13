@@ -4,7 +4,6 @@ un = "member"
 sources = [
 	"https://en.wikipedia.org/wiki/Burkina_Faso",
 	"https://en.wikipedia.org/wiki/Languages_of_Burkina_Faso",
-	"http://web.archive.org/web/20251218104543/https://www.cia.gov/the-world-factbook/countries/burkina-faso/",
 	"https://unterm.un.org/unterm2/en/country",
 	"https://www.un.org/en/about-us/member-states",
 ]
@@ -119,12 +118,6 @@ role = "official"
 
 [language]
 source = "https://en.wikipedia.org/wiki/Languages_of_Burkina_Faso"
-
-[[language.spoken]]
-name = "Mooré"
-share = 52.9
-year = 2019
-source = "http://web.archive.org/web/20251218104543/https://www.cia.gov/the-world-factbook/countries/burkina-faso/"
 
 [independence]
 date = "1960-08-05"

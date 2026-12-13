@@ -1,11 +1,58 @@
 id = "the_gambia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/The_Gambia",
+	"https://en.wikipedia.org/wiki/Languages_of_the_Gambia",
+	"https://www.afrobarometer.org/wp-content/uploads/2022/02/gam_r7_sor.pdf",
+]
+script = ["Latin"]
+demonym = "Gambian"
 driving = "right"
 wikipedia = "The Gambia"
 
 [name]
-official = "The Gambia"
+official = "Gambia"
+long = "Republic of The Gambia"
+variant = ["The Gambia"]
+
+[[capital]]
+city = "Banjul"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_the_Gambia"
+
+[[language.spoken]]
+name = "Mandinka"
+share = 36
+year = 2018
+source = "https://www.afrobarometer.org/wp-content/uploads/2022/02/gam_r7_sor.pdf"
+
+[[language.spoken]]
+name = "Fula"
+share = 22
+year = 2018
+source = "https://www.afrobarometer.org/wp-content/uploads/2022/02/gam_r7_sor.pdf"
+
+[[language.spoken]]
+name = "Wolof"
+share = 14
+year = 2018
+source = "https://www.afrobarometer.org/wp-content/uploads/2022/02/gam_r7_sor.pdf"
+
+[[language.spoken]]
+name = "Jola"
+share = 12
+year = 2018
+source = "https://www.afrobarometer.org/wp-content/uploads/2022/02/gam_r7_sor.pdf"
+
+[independence]
+date = "1965-02-18"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "GM"
@@ -63,5 +110,55 @@ kind = "flag"
 file = "picture-1.svg"
 caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_The_Gambia.svg"
-author = "Vzb83 iThe source code of the previous SVG was invalid due to 39 errors."
+author = "Vzb83"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Gambia_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Kunta Kinteh Island"
+description = "A small island in the Gambia River with the ruins of Fort James, a slave-trade post linked to Alex Haley's Roots; a UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:James_Island_near_Juffureh_(4129325186).jpg"
+author = "Leonora (Ellie) Enking from East Preston, United Kingdom"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Arch 22"
+description = "A 35-metre arch in Banjul built in 1996 to mark the coup that brought Yahya Jammeh to power, with a museum at the top."
+source = "https://commons.wikimedia.org/wiki/File:Gambia,_Banjul,_Arch_22.jpg"
+author = "Hannu Sääskilahti"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Wassu stone circles"
+description = "Megalithic circles of red laterite pillars beside the Gambia River, raised by unknown builders between the 3rd century BC and the 16th century AD."
+source = "https://commons.wikimedia.org/wiki/File:Wassu_Stone_Cirles_shaunamullally_02.jpg"
+author = "shaunamullally"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "use"
+file = "picture-6.jpg"
+caption = "Fishing pirogue on the Gambia River"
+description = "Painted wooden pirogues still fish the river and the coast, and the catch is sold at Banjul's smokehouses and markets."
+source = "https://commons.wikimedia.org/wiki/File:Fishing_boat_The_Gambia.jpg"
+author = "qiv"
+license = "CC BY-SA 2.0"

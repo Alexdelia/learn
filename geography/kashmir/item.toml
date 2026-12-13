@@ -1,0 +1,71 @@
+id = "kashmir"
+kind = "movement"
+host = ["India", "Pakistan", "China"]
+sources = [
+	"https://en.wikipedia.org/wiki/Kashmir",
+	"https://en.wikipedia.org/wiki/Kashmir_conflict",
+	"https://en.wikipedia.org/wiki/Insurgency_in_Jammu_and_Kashmir",
+	"https://en.wikipedia.org/wiki/Kashmiri_language",
+]
+wikipedia = "Kashmir"
+script = ["Arabic"]
+demonym = "Kashmiri"
+
+[name]
+official = "Kashmir"
+variant = ["Jammu and Kashmir"]
+
+[[conflict]]
+start = "1989-07-13"
+outcome = "ongoing"
+side = ["India", "Kashmiri separatist groups"]
+source = "https://en.wikipedia.org/wiki/Insurgency_in_Jammu_and_Kashmir"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Jammu_and_Kashmir_(1952-2019).svg"
+author = "Created by Jammu and Kashmir National Conference"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Kashmir_(orthographic_projection).svg"
+author = "Hogweard"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Dal Lake"
+description = "Houseboats on Dal Lake in Srinagar, the summer capital of Jammu and Kashmir; the lake's floating gardens and houseboat stays are Kashmir's best-known images."
+source = "https://commons.wikimedia.org/wiki/File:Dal_Lake,_Srinagar,_Jammu_and_Kashmir.jpg"
+author = "Dashrathgoyal85"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Shikara"
+description = "A shikara, the narrow wooden boat of Dal Lake, poled by floating vendors and used to ferry visitors past beds of lotus."
+source = "https://commons.wikimedia.org/wiki/File:Empty_shikara_on_Dal_Lake,_Srinagar,_India_2013-08-23_(flickr_9967093983).jpg"
+author = "Fulvio Spada from Torino, Italy"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Kong / saffron"
+description = "Saffron crocuses in flower near Pampore, whose fields produce Kashmiri saffron, the most prized in the world."
+source = "https://commons.wikimedia.org/wiki/File:Kashmiri_saffron.jpg"
+author = "FADIND SOUL"
+license = "CC BY-SA 4.0"

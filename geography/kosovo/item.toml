@@ -1,11 +1,153 @@
 id = "kosovo"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Kosovo",
+	"https://en.wikipedia.org/wiki/International_recognition_of_Kosovo",
+	"https://en.wikipedia.org/wiki/Demographics_of_Kosovo",
+	"https://kryeministri.rks-gov.net/wp-content/uploads/2022/05/LAW_NO._02_L-37_ON_THE_USE_LANGUAGES1344.pdf",
+	"https://ecmikosova.org/minority-rights-in-kosovo/legal-framework",
+]
+script = ["Latin", "Cyrillic"]
+demonym = "Kosovar"
 wikipedia = "Kosovo"
+driving = "right"
 
 [name]
 official = "Kosovo"
+long = "Republic of Kosovo"
+local = ["Kosova", "Косово"]
+
+[[capital]]
+city = "Pristina"
+role = "official"
+
+[recognition]
+not_recognized_by = [
+	"Algeria",
+	"Angola",
+	"Argentina",
+	"Armenia",
+	"Azerbaijan",
+	"Belarus",
+	"Bhutan",
+	"Bolivia",
+	"Bosnia and Herzegovina",
+	"Botswana",
+	"Brazil",
+	"Burundi",
+	"Cambodia",
+	"Cameroon",
+	"Cape Verde",
+	"Central African Republic",
+	"Chile",
+	"China",
+	"Democratic Republic of the Congo",
+	"Republic of the Congo",
+	"Cuba",
+	"Cyprus",
+	"Dominica",
+	"Ecuador",
+	"Equatorial Guinea",
+	"Eritrea",
+	"Ethiopia",
+	"Georgia",
+	"Greece",
+	"Guatemala",
+	"India",
+	"Indonesia",
+	"Iran",
+	"Iraq",
+	"Jamaica",
+	"Kazakhstan",
+	"Kyrgyzstan",
+	"Laos",
+	"Lebanon",
+	"Madagascar",
+	"Mali",
+	"Mauritius",
+	"Mexico",
+	"Moldova",
+	"Mongolia",
+	"Morocco",
+	"Mozambique",
+	"Myanmar",
+	"Namibia",
+	"Nauru",
+	"Nepal",
+	"Nicaragua",
+	"Nigeria",
+	"North Korea",
+	"Papua New Guinea",
+	"Paraguay",
+	"Philippines",
+	"Romania",
+	"Russia",
+	"Rwanda",
+	"Saint Vincent and the Grenadines",
+	"São Tomé and Príncipe",
+	"Serbia",
+	"Seychelles",
+	"Slovakia",
+	"Solomon Islands",
+	"South Africa",
+	"South Sudan",
+	"Spain",
+	"Sri Lanka",
+	"Tajikistan",
+	"Togo",
+	"Trinidad and Tobago",
+	"Tunisia",
+	"Turkmenistan",
+	"Uganda",
+	"Ukraine",
+	"Uruguay",
+	"Uzbekistan",
+	"Venezuela",
+	"Vietnam",
+	"Zambia",
+	"Zimbabwe",
+]
+
+[recognition.count]
+value = 110
+year = 2025
+source = "https://en.wikipedia.org/wiki/International_recognition_of_Kosovo"
+
+[[claim]]
+claimant = "Serbia"
+scope = "whole"
+state = "disputed"
+since = "2008"
+
+[language]
+official = ["Albanian", "Serbian"]
+minority = ["Turkish", "Bosnian"]
+source = "https://kryeministri.rks-gov.net/wp-content/uploads/2022/05/LAW_NO._02_L-37_ON_THE_USE_LANGUAGES1344.pdf"
+
+[[language.spoken]]
+name = "Albanian"
+share = 94.5
+year = 2011
+source = "https://en.wikipedia.org/wiki/Demographics_of_Kosovo"
+
+[[language.spoken]]
+name = "Bosnian"
+share = 1.7
+year = 2011
+source = "https://en.wikipedia.org/wiki/Demographics_of_Kosovo"
+
+[[language.spoken]]
+name = "Serbian"
+share = 1.6
+year = 2011
+source = "https://en.wikipedia.org/wiki/Demographics_of_Kosovo"
+
+[[language.spoken]]
+name = "Turkish"
+share = 1.1
+year = 2011
+source = "https://en.wikipedia.org/wiki/Demographics_of_Kosovo"
 
 [code]
 alpha_2 = "XK"
@@ -25,6 +167,22 @@ value = 1576876
 year = 2025
 source = "https://api.worldbank.org/v2/country/XKX/indicator/SP.POP.TOTL?format=json&date=2025"
 
+[area]
+value = 10887.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Kosovo"
+
+[world_rank]
+population = 154
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[independence]
+date = "2008-02-17"
+from = "Serbia"
+
 [[religion]]
 group = "christian"
 share = 5.6
@@ -43,9 +201,6 @@ share = 0.1
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
-[world_rank]
-population = 154
-
 [[picture]]
 slot = 1
 kind = "flag"
@@ -55,6 +210,42 @@ source = "https://commons.wikimedia.org/wiki/File:Flag_of_Kosovo.svg"
 author = "Cradel (current version), earlier version by Ningyou"
 license = "Public domain"
 
-[outline]
-file = "outline.svg"
-source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Europe-Kosovo.svg"
+author = "The Emirr (MapLab)"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Prizren"
+description = "The old town of Prizren below a hilltop fortress, with the Sinan Pasha Mosque and an Ottoman stone bridge. It is Kosovo's historic cultural capital."
+source = "https://commons.wikimedia.org/wiki/File:37_Prizreni_-_Xhamia_e_Sinan_Pash%C3%ABs_-_The_Sinan_Pasha_Moscue.JPG"
+author = "ShkelzenRexha"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "NEWBORN"
+description = "The yellow NEWBORN sculpture in central Pristina, unveiled when Kosovo declared independence in 2008. It is repainted each year on the anniversary."
+source = "https://commons.wikimedia.org/wiki/File:NEWBORN_Monument.jpg"
+author = "Karrota"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Manastiri i Graçanicës / Gračanica Monastery"
+description = "A Serbian Orthodox monastery near Pristina, built in the 14th century. Its frescoes are a UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:Gra%C4%8Danica_Monastery,_2013-1.jpg"
+author = "Sasa Micic"
+license = "CC BY-SA 3.0"

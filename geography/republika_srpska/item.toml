@@ -1,0 +1,148 @@
+id = "republika_srpska"
+kind = "movement"
+host = ["Bosnia and Herzegovina"]
+sources = [
+	"https://en.wikipedia.org/wiki/Republika_Srpska",
+	"http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf",
+	"https://en.wikipedia.org/wiki/Government_of_Republika_Srpska",
+]
+script = ["Cyrillic", "Latin"]
+wikipedia = "Republika Srpska"
+driving = "right"
+
+[name]
+official = "Republika Srpska"
+local = ["Република Српска"]
+
+[[capital]]
+city = "Sarajevo"
+role = "official"
+note = "de jure capital, no entity institutions"
+
+[[capital]]
+city = "Banja Luka"
+role = "seat of government"
+
+[language]
+official = ["Serbian", "Bosnian", "Croatian"]
+source = "https://en.wikipedia.org/wiki/Republika_Srpska"
+
+[[language.spoken]]
+name = "Serbian"
+share = 84.0
+year = 2013
+source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
+
+[[language.spoken]]
+name = "Bosnian"
+share = 12.8
+year = 2013
+source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
+
+[[language.spoken]]
+name = "Croatian"
+share = 1.5
+year = 2013
+source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
+
+[government]
+name = "Government of Republika Srpska"
+since = "1992-04-22"
+control = [
+	"education",
+	"health",
+	"judiciary",
+	"police",
+	"spatial planning",
+	"taxation",
+]
+source = "https://en.wikipedia.org/wiki/Government_of_Republika_Srpska"
+
+[[host_share]]
+host = "Bosnia and Herzegovina"
+population = 35.2
+area = 48.1
+year = 2025
+source = "https://en.wikipedia.org/wiki/Republika_Srpska"
+
+[population]
+value = 1105496
+year = 2025
+source = "https://en.wikipedia.org/wiki/Republika_Srpska"
+
+[area]
+value = 24641.0
+year = 2025
+source = "https://en.wikipedia.org/wiki/Republika_Srpska"
+
+[[currency]]
+name = "convertible mark"
+code = "BAM"
+symbol = "KM"
+
+[[religion]]
+group = "christian"
+share = 85.0
+year = 2013
+source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
+
+[[religion]]
+group = "muslim"
+share = 12.8
+year = 2013
+source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
+
+[[religion]]
+group = "other"
+share = 2.2
+year = 2013
+source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republika_Srpska.svg"
+author = "See File history below for details."
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Republika_Srpska_in_BiH_and_Europe.png"
+author = "Cydron47"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Višegradska ćuprija / Višegrad bridge"
+description = "The Ottoman stone bridge over the Drina at Višegrad, built in 1577 by Mehmed Paša Sokolović. It is a UNESCO site and the setting of Ivo Andrić's novel."
+source = "https://commons.wikimedia.org/wiki/File:Bridge_on_the_Drina,_januar_2018.jpg"
+author = "Branevgd"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Trebinje"
+description = "A town on the Trebišnjica river in southern Herzegovina, with stone houses, plane trees and a hilltop monastery. Its old town and the nearby Arslanagić bridge are a common day trip."
+source = "https://commons.wikimedia.org/wiki/File:Trebinje_Altstadt.jpg"
+author = "Alekscg"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Sutjeska"
+description = "A national park in the Dinaric Alps with the Perućica primeval forest and the Sutjeska gorge. It was the site of a major World War II battle."
+source = "https://commons.wikimedia.org/wiki/File:NP001_nacionalni_park_sutjeska_perucica.jpg"
+author = "Budzak2"
+license = "CC BY-SA 4.0"

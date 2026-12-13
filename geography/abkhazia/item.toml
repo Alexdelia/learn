@@ -1,0 +1,120 @@
+id = "abkhazia"
+kind = "country"
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Abkhazia",
+	"https://en.wikipedia.org/wiki/Demographics_of_Abkhazia",
+	"https://en.wikipedia.org/wiki/International_recognition_of_Abkhazia_and_South_Ossetia",
+	"https://en.wikipedia.org/wiki/Constitution_of_Abkhazia",
+]
+script = ["Cyrillic"]
+demonym = "Abkhaz"
+driving = "right"
+wikipedia = "Abkhazia"
+
+[name]
+official = "Abkhazia"
+long = "Republic of Abkhazia"
+variant = ["Apsny"]
+local = ["Аҧсны"]
+
+[recognition.count]
+value = 4
+year = 2026
+source = "https://en.wikipedia.org/wiki/International_recognition_of_Abkhazia_and_South_Ossetia"
+
+[[claim]]
+claimant = "Georgia"
+scope = "whole"
+state = "disputed"
+since = "1992"
+
+[independence]
+date = "23 July 1992"
+from = "Georgia"
+
+[[capital]]
+city = "Sukhumi"
+role = "official"
+
+[language]
+official = ["Abkhaz", "Russian"]
+source = "https://en.wikipedia.org/wiki/Constitution_of_Abkhazia"
+
+[[religion]]
+group = "christian"
+share = 60.0
+year = 2003
+source = "https://en.wikipedia.org/wiki/Abkhazia"
+
+[[religion]]
+group = "muslim"
+share = 16.0
+year = 2003
+source = "https://en.wikipedia.org/wiki/Abkhazia"
+
+[[religion]]
+group = "other"
+share = 10.0
+year = 2003
+source = "https://en.wikipedia.org/wiki/Abkhazia"
+
+[[religion]]
+group = "unaffiliated"
+share = 8.0
+year = 2003
+source = "https://en.wikipedia.org/wiki/Abkhazia"
+
+[[currency]]
+name = "Russian ruble"
+code = "RUB"
+symbol = "₽"
+
+[population]
+value = 240705
+year = 2011
+source = "https://en.wikipedia.org/wiki/Demographics_of_Abkhazia"
+
+[area]
+value = 8660.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Abkhazia"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Abkhazia.svg"
+author = "Drawn by User:Achim1999"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Abkhazia_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Ritsa / Lake Ritsa"
+description = "A deep mountain lake ringed by forest and high peaks in the Caucasus. It is a popular summer resort, reached by a road from the coast through the Bzyb valley."
+source = "https://commons.wikimedia.org/wiki/File:Ritsa1.jpg"
+author = "No machine-readable author provided. Dims assumed (based on copyright claims)."
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Afon Chyts / New Athos Monastery"
+description = "A large Russian Orthodox monastery founded in the 19th century by monks from Mount Athos, with gilded domes above the town of New Athos. It is the most visited religious site in Abkhazia."
+source = "https://commons.wikimedia.org/wiki/File:New_Athos_Monastery_in_New_Athos.jpg"
+author = "Rod vlad"
+license = "CC BY-SA 4.0"

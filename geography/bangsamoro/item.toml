@@ -1,0 +1,130 @@
+id = "bangsamoro"
+kind = "movement"
+host = ["Philippines"]
+sources = [
+	"https://en.wikipedia.org/wiki/Bangsamoro",
+	"https://en.wikipedia.org/wiki/Moro_conflict",
+	"https://en.wikipedia.org/wiki/Bangsamoro_Islamic_Freedom_Fighters",
+	"https://psa.gov.ph/system/files/phcd/2024%20POPCEN%20Press%20Release_BARMM_ONS-signed.pdf",
+	"https://psa.gov.ph/system/files/phcd/PD_Press%20Release_%2004-08-26.pdf",
+	"https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing",
+	"https://sc.judiciary.gov.ph/sc-upholds-validity-of-bangsamoro-organic-law-declares-sulu-not-part-of-bangsamoro-region",
+	"https://api.worldbank.org/v2/country/PHL/indicator/SP.POP.TOTL?format=json&date=2024",
+	"https://api.worldbank.org/v2/country/PHL/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+]
+script = ["Latin", "Arabic"]
+demonym = "Bangsamoro"
+driving = "right"
+wikipedia = "Bangsamoro"
+
+[name]
+official = "Bangsamoro"
+long = "Bangsamoro Autonomous Region in Muslim Mindanao"
+variant = ["BARMM", "Bangsamoro Autonomous Region"]
+
+[[capital]]
+city = "Cotabato City"
+role = "seat of government"
+note = "de facto seat; de jure seat moved to Parang in 2023"
+
+[population]
+value = 4545486
+year = 2024
+source = "https://psa.gov.ph/system/files/phcd/2024%20POPCEN%20Press%20Release_BARMM_ONS-signed.pdf"
+
+[area]
+value = 14478.1
+year = 2024
+source = "https://psa.gov.ph/system/files/phcd/PD_Press%20Release_%2004-08-26.pdf"
+
+[[host_share]]
+host = "Philippines"
+population = 3.9
+area = 4.8
+year = 2024
+source = "https://api.worldbank.org/v2/country/PHL/indicator/SP.POP.TOTL?format=json&date=2024"
+
+[[currency]]
+name = "Philippine peso"
+code = "PHP"
+symbol = "₱"
+
+[[religion]]
+group = "muslim"
+share = 90.9
+year = 2020
+source = "https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing"
+
+[[religion]]
+group = "christian"
+share = 5.3
+year = 2020
+source = "https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing"
+
+[[religion]]
+group = "other"
+share = 3.8
+year = 2020
+source = "https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing"
+
+[[conflict]]
+start = "1968-03-18"
+end = "2019-02-22"
+side = ["Philippines", "Moro National Liberation Front", "Moro Islamic Liberation Front", "Bangsamoro Islamic Freedom Fighters"]
+outcome = "peace agreements with MNLF and MILF, BARMM established 2019; BIFF insurgency continues"
+source = "https://en.wikipedia.org/wiki/Moro_conflict"
+
+[government]
+name = "Bangsamoro Government"
+since = "2019-03-29"
+control = ["Basilan", "Lanao del Sur", "Maguindanao del Norte", "Maguindanao del Sur", "Tawi-Tawi", "Cotabato City", "Special Geographic Area"]
+source = "https://en.wikipedia.org/wiki/Bangsamoro"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bangsamoro.svg"
+author = "Bangsamoro Regional Government"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Ph_locator_barmm.svg"
+author = "HueMan1"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Marawi Grand Mosque"
+description = "The grand mosque of Marawi, the largest city of Lanao del Sur, with white walls and gold domes. It was restored after the 2017 siege and is the main mosque of the Maranao heartland."
+source = "https://commons.wikimedia.org/wiki/File:Marawi_Grand_Mosque_(Disalongan_Street,_Marawi,_Lanao_Del_Sur;_10-14-2023).jpg"
+author = "Patrickroque01"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Lake Lanao"
+description = "The largest lake of Mindanao and the cultural heartland of the Maranao people, whose villages and traditions line its shores. It also feeds the Agus hydroelectric plants."
+source = "https://commons.wikimedia.org/wiki/File:Lake_Lanao_Marawi_City.jpg"
+author = "PeterParker22"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Sheikh Karimul Makhdum Mosque"
+description = "The oldest mosque in the Philippines, in Simunul, Tawi-Tawi, said to have been founded in 1380 by an Arab trader. It marks the arrival of Islam in the archipelago."
+source = "https://commons.wikimedia.org/wiki/File:Sheik_Karimol_Makhdum_Mosque_-_NHCP.jpg"
+author = "National Historical Commission of the Philippines"
+license = "Public domain"

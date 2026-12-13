@@ -1,11 +1,37 @@
 id = "greece"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Greece",
+	"https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf",
+]
+script = ["Greek"]
+demonym = "Greek"
 wikipedia = "Greece"
+driving = "right"
 
 [name]
 official = "Greece"
+long = "Hellenic Republic"
+variant = ["Hellas"]
+former = ["Kingdom of Greece"]
+local = ["Ελλάδα"]
+
+[[capital]]
+city = "Athens"
+role = "official"
+
+[language]
+official = ["Greek"]
+source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
+
+[[language.spoken]]
+name = "Greek"
+share = 99.0
+year = 2012
+source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
 
 [code]
 alpha_2 = "GR"
@@ -30,6 +56,18 @@ source = "https://api.worldbank.org/v2/country/GRC/indicator/SP.POP.TOTL?format=
 value = 131960.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/GRC/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 94
+area = 98
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[independence]
+date = "1821-03-25"
+from = "Ottoman Empire"
 
 [[religion]]
 group = "christian"
@@ -61,14 +99,6 @@ share = 4.8
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
-[world_rank]
-population = 94
-area = 98
-
-[outline]
-file = "outline.svg"
-source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
-
 [[picture]]
 slot = 1
 kind = "flag"
@@ -77,3 +107,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg"
 author = "Unknown author"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.jpg"
+framing = "globe"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:EU-Greece_(orthographic_projection).svg"
+author = "Rob984"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Parthenonas / Parthenon"
+description = "The temple of Athena on the Acropolis of Athens, built in the 5th century BC. It is the symbol of classical Greece."
+source = "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+author = "Steve Swayne"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Oia"
+description = "A village of whitewashed houses and blue domes on the rim of Santorini's caldera. Crowds gather at sunset over the Aegean."
+source = "https://commons.wikimedia.org/wiki/File:Oia_sunset_-_panoramio_(2).jpg"
+author = "TomasEE"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Meteora"
+description = "Monasteries built on top of sandstone pillars in Thessaly, reached by steps and once by rope baskets. A UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:Meteora%27s_monastery_2.jpg"
+author = "Stathis floros"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Olympos / Mount Olympus"
+description = "Greece's highest mountain at 2,917 m, the mythical home of the gods. Its national park is known for vultures and alpine plants."
+source = "https://commons.wikimedia.org/wiki/File:Olympus_National_Park_30.jpg"
+author = "kallerna"
+license = "CC BY-SA 4.0"

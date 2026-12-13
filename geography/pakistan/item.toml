@@ -1,11 +1,72 @@
 id = "pakistan"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Pakistan",
+	"https://en.wikipedia.org/wiki/Languages_of_Pakistan",
+	"https://www.na.gov.pk/uploads/documents/67b5658558e94_594.pdf",
+	"https://www.sindhlaws.gov.pk/setup/publications_SindhCode/PUB-15-000291.pdf",
+	"https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf",
+]
 wikipedia = "Pakistan"
+driving = "left"
+script = ["Arabic", "Latin"]
+demonym = "Pakistani"
 
 [name]
 official = "Pakistan"
+long = "Islamic Republic of Pakistan"
+local = ["پاکستان"]
+
+[[capital]]
+city = "Islamabad"
+role = "official"
+
+[language]
+official = ["Urdu", "English"]
+minority = ["Sindhi"]
+source = "https://www.na.gov.pk/uploads/documents/67b5658558e94_594.pdf"
+
+[[language.spoken]]
+name = "Punjabi"
+share = 37.0
+year = 2023
+source = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf"
+
+[[language.spoken]]
+name = "Pashto"
+share = 18.2
+year = 2023
+source = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf"
+
+[[language.spoken]]
+name = "Sindhi"
+share = 14.3
+year = 2023
+source = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf"
+
+[[language.spoken]]
+name = "Saraiki"
+share = 12.0
+year = 2023
+source = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf"
+
+[[language.spoken]]
+name = "Urdu"
+share = 9.3
+year = 2023
+source = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf"
+
+[[language.spoken]]
+name = "Balochi"
+share = 3.4
+year = 2023
+source = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf"
+
+[independence]
+date = "1947-08-14"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "PK"
@@ -65,3 +126,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Pakistan.svg"
 author = "User:Zscout370"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Pakistan_on_the_globe_(de-facto_and_claimed_hatched)_(Afro-Eurasia_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Badshahi Masjid / Badshahi Mosque"
+description = "Built by Emperor Aurangzeb in 1673, it was the largest mosque in the world for over 300 years. Its red sandstone courtyard holds thousands of worshippers and faces the Lahore Fort."
+source = "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_(Lahore).jpg"
+author = "Muhammad Umair Mirza"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Faisal Masjid / Faisal Mosque"
+description = "A modern mosque shaped like a desert tent, designed by Vedat Dalokay and opened in 1986 at the foot of the Margalla Hills in Islamabad. It was funded by Saudi Arabia and named for King Faisal."
+source = "https://commons.wikimedia.org/wiki/File:Faisal_Mosque_in_Islamabad.jpg"
+author = "Guilhem Vellut"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "K2"
+description = "The second-highest mountain on Earth at 8,611 metres and the highest point of Pakistan. It is known among climbers as the Savage Mountain for its steep, dangerous routes."
+source = "https://commons.wikimedia.org/wiki/File:K2_2006b.jpg"
+author = "Svy123"
+license = "CC BY 3.0"

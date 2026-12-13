@@ -1,11 +1,28 @@
 id = "suriname"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Suriname",
+]
+script = ["Latin"]
+demonym = "Surinamese"
 driving = "left"
 wikipedia = "Suriname"
 
 [name]
 official = "Suriname"
+long = "Republic of Suriname"
+former = ["Dutch Guiana"]
+
+[[capital]]
+city = "Paramaribo"
+role = "official"
+
+[language]
+official = ["Dutch"]
+source = "https://en.wikipedia.org/wiki/Suriname"
 
 [code]
 alpha_2 = "SR"
@@ -83,3 +100,46 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Suriname.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:SURINAME_orthographic.svg"
+author = "Addicted04"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Sint-Petrus-en-Pauluskathedraal / Saint Peter and Paul Cathedral"
+description = "A Roman Catholic cathedral in Paramaribo, built of wood in the 19th century and one of the largest wooden buildings in the Western Hemisphere. Its painted wooden interior is open to visitors."
+source = "https://commons.wikimedia.org/wiki/File:Cathedral_Paramaribo.jpg"
+author = "Natanael filemon"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Presidentieel Paleis / Presidential Palace"
+description = "The white presidential palace on the Onafhankelijkheidsplein in Paramaribo, built in the 18th century as a governor's residence. It faces the National Assembly across the square."
+source = "https://commons.wikimedia.org/wiki/File:Wiki_Loves_Monuments_2022_Presidentieel_Paleis_in_Suriname_(cropped).jpg"
+author = "Jashda"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Centraal Suriname Natuurreservaat / Central Suriname Nature Reserve"
+description = "A vast rainforest reserve in the interior of Suriname, a UNESCO World Heritage Site. Its rivers, rapids and granite domes shelter jaguars, toucans and howler monkeys."
+source = "https://commons.wikimedia.org/wiki/File:Morning_fog_(2719242329).jpg"
+author = "Jan Willem Broekema from Leiden, The Netherlands"
+license = "CC BY-SA 2.0"
+
+[independence]
+date = "1975-11-25"
+from = "Netherlands"

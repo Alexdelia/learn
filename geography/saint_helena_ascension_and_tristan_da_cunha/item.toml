@@ -1,16 +1,39 @@
 id = "saint_helena_ascension_and_tristan_da_cunha"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom of Great Britain and Northern Ireland"
+host = ["United Kingdom of Great Britain and Northern Ireland"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Saint_Helena,_Ascension_and_Tristan_da_Cunha",
+	"https://en.wikipedia.org/wiki/Flags_of_Saint_Helena,_Ascension_and_Tristan_da_Cunha",
+	"https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf",
+]
+script = ["Latin"]
+demonym = "Saint Helenian"
 driving = "left"
 wikipedia = "Saint Helena, Ascension and Tristan da Cunha"
 
 [name]
 official = "Saint Helena, Ascension and Tristan da Cunha"
 
+[[capital]]
+city = "Jamestown"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Saint_Helena,_Ascension_and_Tristan_da_Cunha"
+
+[area]
+value = 394.0
+year = 2026
+source = "https://en.wikipedia.org/wiki/Saint_Helena,_Ascension_and_Tristan_da_Cunha"
+
 [code]
 alpha_2 = "SH"
 alpha_3 = "SHN"
-phone = "+247"
+tld = [".sh"]
+phone = "+290"
 source = "https://www.wikidata.org/wiki/Q192184"
 
 [[currency]]
@@ -28,14 +51,79 @@ value = 5633
 year = 2016
 source = "https://www.wikidata.org/wiki/Q192184"
 
+[[religion]]
+group = "christian"
+share = 78.5
+year = 2021
+source = "https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf"
+
+[[religion]]
+group = "muslim"
+share = 0.4
+year = 2021
+source = "https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf"
+
+[[religion]]
+group = "other"
+share = 0.7
+year = 2021
+source = "https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf"
+
+[[religion]]
+group = "unaffiliated"
+share = 9.0
+year = 2021
+source = "https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf"
+
 [world_rank]
 population = 233
 
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
+slot = 2
+kind = "map"
+file = "picture-2.png"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg"
-author = "Original: Acts of Union 1800 Vector: Zscout370"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Saint_Helena,_Ascension_and_Tristan_da_Cunha_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Jamestown"
+description = "Capital and only town of Saint Helena, a narrow valley of Georgian houses between volcanic cliffs, reached from the harbour by Jacob's Ladder."
+source = "https://commons.wikimedia.org/wiki/File:Jamestown_Jacobs_Ladder.jpg"
+author = "Deusdixital"
 license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Longwood House"
+description = "The windswept farmhouse where Napoleon lived in exile from 1815 until his death in 1821, now a museum run by France."
+source = "https://commons.wikimedia.org/wiki/File:Longwood_House_(16311222817).jpg"
+author = "David Stanley from Nanaimo, Canada"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Edinburgh of the Seven Seas"
+description = "The world's most remote inhabited settlement, a cluster of cottages on a lava plain below Queen Mary's Peak on Tristan da Cunha, reached only by sea."
+source = "https://commons.wikimedia.org/wiki/File:Settlement_on_Tristan_(7089086383).jpg"
+author = "Brian Gratwicke from DC, USA"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Ascension frigatebird"
+description = "A seabird that breeds almost only on Ascension Island, nesting on lava slopes and stealing food from other birds in flight."
+source = "https://commons.wikimedia.org/wiki/File:Male_Frigatebird_with_chick_Fregata_aquila.jpg"
+author = "Drew Avery"
+license = "CC BY 2.0"

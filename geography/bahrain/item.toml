@@ -1,11 +1,32 @@
 id = "bahrain"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Bahrain",
+	"https://www.constituteproject.org/constitution/Bahrain_2017",
+]
+script = ["Arabic"]
+demonym = "Bahraini"
 driving = "right"
 wikipedia = "Bahrain"
 
 [name]
 official = "Bahrain"
+long = "Kingdom of Bahrain"
+local = ["البحرين"]
+
+[independence]
+date = "15 August 1971"
+from = "United Kingdom"
+
+[[capital]]
+city = "Manama"
+role = "official"
+
+[language]
+official = ["Arabic"]
+source = "https://www.constituteproject.org/constitution/Bahrain_2017"
 
 [code]
 alpha_2 = "BH"
@@ -83,3 +104,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bahrain.svg"
 author = "Source: Drawn by SKopp, rewritten by Zscout370"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Bahrain_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Bahrain World Trade Center"
+description = "Twin sail-shaped towers joined by three sky bridges that carry wind turbines. The towers rise on the Manama seafront and are the country's best-known modern landmark."
+source = "https://commons.wikimedia.org/wiki/File:Bahrain_World_trade_Center_.jpg"
+author = "B.alotaby"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Shajarat al-Hayah / Tree of Life"
+description = "A lone mesquite tree standing on a bare desert hill, with no visible water source. It is estimated to be centuries old and is a local landmark and picnic spot."
+source = "https://commons.wikimedia.org/wiki/File:Tree_of_Life,_Bahrain_-_%E0%B4%9C%E0%B5%80%E0%B4%B5%E0%B4%A8%E0%B5%8D%E0%B4%B1%E0%B5%86_%E0%B4%AE%E0%B4%B0%E0%B4%82,_%E0%B4%AC%E0%B4%B9%E0%B5%8D%E0%B4%B1%E0%B5%88%E0%B5%BB_01.JPG"
+author = "കാക്കര"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Qal'at al-Bahrain / Bahrain Fort"
+description = "The ruins of a Portuguese fort built on the mound of ancient Dilmun, overlooking the sea near Manama. The excavated layers record thousands of years of settlement and the site is a UNESCO World Heritage site."
+source = "https://commons.wikimedia.org/wiki/File:Bahrain_Fort_March_2015.JPG"
+author = "Martin Falbisoner"
+license = "CC BY-SA 4.0"

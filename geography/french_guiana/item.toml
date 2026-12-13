@@ -1,11 +1,28 @@
 id = "french_guiana"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "France"
+host = ["France"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/French_Guiana",
+	"https://www.insee.fr/fr/statistiques/1405599?geo=DEP-973",
+]
+script = ["Latin"]
+demonym = "French Guianese"
 wikipedia = "French Guiana"
+driving = "right"
 
 [name]
 official = "French Guiana"
+local = ["Guyane"]
+
+[[capital]]
+city = "Cayenne"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/French_Guiana"
 
 [code]
 alpha_2 = "GF"
@@ -22,7 +39,12 @@ symbol = "€"
 [population]
 value = 293996
 year = 2023
-source = "https://www.wikidata.org/wiki/Q3769"
+source = "https://www.insee.fr/fr/statistiques/1405599?geo=DEP-973"
+
+[area]
+value = 83534.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/French_Guiana"
 
 [[religion]]
 group = "buddhist"
@@ -74,10 +96,40 @@ file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
 [[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.svg"
-caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
-author = "Original: Unknown Vector: SKopp"
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:French_Guiana_(orthographic_projection).svg"
+author = "L'Américain"
 license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Centre spatial guyanais / Guiana Space Centre"
+description = "An Ariane 5 rocket lifting off from the Guiana Space Centre near Kourou, Europe's spaceport on the South American coast. Launches from here put many European satellites into orbit."
+source = "https://commons.wikimedia.org/wiki/File:Ariane_5_lifting_off_from_the_Guiana_Space_Centre_in_Kourou,_French_Guiana.jpg"
+author = "Spotting973"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Île du Diable / Devil's Island"
+description = "A rocky island off the coast of French Guiana, part of the Salvation Islands. It held the notorious Devil's Island penal colony, where Alfred Dreyfus was imprisoned, and boats now bring visitors from Kourou."
+source = "https://commons.wikimedia.org/wiki/File:Ile_du_Diable_depuis_%C3%AEle_Royale.jpg"
+author = "Cayambe"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "event"
+file = "picture-5.jpg"
+caption = "Touloulous"
+description = "Masked women in elaborate costumes, called touloulous, at the carnival of French Guiana. During the February carnival they fill the streets and dance halls of Cayenne and Kourou in disguise."
+source = "https://commons.wikimedia.org/wiki/File:Touloulous.jpg"
+author = "Didwin973"
+license = "CC BY-SA 3.0"

@@ -1,0 +1,132 @@
+id = "patani"
+kind = "movement"
+host = ["Thailand"]
+sources = [
+	"https://en.wikipedia.org/wiki/Patani_(historical_region)",
+	"https://en.wikipedia.org/wiki/Southern_Thailand_insurgency",
+	"https://en.wikipedia.org/wiki/Pattani_province",
+	"https://en.wikipedia.org/wiki/Yala_province",
+	"https://en.wikipedia.org/wiki/Narathiwat_province",
+	"https://en.wikipedia.org/wiki/Religion_in_Thailand",
+	"https://www.crisisgroup.org/sites/default/files/b172-southern-thailand--peace-dialogue.pdf",
+	"https://catalog.dopa.go.th/dataset/221a73a3-2223-4fdc-a79e-6738ff40bb57/resource/3100169d-d5f8-4719-8bc4-b319fe27814a/download/stat_67.zip",
+	"https://songkhla.gdcatalog.go.th/dataset/abb13956-7c00-4d27-9917-d4af1c9471d0/resource/82139fa5-2884-4b69-84f1-70d0da201ae1/download/population.csv",
+	"https://songkhla.nso.go.th/images/statistics%20report/songkhla-province-statistical-report-2024.pdf",
+	"https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/1/T%201.23%202025.pdf",
+	"https://api.worldbank.org/v2/country/THA/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+	"https://www.crwflags.com/FOTW/FLAGS/th%7Dpulo.html",
+]
+script = ["Latin", "Arabic", "Thai"]
+demonym = "Patani"
+driving = "left"
+wikipedia = "Patani (historical region)"
+
+[name]
+official = "Patani"
+variant = ["Pattani", "Patani Darussalam"]
+
+[[capital]]
+city = "Pattani"
+role = "official"
+note = "historical capital of the Patani Sultanate"
+
+[[claim]]
+claimant = "Patani"
+scope = "whole"
+state = "disputed"
+since = "1948"
+
+[population]
+value = 2456521
+year = 2024
+source = "https://catalog.dopa.go.th/dataset/221a73a3-2223-4fdc-a79e-6738ff40bb57/resource/3100169d-d5f8-4719-8bc4-b319fe27814a/download/stat_67.zip"
+
+[area]
+value = 14030.9
+year = 2024
+source = "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/1/T%201.23%202025.pdf"
+
+[[host_share]]
+host = "Thailand"
+population = 3.7
+area = 2.7
+year = 2024
+source = "https://catalog.dopa.go.th/dataset/221a73a3-2223-4fdc-a79e-6738ff40bb57/resource/3100169d-d5f8-4719-8bc4-b319fe27814a/download/stat_67.zip"
+
+[[currency]]
+name = "baht"
+code = "THB"
+symbol = "฿"
+
+[[religion]]
+group = "muslim"
+share = 83.0
+year = 2010
+source = "https://en.wikipedia.org/wiki/Religion_in_Thailand"
+
+[[religion]]
+group = "buddhist"
+share = 16.9
+year = 2010
+source = "https://en.wikipedia.org/wiki/Religion_in_Thailand"
+
+[[religion]]
+group = "christian"
+share = 0.1
+year = 2010
+source = "https://en.wikipedia.org/wiki/Religion_in_Thailand"
+
+[[conflict]]
+start = "2004-01-04"
+side = ["Thailand", "Barisan Revolusi Nasional", "Patani United Liberation Organisation"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Southern_Thailand_insurgency"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_PATANI.png"
+author = "ThaiDAWuT"
+license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Souththailandmap.svg"
+author = "Original map made by Electionworld, SVG map made by ILikelargeFries, Blank map made by Paul_012 and NordNordWest"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Matsayit Klang Changwat Pattani / Pattani Central Mosque"
+description = "The landmark mosque of Pattani town, with a large green dome, four corner domes and twin minarets, opened in 1963. It is a symbol of Malay-Muslim identity in southern Thailand."
+source = "https://commons.wikimedia.org/wiki/File:Pattani_Central_Mosque.jpg"
+author = "Poakpong from Bangkok, Thailand"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Masjid Keresik / Krue Se Mosque"
+description = "The brick ruins of an unfinished 16th-century mosque near Pattani, now a heritage site. A deadly standoff here in 2004 was one of the first major incidents of the current insurgency."
+source = "https://commons.wikimedia.org/wiki/File:Masjid_Kerisek.jpg"
+author = "udeyismail https://www.flickr.com/photos/udeyismail/"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Matsayit Talo Mano / Talo Mano Mosque"
+description = "A 300-year-old wooden mosque in Narathiwat, one of the oldest in southern Thailand. Its tiered roof and carved timber show the region's Malay-Muslim heritage."
+source = "https://commons.wikimedia.org/wiki/File:%E0%B8%A1%E0%B8%B1%E0%B8%AA%E0%B8%A2%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B0%E0%B9%82%E0%B8%A5%E0%B8%B0%E0%B8%A1%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B8%B2%E0%B8%B0_(%E0%B8%A1%E0%B8%B1%E0%B8%AA%E0%B8%A2%E0%B8%B4%E0%B8%94_300_%E0%B8%9B%E0%B8%B5).jpg"
+author = "Prince of Songkla University (via PSU MOOC)"
+license = "CC BY 3.0"

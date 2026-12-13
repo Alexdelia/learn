@@ -1,0 +1,91 @@
+id = "balochistan"
+kind = "movement"
+host = ["Pakistan", "Iran (Islamic Republic of)", "Afghanistan"]
+sources = [
+	"https://en.wikipedia.org/wiki/Balochistan",
+	"https://en.wikipedia.org/wiki/Balochistan,_Pakistan",
+	"https://en.wikipedia.org/wiki/Sistan_and_Baluchestan_province",
+	"https://en.wikipedia.org/wiki/Insurgency_in_Balochistan",
+	"https://en.wikipedia.org/wiki/Sistan_and_Baluchestan_insurgency",
+	"https://www.un.org/en/about-us/member-states",
+	"https://ctc.westpoint.edu/the-evolution-of-the-ethnic-baluch-insurgency-in-iran/",
+]
+wikipedia = "Balochistan"
+script = ["Arabic"]
+demonym = "Baloch"
+
+[name]
+official = "Balochistan"
+local = ["بلوچستان"]
+
+[[host_share]]
+host = "Pakistan"
+population = 6.2
+area = 43.6
+year = 2023
+source = "https://en.wikipedia.org/wiki/Balochistan,_Pakistan"
+
+[[host_share]]
+host = "Iran (Islamic Republic of)"
+population = 3.5
+area = 11.0
+year = 2016
+source = "https://en.wikipedia.org/wiki/Sistan_and_Baluchestan_province"
+
+[[conflict]]
+start = "1948-07"
+outcome = "ongoing"
+side = ["Pakistan", "Baloch Liberation Army", "Balochistan Liberation Front"]
+source = "https://en.wikipedia.org/wiki/Insurgency_in_Balochistan"
+
+[[conflict]]
+start = "2003"
+end = "2011"
+outcome = "Jundallah weakened after its leader's capture and execution; insurgency continued under new groups"
+side = ["Iran (Islamic Republic of)", "Jundallah"]
+source = "https://ctc.westpoint.edu/the-evolution-of-the-ethnic-baluch-insurgency-in-iran/"
+
+[[conflict]]
+start = "2012"
+outcome = "ongoing"
+side = ["Iran (Islamic Republic of)", "Jaish ul-Adl"]
+source = "https://ctc.westpoint.edu/the-evolution-of-the-ethnic-baluch-insurgency-in-iran/"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Balochistan.svg"
+author = "Baba66"
+license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Balochistan_(orthographic_projection).svg"
+author = "JohnGold6000"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Princess of Hope"
+description = "A natural rock pillar in Hingol National Park, shaped by wind into the profile of a woman, standing above the Makran coastal plain. It is one of the best-known landmarks of Balochistan."
+source = "https://commons.wikimedia.org/wiki/File:Princess_of_Hope,_Hingol_National_Park.jpg"
+author = "wetlandsofpakistan"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Quaid-e-Azam Residency"
+description = "A colonial-era house in Ziarat where Muhammad Ali Jinnah spent his last months in 1948. It is now a museum, set among juniper forests in the mountains of Balochistan."
+source = "https://commons.wikimedia.org/wiki/File:Quaid-e-Azam_Residancy_Ziarat_Balochistan_by_Balochlens.jpg"
+author = "Balochlens"
+license = "CC BY-SA 4.0"

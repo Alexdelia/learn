@@ -1,0 +1,68 @@
+id = "khalistan"
+kind = "movement"
+host = ["India"]
+sources = [
+	"https://en.wikipedia.org/wiki/Khalistan_movement",
+	"https://en.wikipedia.org/wiki/Insurgency_in_Punjab,_India",
+	"https://en.wikipedia.org/wiki/Punjab,_India",
+	"https://en.wikipedia.org/wiki/Punjabi_language",
+]
+wikipedia = "Khalistan movement"
+script = ["Gurmukhi"]
+demonym = "Khalistani"
+
+[name]
+official = "Khalistan"
+
+[[host_share]]
+host = "India"
+population = 2.3
+area = 1.5
+year = 2011
+source = "https://en.wikipedia.org/wiki/Punjab,_India"
+
+[[conflict]]
+start = "1984-06-01"
+end = "1995-08-31"
+outcome = "insurgency suppressed"
+side = ["India", "Sikh separatist militants"]
+source = "https://en.wikipedia.org/wiki/Insurgency_in_Punjab,_India"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Khalistan.svg"
+author = "SpanishEmpireBall2009"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Punjab_in_India.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Harmandir Sahib / Golden Temple"
+description = "The holiest gurdwara of Sikhism in Amritsar, its upper storeys covered in gold and reflected in the sacred pool; the Akal Takht stands opposite."
+source = "https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg"
+author = "This picture has been taken by Oleg Yunakov. Contact e-mail: yunakovgmail.com. Image can be used in accordance with the terms of the СС-BY-SA license. Other photos can be seen here."
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Bhangra"
+description = "Bhangra, the harvest dance of Punjab, performed to the dhol drum at weddings and festivals and now a global dance style."
+source = "https://commons.wikimedia.org/wiki/File:Bhangra,_The_Lok_Naach_Of_Punjab.jpg"
+author = "Siddharthjiii"
+license = "CC BY-SA 4.0"

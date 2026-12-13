@@ -1,11 +1,52 @@
 id = "sierra_leone"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Sierra_Leone",
+	"https://en.wikipedia.org/wiki/Languages_of_Sierra_Leone",
+	"https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/2015_census_national_analytical_report.pdf",
+	"https://afrobarometer.org/wp-content/uploads/2022/08/SRL_R7.SOR_16dec2018.pdf",
+]
+script = ["Latin"]
+demonym = "Sierra Leonean"
 driving = "right"
 wikipedia = "Sierra Leone"
 
 [name]
 official = "Sierra Leone"
+long = "Republic of Sierra Leone"
+
+[[capital]]
+city = "Freetown"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Sierra_Leone"
+
+[[language.spoken]]
+name = "Mende"
+share = 31
+year = 2018
+source = "https://afrobarometer.org/wp-content/uploads/2022/08/SRL_R7.SOR_16dec2018.pdf"
+
+[[language.spoken]]
+name = "Temne"
+share = 30
+year = 2018
+source = "https://afrobarometer.org/wp-content/uploads/2022/08/SRL_R7.SOR_16dec2018.pdf"
+
+[[language.spoken]]
+name = "Krio"
+share = 6
+year = 2018
+source = "https://afrobarometer.org/wp-content/uploads/2022/08/SRL_R7.SOR_16dec2018.pdf"
+
+[independence]
+date = "1961-04-27"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "SL"
@@ -59,3 +100,33 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Sierra_Leone.svg"
 author = "Zscout370"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Sierra_Leone_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Tacugama"
+description = "The entrance gate and visitor sign of the sanctuary in the hills above Freetown, where rescued western chimpanzees, many orphaned by the bushmeat trade, are kept in forested enclosures."
+source = "https://commons.wikimedia.org/wiki/File:Tacugama_(Sierra_Leone).jpg"
+author = "Christian Trede (Chtrede)"
+license = "Attribution"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Cotton Tree"
+description = "A giant kapok in central Freetown, long a symbol of freedom for the Krio settlers; it stood for centuries before a storm felled it in 2023."
+source = "https://commons.wikimedia.org/wiki/File:Cotton_Tree_(Sierra_Leone).jpg"
+author = "Christian Trede"
+license = "CC BY-SA 2.0 de"

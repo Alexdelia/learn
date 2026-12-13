@@ -1,0 +1,92 @@
+id = "south_ossetia"
+kind = "country"
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/South_Ossetia",
+	"https://en.wikipedia.org/wiki/International_recognition_of_Abkhazia_and_South_Ossetia",
+	"https://ugosstat.ru/wp-content/uploads/2017/06/Itogi-perepisi-RYUO.pdf",
+]
+script = ["Cyrillic"]
+demonym = "Ossetian"
+driving = "right"
+wikipedia = "South Ossetia"
+
+[name]
+official = "South Ossetia"
+long = "Republic of South Ossetia"
+local = ["Хуссар Ирыстон"]
+
+[recognition.count]
+value = 4
+year = 2026
+source = "https://en.wikipedia.org/wiki/International_recognition_of_Abkhazia_and_South_Ossetia"
+
+[[claim]]
+claimant = "Georgia"
+scope = "whole"
+state = "disputed"
+since = "1992"
+
+[independence]
+date = "29 May 1992"
+from = "Georgia"
+
+[[capital]]
+city = "Tskhinvali"
+role = "official"
+
+[language]
+official = ["Ossetian", "Russian"]
+source = "https://en.wikipedia.org/wiki/South_Ossetia"
+
+[[language.spoken]]
+name = "Ossetian"
+share = 91.1
+year = 2015
+source = "https://ugosstat.ru/wp-content/uploads/2017/06/Itogi-perepisi-RYUO.pdf"
+
+[[language.spoken]]
+name = "Georgian"
+share = 6.9
+year = 2015
+source = "https://ugosstat.ru/wp-content/uploads/2017/06/Itogi-perepisi-RYUO.pdf"
+
+[[language.spoken]]
+name = "Russian"
+share = 1.5
+year = 2015
+source = "https://ugosstat.ru/wp-content/uploads/2017/06/Itogi-perepisi-RYUO.pdf"
+
+[[currency]]
+name = "Russian ruble"
+code = "RUB"
+symbol = "₽"
+
+[population]
+value = 53532
+year = 2015
+source = "https://en.wikipedia.org/wiki/South_Ossetia"
+
+[area]
+value = 3900.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/South_Ossetia"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Ossetia.svg"
+author = "Various"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:South_Ossetia_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"

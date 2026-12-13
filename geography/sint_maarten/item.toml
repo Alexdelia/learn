@@ -1,6 +1,6 @@
 id = "sint_maarten"
 kind = "territory"
-controller = "Netherlands"
+controller = "Netherlands (Kingdom of the)"
 demonym = "Sint Maartener"
 sources = [
 	"https://unterm.un.org/unterm2/en/country",
@@ -24,18 +24,6 @@ role = "official"
 [language]
 official = ["Dutch", "English"]
 source = "https://en.wikipedia.org/wiki/Sint_Maarten"
-
-[[language.spoken]]
-name = "English"
-share = 67.5
-year = 2001
-source = "https://web.archive.org/web/20251231190636/https://www.cia.gov/the-world-factbook/countries/sint-maarten/"
-
-[[language.spoken]]
-name = "Spanish"
-share = 12.9
-year = 2001
-source = "https://web.archive.org/web/20251231190636/https://www.cia.gov/the-world-factbook/countries/sint-maarten/"
 
 [code]
 alpha_2 = "SX"

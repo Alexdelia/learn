@@ -1,11 +1,35 @@
 id = "vietnam"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Vietnam",
+	"https://en.wikipedia.org/wiki/2019_Vietnamese_census",
+	"https://drive.google.com/file/d/1YK6iY-j0AfZTuip28Py2Gmz5P8zw04Rn/view",
+]
+script = ["Latin"]
+demonym = "Vietnamese"
 driving = "right"
 wikipedia = "Vietnam"
 
 [name]
-official = "Vietnam"
+official = "Viet Nam"
+long = "Socialist Republic of Viet Nam"
+variant = ["Vietnam"]
+local = ["Việt Nam"]
+
+[[capital]]
+city = "Hanoi"
+role = "official"
+
+[language]
+official = ["Vietnamese"]
+source = "https://en.wikipedia.org/wiki/Vietnam"
+
+[independence]
+date = "1945-09-02"
+from = "France"
 
 [code]
 alpha_2 = "VN"
@@ -77,3 +101,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Vietnam_(orthographic_projection).svg"
+author = "Anewplayer"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Vịnh Hạ Long / Ha Long Bay"
+description = "The bay in northern Vietnam filled with hundreds of limestone karst islands and caves. It is a UNESCO World Heritage Site and boats tour its floating villages."
+source = "https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg"
+author = "Thomas Hirsch / User:Ravn"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Hội An"
+description = "The old trading town on the Thu Bon river, with yellow merchant houses, bridges and lantern-lit streets. It was a major port from the 15th to 19th centuries and is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-06.jpg"
+author = "Steffen Schmitz (more photos)"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Áo dài / long dress"
+description = "The Vietnamese tunic with a high collar, long sleeves and side slits, worn over trousers. Schoolgirls, brides and office workers wear it on formal occasions."
+source = "https://commons.wikimedia.org/wiki/File:%C3%81o_d%C3%A0i_hoa_ph%C6%B0%E1%BB%A3ng_-_Ph%C3%A1t_Tr%C6%B0%C6%A1ng_-_51231007393_(extend_cropped).jpg"
+author = "Phát Trương"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "use"
+file = "picture-6.jpg"
+caption = "Phở / noodle soup"
+description = "The rice-noodle soup sold from roadside stalls to restaurants across Vietnam, usually with beef or chicken and herbs. It is eaten for breakfast and is the country's best-known dish."
+source = "https://commons.wikimedia.org/wiki/File:Pho_Vietnamese_noodle_soup_in_Ho_Chi_Minh_City,_Vietnam.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"

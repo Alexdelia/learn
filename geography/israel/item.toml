@@ -1,11 +1,59 @@
 id = "israel"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Israel",
+	"https://en.wikipedia.org/wiki/Languages_of_Israel",
+	"https://en.wikipedia.org/wiki/International_recognition_of_Israel",
+	"https://www.gov.il/en/departments/general/nation-state-basic-law",
+]
+script = ["Hebrew", "Arabic"]
+demonym = "Israeli"
 driving = "right"
 wikipedia = "Israel"
 
 [name]
 official = "Israel"
+long = "State of Israel"
+local = ["ישראל", "إسرائيل"]
+
+[recognition.count]
+value = 169
+year = 2026
+source = "https://en.wikipedia.org/wiki/International_recognition_of_Israel"
+
+[independence]
+date = "14 May 1948"
+from = "United Kingdom"
+
+[[capital]]
+city = "Jerusalem"
+role = "official"
+note = "declared capital; limited international recognition"
+
+[language]
+official = ["Hebrew"]
+minority = ["Arabic"]
+source = "https://www.gov.il/en/departments/general/nation-state-basic-law"
+
+[[language.spoken]]
+name = "Hebrew"
+share = 49.0
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Israel"
+
+[[language.spoken]]
+name = "Arabic"
+share = 18.0
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Israel"
+
+[[language.spoken]]
+name = "Russian"
+share = 15.0
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Israel"
 
 [code]
 alpha_2 = "IL"
@@ -83,3 +131,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg"
 author = "Israel Belkind and Fanny Abramovitch (original) “The Provisional Council of State Proclamation of the Flag of the State of Israel” of 25 Tishrei 5709 (28 October 1948) provides the official specification for the design of the Israeli flag. The color of the Magen David and the stripes of the Israeli flag is not precisely specified by the above legislation. The color depicted in the current version of the image is typical of flags used in Israel today, although individual flags can and do vary. The flag legislation officially specifies dimensions of 220 cm × 160 cm. However, the sizes of actual flags vary (although the aspect ratio is usually retained)."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Israel_in_its_region_(de-facto).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "HaKotel HaMa'aravi / Western Wall"
+description = "The surviving retaining wall of the Second Temple's courtyard in Jerusalem's old city. Jews come from everywhere to pray at it and leave notes between the stones."
+source = "https://commons.wikimedia.org/wiki/File:Westernwall2.jpg"
+author = "Golasso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Masada"
+description = "A fortress on a flat-topped rock above the Dead Sea, built by Herod and the last holdout in the Jewish revolt against Rome. Visitors hike or ride a cable car to its palaces and cisterns."
+source = "https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_21-Masada.jpg"
+author = "Godot13"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Yam HaMelakh / Dead Sea"
+description = "The lowest place on land, so salty that swimmers float. Its shores are shared with Jordan and are a health resort known for the mineral mud."
+source = "https://commons.wikimedia.org/wiki/File:Dead_Sea_beach_00.JPG"
+author = "لا روسا"
+license = "CC BY-SA 4.0"

@@ -1,11 +1,26 @@
 id = "spain"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Spain",
+	"https://www.constituteproject.org/constitution/Spain_2011",
+	"https://en.wikipedia.org/wiki/Languages_of_Spain",
+	"https://en.wikipedia.org/wiki/List_of_IOC_country_codes",
+]
+script = ["Latin"]
+demonym = "Spaniard"
 driving = "right"
 wikipedia = "Spain"
 
 [name]
 official = "Spain"
+long = "Kingdom of Spain"
+local = ["España", "Reino de España"]
+
+[[capital]]
+city = "Madrid"
+role = "official"
 
 [code]
 alpha_2 = "ES"
@@ -69,6 +84,23 @@ area = 53
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[language]
+official = ["Spanish"]
+minority = ["Catalan", "Galician", "Basque", "Aranese"]
+source = "https://www.constituteproject.org/constitution/Spain_2011"
+
+[[language.spoken]]
+name = "Spanish"
+share = 81.5
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Spain"
+
+[[language.spoken]]
+name = "Catalan"
+share = 10.5
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Spain"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -77,3 +109,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg"
 author = "RelShot 263, Echando una mano; earlier version was Pedro A. Gracia Fajardo, escudo de Manual de Imagen Institucional de la Administración General del Estado"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Spain_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Alhambra"
+description = "A Moorish palace and fortress on a hill above Granada, with carved stucco courtyards, the Generalife gardens and views to the Sierra Nevada. It was the last Muslim kingdom in Iberia and is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg"
+author = "Diego Delso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Mezquita-Catedral / Mosque–Cathedral of Córdoba"
+description = "A former mosque with a forest of double-tiered arches, later turned into a cathedral, in the old town of Córdoba. Its bell tower stands inside the old minaret, and the building is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Mezquita_de_C%C3%B3rdoba_desde_el_aire_(C%C3%B3rdoba,_Espa%C3%B1a).jpg"
+author = "Toni Castillo Quero"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Flamenco"
+description = "An Andalusian tradition of song, guitar and dance, performed here by dancers in polka-dot dresses. It grew among Roma and Andalusian communities and is listed by UNESCO as intangible cultural heritage."
+source = "https://commons.wikimedia.org/wiki/File:Tablao_Cordob%C3%A9s_06.jpg"
+author = "Ruggero Poggianella"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "use"
+file = "picture-6.jpg"
+caption = "Paella"
+description = "A rice dish cooked in a wide, shallow pan over an open fire, from Valencia. This version has chicken, rabbit and beans, while seafood versions are common along the coast."
+source = "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg"
+author = "Jan Harenburg"
+license = "CC BY-SA 4.0"

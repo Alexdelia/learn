@@ -1,6 +1,6 @@
 id = "puerto_rico"
 kind = "territory"
-controller = "United States"
+controller = "United States of America"
 sources = [
 	"https://en.wikipedia.org/wiki/Puerto_Rico",
 	"https://en.wikipedia.org/wiki/Languages_of_Puerto_Rico",
@@ -11,7 +11,6 @@ sources = [
 	"https://en.wikipedia.org/wiki/Puerto_Rican_independence_movement",
 	"https://en.wikipedia.org/wiki/1993_Puerto_Rican_status_referendum",
 	"https://en.wikipedia.org/wiki/1998_Puerto_Rican_status_referendum",
-	"https://censusreporter.org/data/table/?table=C16001&geo_ids=04000US72",
 ]
 script = ["Latin"]
 demonym = "Puerto Rican"
@@ -151,18 +150,6 @@ role = "official"
 [language]
 official = ["Spanish", "English"]
 source = "https://en.wikipedia.org/wiki/Languages_of_Puerto_Rico"
-
-[[language.spoken]]
-name = "Spanish"
-share = 95.3
-year = 2024
-source = "https://censusreporter.org/data/table/?table=C16001&geo_ids=04000US72"
-
-[[language.spoken]]
-name = "English"
-share = 4.5
-year = 2024
-source = "https://censusreporter.org/data/table/?table=C16001&geo_ids=04000US72"
 
 [[claim]]
 claimant = "Puerto Rican independence movement"

@@ -1,11 +1,23 @@
 id = "syria"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Syria",
+	"https://constitutionnet.org/sites/default/files/2025-03/2025.03.13%20-%20Constitutional%20declaration%20%28English%29.pdf",
+	"https://en.wikipedia.org/wiki/Languages_of_Syria",
+	"https://sana.sy/en/politics/2290787/",
+	"https://en.wikipedia.org/wiki/Golan_Heights",
+]
+script = ["Arabic"]
+demonym = "Syrian"
 driving = "right"
 wikipedia = "Syria"
 
 [name]
-official = "Syria"
+official = "Syrian Arab Republic"
+variant = ["Syria"]
+local = ["الجمهورية العربية السورية"]
 
 [code]
 alpha_2 = "SY"
@@ -65,3 +77,72 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Syria_(2025-).svg"
 author = "Modification by AnonMoos of PD image File:Flag of Syria (1930–1958, 1961–1963).svg (previous non-vector versions were by Coup de crayon 2011)"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Syria_projection_(2024%E2%80%93present).svg"
+author = "Freedoxm"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Jami' al-Umawi / Umayyad Mosque"
+description = "Great mosque in the old city of Damascus, built in the 8th century on the site of a Roman temple and a church. It holds the shrine of John the Baptist and is one of the oldest surviving mosques in the world."
+source = "https://commons.wikimedia.org/wiki/File:Syria,_Damascus,_The_Umayyad_Mosque.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Suq al-Hamidiyah / Al-Hamidiyah Souq"
+description = "Covered market street in Damascus running from the old city to the Umayyad Mosque, laid out in the 19th century. Its iron-vaulted roof, food stalls and craft shops make it the busiest bazaar of the city."
+source = "https://commons.wikimedia.org/wiki/File:Al-Hamidiyah_Souq_02.jpg"
+author = "Bernard Gagnon"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Qal'at al-Husn / Krak des Chevaliers"
+description = "Crusader castle on a ridge above the Homs gap, built and enlarged by the Knights Hospitaller in the 12th and 13th centuries. Its concentric walls and sloping base make it one of the best preserved castles of the period."
+source = "https://commons.wikimedia.org/wiki/File:Krak_des_Chevaliers_01.jpg"
+author = "Bernard Gagnon"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Tadmor / Palmyra"
+description = "Ruins of the oasis city of Palmyra in the Syrian desert, with the Temple of Bel, colonnaded streets and tower tombs. It was a major caravan stop between the Mediterranean and Mesopotamia."
+source = "https://commons.wikimedia.org/wiki/File:Temple_of_Bel,_Palmyra_02.jpg"
+author = "Bernard Gagnon"
+license = "CC BY-SA 3.0"
+
+[[capital]]
+city = "Damascus"
+role = "official"
+
+[language]
+official = ["Arabic"]
+minority = ["Kurdish"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Syria"
+
+[independence]
+date = "1946-04-17"
+from = "France"
+
+[[claim]]
+claimant = "Israel"
+scope = "part"
+state = "disputed"
+since = "1967"

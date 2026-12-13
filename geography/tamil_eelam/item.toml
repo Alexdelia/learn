@@ -1,0 +1,79 @@
+id = "tamil_eelam"
+kind = "movement"
+host = ["Sri Lanka"]
+sources = [
+	"https://en.wikipedia.org/wiki/Tamil_Eelam",
+	"https://en.wikipedia.org/wiki/Sri_Lankan_civil_war",
+	"https://en.wikipedia.org/wiki/Transnational_Government_of_Tamil_Eelam",
+	"https://www.un.org/en/about-us/member-states",
+]
+wikipedia = "Tamil Eelam"
+script = ["Tamil"]
+demonym = "Eelam Tamil"
+
+[name]
+official = "Tamil Eelam"
+local = ["தமிழீழம்"]
+
+[[capital]]
+city = "Trincomalee"
+role = "official"
+note = "proposed capital"
+
+[[host_share]]
+host = "Sri Lanka"
+population = 12.8
+area = 28.8
+year = 2012
+source = "https://en.wikipedia.org/wiki/Tamil_Eelam"
+
+[[conflict]]
+start = "1983-07-23"
+end = "2009-05-18"
+outcome = "Sri Lankan government victory, LTTE defeated, Tamil Eelam not established"
+side = ["Sri Lanka", "Liberation Tigers of Tamil Eelam"]
+source = "https://en.wikipedia.org/wiki/Sri_Lankan_civil_war"
+
+[government]
+name = "Transnational Government of Tamil Eelam"
+since = "2010"
+source = "https://en.wikipedia.org/wiki/Transnational_Government_of_Tamil_Eelam"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Tamil_Eelam_Flag.svg"
+author = "Tyiqnqnenq"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Location_Tamil_Eelam_territorial_claim.png"
+author = "QuartierLatin1968"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Nallur Kandaswamy Kovil / Nallur Kandaswamy Temple"
+description = "The largest Hindu temple in Jaffna, dedicated to Murugan, with a tall golden gopuram. Its annual 25-day festival fills the town with pilgrims, kavadi bearers and processions."
+source = "https://commons.wikimedia.org/wiki/File:Nallur_Kandaswamy_Temple_-_Jaffna.jpg"
+author = "lakpuratravels"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Yaazh Pothu Noolagam / Jaffna Public Library"
+description = "A landmark of Jaffna built in 1933 and rebuilt after a 1981 fire that destroyed its Tamil manuscripts. It is again a public library and a symbol of Tamil culture in the north."
+source = "https://commons.wikimedia.org/wiki/File:Jaffna_Public_Library_(43377195180).jpg"
+author = "David Stanley from Nanaimo, Canada"
+license = "CC BY 2.0"

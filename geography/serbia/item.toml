@@ -1,11 +1,27 @@
 id = "serbia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Serbia",
+	"https://www.constituteproject.org/constitution/Serbia_2006",
+	"https://en.wikipedia.org/wiki/Languages_of_Serbia",
+	"https://en.wikipedia.org/wiki/Serbian_language",
+	"https://popis2022.stat.gov.rs/en-us/5-vestisaopstenja/news-events/20230616-st/",
+]
+script = ["Cyrillic", "Latin"]
+demonym = "Serbian"
 driving = "right"
 wikipedia = "Serbia"
 
 [name]
 official = "Serbia"
+long = "Republic of Serbia"
+local = ["Србија", "Republika Srbija"]
+
+[[capital]]
+city = "Belgrade"
+role = "official"
 
 [code]
 alpha_2 = "RS"
@@ -57,6 +73,21 @@ area = 115
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[language]
+official = ["Serbian"]
+minority = ["Hungarian", "Slovak", "Romanian", "Croatian", "Rusyn"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Serbia"
+
+[[language.spoken]]
+name = "Serbian"
+share = 84.4
+year = 2022
+source = "https://en.wikipedia.org/wiki/Languages_of_Serbia"
+
+[independence]
+date = "2006-06-05"
+from = "Serbia and Montenegro"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -65,3 +96,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Serbia.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:Serbia_(orthographic_projection).svg"
+author = "Милан Јелисавчић"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Beogradska tvrđava / Belgrade Fortress"
+description = "A fortress on the ridge above the meeting of the Sava and Danube, the core of old Belgrade. Its walls and the Kalemegdan park around them look out over the two rivers."
+source = "https://commons.wikimedia.org/wiki/File:P037152-661920_-_Belgrade_fortress_stand_at_the_downtown_of_Belgrade.jpg"
+author = "Oliver Bunic"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Manastir Studenica / Studenica Monastery"
+description = "The largest and richest Serbian Orthodox monastery, founded in the late 12th century by Stefan Nemanja in a wooded valley. Its white marble church keeps 13th-century frescoes, and the monastery is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Manastir_Studenica,_Bogorodi%C4%8Dina_crkva_sa_ulaznim_portalom.jpg"
+author = "DjordjeMarkovic"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Uvac"
+description = "A river that has cut deep meanders through the limestone of southwestern Serbia, now a nature reserve. Griffon vultures nest on its cliffs, and boats and kayaks pass through the gorge."
+source = "https://commons.wikimedia.org/wiki/File:Uvac_River_and_Eagle.jpg"
+author = "Sasapokimica"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "person"
+file = "picture-6.jpg"
+caption = "Novak Đoković / Novak Djokovic"
+description = "Serbia's most successful tennis player, born in Belgrade in 1987, who has won a record number of Grand Slam singles titles. He plays for Serbia in the Davis Cup and won Olympic gold in 2024."
+source = "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Paris_2024_Olympic_Games_(cropped).jpg"
+author = "Andymiah"
+license = "CC BY-SA 4.0"

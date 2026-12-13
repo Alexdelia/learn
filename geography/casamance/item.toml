@@ -1,0 +1,39 @@
+id = "casamance"
+kind = "movement"
+host = ["Senegal"]
+sources = [
+	"https://en.wikipedia.org/wiki/Casamance",
+	"https://en.wikipedia.org/wiki/Casamance_conflict",
+	"https://en.wikipedia.org/wiki/Movement_of_Democratic_Forces_of_Casamance",
+	"https://en.wikipedia.org/wiki/Senegal",
+]
+script = ["Latin"]
+demonym = "Casamançais"
+wikipedia = "Casamance"
+
+[name]
+official = "Casamance"
+variant = ["Casamance region"]
+local = ["Kasamansa"]
+
+[[host_share]]
+host = "Senegal"
+population = 8.0
+area = 14.5
+year = 2024
+source = "https://en.wikipedia.org/wiki/Casamance"
+
+[[conflict]]
+start = "1982"
+side = ["Senegal", "Movement of Democratic Forces of Casamance"]
+outcome = "ongoing; 2025 agreement with one MFDC faction"
+source = "https://en.wikipedia.org/wiki/Casamance_conflict"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Casamance_(2012).svg"
+author = "Mikelelgediento"
+license = "Public domain"

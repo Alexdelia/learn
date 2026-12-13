@@ -1,11 +1,87 @@
 id = "nepal"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Nepal",
+	"https://censusnepal.cbs.gov.np/results/files/result-folder/Caste%20Ethnicity_report_NPHC_2021.pdf",
+	"https://en.wikipedia.org/wiki/Languages_with_official_status_in_Nepal",
+	"https://en.wikipedia.org/wiki/Languages_of_Nepal",
+	"https://koshi.gov.np/storage/notice-files/moial/ain/40d3980a17994086f8b06d3bbdb5133011468a8869db8eb6d335c98cae066488.pdf",
+	"https://moial.bagamati.gov.np/content/91/provencelanguageact/",
+]
 wikipedia = "Nepal"
+driving = "left"
+script = ["Devanagari"]
+demonym = "Nepali"
 
 [name]
 official = "Nepal"
+long = "Federal Democratic Republic of Nepal"
+local = ["नेपाल"]
+
+[[capital]]
+city = "Kathmandu"
+role = "official"
+
+[language]
+official = ["Nepali"]
+minority = ["Maithili", "Limbu", "Tharu", "Tamang", "Magar", "Bantawa", "Urdu", "Rajbanshi", "Rai", "Nepal Bhasa", "Chamling", "Sherpa", "Santali"]
+source = "https://koshi.gov.np/storage/notice-files/moial/ain/40d3980a17994086f8b06d3bbdb5133011468a8869db8eb6d335c98cae066488.pdf"
+
+[[language.spoken]]
+name = "Nepali"
+share = 44.9
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
+
+[[language.spoken]]
+name = "Maithili"
+share = 11.1
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
+
+[[language.spoken]]
+name = "Bhojpuri"
+share = 6.2
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
+
+[[language.spoken]]
+name = "Tharu"
+share = 5.9
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
+
+[[language.spoken]]
+name = "Tamang"
+share = 4.9
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
+
+[[language.spoken]]
+name = "Bajjika"
+share = 3.9
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
+
+[[language.spoken]]
+name = "Awadhi"
+share = 3.0
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
+
+[[language.spoken]]
+name = "Nepal Bhasa"
+share = 3.0
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
+
+[[language.spoken]]
+name = "Magar Dhut"
+share = 2.8
+year = 2021
+source = "https://en.wikipedia.org/wiki/Languages_of_Nepal"
 
 [code]
 alpha_2 = "NP"
@@ -77,3 +153,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Nepal.svg"
 author = "Drawn by Pumbaa80, Achim1999"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Nepal_(orthographic_projection).svg"
+author = "Shahid Parvez. Based on a file by Ssolbergj"
+license = "GFDL"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Sagarmatha / Mount Everest"
+description = "The world's highest mountain, on the Nepal–China border; its South Col route starts from the Khumbu icefall on the Nepali side."
+source = "https://commons.wikimedia.org/wiki/File:Everest,_Himalayas.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Pashupatinath"
+description = "Nepal's holiest Hindu temple, on the Bagmati river in Kathmandu, dedicated to Shiva and crowded at Maha Shivaratri."
+source = "https://commons.wikimedia.org/wiki/File:The_Pashupatinath_Temple_27.jpg"
+author = "Nabin K. Sapkota"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Boudhanath"
+description = "One of the largest Buddhist stupas in the world and the centre of Tibetan Buddhism in Kathmandu; pilgrims walk clockwise around its white dome."
+source = "https://commons.wikimedia.org/wiki/File:Boudha_Stupa_2018_04.jpg"
+author = "Nabin K. Sapkota"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Annapurna"
+description = "The Annapurna massif at sunset, seen from the foothills; the Annapurna Circuit is one of the world's best-known treks."
+source = "https://commons.wikimedia.org/wiki/File:Annapurna_South,_Himchuli,_Machapuchare_Himal-3794.jpg"
+author = "Bijay Chaurasia"
+license = "CC BY-SA 4.0"

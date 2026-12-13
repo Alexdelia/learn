@@ -1,0 +1,102 @@
+id = "west_papua"
+kind = "movement"
+host = ["Indonesia"]
+sources = [
+	"https://en.wikipedia.org/wiki/Republic_of_West_Papua",
+	"https://en.wikipedia.org/wiki/Free_Papua_Movement",
+	"https://en.wikipedia.org/wiki/Papua_conflict",
+	"https://en.wikipedia.org/wiki/Western_New_Guinea",
+	"https://en.wikipedia.org/wiki/United_Liberation_Movement_for_West_Papua",
+]
+script = ["Latin"]
+demonym = "Papuan"
+wikipedia = "Republic of West Papua"
+
+[name]
+official = "West Papua"
+long = "Republic of West Papua"
+variant = ["Western New Guinea", "Papua"]
+local = ["Republik Papua Barat"]
+
+[[capital]]
+city = "Jayapura"
+role = "official"
+note = "claimed capital; the provisional government sits in Port Vila"
+
+[[claim]]
+claimant = "Free Papua Movement"
+scope = "whole"
+state = "disputed"
+since = "1963"
+
+[[conflict]]
+start = "1962-10-01"
+side = ["Indonesia", "Free Papua Movement"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Papua_conflict"
+
+[[host_share]]
+host = "Indonesia"
+population = 2.0
+area = 21.5
+year = 2022
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
+
+[population]
+value = 5601888
+year = 2022
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
+
+[area]
+value = 412214.6
+year = 2022
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Morning_Star_flag.svg"
+author = "Pumbaa80"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:LocationWestPapua.svg"
+author = "Mandavi"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Honai / Dani house"
+description = "A village of honai, the round thatched huts of the Dani people in the Baliem Valley. The high valley of the central highlands is home to one of the best-known Papuan cultures, and its villages and markets draw visitors to Wamena."
+source = "https://commons.wikimedia.org/wiki/File:Dani_people_traditional_house_near_Wamena,_Papua,_Indonesia_07.jpg"
+author = "Spasimir Pilev"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Grasberg mine"
+description = "The open pit of the Grasberg copper and gold mine in the highlands near Puncak Jaya, one of the largest mines in the world. It is the main source of revenue in the region and a long-running grievance of the independence movement."
+source = "https://commons.wikimedia.org/wiki/File:Grasberg_mine.jpg"
+author = "Alfindra Primaldhi"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "event"
+file = "picture-5.jpg"
+caption = "Bendera Bintang Kejora / Morning Star flag"
+description = "The Morning Star flag of West Papua flown at an independence demonstration abroad, next to the flag of New Caledonia's Kanaky movement. Raising the flag is banned in Indonesia and is the central symbol of the Papuan independence cause."
+source = "https://commons.wikimedia.org/wiki/File:The_Mornining_Star_flag_of_West_Papua_alongside_the_flag_of_New_Caledonia_-_Kanaky_(5228362037).jpg"
+author = "Takver from Australia"
+license = "CC BY-SA 2.0"

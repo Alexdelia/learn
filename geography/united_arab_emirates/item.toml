@@ -1,11 +1,21 @@
 id = "united_arab_emirates"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/United_Arab_Emirates",
+	"https://elaws.moj.gov.ae/MainArabicTranslation.aspx?val=UAE-MOJ_LC-En/00_CONSTITUTION/UAE-LC-En_1971-07-18_00000_Dos.html",
+	"https://en.wikipedia.org/wiki/Languages_of_the_United_Arab_Emirates",
+]
+script = ["Arabic"]
+demonym = "Emirati"
 driving = "right"
 wikipedia = "United Arab Emirates"
 
 [name]
 official = "United Arab Emirates"
+variant = ["UAE", "Emirates"]
+local = ["الإمارات العربية المتحدة"]
 
 [code]
 alpha_2 = "AE"
@@ -83,3 +93,56 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg"
 author = "Abdulla Mohammed Al Maainah"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:United_Arab_Emirates_(orthographic_projection).svg"
+author = "NuclearVacuum"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Burj Khalifa"
+description = "Supertall tower in Dubai, 828 m high, the tallest building in the world since 2010. Its observation decks look over the city, the coast and the desert beyond."
+source = "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Image.jpg"
+author = "Meandmybrix"
+license = "CC0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Jami' ash-Shaykh Zayid al-Kabir / Sheikh Zayed Grand Mosque"
+description = "White marble mosque in Abu Dhabi, opened in 2007, with 82 domes and one of the largest hand-knotted carpets in the world. It is the country's main place of worship and a major visitor site."
+source = "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(15856602738).jpg"
+author = "Guilhem Vellut from Annecy, France"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Nakhlat Jumeirah / Palm Jumeirah"
+description = "Artificial palm-shaped island off Dubai, built on reclaimed land and lined with hotels, villas and beaches. Its trunk, fronds and crescent are best seen from the air."
+source = "https://commons.wikimedia.org/wiki/File:Palm_jumeirah_core.jpg"
+author = "Aheilner"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Abu Dhabi"
+role = "official"
+
+[language]
+official = ["Arabic"]
+second = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_the_United_Arab_Emirates"
+
+[independence]
+date = "1971-12-02"
+from = "United Kingdom"

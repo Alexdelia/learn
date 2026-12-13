@@ -1,0 +1,65 @@
+id = "south_yemen"
+kind = "movement"
+host = ["Yemen"]
+sources = [
+	"https://en.wikipedia.org/wiki/South_Yemen",
+	"https://en.wikipedia.org/wiki/South_Yemen_insurgency",
+	"https://commonslibrary.parliament.uk/research-briefings/cbp-10427/",
+	"https://www.aljazeera.com/news-analysis/2026/12/2/yemens-southern-separatists-see-opening-for-resurgence-after-houthi-gains",
+	"https://en.wikipedia.org/wiki/Southern_Movement",
+	"https://en.wikipedia.org/wiki/Southern_Transitional_Council",
+	"https://www.aljazeera.com/news/2026/1/2/yemeni-province-launches-operation-to-take-bases-back-from-separatist-stc",
+	"https://en.wikipedia.org/wiki/Governorates_of_Yemen",
+	"https://api.worldbank.org/v2/country/YEM/indicator/SP.POP.TOTL?format=json&date=2013",
+]
+script = ["Arabic"]
+demonym = "South Yemeni"
+wikipedia = "South Yemen"
+
+[name]
+official = "South Yemen"
+variant = ["Southern Yemen"]
+former = ["People's Democratic Republic of Yemen"]
+local = ["اليمن الجنوبي"]
+
+[population]
+value = 5053362
+year = 2013
+source = "https://en.wikipedia.org/wiki/Governorates_of_Yemen"
+
+[area]
+value = 336869.0
+year = 1990
+source = "https://en.wikipedia.org/wiki/South_Yemen"
+
+[[host_share]]
+host = "Yemen"
+population = 17.2
+area = 63.8
+year = 2013
+source = "https://en.wikipedia.org/wiki/Governorates_of_Yemen"
+
+[[conflict]]
+start = "2009-04-27"
+side = ["Yemen", "Southern Movement", "Southern Transitional Council"]
+outcome = "Southern Transitional Council took most of the former south in 2025–26, then lost the territory to a Saudi-backed counter-offensive in January 2026 and was removed from the Presidential Leadership Council; relaunched as the Transitional Council of South Arabia, it rallies for independence without controlling territory"
+source = "https://commonslibrary.parliament.uk/research-briefings/cbp-10427/"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Yemen.svg"
+author = "National Front - الجبهة القومية"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:South_Yemen_in_its_region.svg"
+author = "Don-kun, TUBS"
+license = "CC BY-SA 3.0"

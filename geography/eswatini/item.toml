@@ -1,11 +1,53 @@
 id = "eswatini"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Eswatini",
+	"https://en.wikipedia.org/wiki/Languages_of_Eswatini",
+	"https://en.wikipedia.org/wiki/Common_Monetary_Area",
+	"https://www.afrobarometer.org/wp-content/uploads/2025/11/R10-Summary-of-Results-Eswatini-Afrobarometer-28nov25.pdf",
+]
+script = ["Latin"]
+demonym = "Swazi"
 driving = "left"
 wikipedia = "Eswatini"
 
 [name]
 official = "Eswatini"
+long = "Kingdom of Eswatini"
+former = ["Swaziland"]
+variant = ["Swaziland"]
+local = ["eSwatini"]
+
+[[capital]]
+city = "Mbabane"
+role = "executive"
+
+[[capital]]
+city = "Lobamba"
+role = "legislative"
+note = "royal and legislative capital"
+
+[language]
+official = ["Swazi", "English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Eswatini"
+
+[[language.spoken]]
+name = "Swazi"
+share = 96.4
+year = 2025
+source = "https://www.afrobarometer.org/wp-content/uploads/2025/11/R10-Summary-of-Results-Eswatini-Afrobarometer-28nov25.pdf"
+
+[[language.spoken]]
+name = "English"
+share = 3.6
+year = 2025
+source = "https://www.afrobarometer.org/wp-content/uploads/2025/11/R10-Summary-of-Results-Eswatini-Afrobarometer-28nov25.pdf"
+
+[independence]
+date = "1968-09-06"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "SZ"
@@ -20,6 +62,11 @@ source = "https://www.wikidata.org/wiki/Q1050"
 name = "lilangeni"
 code = "SZL"
 symbol = "E"
+
+[[currency]]
+name = "rand"
+code = "ZAR"
+symbol = "R"
 
 [population]
 value = 1256174
@@ -73,7 +120,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.png"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Eswatini.svg"
 author = "Sobhuza II"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Eswatini_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "event"
+caption = "Umhlanga / Reed Dance"
+description = "Young Swazi women in traditional dress at Umhlanga, the annual reed dance held at the royal village of Lobamba in August or September. Thousands cut reeds in the hills and dance before the queen mother, and the reeds are used to repair the royal kraal."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Princess_at_the_Reed_Dance_in_Eswatini.jpg"
+author = "Amada44"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+caption = "Sibebe"
+description = "Sibebe Rock, a huge bare granite dome outside Mbabane, is billed as the largest exposed granite pluton in the world and the second-largest monolith after Uluru. Hikers follow the ridge up the whaleback for views over the Mbuluzi valley."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Granite_monolith.jpg"
+author = "theswazigirl"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Mantenga / Swazi Cultural Village"
+description = "A dome-shaped beehive hut of woven grass behind a reed fence at Mantenga Cultural Village in the Ezulwini Valley. The rebuilt Swazi homestead shows how a traditional family kraal was laid out, and dancers perform for visitors in the village."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Kulturno_selo_Mantenga_2026.jpg"
+author = "August Dominus"
+license = "CC0"

@@ -1,0 +1,139 @@
+id = "catalonia"
+kind = "movement"
+host = ["Spain"]
+sources = [
+	"https://en.wikipedia.org/wiki/Catalonia",
+	"https://en.wikipedia.org/wiki/Catalan_independence_movement",
+	"https://en.wikipedia.org/wiki/2014_Catalan_self-determination_referendum",
+	"https://en.wikipedia.org/wiki/2017_Catalan_independence_referendum",
+	"https://en.wikipedia.org/wiki/Generalitat_de_Catalunya",
+	"https://en.wikipedia.org/wiki/Statute_of_Autonomy_of_Catalonia_of_2006",
+	"https://idescat.cat/pub/?id=eulp&n=10364",
+]
+script = ["Latin"]
+demonym = "Catalan"
+wikipedia = "Catalonia"
+
+[name]
+official = "Catalonia"
+variant = ["Catalunya"]
+local = ["Catalunya", "Cataluña"]
+
+[[capital]]
+city = "Barcelona"
+role = "official"
+
+[population]
+value = 8206276
+year = 2026
+source = "https://en.wikipedia.org/wiki/Catalonia"
+
+[area]
+value = 32112.7
+year = 2024
+source = "https://en.wikipedia.org/wiki/Catalonia"
+
+[[host_share]]
+host = "Spain"
+population = 16.5
+area = 6.3
+year = 2026
+source = "https://en.wikipedia.org/wiki/Catalonia"
+
+[[referendum]]
+date = "2014-11-09"
+question = "Do you want Catalonia to become a state? In that case, do you want this state to become independent?"
+recognized = false
+turnout = 37.0
+yes = 80.8
+source = "https://en.wikipedia.org/wiki/2014_Catalan_self-determination_referendum"
+
+[[referendum]]
+date = "2017-10-01"
+question = "Do you want Catalonia to become an independent state in the form of a republic?"
+recognized = false
+turnout = 43.0
+yes = 90.2
+source = "https://en.wikipedia.org/wiki/2017_Catalan_independence_referendum"
+
+[government]
+name = "Generalitat de Catalunya"
+since = "1977-09-29"
+control = ["education", "health", "culture", "police"]
+source = "https://en.wikipedia.org/wiki/Generalitat_de_Catalunya"
+
+[language]
+official = ["Catalan", "Spanish"]
+minority = ["Aranese"]
+source = "https://en.wikipedia.org/wiki/Statute_of_Autonomy_of_Catalonia_of_2006"
+
+[[language.spoken]]
+name = "Catalan"
+share = 29.0
+year = 2023
+source = "https://idescat.cat/pub/?id=eulp&n=10364"
+
+[[language.spoken]]
+name = "Spanish"
+share = 49.2
+year = 2023
+source = "https://idescat.cat/pub/?id=eulp&n=10364"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Catalonia.svg"
+author = "Motoroil"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Catalonia_(orthographic_projection).png"
+author = "SnowieLuna1212"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Sagrada Família"
+description = "Antoni Gaudí's unfinished basilica in Barcelona, under construction since 1882. Its stone towers and carved Nativity façade make it the city's best-known landmark and a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg"
+author = "Canaan"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Camp Nou"
+description = "The stadium of FC Barcelona, the largest football ground in Europe by capacity, with the club motto 'Més que un club' on the stands. Fans watch Barça play here and tour the stadium and its museum."
+source = "https://commons.wikimedia.org/wiki/File:Camp_Nou_aerial.jpg"
+author = "Oh-Barcelona.com from Barcelona, Spain"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "event"
+file = "picture-5.jpg"
+caption = "Castells / human towers"
+description = "Human towers built by teams called colles at Catalan festivals, some rising ten people high. A child climbs to the top and raises a hand to complete the tower; the tradition is on the UNESCO intangible heritage list."
+source = "https://commons.wikimedia.org/wiki/File:Colla_Vella_dels_Xiquets_de_Valls_-_Primer_2de9_amb_folre_i_manilles_descarregat_de_la_hist%C3%B2ria_-_Diada_de_Santa_%C3%9Arsula_1994.jpg"
+author = "Colla Vella dels Xiquets de Valls"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Montserrat"
+description = "A mountain of rounded rock pinnacles above the Llobregat valley, with a Benedictine monastery and basilica on its slope. Pilgrims come to see the Black Madonna of Montserrat."
+source = "https://commons.wikimedia.org/wiki/File:Abbey_of_Montserrat_02.jpg"
+author = "Bernard Gagnon"
+license = "CC BY-SA 3.0"

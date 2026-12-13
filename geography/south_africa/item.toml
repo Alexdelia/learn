@@ -1,11 +1,79 @@
 id = "south_africa"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/South_Africa",
+	"https://www.gov.za/documents/constitution/chapter-1-founding-provisions",
+	"https://www.parliament.gov.za/press-releases/na-approves-south-african-sign-language-12th-official-language",
+	"https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf",
+]
+script = ["Latin"]
+demonym = "South African"
 driving = "left"
 wikipedia = "South Africa"
 
 [name]
 official = "South Africa"
+long = "Republic of South Africa"
+local = ["Suid-Afrika", "iNingizimu Afrika", "uMzantsi Afrika"]
+
+[[capital]]
+city = "Pretoria"
+role = "executive"
+
+[[capital]]
+city = "Cape Town"
+role = "legislative"
+
+[[capital]]
+city = "Bloemfontein"
+role = "judicial"
+
+[language]
+official = [
+	"Zulu",
+	"Xhosa",
+	"Afrikaans",
+	"English",
+	"Pedi",
+	"Tswana",
+	"Sotho",
+	"Tsonga",
+	"Swazi",
+	"Venda",
+	"Ndebele",
+	"South African Sign Language",
+]
+source = "https://www.gov.za/documents/constitution/chapter-1-founding-provisions"
+
+[[language.spoken]]
+name = "Zulu"
+share = 24.4
+year = 2022
+source = "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf"
+
+[[language.spoken]]
+name = "Xhosa"
+share = 16.3
+year = 2022
+source = "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf"
+
+[[language.spoken]]
+name = "Afrikaans"
+share = 10.6
+year = 2022
+source = "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf"
+
+[[language.spoken]]
+name = "Pedi"
+share = 10.0
+year = 2022
+source = "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf"
+
+[independence]
+date = "1910-05-31"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "ZA"
@@ -79,7 +147,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg"
 author = "Flag design by Frederick Brownell, image by Wikimedia Commons users"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:South_Africa_(centered_orthographic_projection).svg"
+author = "M.Bitton"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+caption = "Table Mountain"
+description = "The flat-topped sandstone mountain above Cape Town, often capped by a tablecloth of cloud. A cable car and hiking trails reach the plateau, and the mountain lies in the Cape Floral Region, a UNESCO World Heritage Site."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg"
+author = "Danie van der Merwe from Cape Town, South Africa"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "person"
+caption = "Nelson Mandela"
+description = "The anti-apartheid leader who was imprisoned for 27 years and became South Africa's first black president in 1994. He remains one of the country's best-known figures at home and abroad."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Nelson_Mandela-2008_cropped.jpg"
+author = "Nelson_Mandela-2008_(edit).jpg: South Africa The Good News derivative work: Archibald Tuttle"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+caption = "uKhahlamba / Drakensberg"
+description = "The Amphitheatre, a wall of basalt cliffs in the Drakensberg, the range that forms South Africa's eastern escarpment. The uKhahlamba-Drakensberg Park is a UNESCO World Heritage Site known for its San rock art and mountain hikes."
+file = "picture-6.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Amphitheatre_Drakensberg_View.jpg"
+author = "PhilippN"
+license = "CC BY-SA 3.0"

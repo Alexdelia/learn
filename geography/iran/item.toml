@@ -1,11 +1,30 @@
 id = "iran"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Iran",
+	"https://en.wikipedia.org/wiki/Languages_of_Iran",
+]
 wikipedia = "Iran"
+driving = "right"
+script = ["Arabic"]
+demonym = "Iranian"
 
 [name]
-official = "Iran"
+official = "Iran (Islamic Republic of)"
+long = "Islamic Republic of Iran"
+variant = ["Iran"]
+former = ["Persia"]
+local = ["ایران"]
+
+[[capital]]
+city = "Tehran"
+role = "official"
+
+[language]
+official = ["Persian"]
+source = "https://en.wikipedia.org/wiki/Iran"
 
 [code]
 alpha_2 = "IR"
@@ -65,3 +84,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg"
 author = "SVG file: SiBr4 Designer: Hamid Nadimi Construction: ISIRI"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Iran_(orthographic_projection).svg"
+author = "P30Carl"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Takht-e Jamshid / Persepolis"
+description = "The ceremonial capital of the Achaemenid Empire, begun under Darius I around 518 BC. Its stairways and gateways carry reliefs of subject peoples bringing tribute, and the site is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_64-68_PAN.jpg"
+author = "Diego Delso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Maidān-e Naqsh-e Jahān / Naqsh-e Jahan Square"
+description = "The vast royal square at the heart of Isfahan, laid out by Shah Abbas I around 1600. It is flanked by the Imam Mosque, the Sheikh Lotfollah Mosque and the Ali Qapu palace, and Iranians still picnic and shop under its arcades."
+source = "https://commons.wikimedia.org/wiki/File:Panorama_of_Naqsh-i_Jahan_Square,_Isfahan_at_blue_hour_(2019,_edited).jpg"
+author = "Original: Zahra gharaati Derivative work: Aristeas"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Borj-e Azadi / Azadi Tower"
+description = "The white marble gateway on Azadi Square in Tehran, completed in 1971 for the 2,500th anniversary of the Persian Empire. Its arched shape mixes pre-Islamic and Islamic forms and it is the symbol of the capital."
+source = "https://commons.wikimedia.org/wiki/File:Azadi_Tower_in_the_spring.jpg"
+author = "بهادر های زاده"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Dasht-e Lut / Lut Desert"
+description = "A salt desert in southeastern Iran with some of the hottest ground temperatures ever measured. Wind has carved the Shahdad kaluts, ridges of sand and clay that run for kilometres."
+source = "https://commons.wikimedia.org/wiki/File:2020-01-02_Iran,_Kerman,_Dasht-e_Lut_DSC_9973_DxO.jpg"
+author = "Lrkrol"
+license = "CC BY 4.0"

@@ -1,11 +1,48 @@
 id = "bosnia_and_herzegovina"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina",
+	"https://en.wikipedia.org/wiki/Demographics_of_Bosnia_and_Herzegovina",
+	"https://bhas.gov.ba/data/Publikacije/Bilteni/2024/DEM_00_2023_TB_1_BS.pdf",
+]
+script = ["Latin", "Cyrillic"]
+demonym = "Bosnian"
 wikipedia = "Bosnia and Herzegovina"
+driving = "right"
 
 [name]
 official = "Bosnia and Herzegovina"
+variant = ["Bosnia"]
+local = ["Bosna i Hercegovina"]
+
+[[capital]]
+city = "Sarajevo"
+role = "official"
+
+[language]
+official = ["Bosnian", "Croatian", "Serbian"]
+source = "https://en.wikipedia.org/wiki/Demographics_of_Bosnia_and_Herzegovina"
+
+[[language.spoken]]
+name = "Bosnian"
+share = 52.9
+year = 2013
+source = "https://en.wikipedia.org/wiki/Demographics_of_Bosnia_and_Herzegovina"
+
+[[language.spoken]]
+name = "Serbian"
+share = 30.8
+year = 2013
+source = "https://en.wikipedia.org/wiki/Demographics_of_Bosnia_and_Herzegovina"
+
+[[language.spoken]]
+name = "Croatian"
+share = 14.6
+year = 2013
+source = "https://en.wikipedia.org/wiki/Demographics_of_Bosnia_and_Herzegovina"
 
 [code]
 alpha_2 = "BA"
@@ -21,10 +58,6 @@ name = "convertible mark"
 code = "BAM"
 symbol = "KM"
 
-[[currency]]
-name = "Bosnia and Herzegovina dinar"
-code = "BAD"
-
 [population]
 value = 3140095
 year = 2025
@@ -34,6 +67,18 @@ source = "https://api.worldbank.org/v2/country/BIH/indicator/SP.POP.TOTL?format=
 value = 51210.0
 year = 2023
 source = "https://api.worldbank.org/v2/country/BIH/indicator/AG.SRF.TOTL.K2?format=json&date=2023"
+
+[world_rank]
+population = 136
+area = 128
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[independence]
+date = "1992-03-01"
+from = "Yugoslavia"
 
 [[religion]]
 group = "christian"
@@ -59,14 +104,6 @@ share = 1.0
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
-[world_rank]
-population = 136
-area = 128
-
-[outline]
-file = "outline.svg"
-source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
-
 [[picture]]
 slot = 1
 kind = "flag"
@@ -75,3 +112,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina.svg"
 author = "Mladen Kolobarić"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Bosnia_and_Herzegovina_(orthographic_projection).svg"
+author = "Marcos Elias de Oliveira Júnior"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Stari most / Old Bridge"
+description = "The rebuilt Ottoman bridge of Mostar, a single stone arch over the Neretva, first built in 1566 and destroyed in 1993. Divers leap from it into the river each summer."
+source = "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"
+author = "Ramirez"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Baščaršija"
+description = "The old bazaar of Sarajevo, with Ottoman-era mosques, caravanserais and craft shops. It is the historic heart of the city."
+source = "https://commons.wikimedia.org/wiki/File:Sarajevo_Bascarsija_from_Trebevic.JPG"
+author = "Julian Nyča"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Vodopad Kravica / Kravica Falls"
+description = "A broad curtain of waterfalls on the Trebižat river in Herzegovina, up to 25 m high. People swim in the pools below in summer."
+source = "https://commons.wikimedia.org/wiki/File:Waterfalls_Kravica_5,_Bosnia_and_Herzegovina.jpg"
+author = "Matěj Baťha"
+license = "CC BY-SA 2.5"

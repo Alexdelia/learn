@@ -7,7 +7,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Languages_of_Taiwan",
 	"https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=H0170143",
 	"https://www.moi.gov.tw/English/",
-	"https://www.citypopulation.de/en/taiwan/reg/admin",
+	"https://ws.dgbas.gov.tw/001/Upload/464/relfile/11716/231359/ddf056e3-20c7-4ec8-8548-50e5e242b14c.pdf",
 ]
 demonym = "Taiwanese"
 script = ["Traditional Chinese"]
@@ -49,16 +49,16 @@ minority = ["Taiwanese Hokkien", "Hakka", "Formosan languages", "Taiwanese Sign 
 source = "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=H0170143"
 
 [[language.spoken]]
-name = "Mandarin"
-share = 66.4
+name = "Taiwanese Hokkien"
+share = 53.2
 year = 2020
-source = "https://www.citypopulation.de/en/taiwan/reg/admin"
+source = "https://ws.dgbas.gov.tw/001/Upload/464/relfile/11716/231359/ddf056e3-20c7-4ec8-8548-50e5e242b14c.pdf"
 
 [[language.spoken]]
-name = "Taiwanese Hokkien"
-share = 31.7
+name = "Mandarin"
+share = 40.4
 year = 2020
-source = "https://www.citypopulation.de/en/taiwan/reg/admin"
+source = "https://ws.dgbas.gov.tw/001/Upload/464/relfile/11716/231359/ddf056e3-20c7-4ec8-8548-50e5e242b14c.pdf"
 
 [code]
 alpha_2 = "TW"

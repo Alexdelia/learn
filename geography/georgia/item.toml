@@ -1,11 +1,58 @@
 id = "georgia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Georgia_(country)",
+	"https://en.wikipedia.org/wiki/Demographics_of_Georgia_(country)",
+	"https://www.geostat.ge/en/modules/categories/316/population-and-demographic-processes",
+	"https://www.constituteproject.org/constitution/Georgia_2018",
+]
+script = ["Georgian"]
+demonym = "Georgian"
 driving = "right"
 wikipedia = "Georgia (country)"
 
 [name]
 official = "Georgia"
+local = ["საქართველო"]
+
+[independence]
+date = "9 April 1991"
+from = "Soviet Union"
+
+[[capital]]
+city = "Tbilisi"
+role = "official"
+
+[language]
+official = ["Georgian"]
+minority = ["Abkhaz"]
+source = "https://www.constituteproject.org/constitution/Georgia_2018"
+
+[[language.spoken]]
+name = "Georgian"
+share = 85.1
+year = 2024
+source = "https://en.wikipedia.org/wiki/Demographics_of_Georgia_(country)"
+
+[[language.spoken]]
+name = "Azerbaijani"
+share = 6.8
+year = 2024
+source = "https://en.wikipedia.org/wiki/Demographics_of_Georgia_(country)"
+
+[[language.spoken]]
+name = "Armenian"
+share = 3.6
+year = 2024
+source = "https://en.wikipedia.org/wiki/Demographics_of_Georgia_(country)"
+
+[[language.spoken]]
+name = "Russian"
+share = 1.4
+year = 2024
+source = "https://en.wikipedia.org/wiki/Demographics_of_Georgia_(country)"
 
 [code]
 alpha_2 = "GE"
@@ -71,3 +118,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg"
 author = "Last update by MapGrid SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Georgia_(orthographic_projection_with_inset).svg"
+author = "Georgia (orthographic projection).svg: Izzedine Europe Location Georgia uncontrolled highlighted.svg: en:User:Canuckguy, дополнительные изменения: Николай Сидоров (transfered from ru-wiki) derivative work: Chipmunkdavis"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Gergetis Samebis Eklesia / Gergeti Trinity Church"
+description = "A stone church with a bell tower on a green ridge below Mount Kazbek, at about 2,170 metres. Hikers reach it from Stepantsminda and it is the image most associated with Georgia."
+source = "https://commons.wikimedia.org/wiki/File:Gergeti_Trinity_Church_09.23.jpg"
+author = "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved. Please if you think that any changes should be required, please inform the author. Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract."
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Khachapuri"
+description = "Cheese-filled bread, served plain or as a boat-shaped Adjarian version topped with a runny egg and butter. It is the national dish and appears on every Georgian table."
+source = "https://commons.wikimedia.org/wiki/File:Old_Tbilisi,_Georgian_khachapuri,_Georgia.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Ushguli"
+description = "A group of villages high in Svaneti, among the highest permanently inhabited places in Europe. Its stone defensive towers and setting below Mount Shkhara are a UNESCO World Heritage site."
+source = "https://commons.wikimedia.org/wiki/File:Ushguli_Svaneti_Georgia.JPG"
+author = "Florian Pinel"
+license = "CC BY-SA 3.0"

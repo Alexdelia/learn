@@ -1,0 +1,123 @@
+id = "basque_country"
+kind = "movement"
+host = ["Spain", "France"]
+sources = [
+	"https://en.wikipedia.org/wiki/Basque_Country_(greater_region)",
+	"https://en.wikipedia.org/wiki/Basque_Government",
+	"https://en.wikipedia.org/wiki/Basque_conflict",
+	"https://en.wikipedia.org/wiki/Basque_language",
+	"https://www.euskadi.eus/contenidos/informacion/eas_ikerketak/en_def/adjuntos/Seventh_Sociolinguistic_Survey_2021.pdf",
+	"https://api.worldbank.org/v2/country/ESP/indicator/SP.POP.TOTL?format=json&date=2017",
+	"https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=json&date=2017",
+	"https://api.worldbank.org/v2/country/ESP/indicator/AG.SRF.TOTL.K2?format=json&date=2017",
+	"https://api.worldbank.org/v2/country/FRA/indicator/AG.SRF.TOTL.K2?format=json&date=2017",
+]
+script = ["Latin"]
+demonym = "Basque"
+wikipedia = "Basque Country (greater region)"
+
+[name]
+official = "Basque Country"
+variant = ["Euskadi", "Euskal Herria"]
+local = ["Euskal Herria", "Euskadi"]
+
+[[capital]]
+city = "Vitoria-Gasteiz"
+role = "seat of government"
+note = "seat of the Basque Government and Parliament; the region has no official capital"
+
+[population]
+value = 3155597
+year = 2017
+source = "https://en.wikipedia.org/wiki/Basque_Country_(greater_region)"
+
+[area]
+value = 20947.0
+year = 2017
+source = "https://en.wikipedia.org/wiki/Basque_Country_(greater_region)"
+
+[[host_share]]
+host = "Spain"
+population = 6.1
+area = 3.5
+year = 2017
+source = "https://en.wikipedia.org/wiki/Basque_Country_(greater_region)"
+
+[[host_share]]
+host = "France"
+population = 0.5
+area = 0.5
+year = 2017
+source = "https://en.wikipedia.org/wiki/Basque_Country_(greater_region)"
+
+[[conflict]]
+start = "1959-07-31"
+end = "2011-10-20"
+side = ["Spain", "France", "ETA"]
+outcome = "ETA declared a definitive end to its armed activity in 2011, disarmed in 2017 and dissolved in 2018; Spain and France kept their territorial integrity"
+source = "https://en.wikipedia.org/wiki/Basque_conflict"
+
+[government]
+name = "Basque Government"
+since = "1979-10-25"
+control = ["education", "health", "police", "taxation"]
+source = "https://en.wikipedia.org/wiki/Basque_Government"
+
+[language]
+official = ["Basque", "Spanish", "French"]
+source = "https://en.wikipedia.org/wiki/Basque_Country_(greater_region)"
+
+[[language.spoken]]
+name = "Basque"
+share = 15.4
+year = 2021
+source = "https://www.euskadi.eus/contenidos/informacion/eas_ikerketak/en_def/adjuntos/Seventh_Sociolinguistic_Survey_2021.pdf"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Basque_Country.svg"
+author = "Daniele Schirmo aka Frankie688"
+license = "CC BY-SA 2.5"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Euskal_Herria_Europa.png"
+author = "Zorion"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Guggenheim Bilbao Museoa / Guggenheim Museum Bilbao"
+description = "A titanium-clad art museum by Frank Gehry on the Nervión in Bilbao, opened in 1997. Its curved forms, the spider sculpture beside it and the riverfront made it a symbol of the city's revival."
+source = "https://commons.wikimedia.org/wiki/File:Museo_Guggenheim,_Bilbao_(31273245344).jpg"
+author = "Naotake Murayama"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Gaztelugatxe"
+description = "A rocky islet joined to the mainland by a winding stone stairway, with a small chapel on its summit. It looks out over the Bay of Biscay and appeared as Dragonstone in Game of Thrones."
+source = "https://commons.wikimedia.org/wiki/File:Gaztelugatxe_en_espagne.jpg"
+author = "Clementp.fr"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Pintxo / pincho"
+description = "Small snacks served on bread and spiked with a toothpick, laid out on bar counters across the Basque Country. People move from bar to bar eating a few with a drink, a custom called txikiteo."
+source = "https://commons.wikimedia.org/wiki/File:Pinchos_bermeo_2.JPG"
+author = "Telle"
+license = "CC BY-SA 3.0"

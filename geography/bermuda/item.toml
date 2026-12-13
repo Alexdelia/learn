@@ -1,6 +1,6 @@
 id = "bermuda"
 kind = "territory"
-controller = "United Kingdom"
+controller = "United Kingdom of Great Britain and Northern Ireland"
 sources = [
 	"https://en.wikipedia.org/wiki/Bermuda",
 	"https://en.wikipedia.org/wiki/British_Overseas_Territories",

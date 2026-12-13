@@ -1,0 +1,125 @@
+id = "corsica"
+kind = "movement"
+host = ["France"]
+driving = "right"
+script = ["Latin"]
+demonym = "Corsican"
+wikipedia = "Corsica"
+sources = [
+	"https://en.wikipedia.org/wiki/Corsica",
+	"https://www.insee.fr/fr/statistiques/8721456",
+	"https://en.wikipedia.org/wiki/Corsican_conflict",
+	"https://www.conseil-constitutionnel.fr/en/constitution-of-4-october-1958",
+	"https://www.isula.corsica/Cumpetenze-di-a-Cullettivita-di-Corsica_a41.html",
+]
+
+[name]
+official = "Corsica"
+local = ["Corse"]
+
+[[capital]]
+city = "Ajaccio"
+role = "official"
+
+[language]
+official = ["French"]
+source = "https://www.conseil-constitutionnel.fr/en/constitution-of-4-october-1958"
+
+[government]
+name = "Collectivity of Corsica"
+since = "2018-01-01"
+control = ["economic development", "transport", "education", "culture", "environment", "tourism"]
+source = "https://www.isula.corsica/Cumpetenze-di-a-Cullettivita-di-Corsica_a41.html"
+
+[[host_share]]
+host = "France"
+population = 0.5
+area = 1.4
+year = 2026
+source = "https://en.wikipedia.org/wiki/Corsica"
+
+[[referendum]]
+date = "2003-07-06"
+question = "Do you approve of the proposed changes to the institutional organisation of Corsica?"
+recognized = true
+turnout = 60.5
+yes = 49.0
+source = "https://en.wikipedia.org/wiki/2003_Corsican_autonomy_referendum"
+
+[[conflict]]
+start = "1976"
+side = ["France", "FLNC and other Corsican nationalist groups"]
+outcome = "ongoing"
+source = "https://en.wikipedia.org/wiki/Corsican_conflict"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 365636
+year = 2026
+source = "https://www.insee.fr/fr/statistiques/8721456"
+
+[area]
+value = 8722.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Corsica"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Corsica.svg"
+author = "Patricia.fidi"
+license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Corsica_in_Europe.svg"
+author = "OttavianoUrsu"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Bunifaziu / Bonifacio"
+description = "The upper town of Bonifacio on white limestone cliffs at Corsica's southern tip, with the Grain de Sable sea stack below. Its harbour and medieval lanes face Sardinia across the Strait of Bonifacio."
+source = "https://commons.wikimedia.org/wiki/File:Bonifacio_cliffs_-Le_Grain_de_Sable.JPG"
+author = "JAn Dudík"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Calanche di Piana / Calanques de Piana"
+description = "Red granite rock towers above the Gulf of Porto in south-west Corsica, shaped by wind and water into spires and hollows. The D81 road winds through them, and the site is part of a UNESCO World Heritage area."
+source = "https://commons.wikimedia.org/wiki/File:01_Calanche_Piana.jpg"
+author = "Myrabella"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Torra di Capu di Muru / Tower of Capu di Muru"
+description = "A Genoese watchtower on the coast near Coti-Chiavari, with the Tour de la Castagna on the next headland and the Gulf of Ajaccio beyond. Corsica has dozens of these towers, built from the 16th century to warn of raids by Barbary corsairs."
+source = "https://commons.wikimedia.org/wiki/File:Genoise_tower_in_corsica.jpg"
+author = "Tanos"
+license = "CC BY-SA 2.0 fr"
+
+[[picture]]
+slot = 6
+kind = "person"
+file = "picture-6.jpg"
+caption = "Pasquale Paoli"
+description = "Corsican patriot and statesman who led the Corsican Republic as its president from 1755 and fought French annexation until 1769, painted by William Beechey. Under Paoli the island wrote a constitution and held elections, and he is remembered as the father of the Corsican nation."
+source = "https://commons.wikimedia.org/wiki/File:Pasquale_Paoli_by_W_Beckey.jpg"
+author = "William Beechey"
+license = "Public domain"

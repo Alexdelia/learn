@@ -1,11 +1,30 @@
 id = "monaco"
 kind = "country"
-tags = ["todo"]
+un = "member"
 driving = "right"
+script = ["Latin"]
+demonym = "Monégasque"
 wikipedia = "Monaco"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
+	"https://en.wikipedia.org/wiki/Monaco",
+	"https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/",
+]
 
 [name]
 official = "Monaco"
+long = "Principality of Monaco"
+local = ["Múnegu"]
+
+[[capital]]
+city = "Monaco"
+role = "official"
+note = "city-state, no separate capital"
+
+[language]
+official = ["French"]
+source = "https://en.wikipedia.org/wiki/Monaco"
 
 [code]
 alpha_2 = "MC"
@@ -31,6 +50,36 @@ value = 74.9
 year = 2024
 source = "https://api.worldbank.org/v2/country/MCO/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[[religion]]
+group = "christian"
+share = 86.0
+year = 2010
+source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+
+[[religion]]
+group = "jewish"
+share = 1.7
+year = 2010
+source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+
+[[religion]]
+group = "muslim"
+share = 0.4
+year = 2010
+source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+
+[[religion]]
+group = "other"
+share = 0.2
+year = 2010
+source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+
+[[religion]]
+group = "unaffiliated"
+share = 11.7
+year = 2010
+source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+
 [world_rank]
 population = 219
 area = 210
@@ -43,7 +92,56 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Monaco.svg"
 author = "Drawn by User:SKopp"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Monaco_in_Europe.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Casino de Monte-Carlo / Monte Carlo Casino"
+description = "Belle Époque casino on the Monte Carlo rock, opened in 1863 and designed by Charles Garnier. Its gaming rooms and opera house help fund the principality."
+source = "https://commons.wikimedia.org/wiki/File:Le_casino_de_Monte-Carlo.JPG"
+author = "Fruitpunchline"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "event"
+file = "picture-4.jpg"
+caption = "Grand Prix de Monaco / Monaco Grand Prix"
+description = "Formula One race held on the narrow streets of Monte Carlo since 1929. Its tight corners, tunnel and close barriers make it the most famous circuit in the sport."
+source = "https://commons.wikimedia.org/wiki/File:Grand_Prix_Monaco96_131954710.jpg"
+author = "Steve Gregory from Bradley Stoke, UK"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Port Hercule"
+description = "The main harbour of Monaco, below the old town, filled with yachts and overlooked by the Prince's Palace on Le Rocher. The Monaco Grand Prix track runs around it."
+source = "https://commons.wikimedia.org/wiki/File:Port_Hercule_Monaco_with_yachts_and_Le_Rocher_2026.JPG"
+author = "Mike is Michi"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Garde princière / Palace Guards"
+description = "Soldiers of the Prince's Palace guard in white uniforms at the entrance in Monaco-Ville. The changing of the guard takes place in front of the palace every day."
+source = "https://commons.wikimedia.org/wiki/File:The_Palace_Guards.jpg"
+author = "Qypchak. See: https://www.panoramio.com/photo/49680049"
+license = "CC BY 3.0"

@@ -1,7 +1,7 @@
 id = "british_indian_ocean_territory"
 kind = "territory"
-controller = "United Kingdom"
-host = ["United Kingdom"]
+controller = "United Kingdom of Great Britain and Northern Ireland"
+host = ["United Kingdom of Great Britain and Northern Ireland"]
 un = "none"
 sources = [
 	"https://en.wikipedia.org/wiki/British_Indian_Ocean_Territory",

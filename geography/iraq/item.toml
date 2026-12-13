@@ -1,11 +1,33 @@
 id = "iraq"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Iraq",
+	"https://www.constituteproject.org/constitution/Iraq_2005",
+]
+script = ["Arabic", "Latin"]
+demonym = "Iraqi"
 driving = "right"
 wikipedia = "Iraq"
 
 [name]
 official = "Iraq"
+long = "Republic of Iraq"
+local = ["العراق"]
+
+[independence]
+date = "3 October 1932"
+from = "United Kingdom"
+
+[[capital]]
+city = "Baghdad"
+role = "official"
+
+[language]
+official = ["Arabic", "Kurdish"]
+minority = ["Turkmen", "Syriac"]
+source = "https://www.constituteproject.org/constitution/Iraq_2005"
 
 [code]
 alpha_2 = "IQ"
@@ -65,3 +87,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Iraq.svg"
 author = "See File history below for details."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Iraq_(orthographic).svg"
+author = "Photo by Iraqi Army"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Zaqqurat Ur / Ziggurat of Ur"
+description = "The stepped mud-brick temple of the moon god Nanna in southern Iraq, first built in the 21st century BC. Its massive reconstructed facade rises from the desert plain near Nasiriyah."
+source = "https://commons.wikimedia.org/wiki/File:Ziggarat_of_Ur_001.jpg"
+author = "Tla2006 at English Wikipedia"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Malwiyyat Samarra / Malwiya Minaret"
+description = "The spiral minaret of the 9th-century Abbasid mosque, rising from a square base in a helical ramp. The mosque was once the largest in the world and the minaret is the symbol of Samarra."
+source = "https://commons.wikimedia.org/wiki/File:Samrraa_05.jpg"
+author = "Fakhri Mahmood"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Al-Ahwar / Mesopotamian Marshes"
+description = "Vast reed wetlands between the Tigris and Euphrates, home to Marsh Arabs and their reed houses. Boats pole through channels of floating vegetation that once covered much of southern Iraq."
+source = "https://commons.wikimedia.org/wiki/File:Chibaish_Marches,_Iraq_-_An_Nasiriyah.jpg"
+author = "Unknown author"
+license = "CC0"

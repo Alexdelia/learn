@@ -1,11 +1,40 @@
 id = "albania"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Albania",
+	"https://en.wikipedia.org/wiki/Demographics_of_Albania",
+	"https://rm.coe.int/law-on-protection-of-national-minorities-in-albania-english/1680a0c256",
+	"https://rm.coe.int/5th-op-albania-en/1680acf90e",
+]
+script = ["Latin"]
+demonym = "Albanian"
 wikipedia = "Albania"
+driving = "right"
 
 [name]
 official = "Albania"
+long = "Republic of Albania"
+former = ["People's Socialist Republic of Albania"]
+local = ["Shqipëria"]
+
+[[capital]]
+city = "Tirana"
+role = "official"
+
+[language]
+official = ["Albanian"]
+minority = ["Greek", "Macedonian"]
+second = ["Italian"]
+source = "https://en.wikipedia.org/wiki/Demographics_of_Albania"
+
+[[language.spoken]]
+name = "Albanian"
+share = 98.8
+year = 2011
+source = "https://en.wikipedia.org/wiki/Demographics_of_Albania"
 
 [code]
 alpha_2 = "AL"
@@ -31,6 +60,18 @@ value = 28750.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/ALB/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[world_rank]
+population = 147
+area = 141
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[independence]
+date = "1912-11-28"
+from = "Ottoman Empire"
+
 [[religion]]
 group = "christian"
 share = 17.8
@@ -49,14 +90,6 @@ share = 7.7
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
-[world_rank]
-population = 147
-area = 141
-
-[outline]
-file = "outline.svg"
-source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
-
 [[picture]]
 slot = 1
 kind = "flag"
@@ -65,3 +98,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg"
 author = "Sadik Kaceli"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Albania_in_Europe.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Butrint"
+description = "Ruins of an ancient Greek and Roman city on a headland above a lagoon in southern Albania, a UNESCO site. Its Roman theatre still hosts performances."
+source = "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Butrint_2009.jpg"
+author = "Geoff Wong"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Berat"
+description = "The city of a thousand windows, with white Ottoman houses stacked on a hill below a castle. A UNESCO site, it spreads over both banks of the Osum river."
+source = "https://commons.wikimedia.org/wiki/File:Berat_57.jpg"
+author = "Arianit"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Ksamil"
+description = "A village of small islands and turquoise coves on the Albanian Riviera, opposite Corfu. Its beaches are the country's most visited."
+source = "https://commons.wikimedia.org/wiki/File:Ksamill-1.jpg"
+author = "Cannm01"
+license = "CC BY-SA 4.0"

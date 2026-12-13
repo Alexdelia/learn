@@ -1,0 +1,97 @@
+id = "south_tyrol"
+kind = "movement"
+host = ["Italy"]
+sources = [
+	"https://en.wikipedia.org/wiki/South_Tyrol",
+	"https://astat.provincia.bz.it/it/pubblicazioni/risultati-censimento-linguistico-2024",
+	"https://demo.istat.it/app/?i=POS&l=en",
+	"https://www.istat.it/it/archivio/156224",
+]
+script = ["Latin"]
+demonym = "South Tyrolean"
+wikipedia = "South Tyrol"
+driving = "right"
+
+[name]
+official = "South Tyrol"
+long = "Autonomous Province of Bozen – South Tyrol"
+local = ["Südtirol", "Alto Adige"]
+
+[[capital]]
+city = "Bolzano"
+role = "official"
+
+[language]
+official = ["German", "Italian", "Ladin"]
+source = "https://en.wikipedia.org/wiki/South_Tyrol"
+
+[government]
+name = "Autonomous Province of Bozen – South Tyrol"
+since = "1972"
+control = [
+	"agriculture",
+	"culture",
+	"education",
+	"health",
+	"housing",
+	"social services",
+	"tourism",
+	"transport",
+]
+source = "https://en.wikipedia.org/wiki/South_Tyrol"
+
+[[host_share]]
+host = "Italy"
+population = 0.9
+area = 2.4
+year = 2025
+source = "https://en.wikipedia.org/wiki/South_Tyrol"
+
+[population]
+value = 542134
+year = 2026
+source = "https://demo.istat.it/app/?i=POS&l=en"
+
+[area]
+value = 7398.4
+year = 2011
+source = "https://www.istat.it/it/archivio/156224"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Tyrol.svg"
+author = "F l a n k e r"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Tre Cime di Lavaredo / Three Peaks"
+description = "Three sheer dolomite peaks in the Dolomites, a UNESCO site, ringed by a famous day hike. The rifugios around them serve Tyrolean food."
+source = "https://commons.wikimedia.org/wiki/File:2019_Tre_Cime.jpg"
+author = "Tiia Monto"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Bolzano / Bozen"
+description = "The provincial capital where the Talvera river meets the Adige, surrounded by vineyards and mountains. Its Waltherplatz and Ötzi museum are the main sights."
+source = "https://commons.wikimedia.org/wiki/File:Bozen-Bolzano_from_the_Oswaldpromenade.jpg"
+author = "Bartleby08"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "person"
+file = "picture-5.jpg"
+caption = "Ötzi / Iceman"
+description = "The 5,300-year-old mummy found in the ice of the Ötztal Alps in 1991, displayed in Bolzano's South Tyrol Museum of Archaeology. He is Europe's best-known prehistoric man."
+source = "https://commons.wikimedia.org/wiki/File:Otzi-Quinson.jpg"
+author = "120"
+license = "CC BY-SA 3.0"

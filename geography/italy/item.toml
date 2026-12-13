@@ -1,11 +1,50 @@
 id = "italy"
 kind = "country"
-tags = ["todo"]
-driving = "right"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Italy",
+	"https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf",
+]
+script = ["Latin"]
+demonym = "Italian"
 wikipedia = "Italy"
+driving = "right"
 
 [name]
 official = "Italy"
+long = "Italian Republic"
+former = ["Kingdom of Italy"]
+local = ["Italia"]
+
+[[capital]]
+city = "Rome"
+role = "official"
+
+[language]
+official = ["Italian"]
+minority = [
+	"Albanian",
+	"Catalan",
+	"Croatian",
+	"French",
+	"Franco-Provençal",
+	"Friulian",
+	"German",
+	"Greek",
+	"Ladin",
+	"Occitan",
+	"Sardinian",
+	"Slovene",
+]
+source = "https://en.wikipedia.org/wiki/Languages_of_Italy"
+
+[[language.spoken]]
+name = "Italian"
+share = 97.0
+year = 2012
+source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
 
 [code]
 alpha_2 = "IT"
@@ -30,6 +69,17 @@ source = "https://api.worldbank.org/v2/country/ITA/indicator/SP.POP.TOTL?format=
 value = 302070.0
 year = 2024
 source = "https://api.worldbank.org/v2/country/ITA/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
+
+[world_rank]
+population = 25
+area = 72
+
+[outline]
+file = "outline.svg"
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[independence]
+date = "1861-03-17"
 
 [[religion]]
 group = "buddhist"
@@ -73,14 +123,6 @@ share = 13.3
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
-[world_rank]
-population = 25
-area = 72
-
-[outline]
-file = "outline.svg"
-source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
-
 [[picture]]
 slot = 1
 kind = "flag"
@@ -89,3 +131,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg"
 author = "See below."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Italy_(orthographic_projection).svg"
+author = "Neq00"
+license = "CC0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Colosseo / Colosseum"
+description = "The Flavian amphitheatre in Rome, opened in AD 80, where gladiators fought before up to 50,000 spectators. It is Rome's most visited monument."
+source = "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+author = "FeaturedPics"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Canal Grande / Grand Canal"
+description = "Venice's main waterway, lined with palazzi and crossed by the Rialto Bridge. Gondolas, water buses and taxis fill it."
+source = "https://commons.wikimedia.org/wiki/File:View_of_the_Grand_Canal_from_Rialto_to_Ca%27Foscari.jpg"
+author = "Didier Descouens"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Torre di Pisa / Leaning Tower of Pisa"
+description = "The campanile of Pisa cathedral, famous for leaning because of soft ground. Visitors climb it, and the tilt has been stabilised."
+source = "https://commons.wikimedia.org/wiki/File:Italy_-_Pisa_-_Leaning_Tower.jpg"
+author = "Arne Müseler"
+license = "CC BY-SA 3.0 de"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Duomo di Firenze / Florence Cathedral"
+description = "The cathedral of Florence with Brunelleschi's enormous brick dome, finished in 1436. Its marble facade and Giotto's campanile stand on the same square."
+source = "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg"
+author = "Gary Campbell-Hall"
+license = "CC BY 2.0"

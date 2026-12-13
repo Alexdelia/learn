@@ -6,7 +6,7 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Poland",
 	"https://en.wikipedia.org/wiki/Languages_of_Poland",
-	"https://stat.gov.pl/spisy-powszechne/nsp-2021/nsp-2021-wyniki-ostateczne/",
+	"https://stat.gov.pl/files/gfx/portalinformacyjny/pl/defaultaktualnosci/5670/22/1/1/struktura_narodowo-etniczna.pdf",
 	"http://ksng.gugik.gov.pl/english/files/act_on_national_minorities.pdf",
 	"https://www.constituteproject.org/constitution/Poland_2009",
 	"https://en.wikipedia.org/wiki/Malbork_Castle",
@@ -144,9 +144,9 @@ source = "http://ksng.gugik.gov.pl/english/files/act_on_national_minorities.pdf"
 
 [[language.spoken]]
 name = "Polish"
-share = 99.6
-year = 2021
-source = "https://stat.gov.pl/spisy-powszechne/nsp-2021/nsp-2021-wyniki-ostateczne/"
+share = 97.8
+year = 2011
+source = "https://stat.gov.pl/files/gfx/portalinformacyjny/pl/defaultaktualnosci/5670/22/1/1/struktura_narodowo-etniczna.pdf"
 
 [independence]
 date = "1918-11-11"

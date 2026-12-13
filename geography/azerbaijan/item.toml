@@ -1,11 +1,44 @@
 id = "azerbaijan"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Azerbaijan",
+	"https://stat.gov.az/menu/6/statistical_yearbooks/source/Siyahiyaalinma-2019,%20Cild%20B.zip",
+]
+script = ["Latin"]
+demonym = "Azerbaijani"
 driving = "right"
 wikipedia = "Azerbaijan"
 
 [name]
 official = "Azerbaijan"
+long = "Republic of Azerbaijan"
+local = ["Azərbaycan"]
+
+[independence]
+date = "18 October 1991"
+from = "Soviet Union"
+
+[[capital]]
+city = "Baku"
+role = "official"
+
+[language]
+official = ["Azerbaijani"]
+source = "https://en.wikipedia.org/wiki/Azerbaijan"
+
+[[language.spoken]]
+name = "Azerbaijani"
+share = 96.1
+year = 2019
+source = "https://stat.gov.az/menu/6/statistical_yearbooks/source/Siyahiyaalinma-2019,%20Cild%20B.zip"
+
+[[language.spoken]]
+name = "Russian"
+share = 0.8
+year = 2019
+source = "https://stat.gov.az/menu/6/statistical_yearbooks/source/Siyahiyaalinma-2019,%20Cild%20B.zip"
 
 [code]
 alpha_2 = "AZ"
@@ -71,3 +104,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg"
 author = "SKopp and others"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Azerbaijan_orthographic_projection.svg"
+author = "Hogweard"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Alov Qüllələri / Flame Towers"
+description = "Three flame-shaped towers above the Baku bay, clad in glass that glows red and blue at night. They hold offices, a hotel and apartments and have become the city's signature skyline."
+source = "https://commons.wikimedia.org/wiki/File:Flame_towers_from_Baku_boulevard.JPG"
+author = "Xoncha"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Qız Qalası / Maiden Tower"
+description = "A cylindrical stone tower in the walled old city of Baku, at least a thousand years old. Visitors climb its spiral staircase for views over the bay and the medieval streets below."
+source = "https://commons.wikimedia.org/wiki/File:Maiden_tower_IMG_8521.jpg"
+author = "AlixSaz"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Qobustan / Gobustan"
+description = "A rocky reserve south of Baku with thousands of prehistoric petroglyphs and mud volcanoes. The carved scenes of hunters, boats and dancers are a UNESCO World Heritage site."
+source = "https://commons.wikimedia.org/wiki/File:Qobustan_giri%C5%9F_qayas%C4%B1_2026_(1).jpg"
+author = "Rəcəb Yaxşı"
+license = "CC BY-SA 4.0"

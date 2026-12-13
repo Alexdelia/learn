@@ -1,0 +1,118 @@
+id = "northern_cyprus"
+kind = "country"
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Northern_Cyprus",
+	"https://www.aa.com.tr/tr/dunya/kktcnin-nufusu-382-bin-836-olarak-hesaplandi/2707690",
+	"https://www.cypnet.co.uk/ncyprus/main/polsyst/constitution/",
+]
+script = ["Latin"]
+demonym = "Turkish Cypriot"
+driving = "left"
+wikipedia = "Northern Cyprus"
+
+[name]
+official = "Northern Cyprus"
+long = "Turkish Republic of Northern Cyprus"
+variant = ["North Cyprus"]
+local = ["Kuzey Kıbrıs"]
+
+[recognition.count]
+value = 1
+year = 2026
+source = "https://en.wikipedia.org/wiki/Northern_Cyprus"
+
+[[claim]]
+claimant = "Cyprus"
+scope = "whole"
+state = "disputed"
+since = "1983"
+
+[independence]
+date = "15 November 1983"
+from = "Cyprus"
+
+[[capital]]
+city = "North Nicosia"
+role = "official"
+note = "de facto; Nicosia is the constitutional capital of Cyprus"
+
+[language]
+official = ["Turkish"]
+source = "https://www.cypnet.co.uk/ncyprus/main/polsyst/constitution/"
+
+[[religion]]
+group = "muslim"
+share = 99.0
+year = 2013
+source = "https://en.wikipedia.org/wiki/Northern_Cyprus"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2013
+source = "https://en.wikipedia.org/wiki/Northern_Cyprus"
+
+[[currency]]
+name = "Turkish lira"
+code = "TRY"
+symbol = "₺"
+
+[population]
+value = 382836
+year = 2021
+source = "https://www.aa.com.tr/tr/dunya/kktcnin-nufusu-382-bin-836-olarak-hesaplandi/2707690"
+
+[area]
+value = 3355.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Northern_Cyprus"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.svg"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg"
+author = "See File History, below for details."
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Northern_Cyprus_in_its_region_(de-facto).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Girne Kalesi / Kyrenia Castle"
+description = "A crusader castle guarding the harbour of Kyrenia, with a Venetian tower and a shipwreck museum inside. It is the landmark of the northern coast."
+source = "https://commons.wikimedia.org/wiki/File:Kyrenia_01-2017_img02_Castle_exterior.jpg"
+author = "A.Savin"
+license = "FAL"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Bellapais Manastırı / Bellapais Abbey"
+description = "The ruins of a 13th-century Gothic monastery on a hillside above Kyrenia, with a refectory used for concerts. Writers and visitors have long come for its view over the coast."
+source = "https://commons.wikimedia.org/wiki/File:Kyrenia_-_Girne_Kloster_Bellapa%C3%ADs_Kirche_7.jpg"
+author = "Zairon"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Salamis"
+description = "The ruins of an ancient Greek and Roman city near Famagusta, with a gymnasium, baths and a theatre. Its columns stand in a palm grove beside the sea."
+source = "https://commons.wikimedia.org/wiki/File:Gymnasion_und_Therme_aus_S%C3%BCdwest.jpg"
+author = "Gerhard Haubold"
+license = "CC BY-SA 3.0"

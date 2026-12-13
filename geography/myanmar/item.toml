@@ -1,11 +1,34 @@
 id = "myanmar"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Myanmar",
+	"https://en.wikipedia.org/wiki/International_vehicle_registration_code",
+]
+script = ["Burmese"]
+demonym = "Burmese"
 driving = "right"
 wikipedia = "Myanmar"
 
 [name]
 official = "Myanmar"
+long = "Republic of the Union of Myanmar"
+former = ["Burma"]
+local = ["မြန်မာ"]
+
+[[capital]]
+city = "Naypyidaw"
+role = "official"
+
+[language]
+official = ["Burmese"]
+source = "https://en.wikipedia.org/wiki/Myanmar"
+
+[independence]
+date = "1948-01-04"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "MM"
@@ -13,8 +36,8 @@ alpha_3 = "MMR"
 tld = [".mm"]
 ioc = "MYA"
 phone = "+95"
-vehicle = "BUR"
-source = "https://www.wikidata.org/wiki/Q836"
+vehicle = "MYA"
+source = "https://en.wikipedia.org/wiki/International_vehicle_registration_code"
 
 [[currency]]
 name = "kyat"
@@ -83,3 +106,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar.svg"
 author = "Unknown author"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Myanmar_(orthographic_projection).svg"
+author = "Valegos Mangenuit"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Shwedagon Pagoda"
+description = "The golden stupa of Yangon, covered in gold leaf and topped by a diamond-studded tip. It is the most sacred Buddhist pagoda of Myanmar, and pilgrims circle it at dawn and dusk."
+source = "https://commons.wikimedia.org/wiki/File:20160813_Shwedagon_Pagoda_9949_DxO.jpg"
+author = "Jakub Hałun"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Bagan"
+description = "A plain on the Irrawaddy covered with thousands of brick temples and stupas, built between the 11th and 13th centuries. Visitors climb the terraces at sunrise to see the pagodas rise from the mist."
+source = "https://commons.wikimedia.org/wiki/File:Bagan,_Myanmar,_Htilominlo_Temple_and_other_Buddhist_stupas_in_Bagan_plain.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Inle Lake"
+description = "Fishermen of Inle Lake row their boats standing on one leg, wrapping the other around the oar. The shallow lake is famous for its floating gardens and stilt villages."
+source = "https://commons.wikimedia.org/wiki/File:Inle_Lake_Leg_Rowers_(7439853456).jpg"
+author = "Mark Fischer"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "U Bein Bridge"
+description = "A wooden footbridge of teak posts across Taungthaman Lake near Mandalay, about 1.2 km long. Monks and villagers cross it on foot and by bicycle, and it is best known at sunrise and sunset."
+source = "https://commons.wikimedia.org/wiki/File:U_Bein_Bridge,_Mandalay,_Myanmar.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"

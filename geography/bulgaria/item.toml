@@ -7,7 +7,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Bulgaria",
 	"https://en.wikipedia.org/wiki/Languages_of_Bulgaria",
 	"https://www.parliament.bg/en/const",
-	"https://census2021.bg",
+	"https://www.nsi.bg/en/file/24020/Census2021-ethnos_en.pdf",
 	"https://en.wikipedia.org/wiki/Rila_Monastery",
 	"https://en.wikipedia.org/wiki/Alexander_Nevsky_Cathedral,_Sofia",
 ]
@@ -131,9 +131,9 @@ source = "https://www.parliament.bg/en/const"
 
 [[language.spoken]]
 name = "Bulgarian"
-share = 86.2
+share = 85.3
 year = 2021
-source = "https://census2021.bg"
+source = "https://www.nsi.bg/en/file/24020/Census2021-ethnos_en.pdf"
 
 [independence]
 date = "1908-09-22"

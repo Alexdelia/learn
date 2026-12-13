@@ -1,18 +1,30 @@
 id = "turkey"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Turkey",
+	"https://www.constituteproject.org/constitution/Turkey_2017",
+	"https://en.wikipedia.org/wiki/Languages_of_Turkey",
+	"https://web.archive.org/web/20170215004933/http://www.konda.com.tr/tr/raporlar/2006_09_KONDA_Toplumsal_Yapi.pdf",
+]
+script = ["Latin"]
+demonym = "Turkish"
 driving = "right"
 wikipedia = "Turkey"
 
 [name]
-official = "Turkey"
+official = "Türkiye"
+long = "Republic of Türkiye"
+variant = ["Turkey"]
+local = ["Türkiye Cumhuriyeti"]
 
 [code]
 alpha_2 = "TR"
 alpha_3 = "TUR"
 tld = [".tr"]
 ioc = "TUR"
-phone = "+36"
+phone = "+90"
 vehicle = "TR"
 source = "https://www.wikidata.org/wiki/Q43"
 
@@ -83,3 +95,78 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg"
 author = "David Benbennick (original author)"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Turkey_(orthographic_projection).svg"
+author = "The Emirr"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Ayasofya / Hagia Sophia"
+description = "Byzantine cathedral of Constantinople, completed in 537 and later a mosque, then a museum, and a mosque again since 2020. Its huge dome, mosaics and minarets stand on the Seraglio Point in Istanbul."
+source = "https://commons.wikimedia.org/wiki/File:Aya_Sophia_(7144824757).jpg"
+author = "Benh LIEU SONG from Torcy, France"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Efes / Ephesus"
+description = "Roman city on the Aegean coast whose Library of Celsus, great theatre and marble streets are among the best preserved in the eastern Mediterranean. It was a major port and an early Christian centre."
+source = "https://commons.wikimedia.org/wiki/File:Ephesus_Celsus_Library_Fa%C3%A7ade.jpg"
+author = "Benh LIEU SONG"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Göbekli Tepe"
+description = "Neolithic hilltop sanctuary near Şanlıurfa, with massive T-shaped pillars carved with animals and raised around 9500 BCE. It is the oldest known monumental temple, built before farming villages and the pyramids."
+source = "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg"
+author = "Teomancimit"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Kapadokya / Cappadocia"
+description = "Volcanic landscape of fairy chimneys and cave dwellings in central Anatolia, where towns and churches are cut into the soft rock. Balloon flights at dawn are the best-known way to see it."
+source = "https://commons.wikimedia.org/wiki/File:Hot_Air_Balloons_over_Cappadocia_6.jpg"
+author = "Slyronit"
+license = "CC BY-SA 4.0"
+
+[[capital]]
+city = "Ankara"
+role = "official"
+
+[language]
+official = ["Turkish"]
+minority = ["Armenian", "Bulgarian", "Greek", "Hebrew"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Turkey"
+
+[[language.spoken]]
+name = "Turkish"
+share = 84.5
+year = 2006
+source = "https://web.archive.org/web/20170215004933/http://www.konda.com.tr/tr/raporlar/2006_09_KONDA_Toplumsal_Yapi.pdf"
+
+[[language.spoken]]
+name = "Kurdish"
+share = 12.0
+year = 2006
+source = "https://web.archive.org/web/20170215004933/http://www.konda.com.tr/tr/raporlar/2006_09_KONDA_Toplumsal_Yapi.pdf"
+
+[independence]
+date = "1923-10-29"
+from = "Ottoman Empire"

@@ -1,11 +1,54 @@
 id = "cyprus"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Cyprus",
+	"https://en.wikipedia.org/wiki/Languages_of_Cyprus",
+	"https://www.constituteproject.org/constitution/Cyprus_2013",
+]
+script = ["Greek", "Latin"]
+demonym = "Cypriot"
 driving = "left"
 wikipedia = "Cyprus"
 
 [name]
 official = "Cyprus"
+long = "Republic of Cyprus"
+local = ["Κύπρος", "Kıbrıs"]
+
+[recognition]
+not_recognized_by = ["Türkiye"]
+
+[recognition.count]
+value = 192
+year = 2026
+source = "https://en.wikipedia.org/wiki/Foreign_relations_of_Cyprus"
+
+[independence]
+date = "1 October 1960"
+from = "United Kingdom"
+
+[[capital]]
+city = "Nicosia"
+role = "official"
+
+[language]
+official = ["Greek", "Turkish"]
+minority = ["Armenian", "Cypriot Arabic"]
+source = "https://www.constituteproject.org/constitution/Cyprus_2013"
+
+[[language.spoken]]
+name = "Greek"
+share = 80.9
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
+
+[[language.spoken]]
+name = "Turkish"
+share = 0.2
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
 
 [code]
 alpha_2 = "CY"
@@ -83,3 +126,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cyprus.svg"
 author = "İsmet Güney, SVG by User:Vzb83~commonswiki"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Cyprus_in_its_region_(claimed).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Petra tou Romiou"
+description = "A stack of white rocks on a pebble beach on the south coast, said to be the birthplace of Aphrodite. It is also called Aphrodite's Rock and is a popular swimming stop."
+source = "https://commons.wikimedia.org/wiki/File:Roca_de_Afrodita,_Chipre,_2021-12-10,_DD_65.jpg"
+author = "Diego Delso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Halloumi"
+description = "A firm sheep's and goat's milk cheese that squeaks when bitten and can be grilled without melting. It is the island's best-known food and a protected product of Cyprus."
+source = "https://commons.wikimedia.org/wiki/File:Halloumislice_zoom.jpg"
+author = "Halloumislicefresh.jpg: J.P.Lon derivative work: Zlerman (talk)"
+license = "Public domain"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Moni Kykkou / Kykkos Monastery"
+description = "A richly decorated Orthodox monastery in the Troodos mountains, founded in the 11th century. It holds a famous icon of the Virgin Mary and is the island's main pilgrimage site."
+source = "https://commons.wikimedia.org/wiki/File:Kykkos_monastery_from_the_air.jpg"
+author = "Dickelbers"
+license = "CC BY-SA 3.0"

@@ -1,6 +1,6 @@
 id = "montserrat"
 kind = "territory"
-controller = "United Kingdom"
+controller = "United Kingdom of Great Britain and Northern Ireland"
 sources = [
 	"https://en.wikipedia.org/wiki/Montserrat",
 	"https://www.thearda.com/world-religion/national-profiles?u=154c",

@@ -4,7 +4,6 @@ controller = "Netherlands (Kingdom of the)"
 demonym = "Aruban"
 sources = [
 	"https://unterm.un.org/unterm2/en/country",
-	"https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/",
 	"https://en.wikipedia.org/wiki/Aruba",
 ]
 script = ["Latin"]
@@ -22,30 +21,6 @@ role = "official"
 [language]
 official = ["Papiamento", "Dutch"]
 source = "https://en.wikipedia.org/wiki/Aruba"
-
-[[language.spoken]]
-name = "Papiamento"
-share = 69.4
-year = 2010
-source = "https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/"
-
-[[language.spoken]]
-name = "Spanish"
-share = 13.7
-year = 2010
-source = "https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/"
-
-[[language.spoken]]
-name = "English"
-share = 7.1
-year = 2010
-source = "https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/"
-
-[[language.spoken]]
-name = "Dutch"
-share = 6.1
-year = 2010
-source = "https://web.archive.org/web/20260109125246/https://www.cia.gov/the-world-factbook/countries/aruba/"
 
 [independence]
 date = "1986-01-01"

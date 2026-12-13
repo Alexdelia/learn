@@ -1,11 +1,29 @@
 id = "gibraltar"
-kind = "country"
-tags = ["todo"]
-driving = "right"
+kind = "territory"
+controller = "United Kingdom of Great Britain and Northern Ireland"
+host = ["United Kingdom of Great Britain and Northern Ireland"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/Gibraltar",
+	"https://en.wikipedia.org/wiki/Languages_of_Gibraltar",
+	"https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf",
+]
+script = ["Latin"]
+demonym = "Gibraltarian"
 wikipedia = "Gibraltar"
+driving = "right"
 
 [name]
 official = "Gibraltar"
+
+[[capital]]
+city = "Gibraltar"
+role = "official"
+
+[language]
+official = ["English"]
+second = ["Spanish"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Gibraltar"
 
 [code]
 alpha_2 = "GI"
@@ -38,6 +56,42 @@ area = 217
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[[religion]]
+group = "christian"
+share = 74.2
+year = 2022
+source = "https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf"
+
+[[religion]]
+group = "hindu"
+share = 1.8
+year = 2022
+source = "https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf"
+
+[[religion]]
+group = "jewish"
+share = 2.8
+year = 2022
+source = "https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf"
+
+[[religion]]
+group = "muslim"
+share = 5.0
+year = 2022
+source = "https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf"
+
+[[religion]]
+group = "other"
+share = 2.1
+year = 2022
+source = "https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf"
+
+[[religion]]
+group = "unaffiliated"
+share = 14.1
+year = 2022
+source = "https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -46,3 +100,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Gibraltar.svg"
 author = "Created on behalf of Isabella I of Castile in 1502; this version uploaded by Denelson83"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Gibraltar_in_Europe.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Rock of Gibraltar"
+description = "The limestone Rock of Gibraltar rises 426 m above the strait, with the town at its foot. Its caves and tunnels are part of the Upper Rock nature reserve."
+source = "https://commons.wikimedia.org/wiki/File:The_Rock_of_Gibraltar_(40960392564).jpg"
+author = "Mike McBey"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Barbary macaque"
+description = "The only wild monkeys in Europe, living on the Upper Rock. Legend says Gibraltar stays British while they remain."
+source = "https://commons.wikimedia.org/wiki/File:Gibraltar_Barbary_Macaque.jpg"
+author = "RedCoat"
+license = "CC BY-SA 2.5"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Europa Point"
+description = "The southern tip of Gibraltar, with a lighthouse and views across the Strait of Gibraltar to Africa. It also holds a mosque and a shrine."
+source = "https://commons.wikimedia.org/wiki/File:Gibraltar-Europa-Point-LH-from-the-sea.jpg"
+author = "Paul Handley"
+license = "CC BY-SA 4.0"

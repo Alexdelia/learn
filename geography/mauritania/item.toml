@@ -1,11 +1,35 @@
 id = "mauritania"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Mauritania",
+	"https://en.wikipedia.org/wiki/Languages_of_Mauritania",
+	"https://anadrim.rgph5.mr/index.php/catalog/26/variable/F6/V417?name=Q11",
+]
+script = ["Arabic"]
+demonym = "Mauritanian"
 driving = "right"
 wikipedia = "Mauritania"
 
 [name]
 official = "Mauritania"
+long = "Islamic Republic of Mauritania"
+local = ["موريتانيا", "Mauritanie"]
+
+[[capital]]
+city = "Nouakchott"
+role = "official"
+
+[language]
+official = ["Arabic"]
+minority = ["Pulaar", "Soninke", "Wolof"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Mauritania"
+
+[independence]
+date = "1960-11-28"
+from = "France"
 
 [code]
 alpha_2 = "MR"
@@ -69,5 +93,35 @@ kind = "flag"
 file = "picture-1.svg"
 caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritania.svg"
-author = "See File history below for details."
+author = ""
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Mauritania_(orthographic_projection).svg"
+author = "L'Américain"
+license = "Public domain"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Guelb er Richat / Eye of the Sahara"
+description = "A 40-kilometre ring of concentric rock ridges in the Adrar desert, visible from space and long a landmark for caravans. Its origin is still debated."
+source = "https://commons.wikimedia.org/wiki/File:Richat_Structure_ISS030-E-12516.jpg"
+author = "NASA"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Chinguetti"
+description = "A medieval caravan town with a dry-stone mosque and one of the Saharan libraries of Arabic manuscripts; pilgrims once left from here for Mecca."
+source = "https://commons.wikimedia.org/wiki/File:Chinguetti_mosquee.jpg"
+author = "Julien Gremillot"
+license = "CC BY-SA 3.0"

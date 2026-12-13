@@ -1,11 +1,27 @@
 id = "portugal"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Portugal",
+	"https://www.constituteproject.org/constitution/Portugal_2005",
+	"https://en.wikipedia.org/wiki/Languages_of_Portugal",
+	"https://en.wikipedia.org/wiki/Mirandese_language",
+	"https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92148",
+]
+script = ["Latin"]
+demonym = "Portuguese"
 driving = "right"
 wikipedia = "Portugal"
 
 [name]
 official = "Portugal"
+long = "Portuguese Republic"
+local = ["República Portuguesa"]
+
+[[capital]]
+city = "Lisbon"
+role = "official"
 
 [code]
 alpha_2 = "PT"
@@ -75,6 +91,21 @@ area = 113
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
+[language]
+official = ["Portuguese"]
+minority = ["Mirandese"]
+source = "https://en.wikipedia.org/wiki/Mirandese_language"
+
+[[language.spoken]]
+name = "Portuguese"
+share = 97.0
+year = 2023
+source = "https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92148"
+
+[independence]
+date = "1640-12-01"
+from = "Spain"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -83,3 +114,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(official).svg"
 author = "Original: Columbano Bordalo Pinheiro Vector: Vítor Luís Rodrigues, António Martins-Tuválkin"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Portugal_on_the_globe_(Europe_centered).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Torre de Belém / Belém Tower"
+description = "A fortified tower on the Tagus in Lisbon, built in the early 16th century to guard the harbour. Its carved limestone and Manueline ornament mark the age of Portuguese exploration, and it is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg"
+author = "Alvesgaspar"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Palácio da Pena / Pena Palace"
+description = "A Romanticist palace on a hill above Sintra, painted in bright yellow and red with domes, towers and a drawbridge. Visitors walk its terraces and the wooded park that surrounds it."
+source = "https://commons.wikimedia.org/wiki/File:Sintra_-_Palacio_da_Pena_(20332995770).jpg"
+author = "Singa Hitam"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Douro"
+description = "The Douro cuts a deep valley through schist hills terraced with vineyards, the oldest demarcated wine region in the world. Port wine is made here and carried downriver to the cellars of Porto."
+source = "https://commons.wikimedia.org/wiki/File:Rio_Douro_-_Portugal_(32615481975)_(cropped).jpg"
+author = "Vitor Oliveira from Torres Vedras, PORTUGAL"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "use"
+file = "picture-6.jpg"
+caption = "Pastel de nata / custard tart"
+description = "A small puff-pastry tart with a baked custard centre, often dusted with cinnamon. The version sold in Belém, Lisbon, since 1837 is the most famous, and the tarts are eaten across the country with coffee."
+source = "https://commons.wikimedia.org/wiki/File:Pasteis_de_Belem.jpg"
+author = "Mon Œil"
+license = "CC BY 2.0"

@@ -1,6 +1,6 @@
 id = "cayman_islands"
 kind = "territory"
-controller = "United Kingdom"
+controller = "United Kingdom of Great Britain and Northern Ireland"
 demonym = "Caymanian"
 sources = [
 	"https://unterm.un.org/unterm2/en/country",

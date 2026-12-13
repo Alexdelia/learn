@@ -1,11 +1,22 @@
 id = "oman"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Oman",
+	"https://mola.gov.om/eng/legislation/laws/details.aspx?id=1",
+	"https://en.wikipedia.org/wiki/Languages_of_Oman",
+	"https://en.wikipedia.org/wiki/Nizwa_Fort",
+]
+script = ["Arabic"]
+demonym = "Omani"
 driving = "right"
 wikipedia = "Oman"
 
 [name]
 official = "Oman"
+long = "Sultanate of Oman"
+local = ["سلطنة عمان"]
 
 [code]
 alpha_2 = "OM"
@@ -82,3 +93,62 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg"
 author = "See File history below for details."
 license = "OGL-om 1.0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Oman_(better)_(orthographic_projection).svg"
+author = "everest700"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Jami' as-Sultan Qaboos / Sultan Qaboos Grand Mosque"
+description = "The grand mosque of Muscat, finished in 2001, with a 50 m dome, five minarets and a prayer hall holding a large crystal chandelier and a single-piece carpet. Non-Muslim visitors may enter much of it outside prayer times."
+source = "https://commons.wikimedia.org/wiki/File:Sultan_Qaboos_Grand_Mosque_close_up_view.jpg"
+author = "Karananand2"
+license = "CC0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Qal'at al-Matra / Mutrah Fort"
+description = "Stone fort on a rocky spur above the harbour of Mutrah, in Muscat, built by the Portuguese in the 16th century. From its walls the old harbour and the long corniche are laid out below."
+source = "https://commons.wikimedia.org/wiki/File:Fort_Mutrah_in_Muscat,_Oman.jpg"
+author = "Safa.daneshvar"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Hisn Nizwa / Nizwa Fort"
+description = "Fort of Nizwa, the old capital of the interior at the foot of the Hajar mountains, built in the 1650s, with a huge drum-like round tower. A maze of stairways, rooms and corridors, with false doors and openings above each door, was meant to stop attackers climbing to the top."
+source = "https://commons.wikimedia.org/wiki/File:Nizwa_Fort_-_Oman.jpg"
+author = "P. Hughes"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Hisn Bahla / Bahla Fort"
+description = "Mud-brick fortress with round towers and a long wall, at the oasis of Bahla at the foot of the Hajar mountains. It is a UNESCO World Heritage Site and the largest fort of its kind in Oman."
+source = "https://commons.wikimedia.org/wiki/File:Bahla_Fort-109699.jpg"
+author = "Véronique Dauge"
+license = "CC BY-SA 3.0 igo"
+
+[[capital]]
+city = "Muscat"
+role = "official"
+
+[language]
+official = ["Arabic"]
+second = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Oman"

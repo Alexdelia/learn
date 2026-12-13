@@ -1,11 +1,40 @@
 id = "cambodia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Cambodia",
+	"https://microdata.nis.gov.kh/index.php/catalog/39/variable/F5/V149?name=p09_m_to",
+]
+script = ["Khmer"]
+demonym = "Cambodian"
 driving = "right"
 wikipedia = "Cambodia"
 
 [name]
 official = "Cambodia"
+long = "Kingdom of Cambodia"
+former = ["Kampuchea"]
+local = ["ព្រះរាជាណាចក្រកម្ពុជា"]
+
+[[capital]]
+city = "Phnom Penh"
+role = "official"
+
+[language]
+official = ["Khmer"]
+source = "https://en.wikipedia.org/wiki/Cambodia"
+
+[[language.spoken]]
+name = "Khmer"
+share = 95.8
+year = 2019
+source = "https://microdata.nis.gov.kh/index.php/catalog/39/variable/F5/V149?name=p09_m_to"
+
+[independence]
+date = "1953-11-09"
+from = "France"
 
 [code]
 alpha_2 = "KH"
@@ -77,3 +106,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Cambodia.svg"
 author = "Unknown author"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Cambodia_(orthographic_projection).svg"
+author = "CiteMeToSleep"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Angkor Wat"
+description = "The largest religious monument in the world, built in the 12th century for the Khmer king Suryavarman II. Its five towers rise over a moat and reflecting pools, and the temple appears on the national flag."
+source = "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection_(cropped).jpg"
+author = "Satdeep Gill"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Bayon"
+description = "The state temple of Angkor Thom, built at the end of the 12th century. Its towers carry more than two hundred huge stone faces, the best-known image of the Khmer Empire."
+source = "https://commons.wikimedia.org/wiki/File:Bayon,_Angkor_Thom,_Camboya,_2013-08-17,_DD_37.JPG"
+author = "Diego Delso"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Apsara dance"
+description = "A classical Khmer dance performed by women in gold headdresses and silk, reviving the celestial dancers carved at Angkor. It is the national performing art of Cambodia."
+source = "https://commons.wikimedia.org/wiki/File:Apsara_Dance,_Siem_Reap,_Cambodia,_Oct._2008.jpg"
+author = "shankar s., https://www.flickr.com/photos/shankaronline/"
+license = "CC BY 2.0"

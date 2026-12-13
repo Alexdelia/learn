@@ -1,11 +1,40 @@
 id = "indonesia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Indonesia",
+	"https://sensus.bps.go.id/topik/tabular/sp2022/155/0/0",
+]
+script = ["Latin"]
+demonym = "Indonesian"
 driving = "left"
 wikipedia = "Indonesia"
 
 [name]
 official = "Indonesia"
+long = "Republic of Indonesia"
+local = ["Republik Indonesia"]
+
+[[capital]]
+city = "Jakarta"
+role = "official"
+note = "capital pending transfer to Nusantara"
+
+[language]
+official = ["Indonesian"]
+source = "https://en.wikipedia.org/wiki/Indonesia"
+
+[[language.spoken]]
+name = "Indonesian"
+share = 28.4
+year = 2022
+source = "https://sensus.bps.go.id/topik/tabular/sp2022/155/0/0"
+
+[independence]
+date = "1945-08-17"
+from = "Netherlands"
 
 [code]
 alpha_2 = "ID"
@@ -83,3 +112,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg"
 author = "Jayakatwang"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Indonesia_(orthographic_projection).svg"
+author = "Addicted04"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Borobudur"
+description = "The largest Buddhist temple in the world, a stepped stone mandala of stupas and reliefs in Central Java. Built in the 9th century and later abandoned, it was restored in the 20th century and pilgrims still walk its terraces at sunrise."
+source = "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg"
+author = "Gunawan Kartapranata"
+license = "Public domain"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Komodo dragon"
+description = "The world's largest lizard, up to three metres long, found only on Komodo and a few neighbouring Indonesian islands. Its venomous bite and ambush hunting make it the top predator of the dry island scrub."
+source = "https://commons.wikimedia.org/wiki/File:Komodo_dragon_(Varanus_komodoensis).jpg"
+author = "Charles J. Sharp"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Bali rice terraces"
+description = "Flooded rice terraces cut into the volcanic hills of Bali, watered by the subak irrigation system. The subak, a cooperative of farmers and water temples, is recognised as a UNESCO World Heritage practice."
+source = "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Prambanan"
+description = "A 9th-century Hindu temple compound near Yogyakarta, with tall stone spires dedicated to Shiva, Vishnu and Brahma. It is the largest Hindu temple in Indonesia and stages the Ramayana ballet at night."
+source = "https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg"
+author = "CEphoto, Uwe Aranas"
+license = "CC BY-SA 3.0"

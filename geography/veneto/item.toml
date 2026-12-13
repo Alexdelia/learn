@@ -1,0 +1,117 @@
+id = "veneto"
+kind = "movement"
+host = ["Italy"]
+sources = [
+	"https://en.wikipedia.org/wiki/Veneto",
+	"https://en.wikipedia.org/wiki/Venetian_language",
+	"https://www.consiglioveneto.it/crvportal/leggi/2007/07lr0008.html",
+	"https://web.archive.org/web/20130325111511/http://www.consiglioveneto.it/crvportal/leggi/2007/07lr0008.html",
+	"https://en.wikipedia.org/wiki/2014_Venetian_independence_referendum",
+	"https://demo.istat.it/app/?i=POS&l=en",
+	"https://www.istat.it/it/archivio/156224",
+]
+script = ["Latin"]
+demonym = "Venetian"
+wikipedia = "Veneto"
+driving = "right"
+
+[name]
+official = "Veneto"
+local = ["Vèneto"]
+
+[[capital]]
+city = "Venice"
+role = "official"
+
+[language]
+official = ["Italian"]
+minority = ["Venetian"]
+source = "https://en.wikipedia.org/wiki/Venetian_language"
+
+[[referendum]]
+date = "2014-03-16"
+question = "Do you want Veneto to be a federal, independent and sovereign state?"
+recognized = false
+turnout = 63.2
+yes = 89.1
+source = "https://en.wikipedia.org/wiki/2014_Venetian_independence_referendum"
+
+[government]
+name = "Regional Government of Veneto"
+since = "1970"
+control = [
+	"agriculture",
+	"culture",
+	"health",
+	"housing",
+	"regional transport",
+	"tourism",
+	"urban planning",
+]
+source = "https://en.wikipedia.org/wiki/Veneto"
+
+[[host_share]]
+host = "Italy"
+population = 8.2
+area = 6.1
+year = 2025
+source = "https://en.wikipedia.org/wiki/Veneto"
+
+[population]
+value = 4857460
+year = 2026
+source = "https://demo.istat.it/app/?i=POS&l=en"
+
+[area]
+value = 18345.4
+year = 2011
+source = "https://www.istat.it/it/archivio/156224"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Veneto.svg"
+author = "Derivative work: F l a n k e r"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Ponte di Rialto / Rialto Bridge"
+description = "The stone bridge over Venice's Grand Canal, built in 1591. Shops line its top and gondolas pass beneath."
+source = "https://commons.wikimedia.org/wiki/File:Rialto_2025_4.jpg"
+author = "kallerna"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Cortina d'Ampezzo"
+description = "The main town of the Ampezzo Dolomites, host of the 1956 Winter Olympics and of the 2026 Winter Games. Ski slopes and via ferrata surround it."
+source = "https://commons.wikimedia.org/wiki/File:Faloria_Cortina_d%27Ampezzo_10.jpg"
+author = "kallerna"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Lago di Garda / Lake Garda"
+description = "Italy's largest lake, with steep mountains on the west shore and olive groves and vineyards. The Rocca di Manerba is a nature reserve above it."
+source = "https://commons.wikimedia.org/wiki/File:La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg"
+author = "Photo by Guido Adler. Upload by Moroder"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "landmark"
+file = "picture-6.jpg"
+caption = "Verona"
+description = "A Roman city on the Adige with a nearly intact amphitheatre, the Arena, still used for opera. Its historic centre is a UNESCO site."
+source = "https://commons.wikimedia.org/wiki/File:Verona_cityscape_sunny.jpg"
+author = "Hoppend"
+license = "CC0"

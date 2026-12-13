@@ -1,0 +1,127 @@
+id = "galicia"
+kind = "movement"
+host = ["Spain"]
+sources = [
+	"https://en.wikipedia.org/wiki/Galicia_(Spain)",
+	"https://en.wikipedia.org/wiki/Galician_nationalism",
+	"https://en.wikipedia.org/wiki/Ex%C3%A9rcito_Guerrilheiro_do_Povo_Galego_Ceive",
+	"https://en.wikipedia.org/wiki/Regional_Government_of_Galicia",
+	"https://www.ige.gal/estatico/html/gl/OperacionsEstruturais/Resumo_resultados_EEF_Galego.html",
+]
+script = ["Latin"]
+demonym = "Galician"
+wikipedia = "Galicia (Spain)"
+
+[name]
+official = "Galicia"
+variant = ["Galiza"]
+local = ["Galicia", "Galiza"]
+
+[[capital]]
+city = "Santiago de Compostela"
+role = "official"
+
+[population]
+value = 2729828
+year = 2026
+source = "https://en.wikipedia.org/wiki/Galicia_(Spain)"
+
+[area]
+value = 29583.9
+year = 2024
+source = "https://en.wikipedia.org/wiki/Galicia_(Spain)"
+
+[[host_share]]
+host = "Spain"
+population = 5.5
+area = 5.8
+year = 2026
+source = "https://en.wikipedia.org/wiki/Galicia_(Spain)"
+
+[[conflict]]
+start = "1986"
+end = "1991"
+side = ["Spain", "Exército Guerrilheiro do Povo Galego Ceive"]
+outcome = "the small armed group EGPGC stopped its campaign in 1991 and the independence movement stayed a marginal electoral force"
+source = "https://en.wikipedia.org/wiki/Ex%C3%A9rcito_Guerrilheiro_do_Povo_Galego_Ceive"
+
+[government]
+name = "Xunta de Galicia"
+since = "1981"
+control = ["education", "health", "culture", "language"]
+source = "https://en.wikipedia.org/wiki/Regional_Government_of_Galicia"
+
+[language]
+official = ["Galician", "Spanish"]
+source = "https://en.wikipedia.org/wiki/Galicia_(Spain)"
+
+[[language.spoken]]
+name = "Galician"
+share = 33.9
+year = 2023
+source = "https://www.ige.gal/igebdt/igeapi/csv/datos/3008/2:0,T[2:a]?tipo=2"
+
+[[language.spoken]]
+name = "Spanish"
+share = 33.1
+year = 2023
+source = "https://www.ige.gal/igebdt/igeapi/csv/datos/3008/2:0,T[2:a]?tipo=2"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Galicia.svg"
+author = "Pedro A. Gracia Fajardo"
+license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Galicia_in_Spain_(including_Canarias).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Catedral de Santiago de Compostela / Santiago de Compostela Cathedral"
+description = "The baroque west front of the cathedral that holds the shrine of Saint James, the end of the Camino de Santiago pilgrimage. Pilgrims arrive in the square after walking hundreds of kilometres."
+source = "https://commons.wikimedia.org/wiki/File:Santiago_cathedral_2021.jpg"
+author = "Fernando"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Torre de Hércules / Tower of Hercules"
+description = "A Roman lighthouse built in the 1st century on a headland near A Coruña, still working and the oldest lighthouse in use in the world. It is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Torre_de_H%C3%A9rcules_2023.jpg"
+author = "Fernando"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Polbo á feira / octopus"
+description = "Octopus boiled, sliced and served on a wooden plate with paprika, olive oil and salt, a classic Galician dish. It is eaten at fairs and in pulperías with bread and wine."
+source = "https://commons.wikimedia.org/wiki/File:Polbo_a_feira.jpg"
+author = "Freecat (José Antonio Gil Martínez) from Vigo, Galicia"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Illas Cíes / Cíes Islands"
+description = "Three islands at the mouth of the Ría de Vigo, with white beaches and pine woods, part of a national park. Boats run from Vigo in summer and the number of visitors is capped."
+source = "https://commons.wikimedia.org/wiki/File:Illas_Cies_Praia.jpg"
+author = "Henrique Pereira"
+license = "CC BY-SA 3.0"

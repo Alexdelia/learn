@@ -1,11 +1,58 @@
 id = "botswana"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Botswana",
+	"https://en.wikipedia.org/wiki/Languages_of_Botswana",
+	"https://www.statsbots.org.bw/sites/default/files/Botswana%20Population%20&%20Housing%20Census%202022%20Analytical%20Report%20Volume%201.pdf",
+]
+script = ["Latin"]
+demonym = "Motswana"
 driving = "left"
 wikipedia = "Botswana"
 
 [name]
 official = "Botswana"
+long = "Republic of Botswana"
+former = ["Bechuanaland"]
+local = ["Lefatshe la Botswana"]
+
+[[capital]]
+city = "Gaborone"
+role = "official"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Botswana"
+
+[[language.spoken]]
+name = "Setswana"
+share = 77.5
+year = 2022
+source = "https://www.statsbots.org.bw/sites/default/files/Botswana%20Population%20&%20Housing%20Census%202022%20Analytical%20Report%20Volume%201.pdf"
+
+[[language.spoken]]
+name = "Kalanga"
+share = 4.9
+year = 2022
+source = "https://www.statsbots.org.bw/sites/default/files/Botswana%20Population%20&%20Housing%20Census%202022%20Analytical%20Report%20Volume%201.pdf"
+
+[[language.spoken]]
+name = "English"
+share = 3.6
+year = 2022
+source = "https://www.statsbots.org.bw/sites/default/files/Botswana%20Population%20&%20Housing%20Census%202022%20Analytical%20Report%20Volume%201.pdf"
+
+[[language.spoken]]
+name = "Kgalagadi"
+share = 2.5
+year = 2022
+source = "https://www.statsbots.org.bw/sites/default/files/Botswana%20Population%20&%20Housing%20Census%202022%20Analytical%20Report%20Volume%201.pdf"
+
+[independence]
+date = "1966-09-30"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "BW"
@@ -79,7 +126,45 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 slot = 1
 kind = "flag"
 file = "picture-1.svg"
-caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Botswana.svg"
 author = "SKopp, Gabbe, Madden"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "globe"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Botswana_(centered_orthographic_projection).svg"
+author = "M.Bitton"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+caption = "Okavango Delta"
+description = "The inland river delta where the Okavango River fans out into the Kalahari and never reaches the sea. Its channels, reed beds and floodplains draw elephants, hippos and big herds of antelope, and visitors glide through it in mokoro canoes."
+file = "picture-3.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_delta_del_Okavango,_Botsuana,_2018-08-01,_DD_32.jpg"
+author = "Diego Delso"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+caption = "Chobe National Park"
+description = "A herd of elephants files along the Chobe River in Chobe National Park, which holds one of the largest elephant populations on Earth. In the dry season the herds gather on the riverfront to drink and to cross between the islands and the floodplain."
+file = "picture-4.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Elephant_Conga_Line.JPG"
+author = "NikSimpson"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+caption = "Tsodilo Hills"
+description = "A giraffe and other animals painted in red ochre on the rock of the Tsodilo Hills, a group of quartzite hills in the Kalahari. San hunter-gatherers left thousands of paintings here; the site is a UNESCO World Heritage Site."
+file = "picture-5.jpg"
+source = "https://commons.wikimedia.org/wiki/File:Giraffe_Rock_Art_Painting_Tsodilo.jpg"
+author = "Oliver Vass"
+license = "CC BY-SA 3.0"

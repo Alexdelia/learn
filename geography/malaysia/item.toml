@@ -1,11 +1,36 @@
 id = "malaysia"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Malaysia",
+]
+script = ["Latin", "Arabic"]
+demonym = "Malaysian"
 driving = "left"
 wikipedia = "Malaysia"
 
 [name]
 official = "Malaysia"
+
+[[capital]]
+city = "Kuala Lumpur"
+role = "official"
+note = "constitutional, ceremonial and legislative capital"
+
+[[capital]]
+city = "Putrajaya"
+role = "seat of government"
+note = "administrative capital"
+
+[language]
+official = ["Malay"]
+source = "https://en.wikipedia.org/wiki/Malaysia"
+
+[independence]
+date = "1957-08-31"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "MY"
@@ -83,3 +108,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg"
 author = "MapGrid (old version SKopp, Zscout370 and Ranking Update)"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Malaysia_(orthographic_projection).svg"
+author = "Mr Ikan <*)))><"
+license = "CC BY 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Menara Petronas / Petronas Towers"
+description = "The twin towers of Kuala Lumpur, joined by a skybridge and topped by spires, once the tallest buildings in the world. They house the national oil company and are the symbol of the capital."
+source = "https://commons.wikimedia.org/wiki/File:Petronas_Panorama_II.jpg"
+author = "Someformofhuman"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "nature"
+file = "picture-4.jpg"
+caption = "Gunung Kinabalu / Mount Kinabalu"
+description = "The highest mountain of Borneo, a granite massif rising above the rainforest of Sabah. Climbers reach the summit before dawn, and the mountain is sacred to the Kadazan-Dusun peoples."
+source = "https://commons.wikimedia.org/wiki/File:Morning_view_of_Mount_Kinabalu_in_Malaysia,_with_its_peak_clearly_visible.jpg"
+author = "Anton Zelenov"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Batu Caves"
+description = "A limestone cave temple north of Kuala Lumpur, reached by a long flight of rainbow-painted steps beside a giant golden statue of Murugan. It is the main shrine of Malaysian Hindus and draws crowds at Thaipusam."
+source = "https://commons.wikimedia.org/wiki/File:Gombak_Selangor_Batu-Caves-01.jpg"
+author = "CEphoto, Uwe Aranas"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 6
+kind = "use"
+file = "picture-6.jpg"
+caption = "Nasi lemak"
+description = "Rice cooked in coconut milk, served with sambal, fried anchovies, peanuts, cucumber and often egg or chicken. It is Malaysia's national dish, eaten at breakfast and all day from roadside stalls."
+source = "https://commons.wikimedia.org/wiki/File:Nasi_lemak_on_banana_leaf.jpg"
+author = "Jpatokal"
+license = "CC BY-SA 4.0"

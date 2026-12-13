@@ -1,11 +1,41 @@
 id = "sri_lanka"
 kind = "country"
-tags = ["todo"]
-driving = "left"
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/Sri_Lanka",
+	"https://www.constituteproject.org/constitution/Sri_Lanka_2015",
+	"https://en.wikipedia.org/wiki/Languages_of_Sri_Lanka",
+]
 wikipedia = "Sri Lanka"
+driving = "left"
+script = ["Sinhala", "Tamil"]
+demonym = "Sri Lankan"
 
 [name]
 official = "Sri Lanka"
+long = "Democratic Socialist Republic of Sri Lanka"
+former = ["Ceylon"]
+local = ["ශ්‍රී ලංකාව", "இலங்கை"]
+
+[[capital]]
+city = "Sri Jayawardenepura Kotte"
+role = "official"
+note = "legislative capital"
+
+[[capital]]
+city = "Colombo"
+role = "executive"
+note = "executive and judicial capital"
+
+[language]
+official = ["Sinhala", "Tamil"]
+second = ["English"]
+source = "https://www.constituteproject.org/constitution/Sri_Lanka_2015"
+
+[independence]
+date = "1948-02-04"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "LK"
@@ -77,3 +107,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Sri_Lanka.svg"
 author = "Original: Sri Lanka Vectorization: Zscout370, Mike Rohsopht"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Sri_Lanka_(orthographic_projection).svg"
+author = "User:Connormah"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Sigiriya / Lion Rock"
+description = "A rock fortress rising 200 metres from the plain, with a palace and water gardens built by King Kashyapa in the 5th century. Visitors climb past frescoes and the giant lion paws to the summit."
+source = "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg"
+author = "Bernard Gagnon"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Sri Dalada Maligawa / Temple of the Tooth"
+description = "The temple in Kandy that holds a relic tooth of the Buddha, and the centre of the Esala Perahera procession each year. Drums, dancers and decorated elephants fill the streets around it."
+source = "https://commons.wikimedia.org/wiki/File:SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg"
+author = "A.Savin"
+license = "FAL"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Riti Panna / Stilt fishing"
+description = "Fishermen on the south coast sit on wooden stilts planted in the surf and lift their lines by hand. The practice is now mostly kept for visitors, but it remains an image of the island."
+source = "https://commons.wikimedia.org/wiki/File:Fishermen_practicing_traditional_stilt_fishing_near_Galle,_southern_Sri_Lanka,_20260207_1420_9464.jpg"
+author = "Jakub Hałun"
+license = "CC BY 4.0"

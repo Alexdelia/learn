@@ -1,11 +1,58 @@
 id = "thailand"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Thailand",
+	"https://en.wikipedia.org/wiki/Languages_of_Thailand",
+	"https://nso.go.th/nsoweb/storage/title_presentation/2023/20230512163226_54316.pdf",
+	"https://data.un.org/Data.aspx?d=POP&f=tableCode%3A27%3BcountryCode%3A764",
+	"https://www.cia.gov/the-world-factbook/countries/thailand/",
+]
+script = ["Thai"]
+demonym = "Thai"
 driving = "left"
 wikipedia = "Thailand"
 
 [name]
 official = "Thailand"
+long = "Kingdom of Thailand"
+former = ["Siam"]
+local = ["ประเทศไทย"]
+
+[[capital]]
+city = "Bangkok"
+role = "official"
+note = "known in Thai as Krung Thep Maha Nakhon"
+
+[language]
+official = ["Thai"]
+source = "https://www.cia.gov/the-world-factbook/countries/thailand/"
+
+[[language.spoken]]
+name = "Thai"
+share = 90.7
+year = 2010
+source = "https://nso.go.th/nsoweb/storage/title_presentation/2023/20230512163226_54316.pdf"
+
+[[language.spoken]]
+name = "Malay"
+share = 2.3
+year = 2010
+source = "https://en.wikipedia.org/wiki/Languages_of_Thailand"
+
+[[language.spoken]]
+name = "Karen"
+share = 0.7
+year = 2010
+source = "https://en.wikipedia.org/wiki/Languages_of_Thailand"
+
+[[language.spoken]]
+name = "Khmer"
+share = 0.3
+year = 2010
+source = "https://en.wikipedia.org/wiki/Languages_of_Thailand"
 
 [code]
 alpha_2 = "TH"
@@ -71,3 +118,53 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg"
 author = "Zscout370"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Thailand_(orthographic_projection).svg"
+author = "Zuanzuanfuwa"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Phra Borom Maha Ratcha Wang / Grand Palace"
+description = "The walled royal palace complex in Bangkok, home of the Emerald Buddha temple and the Thai kings until 1925. Its gold spires and painted halls are the city's most visited monument."
+source = "https://commons.wikimedia.org/wiki/File:Grand_Palace_Bangkok_1.jpg"
+author = "Philip Nalangan"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Wat Arun / Temple of Dawn"
+description = "The riverside temple in Bangkok whose tall prang is covered in pieces of Chinese porcelain. It is best seen from the opposite bank at sunset."
+source = "https://commons.wikimedia.org/wiki/File:Wat_Arun_from_Chao_Phraya_River.jpg"
+author = "Diliff"
+license = "CC BY 2.5"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Tuk-tuk"
+description = "The three-wheeled motor taxi of Bangkok and other Thai cities, with an open-sided cabin and a loud engine. Riders haggle the fare and weave through traffic."
+source = "https://commons.wikimedia.org/wiki/File:Bangkok_Tuk_Tuk.jpg"
+author = "Original uploader was Gezginrocker at tr.wikipedia"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 6
+kind = "event"
+file = "picture-6.jpg"
+caption = "Songkran / Thai New Year"
+description = "The Thai New Year in mid-April, when streets fill with water fights and families pour water over Buddha images. The water symbolizes washing away the old year."
+source = "https://commons.wikimedia.org/wiki/File:14_April_2025_-_Songkran_on_Si_Lom_Road,_Bangkok_-_img_02.jpg"
+author = "Chainwit."
+license = "CC BY 4.0"

@@ -1,11 +1,32 @@
 id = "south_georgia_and_the_south_sandwich_islands"
-kind = "country"
-tags = ["todo"]
+kind = "territory"
+controller = "United Kingdom of Great Britain and Northern Ireland"
+host = ["United Kingdom of Great Britain and Northern Ireland"]
+un = "none"
+sources = [
+	"https://en.wikipedia.org/wiki/South_Georgia_and_the_South_Sandwich_Islands",
+	"https://www.gov.gs/",
+]
+script = ["Latin"]
 driving = "left"
 wikipedia = "South Georgia and the South Sandwich Islands"
 
 [name]
 official = "South Georgia and the South Sandwich Islands"
+
+[[capital]]
+city = "King Edward Point"
+role = "official"
+
+[[claim]]
+claimant = "Argentina"
+scope = "whole"
+state = "disputed"
+since = "1927"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/South_Georgia_and_the_South_Sandwich_Islands"
 
 [code]
 alpha_2 = "GS"
@@ -24,6 +45,11 @@ value = 35
 year = 2019
 source = "https://www.wikidata.org/wiki/Q35086"
 
+[area]
+value = 3903.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/South_Georgia_and_the_South_Sandwich_Islands"
+
 [world_rank]
 population = 247
 
@@ -39,3 +65,32 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_South_Georgia_and_the_South_Sandwich_Islands.svg"
 author = ""
 license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:South_Georgia_and_the_South_Sandwich_Islands_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "King penguins"
+description = "A colony of king penguins on Salisbury Plain, a broad beach on South Georgia. Hundreds of thousands of pairs nest here, among the largest colonies of the species."
+source = "https://commons.wikimedia.org/wiki/File:King_Penguins_at_Salisbury_Plain_(5719368307).jpg"
+author = "Liam Quinn from Canada"
+license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Grytviken"
+description = "An abandoned whaling station on South Georgia, worked from 1904 to 1965, with rusting tanks and the grave of Ernest Shackleton. Cruise ships visit its museum and church in the sheltered harbour."
+source = "https://commons.wikimedia.org/wiki/File:Grytviken_Harbour,_Island_of_South_Georgia,_United_Kingdom.jpg"
+author = "Lexaxis7"
+license = "CC BY-SA 3.0"

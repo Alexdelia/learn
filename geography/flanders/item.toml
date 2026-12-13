@@ -1,0 +1,101 @@
+id = "flanders"
+kind = "movement"
+host = ["Belgium"]
+driving = "right"
+script = ["Latin"]
+demonym = "Flemish"
+wikipedia = "Flanders"
+sources = [
+	"https://en.wikipedia.org/wiki/Flanders",
+	"https://statbel.fgov.be/nl/themas/bevolking/structuur-van-de-bevolking",
+	"https://en.wikipedia.org/wiki/Flemish_Government",
+]
+
+[name]
+official = "Flanders"
+local = ["Vlaanderen"]
+
+[[capital]]
+city = "Brussels"
+role = "official"
+note = "seat of the Flemish Parliament and Government, in the Brussels-Capital Region"
+
+[language]
+official = ["Dutch"]
+source = "https://en.wikipedia.org/wiki/Flanders"
+
+[government]
+name = "Flemish Government"
+since = "1981-12-22"
+control = ["education", "culture", "health", "welfare", "economy", "employment", "transport", "environment", "housing", "agriculture"]
+source = "https://en.wikipedia.org/wiki/Flemish_Government"
+
+[[host_share]]
+host = "Belgium"
+population = 57.5
+area = 44.4
+year = 2025
+source = "https://en.wikipedia.org/wiki/Flanders"
+
+[[currency]]
+name = "euro"
+code = "EUR"
+symbol = "€"
+
+[population]
+value = 6864766
+year = 2025
+source = "https://statbel.fgov.be/nl/themas/bevolking/structuur-van-de-bevolking"
+
+[area]
+value = 13626.0
+year = 2024
+source = "https://en.wikipedia.org/wiki/Flanders"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Flanders.svg"
+author = "Tom Lemmens"
+license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+source = "https://commons.wikimedia.org/wiki/File:Flemish_Region_in_Belgium_and_Europe.svg"
+author = "Blank map of Europe (with disputed regions).svg: maix¿? derivative work: Alphathon"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "IJzertoren / Yser Tower"
+description = "The 84 m IJzertoren at Diksmuide, a memorial to Flemish soldiers killed in the First World War, with artillery barrels at its base. Rebuilt in 1965 after the first tower was dynamited in 1946, it is the symbol of the Flemish Movement, whose annual pilgrimage ends here."
+source = "https://commons.wikimedia.org/wiki/File:Diksmuide,_De_IJzertoren.jpg"
+author = "Davidh820"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Vlaams Parlement / Flemish Parliament"
+description = "The debating chamber of the Flemish Parliament in Brussels, where the 124 members elected in Flanders and Brussels meet. It legislates on education, culture, health and the economy for the Flemish Community and Region."
+source = "https://commons.wikimedia.org/wiki/File:Brussels_-_Vlaams_Parlement.jpg"
+author = "Spotter2"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "event"
+file = "picture-5.jpg"
+caption = "Ronde van Vlaanderen / Tour of Flanders"
+description = "Cyclists climb the cobbled Koppenberg during the Tour of Flanders, the Flemish one-day classic first held in 1913 and raced every spring. Crowds line the steep farm lane, one of the race's decisive climbs."
+source = "https://commons.wikimedia.org/wiki/File:Koppenberg_hill_1.jpg"
+author = "Ctankcycles"
+license = "CC BY-SA 3.0"

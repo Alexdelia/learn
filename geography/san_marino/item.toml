@@ -1,11 +1,25 @@
 id = "san_marino"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://en.wikipedia.org/wiki/San_Marino",
+	"https://en.wikipedia.org/wiki/Religion_in_San_Marino",
+	"https://www.state.gov/reports/2022-report-on-international-religious-freedom/san-marino",
+]
+script = ["Latin"]
+demonym = "Sammarinese"
 driving = "right"
 wikipedia = "San Marino"
 
 [name]
 official = "San Marino"
+long = "Republic of San Marino"
+local = ["Repubblica di San Marino"]
+
+[[capital]]
+city = "City of San Marino"
+role = "official"
 
 [code]
 alpha_2 = "SM"
@@ -31,6 +45,24 @@ value = 61.2
 year = 2024
 source = "https://api.worldbank.org/v2/country/SMR/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
+[[religion]]
+group = "christian"
+share = 91.5
+year = 2021
+source = "https://www.state.gov/reports/2022-report-on-international-religious-freedom/san-marino"
+
+[[religion]]
+group = "other"
+share = 1.0
+year = 2021
+source = "https://www.state.gov/reports/2022-report-on-international-religious-freedom/san-marino"
+
+[[religion]]
+group = "unaffiliated"
+share = 7.5
+year = 2021
+source = "https://www.state.gov/reports/2022-report-on-international-religious-freedom/san-marino"
+
 [world_rank]
 population = 221
 area = 211
@@ -38,6 +70,14 @@ area = 211
 [outline]
 file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
+
+[language]
+official = ["Italian"]
+source = "https://en.wikipedia.org/wiki/San_Marino"
+
+[independence]
+date = "301-09-03"
+from = "Roman Empire"
 
 [[picture]]
 slot = 1
@@ -47,3 +87,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_San_Marino.svg"
 author = "Zscout370"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Location_San_Marino_Europe.svg"
+author = "File:Location San Marino Europe.png: Bosonic dressing File:Europe-Faroe Islands.svg: Chipmunkdavis File:Location European nation states.svg: Ssolbergj derivative work: Arrow303"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Guaita / First Tower"
+description = "The oldest of the three towers on Monte Titano, built in the 11th century on a cliff edge and long used as a prison. A walkway runs from it along the ridge to the second tower, Cesta."
+source = "https://commons.wikimedia.org/wiki/File:Guaita_Fortress_-_San_Marino_-_2024_02_13_-_GT_02_(details).jpg"
+author = "Terragio67"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Palazzo Pubblico / Public Palace"
+description = "The neo-Gothic town hall of San Marino on Piazza della Libertà, where the two Captains Regent are sworn in every six months. It faces the Basilica of San Marino and flies the country's flag."
+source = "https://commons.wikimedia.org/wiki/File:Palazzo_Pubblico_-_esterno.jpg"
+author = "Fiat 500e"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Monte Titano"
+description = "The limestone mountain that carries the city of San Marino and its three towers on its crest, rising steeply above the Romagna plain. The mountain and its historic centre form a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:San_marino,_veduta_del_monte_titano_02.jpg"
+author = "Francesco Bini"
+license = "CC BY-SA 4.0"

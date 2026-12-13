@@ -1,11 +1,55 @@
 id = "nigeria"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Nigeria",
+	"https://en.wikipedia.org/wiki/Languages_of_Nigeria",
+	"https://www.constituteproject.org/constitution/Nigeria_1999?lang=en",
+	"https://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/nig_r7_sor_28032018_eng.pdf",
+	"https://www.afrobarometer.org/wp-content/uploads/2022/11/NIG_R7.Codebook_11sept20_final.pdf",
+	"https://en.wikipedia.org/wiki/Zuma_Rock",
+]
+script = ["Latin"]
+demonym = "Nigerian"
 driving = "right"
 wikipedia = "Nigeria"
 
 [name]
 official = "Nigeria"
+long = "Federal Republic of Nigeria"
+
+[[capital]]
+city = "Abuja"
+role = "official"
+
+[language]
+official = ["English"]
+minority = ["Hausa", "Igbo", "Yoruba"]
+source = "https://www.constituteproject.org/constitution/Nigeria_1999?lang=en"
+
+[[language.spoken]]
+name = "Hausa"
+share = 23
+year = 2017
+source = "https://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/nig_r7_sor_28032018_eng.pdf"
+
+[[language.spoken]]
+name = "Yoruba"
+share = 21
+year = 2017
+source = "https://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/nig_r7_sor_28032018_eng.pdf"
+
+[[language.spoken]]
+name = "Igbo"
+share = 16
+year = 2017
+source = "https://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/nig_r7_sor_28032018_eng.pdf"
+
+[independence]
+date = "1960-10-01"
+from = "United Kingdom"
 
 [code]
 alpha_2 = "NG"
@@ -71,3 +115,43 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg"
 author = "Jon Harald Søby."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:Nigeria_(orthographic_projection).svg"
+author = "Ukabia"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Zuma Rock"
+description = "An inselberg of dark grey gabbro and granodiorite west of Abuja, rising about 300 m above the surrounding plain (725 m above sea level) beside the road from the capital, and featured on the 100-naira note."
+source = "https://commons.wikimedia.org/wiki/File:Zuma_Rock_-_Village.jpg"
+author = "Anass Sedrati"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Victoria Island, Lagos"
+description = "Lagos business district on an island between the lagoon and the Atlantic, with banks, offices and high-rise hotels."
+source = "https://commons.wikimedia.org/wiki/File:Aerial_view_of_victoria_island_in_Lagos,_Nigeria_with_habours_for_yatches.jpg"
+author = "Ayorinde Ogundele"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Osun-Osogbo Sacred Grove"
+description = "Carved concrete and iron sculpture rising among the trees of the grove, part of the sacred art made for the goddess Osun since the 1950s; the grove is a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Sculpture_at_Osun_Osogbo_Grove,_Osun_State,_Nigeria.jpg"
+author = "Oluwatosinladeloye"
+license = "CC BY-SA 4.0"

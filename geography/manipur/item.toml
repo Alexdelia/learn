@@ -1,0 +1,76 @@
+id = "manipur"
+kind = "movement"
+host = ["India"]
+sources = [
+	"https://en.wikipedia.org/wiki/Insurgency_in_Manipur",
+	"https://en.wikipedia.org/wiki/Manipur",
+	"https://en.wikipedia.org/wiki/Meitei_script",
+]
+wikipedia = "Insurgency in Manipur"
+script = ["Meitei Mayek"]
+demonym = "Manipuri"
+
+[name]
+official = "Manipur"
+
+[[host_share]]
+host = "India"
+population = 0.2
+area = 0.7
+year = 2011
+source = "https://en.wikipedia.org/wiki/Manipur"
+
+[[conflict]]
+start = "1980-09-08"
+outcome = "ongoing"
+side = ["India", "Myanmar", "Manipuri insurgent groups"]
+source = "https://en.wikipedia.org/wiki/Insurgency_in_Manipur"
+
+[[picture]]
+slot = 1
+kind = "flag"
+file = "picture-1.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Flag_of_Manipur.svg"
+author = "User:Hosmich"
+license = "CC0"
+
+[[picture]]
+slot = 2
+kind = "map"
+framing = "region"
+file = "picture-2.png"
+caption = ""
+source = "https://commons.wikimedia.org/wiki/File:Manipur_in_India_(disputed_hatched).svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Loktak Lake"
+description = "Loktak Lake, the largest freshwater lake in northeast India, dotted with floating phumdi islands; its Keibul Lamjao park protects the sangai deer."
+source = "https://commons.wikimedia.org/wiki/File:Loktak_Lake_Manipur_01.jpg"
+author = "ch_15march"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 4
+kind = "use"
+file = "picture-4.jpg"
+caption = "Ras Lila / Manipuri dance"
+description = "Manipuri Ras Lila, a classical dance telling the life of Krishna, performed by women in stiff bell-shaped skirts."
+source = "https://commons.wikimedia.org/wiki/File:Rasa_Lila_in_Manipuri_dance_style.jpg"
+author = "https://www.flickr.com/photos/matsukin/"
+license = "CC BY 2.0"
+
+[[picture]]
+slot = 5
+kind = "use"
+file = "picture-5.jpg"
+caption = "Sagol Kangjei / polo"
+description = "Sagol Kangjei, the Manipuri form of polo played on Manipuri ponies; British tea planters carried the game from Manipur to the rest of the world."
+source = "https://commons.wikimedia.org/wiki/File:SAGOL_KANGJEI_-_POLO_IN_MANIPUR.jpg"
+author = "E.J. Mitchell, Esq."
+license = "Public domain"

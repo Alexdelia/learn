@@ -1,11 +1,69 @@
 id = "palestine"
 kind = "country"
-tags = ["todo"]
+un = "observer"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://www.un.org/en/about-us/non-member-states",
+	"https://en.wikipedia.org/wiki/Palestine",
+	"https://bwcimplementation.org/sites/default/files/resource/PS_Basic%20Law%20-%202005_EN.pdf",
+	"https://en.wikipedia.org/wiki/International_recognition_of_Palestine",
+	"https://en.wikipedia.org/wiki/Languages_of_Palestine",
+	"https://en.wikipedia.org/wiki/Yasser_Arafat",
+]
+script = ["Arabic"]
+demonym = "Palestinian"
 driving = "right"
 wikipedia = "Palestine"
 
 [name]
-official = "Palestine"
+official = "State of Palestine"
+variant = ["Palestine"]
+local = ["دولة فلسطين"]
+
+[recognition]
+not_recognized_by = [
+	"Austria",
+	"Belgium",
+	"Cameroon",
+	"Croatia",
+	"Denmark",
+	"Eritrea",
+	"Estonia",
+	"Fiji",
+	"Finland",
+	"Germany",
+	"Greece",
+	"Israel",
+	"Italy",
+	"Japan",
+	"Kiribati",
+	"Latvia",
+	"Liechtenstein",
+	"Lithuania",
+	"Marshall Islands",
+	"Micronesia",
+	"Moldova",
+	"Myanmar",
+	"Nauru",
+	"Netherlands",
+	"New Zealand",
+	"North Macedonia",
+	"Palau",
+	"Panama",
+	"Samoa",
+	"Singapore",
+	"Solomon Islands",
+	"South Korea",
+	"Switzerland",
+	"Tonga",
+	"Tuvalu",
+	"United States",
+]
+
+[recognition.count]
+value = 157
+year = 2025
+source = "https://en.wikipedia.org/wiki/International_recognition_of_Palestine"
 
 [code]
 alpha_2 = "PS"
@@ -20,6 +78,16 @@ source = "https://www.wikidata.org/wiki/Q219060"
 name = "new shekel"
 code = "ILS"
 symbol = "₪"
+
+[[currency]]
+name = "Jordanian dinar"
+code = "JOD"
+symbol = "JD"
+
+[[currency]]
+name = "Egyptian pound"
+code = "EGP"
+symbol = "E£"
 
 [population]
 value = 5413596
@@ -59,3 +127,61 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Palestine.svg"
 author = "Orionist, previous versions by Makaristos, Mysid, etc."
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+caption = ""
+framing = "region"
+source = "https://commons.wikimedia.org/wiki/File:Palestine_in_its_region.svg"
+author = "TUBS"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Kanisat al-Mahd / Church of the Nativity"
+description = "Basilica in Bethlehem, built over the grotto where Christians believe Jesus was born. Founded in the 4th century, it is one of the oldest churches in continuous use and a UNESCO World Heritage Site."
+source = "https://commons.wikimedia.org/wiki/File:Palestine_Bethlehem,_Church_of_the_Nativity_or_Birthplace_of_Jesus_(exterior).jpg"
+author = "Britchi Mirela"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 4
+kind = "person"
+file = "picture-4.jpg"
+caption = "Yasser Arafat"
+description = "Leader of the Palestine Liberation Organization from 1969 and president of the Palestinian Authority from 1994, wearing the black-and-white keffiyeh that became his trademark. He led the Palestinian national movement for over three decades."
+source = "https://commons.wikimedia.org/wiki/File:Leader_of_the_PLO,_Yasser_Arafat,_1996_Dan_Hadani_Archive.jpg"
+author = "Gideon Markowiz"
+license = "CC BY 4.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Al-Majlis al-Tashri'i / Palestinian Legislative Council"
+description = "Building of the Palestinian Legislative Council in Ramallah, the seat of the Palestinian Authority, next to the Muqata'a compound. The council has not met regularly since 2007."
+source = "https://commons.wikimedia.org/wiki/File:Ramallah_PLC.jpg"
+author = "Abutoom"
+license = "Copyrighted free use"
+
+[[capital]]
+city = "Jerusalem"
+role = "official"
+note = "claimed; limited international recognition"
+
+[[capital]]
+city = "Ramallah"
+role = "seat of government"
+note = "de facto administrative centre"
+
+[language]
+official = ["Arabic"]
+second = ["English"]
+source = "https://en.wikipedia.org/wiki/Languages_of_Palestine"
+
+[independence]
+date = "1988-11-15"

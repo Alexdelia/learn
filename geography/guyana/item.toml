@@ -1,11 +1,36 @@
 id = "guyana"
 kind = "country"
-tags = ["todo"]
+un = "member"
+sources = [
+	"https://www.un.org/en/about-us/member-states",
+	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Guyana",
+	"https://en.wikipedia.org/wiki/Guyana%E2%80%93Venezuela_territorial_dispute",
+	"https://www.bankofguyana.org.gy/",
+]
+script = ["Latin"]
+demonym = "Guyanese"
 driving = "left"
 wikipedia = "Guyana"
 
 [name]
 official = "Guyana"
+long = "Co-operative Republic of Guyana"
+former = ["British Guiana"]
+
+[[capital]]
+city = "Georgetown"
+role = "official"
+
+[[claim]]
+claimant = "Venezuela"
+scope = "part"
+state = "under UN process"
+since = "1966"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Guyana"
 
 [code]
 alpha_2 = "GY"
@@ -77,3 +102,36 @@ caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Flag_of_Guyana.svg"
 author = "Whitney Smith"
 license = "Public domain"
+
+[[picture]]
+slot = 2
+kind = "map"
+file = "picture-2.png"
+framing = "globe"
+source = "https://commons.wikimedia.org/wiki/File:GUY_orthographic.svg"
+author = "Marcom266~commonswiki"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 3
+kind = "nature"
+file = "picture-3.jpg"
+caption = "Kaieteur Falls"
+description = "A single-drop waterfall on the Potaro River in the Guyanese rainforest, about five times the height of Niagara. Visitors fly to a small airstrip and walk to viewpoints above the gorge."
+source = "https://commons.wikimedia.org/wiki/File:Kaieteur_Falls_Guyana_(2)_2007.jpg"
+author = "Bill Cameron"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "St George's Cathedral"
+description = "An Anglican cathedral in Georgetown, completed in 1892 and one of the tallest wooden buildings in the world. Its white painted nave and spire stand in the city centre."
+source = "https://commons.wikimedia.org/wiki/File:20191121_Guyana_0048_Georgetown_sRGB_(49295795336).jpg"
+author = "Dan Lundberg"
+license = "CC BY-SA 2.0"
+
+[independence]
+date = "1966-05-26"
+from = "United Kingdom"
