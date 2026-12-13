@@ -126,9 +126,9 @@ bury_new = true
 bury_review = true
 
 ["deck/geography/daily_limit"]
-new_per_day = 20
+new_per_day = 30
 new_per_day_minimum = 0
-review_per_day = 200
+review_per_day = 300
 
 ["deck/geography/display_order"]
 interday_learning_mix = "mix_with_reviews"
@@ -143,7 +143,7 @@ percentage = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
 ["deck/geography/fsrs"]
 desired_retention = 0.9
 historical_retention = 0.9
-ignore_before_date = ""
+ignore_before_date = "1970-01-01"
 param_search = ""
 weight = []
 
