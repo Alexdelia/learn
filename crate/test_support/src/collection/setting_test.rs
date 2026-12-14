@@ -144,6 +144,44 @@ fn set_settings_refuses_deck_outside_list_and_writes_nothing() {
 }
 
 #[test]
+fn settings_parent_deck_uses_learn_folder() {
+	let fake = FakeCollection::new();
+	fake.seed_settings(setting_map(
+		r#"{"collection/review": {"learn_ahead_secs": 1200},
+			"deck/learn/daily_limit": {"new_per_day": 20},
+			"deck/chemistry/daily_limit": {"new_per_day": 5}}"#,
+	));
+
+	assert_eq!(
+		fake.settings(&["learn"]).unwrap().setting,
+		setting_map(
+			r#"{"collection/review": {"learn_ahead_secs": 1200},
+				"deck/learn/daily_limit": {"new_per_day": 20}}"#
+		)
+	);
+	assert_eq!(
+		fake.settings(&["learn", "learn::chemistry"])
+			.unwrap()
+			.setting,
+		setting_map(
+			r#"{"collection/review": {"learn_ahead_secs": 1200},
+				"deck/learn/daily_limit": {"new_per_day": 20},
+				"deck/chemistry/daily_limit": {"new_per_day": 5}}"#
+		)
+	);
+}
+
+#[test]
+fn set_settings_parent_deck_round_trips() {
+	let fake = FakeCollection::new();
+	let wanted = setting_map(r#"{"deck/learn/daily_limit": {"new_per_day": 55}}"#);
+
+	fake.set_settings(&["learn"], &wanted).unwrap();
+
+	assert_eq!(fake.settings(&["learn"]).unwrap().setting, wanted);
+}
+
+#[test]
 fn settings_report_listed_deck_moved_back_once() {
 	let fake = FakeCollection::new();
 	fake.move_off_own_preset("learn::chemistry", "Default");

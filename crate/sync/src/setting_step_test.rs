@@ -341,6 +341,23 @@ fn deck_moved_back_to_its_own_preset_is_reported() {
 }
 
 #[test]
+fn parent_deck_moved_back_to_its_own_preset_is_reported() {
+	let (_directory, store) = store();
+	let collection = FakeCollection::new();
+	collection.move_off_own_preset("learn", "Default");
+
+	let report = run_step(&collection, &store).unwrap();
+
+	assert_eq!(
+		report.moved_back,
+		[MovedBack {
+			deck: "learn".to_owned(),
+			preset: "Default".to_owned(),
+		}]
+	);
+}
+
+#[test]
 fn first_run_covers_every_deck() {
 	let (_directory, store) = store();
 	let anki = setting([

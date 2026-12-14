@@ -4,6 +4,8 @@ mod decision;
 #[cfg(test)]
 mod decision_test;
 mod deck_list;
+#[cfg(test)]
+mod deck_list_test;
 mod edited_note_id_guard;
 #[cfg(test)]
 mod edited_note_id_guard_test;

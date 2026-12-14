@@ -760,6 +760,7 @@ fn learn_optimize_fits_every_deck_and_reads_every_deck_setting() {
 	let (_directory, store) = store();
 	seed(&store, true, None);
 	let collection = fitting_collection();
+	collection.move_off_own_preset("learn", "Default");
 	collection.move_off_own_preset("learn::beta", "Default");
 
 	let synced = optimize_subject_list(
@@ -775,7 +776,7 @@ fn learn_optimize_fits_every_deck_and_reads_every_deck_setting() {
 	assert_eq!(load_base(&store).unwrap().last_fit, Some(today()));
 	assert_eq!(
 		render_report(&synced.report),
-		"learn::beta moved back to its own preset from Default\nFSRS optimized\nFSRS optimized\n"
+		"learn moved back to its own preset from Default\nlearn::beta moved back to its own preset from Default\nFSRS optimized\nFSRS optimized\n"
 	);
 }
 
