@@ -38,16 +38,19 @@ After a run:
 
 Settings:
   - anki/ holds the settings AnkiWeb syncs, in files named after Anki's
-    screens: anki/collection/<section>.toml (Preferences) and
-    anki/deck/<subject>/<section>.toml (the options preset of
-    learn::<subject>: learn::chemistry, learn::geography). anki/synced.toml
-    is the state at the last sync: commit it as written, never edit it.
+    screens: anki/collection/<section>.toml (Preferences),
+    anki/deck/learn/<section>.toml (the options preset of the parent deck
+    learn) and anki/deck/<subject>/<section>.toml (the options preset of
+    learn::<subject>: learn::chemistry, learn::geography).
+    anki/synced.toml is the state at the last sync: commit it as written,
+    never edit it.
   - First run: sync writes anki/ from Anki's values, changes no setting in
     Anki and reports \"settings written to anki/ from Anki\". With FSRS
     already on in Anki, it may also fit the weights (see FSRS optimize).
-  - Each learn::<subject> deck keeps an options preset of its own, named
-    after it. Switched to another preset in Anki, it is moved back on the
-    next run (`learn sync` or `learn optimize`), which reports
+  - The parent deck learn and each learn::<subject> deck keep an options
+    preset of their own, named after the deck. When switched away in Anki,
+    it is moved back on the next run (`learn sync` or `learn optimize`),
+    which reports \"learn moved back to its own preset from <preset>\" or
     \"learn::<subject> moved back to its own preset from <preset>\";
     <preset> is left unchanged.
   - A value changed in a file reaches Anki, a value changed in Anki reaches
@@ -62,6 +65,14 @@ Settings:
     commit and run sync again. While a marker remains, sync stops before
     it calls Anki or AnkiWeb: \"resolve the conflict in <file>\".
   - After a run, review `git diff anki/` like a subject folder and commit it.
+
+Parent deck limits:
+  - The parent limit caps the whole deck tree: the parent's new_per_day and
+    review_per_day must each be at least the sum of the subject limits, for
+    example 20 + 30 = 50 new and 200 + 300 = 500 reviews. When lower, sync
+    stops before changing Anki and names the key and minimum to raise.
+  - Raise the limit in anki/deck/learn/daily_limit.toml or learn deck options
+    in Anki, then run sync again.
 
 FSRS optimize:
   - When FSRS is on (anki/collection/scheduling.toml, fsrs = true), sync

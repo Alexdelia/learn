@@ -626,6 +626,23 @@ fn sync_help_names_per_subject_files() {
 }
 
 #[test]
+fn sync_help_names_parent_deck_and_limits() {
+	for needle in [
+		"anki/deck/learn/<section>.toml",
+		"anki/deck/learn/daily_limit.toml",
+		"Parent deck limits:",
+		"at least the sum of",
+		"20 + 30 = 50",
+		"200 + 300 = 500",
+		"learn deck options",
+		"run sync again",
+		"learn moved back to its own preset",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+}
+
+#[test]
 fn sync_help_explains_geography_judge() {
 	for needle in [
 		"Typed answers, geography:",
@@ -923,6 +940,47 @@ fn sync_command_stops_on_conflict_marker() {
 		"resolve the conflict in anki/collection/review.toml"
 	);
 	assert_eq!(collection.sync_count(), 0);
+}
+
+#[test]
+fn sync_command_reports_parent_limit_error() {
+	let directory = sync_repo();
+	let fake = FakeTransport::new();
+	let clock = clock();
+	let collection = FakeCollection::new();
+	collection.seed_settings(SettingMap::from([
+		(
+			"deck/learn/daily_limit".to_owned(),
+			BTreeMap::from([
+				("new_per_day".to_owned(), json!(20_i32)),
+				("review_per_day".to_owned(), json!(200_i32)),
+			]),
+		),
+		(
+			"deck/chemistry/daily_limit".to_owned(),
+			BTreeMap::from([
+				("new_per_day".to_owned(), json!(20_i32)),
+				("review_per_day".to_owned(), json!(200_i32)),
+			]),
+		),
+		(
+			"deck/geography/daily_limit".to_owned(),
+			BTreeMap::from([
+				("new_per_day".to_owned(), json!(30_i32)),
+				("review_per_day".to_owned(), json!(300_i32)),
+			]),
+		),
+	]));
+	let runner = clean_runner();
+	let login = Login::idle();
+	let world = world(&directory, &fake, &clock, &collection, &runner, &login);
+
+	let result = run(argument_list(&["learn", "sync"]), &world, &mut Vec::new());
+
+	assert_eq!(
+		result.unwrap_err().to_string(),
+		"learn: new_per_day 20 is below the sum of subject limits 50 (learn::chemistry 20 + learn::geography 30): raise new_per_day to at least 50; see learn sync --help, \"Parent deck limits\""
+	);
 }
 
 #[test]
