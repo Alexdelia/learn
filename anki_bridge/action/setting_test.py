@@ -13,7 +13,9 @@ if TYPE_CHECKING:
 DECK = "learn::chemistry"
 FOLDER = "deck/chemistry"
 DEFAULT_NEW_PER_DAY = 20
+DEFAULT_REVIEW_PER_DAY = 200
 DEFAULT_ROLLOVER = 4
+PARENT_NEW_PER_DAY = 55
 THIS_DECK_NEW_PER_DAY = 15
 THIS_DECK_RETENTION = 0.75
 CLONED_NEW_PER_DAY = 33
@@ -217,6 +219,82 @@ def test_get_settings_nested_deck_makes_nested_folder(collection: Collection) ->
 	assert "deck/chemistry/organic/lapse" in settings
 
 
+def test_get_settings_reads_parent_deck_under_learn_folder(
+	collection: Collection,
+) -> None:
+	parent_id = new_deck(collection, "learn")
+	other_id = new_deck(collection, "learn::physics")
+	default_id = collection.decks.config_dict_for_deck_id(other_id)["id"]
+	default_before = collection.decks.get_config(default_id)
+	settings = settings_of(collection, deck_params("learn"))
+	assert settings["deck/learn/daily_limit"]["new_per_day"] == DEFAULT_NEW_PER_DAY
+	assert (
+		settings["deck/learn/daily_limit"]["review_per_day"] == DEFAULT_REVIEW_PER_DAY
+	)
+	assert {path for path in settings if path.startswith("deck/")} == {
+		f"deck/learn/{section}"
+		for section in (
+			"daily_limit",
+			"new_card",
+			"lapse",
+			"display_order",
+			"fsrs",
+			"burying",
+			"audio",
+			"timer",
+			"auto_advance",
+			"easy_day",
+			"advanced",
+		)
+	}
+	assert collection.decks.config_dict_for_deck_id(parent_id)["name"] == "learn"
+	assert preset_name_list(collection).count("learn") == 1
+	assert collection.decks.config_dict_for_deck_id(other_id)["id"] == default_id
+	assert collection.decks.get_config(default_id) == default_before
+
+
+def test_get_settings_reports_parent_moved_back_to_its_own_preset(
+	collection: Collection,
+) -> None:
+	parent_id = new_deck(collection, "learn")
+	shared_id = collection.decks.config_dict_for_deck_id(parent_id)["id"]
+	settings_of(collection, deck_params("learn"))
+	deck = collection.decks.get(parent_id)
+	assert deck is not None
+	collection.decks.set_config_id_for_deck_dict(deck, shared_id)
+	assert moved_back_of(collection, "learn") == [
+		{"deck": "learn", "preset": "Default"}
+	]
+	assert moved_back_of(collection, "learn") == []
+	assert collection.decks.config_dict_for_deck_id(parent_id)["name"] == "learn"
+
+
+def test_set_settings_parent_path_round_trips(collection: Collection) -> None:
+	new_deck(collection, "learn")
+	set_settings(
+		collection,
+		setting_params(
+			{"deck/learn/daily_limit": {"new_per_day": PARENT_NEW_PER_DAY}}, "learn"
+		),
+	)
+	settings = settings_of(collection, deck_params("learn"))
+	assert settings["deck/learn/daily_limit"]["new_per_day"] == PARENT_NEW_PER_DAY
+
+
+def test_set_settings_parent_path_rejects_deck_list_without_parent(
+	collection: Collection,
+) -> None:
+	new_deck(collection, "learn")
+	new_deck(collection, DECK)
+	with pytest.raises(ValueError, match="deck not in deckList: learn"):
+		set_settings(
+			collection,
+			setting_params(
+				{"deck/learn/daily_limit": {"new_per_day": PARENT_NEW_PER_DAY}}, DECK
+			),
+		)
+
+
 def test_get_settings_gives_deck_its_own_preset_named_after_it(
 	collection: Collection,
 ) -> None:
@@ -384,7 +462,9 @@ def test_get_settings_rejects_unknown_deck(collection: Collection) -> None:
 
 
 def test_get_settings_rejects_deck_outside_learn(collection: Collection) -> None:
-	with pytest.raises(ValueError, match="deck must be under learn::: Default"):
+	with pytest.raises(
+		ValueError, match="deck must be learn or under learn::: Default"
+	):
 		settings_of(collection, deck_params("Default"))
 
 
