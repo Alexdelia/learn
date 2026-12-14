@@ -1,0 +1,4 @@
+leech_action = "tag"
+leech_threshold = 8
+minimum_interval = 1
+relearning_step = ["10m"]
