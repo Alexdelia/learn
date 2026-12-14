@@ -8,5 +8,6 @@
   - color
   - indicatif sync progress
   - pre sync plan and post sync result
+- sync error with help when parent deck `learn` daily limit caps child cards (Default preset: 20 new/day lets chemistry consume all slots before geography; raise parent new/review limits to at least the sum of children, currently 50/500)
 - add the chemistory alt name
 - switch `chemistry/card/type_name.html` to `{{type:nc:ci:name}}` once pinned Anki desktop and AnkiDroid support `ci:` (https://docs.ankiweb.net/templates/fields.html)
