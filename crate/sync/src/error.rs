@@ -24,6 +24,12 @@ pub enum Error {
 		found: Vec<String>,
 	},
 	Git(String),
+	ParentLimit {
+		key: String,
+		value: i64,
+		subject_list: Vec<(String, i64)>,
+		minimum: i64,
+	},
 	Parse {
 		file: String,
 		message: String,
@@ -48,12 +54,7 @@ impl fmt::Display for Error {
 			Self::Dirty {
 				dir_list,
 				line_list,
-			} => write!(
-				f,
-				"{} has uncommitted changes, commit it first:\n{}",
-				dir_phrase(&dir_list),
-				line_list.join("\n")
-			),
+			} => f.write_str(&dirty_text(&dir_list, &line_list)),
 			Self::DuplicateNote { count, id } => {
 				write!(f, "{count} Anki notes have id {id}: delete one in Anki")
 			}
@@ -65,23 +66,27 @@ impl fmt::Display for Error {
 				f,
 				"every {dir} note is missing in Anki: wrong collection or deleted note type; nothing changed{MISMATCH_HINT}"
 			),
-			Self::FieldMismatch { expected, found } => write!(
-				f,
-				"note type fields differ: expected [{}], found [{}]{MISMATCH_HINT}",
-				expected.join(", "),
-				found.join(", ")
-			),
+			Self::FieldMismatch { expected, found } => f.write_str(&note_type_diff(
+				"note type fields differ",
+				&expected,
+				&found,
+			)),
 			Self::Git(message) => write!(f, "git: {message}"),
+			Self::ParentLimit {
+				key,
+				value,
+				subject_list,
+				minimum,
+			} => f.write_str(&parent_limit_text(&key, value, &subject_list, minimum)),
 			Self::Parse { file, message } => write!(f, "{file}: {message}"),
 			Self::Setting(source) => write!(f, "{source}"),
 			Self::Store(source) => write!(f, "{source}"),
 			Self::Subject(source) => write!(f, "{source}"),
-			Self::TemplateMismatch { expected, found } => write!(
-				f,
-				"note type card templates differ: expected [{}], found [{}]{MISMATCH_HINT}",
-				expected.join(", "),
-				found.join(", ")
-			),
+			Self::TemplateMismatch { expected, found } => f.write_str(&note_type_diff(
+				"note type card templates differ",
+				&expected,
+				&found,
+			)),
 			Self::UnsyncedEdit { file, key } => write!(
 				f,
 				"{file}: {key} changed since the last sync: run learn sync first"
@@ -112,6 +117,42 @@ impl From<store::Error> for Error {
 	fn from(error: store::Error) -> Self {
 		Self::Store(error)
 	}
+}
+
+fn dirty_text(dir_list: &[String], line_list: &[String]) -> String {
+	format!(
+		"{} has uncommitted changes, commit it first:\n{}",
+		dir_phrase(dir_list),
+		line_list.join("\n")
+	)
+}
+
+fn note_type_diff(prefix: &str, expected: &[String], found: &[String]) -> String {
+	format!(
+		"{prefix}: expected [{}], found [{}]{MISMATCH_HINT}",
+		expected.join(", "),
+		found.join(", ")
+	)
+}
+
+fn parent_limit_text(
+	key: &str,
+	value: i64,
+	subject_list: &[(String, i64)],
+	minimum: i64,
+) -> String {
+	let mut subject_text = String::new();
+	for (index, entry) in subject_list.iter().enumerate() {
+		if index > 0 {
+			subject_text.push_str(" + ");
+		}
+		subject_text.push_str(&entry.0);
+		subject_text.push(' ');
+		subject_text.push_str(&entry.1.to_string());
+	}
+	format!(
+		"learn: {key} {value} is below the sum of subject limits {minimum} ({subject_text}): raise {key} to at least {minimum}; see learn sync --help, \"Parent deck limits\""
+	)
 }
 
 fn dir_phrase(dir_list: &[String]) -> String {

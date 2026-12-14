@@ -6,7 +6,7 @@ use jiff::civil::date;
 use serde_json::{Value, json};
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
-use subject::Subject as _;
+use subject::{Subject as _, SubjectName};
 use test_support::{FakeCollection, FakeSubject};
 
 use crate::error::Error;
@@ -16,7 +16,11 @@ use crate::setting_step::{load_setting, sync_setting};
 const SCHEDULING: &str = "collection/scheduling";
 const SCHEDULING_FILE: &str = "anki/collection/scheduling.toml";
 const BASE_FILE: &str = "anki/synced.toml";
-const DECK: [&str; 1] = ["learn::chemistry"];
+const DECK: [&str; 2] = ["learn", "learn::chemistry"];
+const PARENT_LIMIT: &str = "deck/learn/daily_limit";
+const ALPHA_LIMIT: &str = "deck/alpha/daily_limit";
+const BETA_LIMIT: &str = "deck/beta/daily_limit";
+const ALPHA_BETA_DECKS: [&str; 3] = ["learn", "learn::alpha", "learn::beta"];
 
 fn store() -> (tempfile::TempDir, Store) {
 	let directory = tempfile::tempdir().unwrap();
@@ -37,10 +41,62 @@ fn setting<const COUNT: usize>(entry_list: [(&str, &str, Value); COUNT]) -> Sett
 }
 
 fn run_step(collection: &FakeCollection, store: &Store) -> Result<Report, Error> {
+	run_step_with(collection, store, &[Chemistry.name()])
+}
+
+fn run_step_with(
+	collection: &FakeCollection,
+	store: &Store,
+	name_list: &[SubjectName],
+) -> Result<Report, Error> {
 	let loaded = load_setting(store)?;
 	let mut report = Report::default();
-	sync_setting(collection, store, &loaded, &mut report, &[Chemistry.name()])?;
+	sync_setting(collection, store, &loaded, &mut report, name_list)?;
 	Ok(report)
+}
+
+fn limit_map(parent_new: i32, parent_review: i32) -> SettingMap {
+	setting([
+		(PARENT_LIMIT, "new_per_day", json!(parent_new)),
+		(PARENT_LIMIT, "review_per_day", json!(parent_review)),
+		(ALPHA_LIMIT, "new_per_day", json!(20_i32)),
+		(ALPHA_LIMIT, "review_per_day", json!(200_i32)),
+		(BETA_LIMIT, "new_per_day", json!(30_i32)),
+		(BETA_LIMIT, "review_per_day", json!(300_i32)),
+	])
+}
+
+fn with_scheduling(mut map: SettingMap, key: &str, value: Value) -> SettingMap {
+	drop(
+		map.entry(SCHEDULING.to_owned())
+			.or_default()
+			.insert(key.to_owned(), value),
+	);
+	map
+}
+
+fn alpha_beta_name_list() -> [SubjectName; 2] {
+	[FakeSubject::alpha().name(), FakeSubject::beta().name()]
+}
+
+fn parent_limit_error(key: &str, value: i64, subject_list: &[(&str, i64)], minimum: i64) -> Error {
+	Error::ParentLimit {
+		key: key.to_owned(),
+		value,
+		subject_list: subject_list
+			.iter()
+			.map(|&(deck, subject_value)| (deck.to_owned(), subject_value))
+			.collect(),
+		minimum,
+	}
+}
+
+fn ready_parent_limits() -> (tempfile::TempDir, Store, FakeCollection, [SubjectName; 2]) {
+	let (directory, store) = store();
+	let collection = collection_with(with_scheduling(limit_map(50, 500), "fsrs", json!(true)));
+	let name_list = alpha_beta_name_list();
+	drop(run_step_with(&collection, &store, &name_list).unwrap());
+	(directory, store, collection, name_list)
 }
 
 fn text(store: &Store, path: &str) -> String {
@@ -69,6 +125,7 @@ fn first_run_writes_anki_dir() {
 	let (_directory, store) = store();
 	let anki = setting([
 		(SCHEDULING, "fsrs", json!(true)),
+		(PARENT_LIMIT, "new_per_day", json!(20_i32)),
 		("deck/chemistry/daily_limit", "new_per_day", json!(20_i32)),
 	]);
 	let collection = collection_with(anki.clone());
@@ -76,6 +133,10 @@ fn first_run_writes_anki_dir() {
 	let report = run_step(&collection, &store).unwrap();
 
 	assert_eq!(text(&store, SCHEDULING_FILE), "fsrs = true\n");
+	assert_eq!(
+		text(&store, "anki/deck/learn/daily_limit.toml"),
+		"new_per_day = 20\n"
+	);
 	assert_eq!(
 		text(&store, "anki/deck/chemistry/daily_limit.toml"),
 		"new_per_day = 20\n"
@@ -361,6 +422,7 @@ fn parent_deck_moved_back_to_its_own_preset_is_reported() {
 fn first_run_covers_every_deck() {
 	let (_directory, store) = store();
 	let anki = setting([
+		("deck/learn/daily_limit", "new_per_day", json!(25_i32)),
 		("deck/alpha/daily_limit", "new_per_day", json!(20_i32)),
 		("deck/beta/daily_limit", "new_per_day", json!(5_i32)),
 	]);
@@ -378,6 +440,10 @@ fn first_run_covers_every_deck() {
 	.unwrap();
 
 	assert_eq!(
+		text(&store, "anki/deck/learn/daily_limit.toml"),
+		"new_per_day = 25\n"
+	);
+	assert_eq!(
 		text(&store, "anki/deck/alpha/daily_limit.toml"),
 		"new_per_day = 20\n"
 	);
@@ -387,7 +453,276 @@ fn first_run_covers_every_deck() {
 	);
 	assert_eq!(
 		collection
-			.settings(&["learn::alpha", "learn::beta"])
+			.settings(&["learn", "learn::alpha", "learn::beta"])
+			.unwrap()
+			.setting,
+		anki
+	);
+}
+
+#[test]
+fn first_run_parent_limit_error_writes_parent_file_and_spares_anki() {
+	let (_directory, store) = store();
+	let anki = limit_map(20, 200);
+	let collection = collection_with(anki.clone());
+	collection.move_off_own_preset("learn", "Default");
+	let name_list = [FakeSubject::alpha().name(), FakeSubject::beta().name()];
+
+	let error = run_step_with(&collection, &store, &name_list).unwrap_err();
+
+	assert_eq!(
+		error,
+		Error::ParentLimit {
+			key: "new_per_day".to_owned(),
+			value: 20,
+			subject_list: vec![
+				("learn::alpha".to_owned(), 20),
+				("learn::beta".to_owned(), 30),
+			],
+			minimum: 50,
+		}
+	);
+	assert_eq!(
+		text(&store, "anki/deck/learn/daily_limit.toml"),
+		"new_per_day = 20\nreview_per_day = 200\n"
+	);
+	assert_eq!(load_base(&store).unwrap().setting, anki);
+	assert_eq!(
+		collection
+			.settings(&["learn", "learn::alpha", "learn::beta"])
+			.unwrap()
+			.setting,
+		anki
+	);
+	assert_eq!(collection.settings(&["learn"]).unwrap().moved_back, []);
+}
+
+#[test]
+fn parent_limit_failure_pulls_anki_edit_and_reverts_pushed_base() {
+	let (_directory, store, collection, name_list) = ready_parent_limits();
+	store
+		.write(
+			"anki/deck/learn/daily_limit.toml",
+			b"new_per_day = 60\nreview_per_day = 100\n",
+		)
+		.unwrap();
+	let anki = with_scheduling(limit_map(50, 500), "fsrs", json!(false));
+	collection.seed_settings(anki.clone());
+
+	let error = run_step_with(&collection, &store, &name_list).unwrap_err();
+
+	assert_eq!(
+		error,
+		parent_limit_error(
+			"review_per_day",
+			100,
+			&[("learn::alpha", 200_i64), ("learn::beta", 300_i64)],
+			500,
+		)
+	);
+	assert_eq!(
+		collection.settings(&ALPHA_BETA_DECKS).unwrap().setting,
+		anki
+	);
+	assert_eq!(text(&store, SCHEDULING_FILE), "fsrs = false\n");
+	assert_eq!(
+		text(&store, "anki/deck/learn/daily_limit.toml"),
+		"new_per_day = 60\nreview_per_day = 100\n"
+	);
+	let failed_base = load_base(&store).unwrap().setting;
+	assert_eq!(failed_base[SCHEDULING]["fsrs"], json!(false));
+	assert_eq!(
+		failed_base["deck/learn/daily_limit"]["new_per_day"],
+		json!(50_i32)
+	);
+	assert_eq!(
+		failed_base["deck/learn/daily_limit"]["review_per_day"],
+		json!(500_i32)
+	);
+}
+
+#[test]
+fn parent_limit_failure_retries_reverted_push_next_run() {
+	let (_directory, store, collection, name_list) = ready_parent_limits();
+	store
+		.write(
+			"anki/deck/learn/daily_limit.toml",
+			b"new_per_day = 60\nreview_per_day = 100\n",
+		)
+		.unwrap();
+	collection.seed_settings(with_scheduling(limit_map(50, 500), "fsrs", json!(false)));
+	drop(run_step_with(&collection, &store, &name_list).unwrap_err());
+	store
+		.write(
+			"anki/deck/learn/daily_limit.toml",
+			b"new_per_day = 60\nreview_per_day = 500\n",
+		)
+		.unwrap();
+
+	let report = run_step_with(&collection, &store, &name_list).unwrap();
+
+	let updated = collection.settings(&ALPHA_BETA_DECKS).unwrap().setting;
+	assert_eq!(
+		updated["deck/learn/daily_limit"]["new_per_day"],
+		json!(60_i32)
+	);
+	assert_eq!(
+		updated["deck/learn/daily_limit"]["review_per_day"],
+		json!(500_i32)
+	);
+	assert!(report.setting_pushed.contains(&SettingKey {
+		path: "deck/learn/daily_limit".to_owned(),
+		key: "new_per_day".to_owned(),
+	}));
+	let saved = load_base(&store).unwrap().setting;
+	assert_eq!(
+		saved["deck/learn/daily_limit"]["new_per_day"],
+		json!(60_i32)
+	);
+	assert_eq!(
+		saved["deck/learn/daily_limit"]["review_per_day"],
+		json!(500_i32)
+	);
+}
+
+#[test]
+fn parent_limit_failure_reverts_added_repo_key_and_drops_empty_section() {
+	let (_directory, store) = store();
+	let initial = limit_map(50, 500);
+	let collection = collection_with(initial);
+	let name_list = [FakeSubject::alpha().name(), FakeSubject::beta().name()];
+	drop(run_step_with(&collection, &store, &name_list).unwrap());
+	store
+		.write(
+			"anki/deck/learn/daily_limit.toml",
+			b"new_per_day = 20\nnew_per_day_minimum = 5\nreview_per_day = 500\n",
+		)
+		.unwrap();
+	store
+		.write("anki/deck/learn/new_card.toml", b"easy_interval = 5\n")
+		.unwrap();
+
+	let error = run_step_with(&collection, &store, &name_list).unwrap_err();
+
+	assert_eq!(
+		error,
+		Error::ParentLimit {
+			key: "new_per_day".to_owned(),
+			value: 20,
+			subject_list: vec![
+				("learn::alpha".to_owned(), 20),
+				("learn::beta".to_owned(), 30),
+			],
+			minimum: 50,
+		}
+	);
+	assert_eq!(
+		text(&store, "anki/deck/learn/new_card.toml"),
+		"easy_interval = 5\n"
+	);
+	let saved = load_base(&store).unwrap().setting;
+	assert!(!saved.contains_key("deck/learn/new_card"));
+	assert!(!saved["deck/learn/daily_limit"].contains_key("new_per_day_minimum"));
+	assert_eq!(
+		saved["deck/learn/daily_limit"]["new_per_day"],
+		json!(50_i32)
+	);
+}
+
+#[test]
+fn parent_limit_failure_reports_repo_write_error() {
+	let (directory, store) = store();
+	fs::create_dir_all(directory.path().join("anki/deck/learn/daily_limit.toml")).unwrap();
+	let anki = limit_map(20, 200);
+	let collection = collection_with(anki.clone());
+	let name_list = [FakeSubject::alpha().name(), FakeSubject::beta().name()];
+
+	let error = run_step_with(&collection, &store, &name_list).unwrap_err();
+
+	assert!(matches!(error, Error::Setting(setting::Error::Store(_))));
+	assert_eq!(
+		collection.settings(&ALPHA_BETA_DECKS).unwrap().setting,
+		anki
+	);
+	assert_eq!(store.read_text(BASE_FILE).unwrap(), None);
+}
+
+#[test]
+fn parent_limit_failure_reports_base_write_error() {
+	let (directory, store, collection, name_list) = ready_parent_limits();
+	store
+		.write(
+			"anki/deck/learn/daily_limit.toml",
+			b"new_per_day = 20\nreview_per_day = 500\n",
+		)
+		.unwrap();
+	let path = directory.path().join(BASE_FILE);
+	let mut permission = fs::metadata(&path).unwrap().permissions();
+	permission.set_readonly(true);
+	fs::set_permissions(&path, permission).unwrap();
+
+	let error = run_step_with(&collection, &store, &name_list).unwrap_err();
+
+	assert!(matches!(error, Error::Setting(setting::Error::Store(_))));
+	assert_eq!(
+		collection.settings(&ALPHA_BETA_DECKS).unwrap().setting,
+		with_scheduling(limit_map(50, 500), "fsrs", json!(true))
+	);
+	assert_eq!(
+		text(&store, "anki/deck/learn/daily_limit.toml"),
+		"new_per_day = 20\nreview_per_day = 500\n"
+	);
+}
+
+#[test]
+fn parent_limit_failure_keeps_conflict_marker() {
+	let (_directory, store) = store();
+	let initial = with_scheduling(limit_map(50, 500), "learn_ahead", json!(1_i32));
+	let collection = collection_with(initial);
+	let name_list = [FakeSubject::alpha().name(), FakeSubject::beta().name()];
+	drop(run_step_with(&collection, &store, &name_list).unwrap());
+	store.write(SCHEDULING_FILE, b"learn_ahead = 2\n").unwrap();
+	store
+		.write(
+			"anki/deck/learn/daily_limit.toml",
+			b"new_per_day = 20\nreview_per_day = 500\n",
+		)
+		.unwrap();
+	let anki = with_scheduling(limit_map(50, 500), "learn_ahead", json!(3_i32));
+	collection.seed_settings(anki.clone());
+
+	let error = run_step_with(&collection, &store, &name_list).unwrap_err();
+
+	assert_eq!(
+		error,
+		Error::ParentLimit {
+			key: "new_per_day".to_owned(),
+			value: 20,
+			subject_list: vec![
+				("learn::alpha".to_owned(), 20),
+				("learn::beta".to_owned(), 30),
+			],
+			minimum: 50,
+		}
+	);
+	let scheduling_text = text(&store, SCHEDULING_FILE);
+	assert!(
+		scheduling_text
+			.contains("<<<<<<< repo\nlearn_ahead = 2\n=======\nlearn_ahead = 3\n>>>>>>> anki")
+	);
+	assert_eq!(
+		text(&store, "anki/deck/learn/daily_limit.toml"),
+		"new_per_day = 20\nreview_per_day = 500\n"
+	);
+	let saved = load_base(&store).unwrap().setting;
+	assert_eq!(saved[SCHEDULING]["learn_ahead"], json!(3_i32));
+	assert_eq!(
+		saved["deck/learn/daily_limit"]["new_per_day"],
+		json!(50_i32)
+	);
+	assert_eq!(
+		collection
+			.settings(&["learn", "learn::alpha", "learn::beta"])
 			.unwrap()
 			.setting,
 		anki

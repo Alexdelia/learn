@@ -7,6 +7,7 @@ use subject::SubjectName;
 
 use crate::deck_list::deck_list;
 use crate::error::Error;
+use crate::parent_limit::ensure_parent_limits;
 use crate::report::{Report, SettingKey};
 
 pub(crate) struct SettingLoad {
@@ -36,6 +37,17 @@ pub(crate) fn sync_setting(
 		|| first_run(&anki),
 		|repo| merge(repo, &loaded.base.setting, &anki),
 	);
+	if let Err(error) = ensure_parent_limits(&merged.base, name_list) {
+		write_repo(store, &merged.to_repo, &merged.conflict)?;
+		save_base(
+			store,
+			&Base {
+				last_fit: loaded.base.last_fit,
+				setting: base_before_push(&merged.base, &loaded.base.setting, &merged.to_anki),
+			},
+		)?;
+		return Err(error);
+	}
 	collection.set_settings(&deck_list, &merged.to_anki)?;
 	write_repo(store, &merged.to_repo, &merged.conflict)?;
 	save_base(
@@ -52,6 +64,42 @@ pub(crate) fn sync_setting(
 		report.setting_written = !merged.to_repo.is_empty();
 	}
 	Ok(())
+}
+
+fn base_before_push(
+	merged_base: &SettingMap,
+	previous_base: &SettingMap,
+	to_anki: &SettingMap,
+) -> SettingMap {
+	let mut base = merged_base.clone();
+	for (path, change_section) in to_anki {
+		for key in change_section.keys() {
+			let previous = previous_base
+				.get(path)
+				.and_then(|base_section| base_section.get(key))
+				.filter(|value| !value.is_null());
+			if let Some(value) = previous {
+				drop(
+					base.entry(path.clone())
+						.or_default()
+						.insert(key.clone(), value.clone()),
+				);
+			} else {
+				remove_base_key(&mut base, path, key);
+			}
+		}
+	}
+	base
+}
+
+fn remove_base_key(base: &mut SettingMap, path: &str, key: &str) {
+	let section_is_empty = base.get_mut(path).is_some_and(|section| {
+		let _removed = section.remove(key);
+		section.is_empty()
+	});
+	if section_is_empty {
+		let _removed = base.remove(path);
+	}
 }
 
 fn record(report: &mut Report, merged: &Merged) {

@@ -125,6 +125,33 @@ fn mismatch_points_to_help() {
 }
 
 #[test]
+fn parent_limit_names_values_subjects_and_hint() {
+	assert_eq!(
+		Error::ParentLimit {
+			key: "new_per_day".to_owned(),
+			value: 20,
+			subject_list: vec![
+				("learn::chemistry".to_owned(), 20),
+				("learn::geography".to_owned(), 30),
+			],
+			minimum: 50,
+		}
+		.to_string(),
+		"learn: new_per_day 20 is below the sum of subject limits 50 (learn::chemistry 20 + learn::geography 30): raise new_per_day to at least 50; see learn sync --help, \"Parent deck limits\""
+	);
+	assert_eq!(
+		Error::ParentLimit {
+			key: "this_deck_review_per_day".to_owned(),
+			value: 100,
+			subject_list: vec![("learn::chemistry".to_owned(), 200)],
+			minimum: 200,
+		}
+		.to_string(),
+		"learn: this_deck_review_per_day 100 is below the sum of subject limits 200 (learn::chemistry 200): raise this_deck_review_per_day to at least 200; see learn sync --help, \"Parent deck limits\""
+	);
+}
+
+#[test]
 fn setting_names_its_source() {
 	assert_eq!(
 		Error::Setting(setting::Error::Conflict("anki/x.toml".to_owned())).to_string(),

@@ -58,6 +58,9 @@ mod optimize_step_test;
 mod order_step;
 #[cfg(test)]
 mod order_test;
+mod parent_limit;
+#[cfg(test)]
+mod parent_limit_test;
 mod progress;
 mod progress_file;
 #[cfg(test)]
