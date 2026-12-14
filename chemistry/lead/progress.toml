@@ -18,8 +18,9 @@ reviews = 1
 lapses = 0
 
 [symbol]
+first_seen = 2026-12-14
 mature = false
-reviews = 0
+reviews = 2
 lapses = 0
 
 [table]
