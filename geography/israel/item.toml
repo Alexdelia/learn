@@ -7,6 +7,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Languages_of_Israel",
 	"https://en.wikipedia.org/wiki/International_recognition_of_Israel",
 	"https://www.gov.il/en/departments/general/nation-state-basic-law",
+	"https://en.wikipedia.org/wiki/Dead_Sea",
 ]
 script = ["Hebrew", "Arabic"]
 demonym = "Israeli"
@@ -17,6 +18,33 @@ wikipedia = "Israel"
 official = "Israel"
 long = "State of Israel"
 local = ["ישראל", "إسرائيل"]
+
+[recognition]
+not_recognized_by = [
+	"Afghanistan",
+	"Algeria",
+	"Bangladesh",
+	"Brunei Darussalam",
+	"Comoros",
+	"Democratic People's Republic of Korea",
+	"Djibouti",
+	"Indonesia",
+	"Iran (Islamic Republic of)",
+	"Iraq",
+	"Kuwait",
+	"Lebanon",
+	"Libya",
+	"Malaysia",
+	"Oman",
+	"Pakistan",
+	"Qatar",
+	"Saudi Arabia",
+	"Somalia",
+	"Sudan",
+	"Syrian Arab Republic",
+	"Tunisia",
+	"Yemen",
+]
 
 [recognition.count]
 value = 169
@@ -167,7 +195,7 @@ slot = 5
 kind = "nature"
 file = "picture-5.jpg"
 caption = "Yam HaMelakh / Dead Sea"
-description = "The lowest place on land, so salty that swimmers float. Its shores are shared with Jordan and are a health resort known for the mineral mud."
-source = "https://commons.wikimedia.org/wiki/File:Dead_Sea_beach_00.JPG"
-author = "لا روسا"
-license = "CC BY-SA 4.0"
+description = "White halite salt crusted over the shore of the Dead Sea on Israel's western coast, with mountains across the water. The Dead Sea shores are the lowest land on Earth and the water is so salty that swimmers float."
+source = "https://commons.wikimedia.org/wiki/File:Dead_Sea_Halite_View_031712.jpg"
+author = "Wilson44691"
+license = "CC BY-SA 3.0"

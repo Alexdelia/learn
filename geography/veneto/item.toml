@@ -9,6 +9,9 @@ sources = [
 	"https://en.wikipedia.org/wiki/2014_Venetian_independence_referendum",
 	"https://demo.istat.it/app/?i=POS&l=en",
 	"https://www.istat.it/it/archivio/156224",
+	"https://en.wikipedia.org/wiki/2017_Venetian_autonomy_referendum",
+	"https://www.istat.it/storage/ASI/2024/capitoli/C01.pdf",
+	"https://en.wikipedia.org/wiki/Ladin_language",
 ]
 script = ["Latin"]
 demonym = "Venetian"
@@ -17,6 +20,7 @@ driving = "right"
 
 [name]
 official = "Veneto"
+long = "Region of Veneto"
 local = ["Vèneto"]
 
 [[capital]]
@@ -25,7 +29,7 @@ role = "official"
 
 [language]
 official = ["Italian"]
-minority = ["Venetian"]
+minority = ["Cimbrian", "Friulian", "Ladin", "Venetian"]
 source = "https://en.wikipedia.org/wiki/Venetian_language"
 
 [[referendum]]
@@ -36,26 +40,25 @@ turnout = 63.2
 yes = 89.1
 source = "https://en.wikipedia.org/wiki/2014_Venetian_independence_referendum"
 
+[[referendum]]
+date = "2017-10-22"
+question = "Do you want further forms and special conditions of autonomy to be attributed to the Region of Veneto?"
+recognized = true
+turnout = 57.2
+yes = 98.1
+source = "https://en.wikipedia.org/wiki/2017_Venetian_autonomy_referendum"
+
 [government]
 name = "Regional Government of Veneto"
 since = "1970"
-control = [
-	"agriculture",
-	"culture",
-	"health",
-	"housing",
-	"regional transport",
-	"tourism",
-	"urban planning",
-]
 source = "https://en.wikipedia.org/wiki/Veneto"
 
 [[host_share]]
 host = "Italy"
 population = 8.2
 area = 6.1
-year = 2025
-source = "https://en.wikipedia.org/wiki/Veneto"
+year = 2023
+source = "https://www.istat.it/storage/ASI/2024/capitoli/C01.pdf"
 
 [population]
 value = 4857460
@@ -95,16 +98,6 @@ description = "The main town of the Ampezzo Dolomites, host of the 1956 Winter O
 source = "https://commons.wikimedia.org/wiki/File:Faloria_Cortina_d%27Ampezzo_10.jpg"
 author = "kallerna"
 license = "CC BY-SA 4.0"
-
-[[picture]]
-slot = 5
-kind = "nature"
-file = "picture-5.jpg"
-caption = "Lago di Garda / Lake Garda"
-description = "Italy's largest lake, with steep mountains on the west shore and olive groves and vineyards. The Rocca di Manerba is a nature reserve above it."
-source = "https://commons.wikimedia.org/wiki/File:La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg"
-author = "Photo by Guido Adler. Upload by Moroder"
-license = "CC BY-SA 3.0"
 
 [[picture]]
 slot = 6

@@ -9,6 +9,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Languages_of_Nepal",
 	"https://koshi.gov.np/storage/notice-files/moial/ain/40d3980a17994086f8b06d3bbdb5133011468a8869db8eb6d335c98cae066488.pdf",
 	"https://moial.bagamati.gov.np/content/91/provencelanguageact/",
+	"https://risingnepaldaily.com/news/65928",
 ]
 wikipedia = "Nepal"
 driving = "left"
@@ -26,7 +27,7 @@ role = "official"
 
 [language]
 official = ["Nepali"]
-minority = ["Maithili", "Limbu", "Tharu", "Tamang", "Magar", "Bantawa", "Urdu", "Rajbanshi", "Rai", "Nepal Bhasa", "Chamling", "Sherpa", "Santali"]
+minority = ["Maithili", "Limbu", "Tharu", "Tamang", "Magar", "Bantawa", "Urdu", "Rajbanshi", "Rai", "Nepal Bhasa", "Chamling", "Sherpa", "Santali", "Gurung"]
 source = "https://koshi.gov.np/storage/notice-files/moial/ain/40d3980a17994086f8b06d3bbdb5133011468a8869db8eb6d335c98cae066488.pdf"
 
 [[language.spoken]]

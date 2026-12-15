@@ -5,6 +5,10 @@ sources = [
 	"https://en.wikipedia.org/wiki/Tamil_Eelam",
 	"https://en.wikipedia.org/wiki/Sri_Lankan_civil_war",
 	"https://en.wikipedia.org/wiki/Transnational_Government_of_Tamil_Eelam",
+	"https://en.wikipedia.org/wiki/2009%E2%80%932010_Tamil_Eelam_independence_referendums",
+	"https://en.wikipedia.org/wiki/Nallur_Kandaswamy_temple",
+	"https://commons.wikimedia.org/wiki/File:North_Eastern_province_Tamil_Eelam.png",
+	"https://commons.wikimedia.org/wiki/File:Sri_Lanka_(orthographic_projection).svg",
 	"https://www.un.org/en/about-us/member-states",
 ]
 wikipedia = "Tamil Eelam"
@@ -26,6 +30,14 @@ population = 12.8
 area = 28.8
 year = 2012
 source = "https://en.wikipedia.org/wiki/Tamil_Eelam"
+
+[[referendum]]
+date = "2009-05-10 to 2010-04-18"
+question = "I aspire for the formation of the independent and sovereign state of Tamil Eelam in the north and east territory of the island of Sri Lanka on the basis that the Tamils in the island of Sri Lanka make a distinct nation, have a traditional homeland and have the right to self-determination."
+recognized = false
+turnout = 64.0
+yes = 99.7
+source = "https://en.wikipedia.org/wiki/2009%E2%80%932010_Tamil_Eelam_independence_referendums"
 
 [[conflict]]
 start = "1983-07-23"
@@ -54,19 +66,19 @@ kind = "map"
 file = "picture-2.png"
 caption = ""
 framing = "region"
-source = "https://commons.wikimedia.org/wiki/File:Location_Tamil_Eelam_territorial_claim.png"
-author = "QuartierLatin1968"
-license = "Public domain"
+source = "https://commons.wikimedia.org/wiki/File:North_Eastern_province_Tamil_Eelam.png"
+author = "North Eastern province Tamil Eelam.png: QuartierLatin1968 Sri Lanka (orthographic projection).svg: User:Connormah"
+license = "CC BY-SA 3.0"
 
 [[picture]]
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
 caption = "Nallur Kandaswamy Kovil / Nallur Kandaswamy Temple"
-description = "The largest Hindu temple in Jaffna, dedicated to Murugan, with a tall golden gopuram. Its annual 25-day festival fills the town with pilgrims, kavadi bearers and processions."
-source = "https://commons.wikimedia.org/wiki/File:Nallur_Kandaswamy_Temple_-_Jaffna.jpg"
-author = "lakpuratravels"
-license = "CC BY 2.0"
+description = "The largest Hindu temple in Jaffna, dedicated to Murugan, with an ornately carved five-story gopuram over its main entrance. Its annual 25-day festival fills the town with pilgrims, kavadi bearers and processions."
+source = "https://commons.wikimedia.org/wiki/File:Nallur_Kandasamy_front_entrance.jpg"
+author = "Gane Kumaraswamy"
+license = "CC BY-SA 2.0"
 
 [[picture]]
 slot = 4

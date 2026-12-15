@@ -10,6 +10,8 @@ sources = [
 	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
 	"https://en.wikipedia.org/wiki/Germany",
 	"https://en.wikipedia.org/wiki/Languages_of_Germany",
+	"https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PR_2025.06.09_global-religious-change_appendix-b.pdf",
+	"https://worldfactbookarchive.org/archive/2025/DE",
 ]
 
 [name]
@@ -31,6 +33,10 @@ name = "German"
 share = 87.0
 year = 2012
 source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
+
+[independence]
+date = "1991-03-15"
+from = "Four Powers"
 
 [code]
 alpha_2 = "DE"
@@ -82,9 +88,9 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [[religion]]
 group = "muslim"
-share = 6.6
+share = 6.5
 year = 2020
-source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+source = "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PR_2025.06.09_global-religious-change_appendix-b.pdf"
 
 [[religion]]
 group = "other"
@@ -94,9 +100,9 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [[religion]]
 group = "unaffiliated"
-share = 36.2
+share = 36.1
 year = 2020
-source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
+source = "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PR_2025.06.09_global-religious-change_appendix-b.pdf"
 
 [world_rank]
 population = 19

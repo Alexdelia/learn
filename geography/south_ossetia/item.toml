@@ -5,15 +5,18 @@ sources = [
 	"https://en.wikipedia.org/wiki/South_Ossetia",
 	"https://en.wikipedia.org/wiki/International_recognition_of_Abkhazia_and_South_Ossetia",
 	"https://ugosstat.ru/wp-content/uploads/2017/06/Itogi-perepisi-RYUO.pdf",
+	"https://rsogov.org/republic/constitution",
+	"https://en.wikipedia.org/wiki/List_of_adjectival_and_demonymic_forms_for_countries_and_nations",
+	"https://en.wiktionary.org/wiki/South_Ossetian",
 ]
 script = ["Cyrillic"]
-demonym = "Ossetian"
+demonym = "South Ossetian"
 driving = "right"
 wikipedia = "South Ossetia"
 
 [name]
 official = "South Ossetia"
-long = "Republic of South Ossetia"
+long = "Republic of South Ossetia—the State of Alania"
 local = ["Хуссар Ирыстон"]
 
 [recognition.count]
@@ -37,6 +40,7 @@ role = "official"
 
 [language]
 official = ["Ossetian", "Russian"]
+minority = ["Georgian"]
 source = "https://en.wikipedia.org/wiki/South_Ossetia"
 
 [[language.spoken]]
@@ -68,8 +72,8 @@ year = 2015
 source = "https://en.wikipedia.org/wiki/South_Ossetia"
 
 [area]
-value = 3900.0
-year = 2024
+value = 3885.0
+year = 2018
 source = "https://en.wikipedia.org/wiki/South_Ossetia"
 
 [[picture]]

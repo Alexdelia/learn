@@ -5,8 +5,9 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Iraq",
 	"https://www.constituteproject.org/constitution/Iraq_2005",
+	"https://en.wikipedia.org/wiki/Languages_of_Iraq",
 ]
-script = ["Arabic", "Latin"]
+script = ["Arabic", "Latin", "Syriac", "Armenian"]
 demonym = "Iraqi"
 driving = "right"
 wikipedia = "Iraq"
@@ -14,7 +15,7 @@ wikipedia = "Iraq"
 [name]
 official = "Iraq"
 long = "Republic of Iraq"
-local = ["العراق"]
+local = ["العراق", "عێراق"]
 
 [independence]
 date = "3 October 1932"
@@ -26,7 +27,7 @@ role = "official"
 
 [language]
 official = ["Arabic", "Kurdish"]
-minority = ["Turkmen", "Syriac"]
+minority = ["Turkmen", "Assyrian", "Armenian"]
 source = "https://www.constituteproject.org/constitution/Iraq_2005"
 
 [code]

@@ -10,6 +10,9 @@ sources = [
 	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
 	"https://en.wikipedia.org/wiki/Belgium",
 	"https://www.dekamer.be/kvvcr/pdf_sections/publications/constitution/grondwetuk.pdf",
+	"https://en.wikipedia.org/wiki/Languages_of_Belgium",
+	"https://livre.cfwb.be/le-secteur/langues-regionales",
+	"https://www.gallilex.cfwb.be/document/pdf/08734_000.pdf",
 ]
 
 [name]
@@ -23,6 +26,7 @@ role = "official"
 
 [language]
 official = ["Dutch", "French", "German"]
+minority = ["Walloon", "Picard", "Lorrain", "Champenois", "Luxembourgish (Moselle Franconian)"]
 source = "https://www.dekamer.be/kvvcr/pdf_sections/publications/constitution/grondwetuk.pdf"
 
 [[language.spoken]]
@@ -164,7 +168,7 @@ slot = 5
 kind = "landmark"
 file = "picture-5.jpg"
 caption = "Manneken Pis"
-description = "Small bronze fountain statue of a urinating boy, made in 1619 and now the symbol of Brussels. He is dressed in a different costume on many days of the year."
+description = "Small bronze fountain statue of a urinating boy and symbol of Brussels; the original was made in 1619, but the statue on show is a 1965 replica, the original being preserved in the Brussels City Museum. He is dressed in a different costume on many days of the year."
 source = "https://commons.wikimedia.org/wiki/File:Bruxelles_Manneken_Pis.jpg"
 author = "Myrabella"
 license = "CC BY-SA 3.0"

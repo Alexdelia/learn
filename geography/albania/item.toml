@@ -6,6 +6,7 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Albania",
 	"https://en.wikipedia.org/wiki/Demographics_of_Albania",
+	"https://en.wikipedia.org/wiki/Languages_of_Albania",
 	"https://rm.coe.int/law-on-protection-of-national-minorities-in-albania-english/1680a0c256",
 	"https://rm.coe.int/5th-op-albania-en/1680acf90e",
 ]
@@ -26,8 +27,8 @@ role = "official"
 
 [language]
 official = ["Albanian"]
-minority = ["Greek", "Macedonian"]
-second = ["Italian"]
+minority = ["Greek", "Macedonian", "Aromanian"]
+second = ["Italian", "English"]
 source = "https://en.wikipedia.org/wiki/Demographics_of_Albania"
 
 [[language.spoken]]
@@ -134,7 +135,7 @@ slot = 5
 kind = "nature"
 file = "picture-5.jpg"
 caption = "Ksamil"
-description = "A village of small islands and turquoise coves on the Albanian Riviera, opposite Corfu. Its beaches are the country's most visited."
-source = "https://commons.wikimedia.org/wiki/File:Ksamill-1.jpg"
-author = "Cannm01"
-license = "CC BY-SA 4.0"
+description = "A village of small islands and turquoise coves on the Albanian Riviera, opposite Corfu. It is one of the country's most frequented resorts."
+source = "https://commons.wikimedia.org/wiki/File:Ksamil_albanian_riviera.jpg"
+author = "Artur Malinowski - @Flickr: https://www.flickr.com/photos/am1974/"
+license = "CC BY 2.0"

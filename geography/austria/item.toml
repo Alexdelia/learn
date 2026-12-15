@@ -11,6 +11,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Austria",
 	"https://en.wikipedia.org/wiki/Languages_of_Austria",
 	"https://en.wikipedia.org/wiki/Austrian_State_Treaty",
+	"https://en.wikipedia.org/wiki/Apple_strudel",
 ]
 
 [name]
@@ -163,7 +164,7 @@ license = "Public domain"
 slot = 6
 kind = "use"
 file = "picture-6.jpg"
-caption = "Apfelstrudel"
+caption = "Apfelstrudel / apple strudel"
 description = "Austrian apple strudel: thin pastry rolled around apples, sugar, cinnamon and raisins, served warm and often with vanilla sauce or whipped cream. It is a standard dessert in Viennese coffee houses."
 source = "https://commons.wikimedia.org/wiki/File:2015_0731_Apfelstrudel_Vanilleso%C3%9Fe_Edelweissh%C3%BCtte_S%C3%B6lden.jpg"
 author = "Takeaway"

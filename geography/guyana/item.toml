@@ -7,6 +7,9 @@ sources = [
 	"https://en.wikipedia.org/wiki/Guyana",
 	"https://en.wikipedia.org/wiki/Guyana%E2%80%93Venezuela_territorial_dispute",
 	"https://www.bankofguyana.org.gy/",
+	"https://ntg.gov.gy/monument/st-georges-cathedral/",
+	"https://www.acienpol.org.ve/wp-content/uploads/2023/06/Venezuela%C2%B4s-claim-to-the-Essequibo-Territory.pdf",
+	"https://www.guyananews.org/features/postindependence/chapter9.html",
 ]
 script = ["Latin"]
 demonym = "Guyanese"
@@ -26,7 +29,13 @@ role = "official"
 claimant = "Venezuela"
 scope = "part"
 state = "under UN process"
-since = "1966"
+since = "1824"
+
+[[claim]]
+claimant = "Suriname"
+scope = "part"
+state = "disputed"
+since = "1962"
 
 [language]
 official = ["English"]
@@ -127,7 +136,7 @@ slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "St George's Cathedral"
-description = "An Anglican cathedral in Georgetown, completed in 1892 and one of the tallest wooden buildings in the world. Its white painted nave and spire stand in the city centre."
+description = "An Anglican cathedral in Georgetown, opened in 1892 and consecrated in 1894 and one of the tallest wooden buildings in the world. Its white painted nave and spire stand in the city centre."
 source = "https://commons.wikimedia.org/wiki/File:20191121_Guyana_0048_Georgetown_sRGB_(49295795336).jpg"
 author = "Dan Lundberg"
 license = "CC BY-SA 2.0"

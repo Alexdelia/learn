@@ -6,6 +6,7 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Indonesia",
 	"https://sensus.bps.go.id/topik/tabular/sp2022/155/0/0",
+	"https://id.wikipedia.org/wiki/Komodo",
 ]
 script = ["Latin"]
 demonym = "Indonesian"
@@ -137,7 +138,7 @@ license = "Public domain"
 slot = 4
 kind = "nature"
 file = "picture-4.jpg"
-caption = "Komodo dragon"
+caption = "Komodo / Komodo dragon"
 description = "The world's largest lizard, up to three metres long, found only on Komodo and a few neighbouring Indonesian islands. Its venomous bite and ambush hunting make it the top predator of the dry island scrub."
 source = "https://commons.wikimedia.org/wiki/File:Komodo_dragon_(Varanus_komodoensis).jpg"
 author = "Charles J. Sharp"
@@ -147,7 +148,7 @@ license = "CC BY-SA 4.0"
 slot = 5
 kind = "nature"
 file = "picture-5.jpg"
-caption = "Bali rice terraces"
+caption = "Tegallalang / Bali rice terraces"
 description = "Flooded rice terraces cut into the volcanic hills of Bali, watered by the subak irrigation system. The subak, a cooperative of farmers and water temples, is recognised as a UNESCO World Heritage practice."
 source = "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg"
 author = "Vyacheslav Argenberg"

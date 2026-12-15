@@ -3,8 +3,11 @@ kind = "country"
 un = "member"
 sources = [
 	"https://www.un.org/en/about-us/member-states",
+	"https://www.un.org/en/about-us/member-states/myanmar",
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Myanmar",
+	"https://en.wikipedia.org/wiki/Languages_of_Myanmar",
+	"https://en.wikipedia.org/wiki/Demographics_of_Myanmar",
 	"https://en.wikipedia.org/wiki/International_vehicle_registration_code",
 ]
 script = ["Burmese"]
@@ -15,6 +18,7 @@ wikipedia = "Myanmar"
 [name]
 official = "Myanmar"
 long = "Republic of the Union of Myanmar"
+variant = ["Burma"]
 former = ["Burma"]
 local = ["မြန်မာ"]
 
@@ -24,6 +28,8 @@ role = "official"
 
 [language]
 official = ["Burmese"]
+minority = ["Chin", "Kachin", "Karen", "Kayah", "Mon", "Rakhine", "Shan"]
+second = ["English"]
 source = "https://en.wikipedia.org/wiki/Myanmar"
 
 [independence]

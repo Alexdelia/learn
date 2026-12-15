@@ -4,6 +4,7 @@ un = "member"
 sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Armenia",
+	"https://en.wikipedia.org/wiki/European_Charter_for_Regional_or_Minority_Languages",
 	"https://armstat.am/file/doc/99486258.pdf",
 	"https://rm.coe.int/armeniaecrml6-en/4880287d2c",
 ]
@@ -27,7 +28,7 @@ role = "official"
 
 [language]
 official = ["Armenian"]
-minority = ["Russian", "Kurdish", "Assyrian", "Greek"]
+minority = ["Russian", "Kurdish", "Assyrian", "Greek", "German", "Ukrainian", "Yezidi"]
 source = "https://rm.coe.int/armeniaecrml6-en/4880287d2c"
 
 [[language.spoken]]
@@ -145,10 +146,10 @@ license = "CC BY-SA 4.0"
 
 [[picture]]
 slot = 5
-kind = "use"
+kind = "landmark"
 file = "picture-5.jpg"
-caption = "Lavash"
-description = "Thin unleavened flatbread baked in a clay tonir and sold in stacks at markets. It is on UNESCO's intangible heritage list and is eaten with almost every meal."
-source = "https://commons.wikimedia.org/wiki/File:Pan_armenio_en_el_mercado_de_Yerevan.JPG"
-author = "Wiquijote"
-license = "Public domain"
+caption = "Khachkar / Armenian cross-stone"
+description = "Carved memorial stones bearing a cross, often with rosettes, interlaces and botanical motifs. The Noratus cemetery holds Armenia's largest surviving cluster of khachkars, a medieval graveyard near Lake Sevan."
+source = "https://commons.wikimedia.org/wiki/File:NoraduzKhachkars.JPG"
+author = "en:User:Eupator"
+license = "CC BY-SA 3.0"

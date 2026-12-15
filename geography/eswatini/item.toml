@@ -92,7 +92,7 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [[religion]]
 group = "muslim"
-share = 0.2
+share = 0.1
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
@@ -152,13 +152,3 @@ file = "picture-4.jpg"
 source = "https://commons.wikimedia.org/wiki/File:Granite_monolith.jpg"
 author = "theswazigirl"
 license = "CC BY-SA 3.0"
-
-[[picture]]
-slot = 5
-kind = "landmark"
-caption = "Mantenga / Swazi Cultural Village"
-description = "A dome-shaped beehive hut of woven grass behind a reed fence at Mantenga Cultural Village in the Ezulwini Valley. The rebuilt Swazi homestead shows how a traditional family kraal was laid out, and dancers perform for visitors in the village."
-file = "picture-5.jpg"
-source = "https://commons.wikimedia.org/wiki/File:Kulturno_selo_Mantenga_2026.jpg"
-author = "August Dominus"
-license = "CC0"

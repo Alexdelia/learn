@@ -6,6 +6,8 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Cambodia",
 	"https://microdata.nis.gov.kh/index.php/catalog/39/variable/F5/V149?name=p09_m_to",
+	"https://en.wikipedia.org/wiki/Apsara_Dance",
+	"https://ich.unesco.org/en/RL/royal-ballet-of-cambodia-00060",
 ]
 script = ["Khmer"]
 demonym = "Cambodian"
@@ -141,8 +143,8 @@ license = "CC BY-SA 3.0"
 slot = 5
 kind = "use"
 file = "picture-5.jpg"
-caption = "Apsara dance"
-description = "A classical Khmer dance performed by women in gold headdresses and silk, reviving the celestial dancers carved at Angkor. It is the national performing art of Cambodia."
+caption = "Robam Tep Apsara / Apsara dance"
+description = "A classical Khmer dance performed by women in gold headdresses and silk, reviving the celestial dancers carved at Angkor. It is one of the national symbols of Cambodia."
 source = "https://commons.wikimedia.org/wiki/File:Apsara_Dance,_Siem_Reap,_Cambodia,_Oct._2008.jpg"
 author = "shankar s., https://www.flickr.com/photos/shankaronline/"
 license = "CC BY 2.0"

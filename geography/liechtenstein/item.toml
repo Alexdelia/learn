@@ -10,11 +10,14 @@ sources = [
 	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
 	"https://en.wikipedia.org/wiki/Liechtenstein",
 	"https://www.statistikportal.li/de/themen/bevoelkerung/bevoelkerungsstruktur",
+	"https://en.wikipedia.org/wiki/Religion_in_Liechtenstein",
+	"https://www.statistikportal.li/de/publikation/bevoelkerungsstruktur/2020/01/v-1/p11876",
 ]
 
 [name]
 official = "Liechtenstein"
 long = "Principality of Liechtenstein"
+local = ["Fürstentum Liechtenstein"]
 
 [[capital]]
 city = "Vaduz"
@@ -66,9 +69,9 @@ source = "https://www.statistikportal.li/de/themen/bevoelkerung/bevoelkerungsstr
 
 [[religion]]
 group = "other"
-share = 5.0
+share = 1.0
 year = 2020
-source = "https://www.statistikportal.li/de/themen/bevoelkerung/bevoelkerungsstruktur"
+source = "https://www.statistikportal.li/de/publikation/bevoelkerungsstruktur/2020/01/v-1/p11876"
 
 [[religion]]
 group = "unaffiliated"
@@ -98,9 +101,9 @@ kind = "map"
 framing = "region"
 file = "picture-2.png"
 caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Europe-Liechtenstein.svg"
-author = "Elevatorrailfan"
-license = "CC BY-SA 4.0"
+source = "https://commons.wikimedia.org/wiki/File:Liechtenstein_-_Location_Map_(2013)_-_LIE_-_UNOCHA.svg"
+author = "UN Office for the Coordination of Humanitarian Affairs (OCHA)"
+license = "CC BY 3.0"
 
 [[picture]]
 slot = 3
@@ -111,16 +114,6 @@ description = "Hilltop castle above Vaduz that is the official residence of the 
 source = "https://commons.wikimedia.org/wiki/File:Castillo,_Vaduz,_Liechtenstein,_2022-10-23,_DD_65.jpg"
 author = "Diego Delso"
 license = "CC BY-SA 4.0"
-
-[[picture]]
-slot = 4
-kind = "landmark"
-file = "picture-4.jpg"
-caption = "St. Florinskirche / St. Florin Cathedral"
-description = "Neo-Gothic cathedral in the centre of Vaduz, built in 1868-1873 and dedicated to Saint Florin. It became the cathedral of the Archdiocese of Vaduz in 1997."
-source = "https://commons.wikimedia.org/wiki/File:Liechtenstein_asv2022-10_img21_Vaduz_Kathedrale_StFlorin.jpg"
-author = "A.Savin"
-license = "FAL"
 
 [[picture]]
 slot = 5

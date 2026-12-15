@@ -5,6 +5,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Sindhudesh_movement",
 	"https://en.wikipedia.org/wiki/Insurgency_in_Sindh",
 	"https://en.wikipedia.org/wiki/Sindh",
+	"https://en.wikipedia.org/wiki/Shah_Jahan_Mosque,_Thatta",
 	"https://www.un.org/en/about-us/member-states",
 ]
 wikipedia = "Sindhudesh movement"
@@ -13,7 +14,7 @@ demonym = "Sindhi"
 
 [name]
 official = "Sindhudesh"
-local = ["سنڌوديش"]
+local = ["سنڌو ديش"]
 
 [[host_share]]
 host = "Pakistan"
@@ -25,7 +26,7 @@ source = "https://en.wikipedia.org/wiki/Sindh"
 [[conflict]]
 start = "2003"
 outcome = "ongoing"
-side = ["Pakistan", "Sindhudesh Revolutionary Army"]
+side = ["Pakistan", "Sindhudesh movement"]
 source = "https://en.wikipedia.org/wiki/Insurgency_in_Sindh"
 
 [[picture]]

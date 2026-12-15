@@ -30,7 +30,7 @@ note = "seat of the government and parliament"
 
 [language]
 official = ["Dutch"]
-minority = ["West Frisian", "Dutch Low Saxon", "Limburgish"]
+minority = ["West Frisian", "Dutch Low Saxon", "Limburgish", "Papiamento", "English", "Dutch Sign Language", "Yiddish", "Romani"]
 source = "https://www.rijksoverheid.nl/onderwerpen/erkende-talen/vraag-en-antwoord/erkende-talen-nederland"
 
 [[language.spoken]]
@@ -40,7 +40,7 @@ year = 2012
 source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
 
 [independence]
-date = "1648-01-30"
+date = "1581-07-26"
 from = "Spain"
 
 [code]

@@ -75,7 +75,7 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 
 [language]
 official = ["Serbian"]
-minority = ["Hungarian", "Slovak", "Romanian", "Croatian", "Rusyn"]
+minority = ["Hungarian", "Slovak", "Romanian", "Croatian", "Rusyn", "Bosnian", "Romani", "Albanian", "Vlach", "Macedonian", "Bulgarian", "Montenegrin", "Czech", "Bunjevac"]
 source = "https://en.wikipedia.org/wiki/Languages_of_Serbia"
 
 [[language.spoken]]

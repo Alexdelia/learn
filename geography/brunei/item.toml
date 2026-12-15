@@ -7,6 +7,11 @@ sources = [
 	"https://en.wikipedia.org/wiki/Brunei",
 	"https://www.deps.gov.bn/wp-content/uploads/2025/11/PR-2.pdf",
 	"https://en.wikipedia.org/wiki/Languages_of_Brunei",
+	"https://en.wikipedia.org/wiki/Omar_Ali_Saifuddien_Mosque",
+	"https://www.bruneitourism.com/places/omar-ali-saifuddien-mosque/",
+	"https://en.wikipedia.org/wiki/Kampong_Ayer",
+	"https://www.bruneitourism.com/places/kampong-ayer",
+	"https://en.wikipedia.org/wiki/Istana_Nurul_Iman",
 ]
 script = ["Latin", "Arabic"]
 demonym = "Bruneian"
@@ -24,6 +29,7 @@ role = "official"
 
 [language]
 official = ["Malay"]
+second = ["English"]
 source = "https://en.wikipedia.org/wiki/Languages_of_Brunei"
 
 [independence]
@@ -121,8 +127,8 @@ license = "CC BY-SA 3.0"
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
-caption = "Masjid Sultan Omar Ali Saifuddien / Sultan Omar Ali Saifuddin Mosque"
-description = "The royal mosque of Bandar Seri Begawan, with a golden dome and a marble ship on its lagoon. Its dome and minaret are the landmark of the capital, lit at night for the sultan's ceremonies."
+caption = "Masjid Omar Ali Saifuddien / Omar Ali Saifuddien Mosque"
+description = "The royal mosque of Bandar Seri Begawan, with a golden dome and, on its lagoon, a concrete re-creation of a 16th-century royal barge (Mahligai). Its dome and minaret are the landmark of the capital."
 source = "https://commons.wikimedia.org/wiki/File:Sultan_Omar_Ali_Saifuddin_Mosque_02.jpg"
 author = "sam garza from Los Angeles, USA"
 license = "CC BY 2.0"
@@ -132,26 +138,16 @@ slot = 4
 kind = "use"
 file = "picture-4.jpg"
 caption = "Kampong Ayer / water village"
-description = "A stilted water village on the Brunei River, home to tens of thousands of people in houses on wooden posts. Boats and boardwalks link its houses, schools and mosques, and it is the largest settlement of its kind in the world."
+description = "A stilted water village on the Brunei River, home to 8,902 people in the 2021 census in houses on wooden posts. Boats and boardwalks link its houses, schools and mosques, and it is one of the largest water settlements in Southeast Asia."
 source = "https://commons.wikimedia.org/wiki/File:Kampong_Ayer_Brunei_Darussalam.jpg"
 author = "the Tourism Development Department of Brunei"
 license = "CC BY 4.0"
 
 [[picture]]
-slot = 5
-kind = "nature"
-file = "picture-5.jpg"
-caption = "Ulu Temburong / canopy walkway"
-description = "A steel canopy tower and walkway above the rainforest of Ulu Temburong National Park. Visitors climb into the treetops of one of Borneo's best-preserved lowland forests."
-source = "https://commons.wikimedia.org/wiki/File:Ulu_Temburong_Canopy_Walk_2013_07.jpg"
-author = "Pangalau"
-license = "CC BY-SA 4.0"
-
-[[picture]]
 slot = 6
 kind = "landmark"
 file = "picture-6.jpg"
-caption = "Istana Nurul Iman"
+caption = "Istana Nurul Iman / palace of the light of faith"
 description = "The palace of the Sultan of Brunei in Bandar Seri Begawan, with its gold dome and huge roofline. It is the largest residential palace in the world and opens to the public for a few days each year at Hari Raya."
 source = "https://commons.wikimedia.org/wiki/File:Istana-nurul-iman.jpg"
 author = "de:Benutzer:Chtrede"

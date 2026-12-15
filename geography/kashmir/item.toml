@@ -6,6 +6,10 @@ sources = [
 	"https://en.wikipedia.org/wiki/Kashmir_conflict",
 	"https://en.wikipedia.org/wiki/Insurgency_in_Jammu_and_Kashmir",
 	"https://en.wikipedia.org/wiki/Kashmiri_language",
+	"https://en.wikipedia.org/wiki/India",
+	"https://en.wikipedia.org/wiki/Pakistan",
+	"https://en.wikipedia.org/wiki/China",
+	"https://en.wikipedia.org/wiki/2017_Pakistani_census",
 ]
 wikipedia = "Kashmir"
 script = ["Arabic"]
@@ -14,6 +18,28 @@ demonym = "Kashmiri"
 [name]
 official = "Kashmir"
 variant = ["Jammu and Kashmir"]
+local = ["کٔشیٖر"]
+
+[[host_share]]
+host = "India"
+population = 1.0
+area = 3.1
+year = 2011
+source = "https://en.wikipedia.org/wiki/Kashmir"
+
+[[host_share]]
+host = "Pakistan"
+population = 2.6
+area = 9.7
+year = 2017
+source = "https://en.wikipedia.org/wiki/Kashmir"
+
+[[host_share]]
+host = "China"
+population = 0.0
+area = 0.4
+year = 2020
+source = "https://en.wikipedia.org/wiki/Kashmir"
 
 [[conflict]]
 start = "1989-07-13"
@@ -59,13 +85,3 @@ description = "A shikara, the narrow wooden boat of Dal Lake, poled by floating 
 source = "https://commons.wikimedia.org/wiki/File:Empty_shikara_on_Dal_Lake,_Srinagar,_India_2013-08-23_(flickr_9967093983).jpg"
 author = "Fulvio Spada from Torino, Italy"
 license = "CC BY-SA 2.0"
-
-[[picture]]
-slot = 5
-kind = "use"
-file = "picture-5.jpg"
-caption = "Kong / saffron"
-description = "Saffron crocuses in flower near Pampore, whose fields produce Kashmiri saffron, the most prized in the world."
-source = "https://commons.wikimedia.org/wiki/File:Kashmiri_saffron.jpg"
-author = "FADIND SOUL"
-license = "CC BY-SA 4.0"

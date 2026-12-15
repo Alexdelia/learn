@@ -7,6 +7,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Ex%C3%A9rcito_Guerrilheiro_do_Povo_Galego_Ceive",
 	"https://en.wikipedia.org/wiki/Regional_Government_of_Galicia",
 	"https://www.ige.gal/estatico/html/gl/OperacionsEstruturais/Resumo_resultados_EEF_Galego.html",
+	"https://en.wikipedia.org/wiki/Polbo_%C3%A1_feira",
 ]
 script = ["Latin"]
 demonym = "Galician"
@@ -67,6 +68,24 @@ share = 33.1
 year = 2023
 source = "https://www.ige.gal/igebdt/igeapi/csv/datos/3008/2:0,T[2:a]?tipo=2"
 
+[[religion]]
+group = "christian"
+share = 77.0
+year = 2019
+source = "https://en.wikipedia.org/wiki/Galicia_(Spain)"
+
+[[religion]]
+group = "other"
+share = 1.2
+year = 2019
+source = "https://en.wikipedia.org/wiki/Galicia_(Spain)"
+
+[[religion]]
+group = "unaffiliated"
+share = 19.0
+year = 2019
+source = "https://en.wikipedia.org/wiki/Galicia_(Spain)"
+
 [[picture]]
 slot = 1
 kind = "flag"
@@ -82,8 +101,8 @@ kind = "map"
 file = "picture-2.png"
 caption = ""
 framing = "region"
-source = "https://commons.wikimedia.org/wiki/File:Galicia_in_Spain_(including_Canarias).svg"
-author = "TUBS"
+source = "https://commons.wikimedia.org/wiki/File:800px-EU_location_GAL.png"
+author = "Original map: David Sebastian Liuzzo Edits: Alexandre Vigo."
 license = "CC BY-SA 3.0"
 
 [[picture]]
@@ -110,7 +129,7 @@ license = "CC BY-SA 4.0"
 slot = 5
 kind = "use"
 file = "picture-5.jpg"
-caption = "Polbo á feira / octopus"
+caption = "Polbo á feira / fair-style octopus"
 description = "Octopus boiled, sliced and served on a wooden plate with paprika, olive oil and salt, a classic Galician dish. It is eaten at fairs and in pulperías with bread and wine."
 source = "https://commons.wikimedia.org/wiki/File:Polbo_a_feira.jpg"
 author = "Freecat (José Antonio Gil Martínez) from Vigo, Galicia"
@@ -120,8 +139,8 @@ license = "CC BY 2.0"
 slot = 6
 kind = "nature"
 file = "picture-6.jpg"
-caption = "Illas Cíes / Cíes Islands"
-description = "Three islands at the mouth of the Ría de Vigo, with white beaches and pine woods, part of a national park. Boats run from Vigo in summer and the number of visitors is capped."
-source = "https://commons.wikimedia.org/wiki/File:Illas_Cies_Praia.jpg"
-author = "Henrique Pereira"
-license = "CC BY-SA 3.0"
+caption = "Praia de Rodas / Rodas Beach"
+description = "Rodas Beach and its sandbar joining the rocky northern and middle Cíes islands, seen from the northern mountain of the archipelago at the mouth of the Ría de Vigo. The islands are part of the Atlantic Islands of Galicia National Park."
+source = "https://commons.wikimedia.org/wiki/File:Praia_de_Rodas_desde_a_monta%C3%B1a_norte_das_Illas_C%C3%ADes,_Vigo,_Galiza.jpg"
+author = "Mario Sánchez"
+license = "CC BY-SA 2.0"

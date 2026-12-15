@@ -3,12 +3,14 @@ kind = "country"
 un = "none"
 sources = [
 	"https://en.wikipedia.org/wiki/Abkhazia",
+	"https://en.wikipedia.org/wiki/Abkhaz_alphabet",
 	"https://en.wikipedia.org/wiki/Demographics_of_Abkhazia",
 	"https://en.wikipedia.org/wiki/International_recognition_of_Abkhazia_and_South_Ossetia",
 	"https://en.wikipedia.org/wiki/Constitution_of_Abkhazia",
+	"https://en.wikipedia.org/wiki/New_Athos_Monastery",
 ]
 script = ["Cyrillic"]
-demonym = "Abkhaz"
+demonym = "Abkhazian"
 driving = "right"
 wikipedia = "Abkhazia"
 
@@ -16,7 +18,7 @@ wikipedia = "Abkhazia"
 official = "Abkhazia"
 long = "Republic of Abkhazia"
 variant = ["Apsny"]
-local = ["Аҧсны"]
+local = ["Аԥсны"]
 
 [recognition.count]
 value = 4
@@ -114,7 +116,7 @@ slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "Afon Chyts / New Athos Monastery"
-description = "A large Russian Orthodox monastery founded in the 19th century by monks from Mount Athos, with gilded domes above the town of New Athos. It is the most visited religious site in Abkhazia."
+description = "A large Russian Orthodox monastery founded in the 19th century by monks from Mount Athos, with gilded domes above the town of New Athos. Its Cathedral of St Panteleimon is the largest cathedral in Abkhazia."
 source = "https://commons.wikimedia.org/wiki/File:New_Athos_Monastery_in_New_Athos.jpg"
 author = "Rod vlad"
 license = "CC BY-SA 4.0"

@@ -13,6 +13,7 @@ demonym = "Assamese"
 
 [name]
 official = "Assam"
+local = ["অসম"]
 
 [[host_share]]
 host = "India"

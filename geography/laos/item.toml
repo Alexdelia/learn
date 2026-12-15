@@ -5,6 +5,7 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Laos",
+	"https://en.wikipedia.org/wiki/Plain_of_Jars",
 ]
 script = ["Lao"]
 demonym = "Laotian"
@@ -117,7 +118,7 @@ license = "CC BY-SA 3.0"
 slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
-caption = "Plain of Jars"
+caption = "Thong Hai Hin / Plain of Jars"
 description = "Hundreds of carved stone jars spread over the hills of Xiangkhouang Province, left by an unknown Iron Age culture. The largest jars weigh several tonnes, and the plain is still dotted with craters from the bombing of the Vietnam War era."
 source = "https://commons.wikimedia.org/wiki/File:20171115_Plain_of_Jars_Laos_2540_DxO.jpg"
 author = "Jakub Hałun"
@@ -129,6 +130,6 @@ kind = "use"
 file = "picture-5.jpg"
 caption = "Sai Bat / alms giving"
 description = "Buddhist monks of Luang Prabang walk the streets at dawn to collect sticky rice from kneeling villagers. The daily alms round is the best-known ritual of the former royal capital."
-source = "https://commons.wikimedia.org/wiki/File:Luang-Prabang_Laos_Buddhist-Monks-01.jpg"
-author = "CEphoto, Uwe Aranas"
+source = "https://commons.wikimedia.org/wiki/File:Luang_Prabang_Monks_Alm_Dawn_01.jpg"
+author = "Benh LIEU SONG"
 license = "CC BY-SA 3.0"

@@ -6,6 +6,11 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Paraguay",
 	"https://www.constituteproject.org/constitution/Paraguay_2011",
+	"https://whc.unesco.org/en/list/648/",
+	"https://en.wikipedia.org/wiki/La_Sant%C3%ADsima_Trinidad_de_Paran%C3%A1",
+	"https://en.wikipedia.org/wiki/Palacio_de_los_L%C3%B3pez",
+	"https://portal.amelica.org/ameli/jatsRepo/141/141835007/html/index.html",
+	"https://en.wikipedia.org/wiki/National_Pantheon_of_the_Heroes",
 ]
 script = ["Latin"]
 demonym = "Paraguayan"
@@ -15,6 +20,7 @@ wikipedia = "Paraguay"
 [name]
 official = "Paraguay"
 long = "Republic of Paraguay"
+local = ["República del Paraguay", "Paraguái Tavakuairetã"]
 
 [[capital]]
 city = "Asunción"
@@ -62,7 +68,7 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [[religion]]
 group = "unaffiliated"
-share = 4.3
+share = 4.2
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
@@ -96,18 +102,18 @@ license = "Public domain"
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
-caption = "Represa de Itaipú / Itaipu Dam"
-description = "A huge hydroelectric dam on the Paraná River, built jointly by Paraguay and Brazil and opened in 1984. Its spillway and powerhouse are among the largest in the world, and guided tours cross the dam."
-source = "https://commons.wikimedia.org/wiki/File:Itaipu_geral.jpg"
-author = "Jonas de Carvalho"
-license = "CC BY-SA 2.0"
+caption = "Panteón Nacional de los Héroes / National Pantheon of the Heroes"
+description = "The national monument and state mausoleum of Paraguay in downtown Asunción, where Carlos Antonio López, Francisco Solano López and José Félix Estigarribia lie buried. A ceremonial changing of the guard is held there several times a day."
+source = "https://commons.wikimedia.org/wiki/File:National_Pantheon_of_the_Heroes,_Asunci%C3%B3n,_Paraguay.jpg"
+author = "CivArmy"
+license = "CC BY-SA 4.0"
 
 [[picture]]
 slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "Palacio de los López / López Palace"
-description = "The presidential palace of Paraguay on the waterfront of Asunción, a neo-classical building finished in 1892. It is the seat of the presidency and a landmark of the old city."
+description = "The presidential palace of Paraguay on the waterfront of Asunción, a neo-classical building inaugurated in 1892. It is the seat of the presidency and a landmark of the old city."
 source = "https://commons.wikimedia.org/wiki/File:Palacio_de_los_L%C3%B3pez_Asunci%C3%B3n_1.jpg"
 author = "MosheA"
 license = "CC0"
@@ -116,8 +122,8 @@ license = "CC0"
 slot = 5
 kind = "landmark"
 file = "picture-5.jpg"
-caption = "La Santísima Trinidad de Paraná"
-description = "The ruins of a 17th-century Jesuit mission in southern Paraguay, a UNESCO World Heritage Site. Its stone church, bell tower and rows of houses for the Guaraní survive in a grass field."
+caption = "La Santísima Trinidad de Paraná / Most Holy Trinity of Paraná"
+description = "The ruins of an 18th-century Jesuit mission in southern Paraguay, a UNESCO World Heritage Site. Its stone church, bell tower and rows of houses for the Guaraní survive in a grass field."
 source = "https://commons.wikimedia.org/wiki/File:General_view_of_the_Jesuit_mission_of_La_Sant%C3%ADsima_Trinidad_de_Paran%C3%A1,_Paraguay.jpg"
 author = "Josep M. Gracia"
 license = "CC BY-SA 4.0"

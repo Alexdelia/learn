@@ -22,6 +22,19 @@ variant = ["Southern Yemen"]
 former = ["People's Democratic Republic of Yemen"]
 local = ["اليمن الجنوبي"]
 
+[[capital]]
+city = "Aden"
+role = "official"
+note = "former PDRY capital 1967-1990; claimed capital, not controlled by a southern administration since January 2026"
+
+[language]
+official = ["Arabic"]
+source = "https://en.wikipedia.org/wiki/South_Yemen"
+
+[independence]
+date = "1967-11-30"
+from = "United Kingdom"
+
 [population]
 value = 5053362
 year = 2013
@@ -34,8 +47,8 @@ source = "https://en.wikipedia.org/wiki/South_Yemen"
 
 [[host_share]]
 host = "Yemen"
-population = 17.2
-area = 63.8
+population = 16.8
+area = 75.8
 year = 2013
 source = "https://en.wikipedia.org/wiki/Governorates_of_Yemen"
 

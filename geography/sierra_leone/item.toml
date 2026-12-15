@@ -7,7 +7,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Sierra_Leone",
 	"https://en.wikipedia.org/wiki/Languages_of_Sierra_Leone",
 	"https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/2015_census_national_analytical_report.pdf",
-	"https://afrobarometer.org/wp-content/uploads/2022/08/SRL_R7.SOR_16dec2018.pdf",
+	"https://en.wikipedia.org/wiki/Krio_language",
 ]
 script = ["Latin"]
 demonym = "Sierra Leonean"
@@ -24,25 +24,26 @@ role = "official"
 
 [language]
 official = ["English"]
+second = ["Krio"]
 source = "https://en.wikipedia.org/wiki/Languages_of_Sierra_Leone"
 
 [[language.spoken]]
 name = "Mende"
-share = 31
-year = 2018
-source = "https://afrobarometer.org/wp-content/uploads/2022/08/SRL_R7.SOR_16dec2018.pdf"
+share = 29.7
+year = 2015
+source = "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/2015_census_national_analytical_report.pdf"
 
 [[language.spoken]]
 name = "Temne"
-share = 30
-year = 2018
-source = "https://afrobarometer.org/wp-content/uploads/2022/08/SRL_R7.SOR_16dec2018.pdf"
+share = 26.6
+year = 2015
+source = "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/2015_census_national_analytical_report.pdf"
 
 [[language.spoken]]
 name = "Krio"
-share = 6
-year = 2018
-source = "https://afrobarometer.org/wp-content/uploads/2022/08/SRL_R7.SOR_16dec2018.pdf"
+share = 18.2
+year = 2015
+source = "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/2015_census_national_analytical_report.pdf"
 
 [independence]
 date = "1961-04-27"
@@ -80,7 +81,7 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [[religion]]
 group = "muslim"
-share = 80.2
+share = 80.1
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
@@ -112,13 +113,23 @@ author = "Marcos Elias de Oliveira Júnior"
 license = "Public domain"
 
 [[picture]]
+slot = 3
+kind = "landmark"
+file = "picture-3.jpg"
+caption = "Bunce Island"
+description = "The slave fort on Bunce Island at the mouth of the Sierra Leone River, drawn around 1805. Enslaved Africans were imprisoned in the fort until a slave ship took them to the Americas."
+source = "https://commons.wikimedia.org/wiki/File:The_slave_fort_on_Bunce_Island,_at_the_mouth_of_the_Sierra_Leone_River_in_West_Africa.jpg"
+author = "Joseph Corry"
+license = "Public domain"
+
+[[picture]]
 slot = 4
 kind = "nature"
 file = "picture-4.jpg"
 caption = "Tacugama"
-description = "The entrance gate and visitor sign of the sanctuary in the hills above Freetown, where rescued western chimpanzees, many orphaned by the bushmeat trade, are kept in forested enclosures."
-source = "https://commons.wikimedia.org/wiki/File:Tacugama_(Sierra_Leone).jpg"
-author = "Christian Trede (Chtrede)"
+description = "A chimpanzee in a forested enclosure at the Tacugama sanctuary in the hills above Freetown."
+source = "https://commons.wikimedia.org/wiki/File:Tacugama-Chimpanzee.JPG"
+author = "Christian Trede (de:Benutzer:Chtrede)"
 license = "Attribution"
 
 [[picture]]
@@ -130,3 +141,13 @@ description = "A giant kapok in central Freetown, long a symbol of freedom for t
 source = "https://commons.wikimedia.org/wiki/File:Cotton_Tree_(Sierra_Leone).jpg"
 author = "Christian Trede"
 license = "CC BY-SA 2.0 de"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Lumley Beach"
+description = "Crowds on the sand at Lumley Beach in Freetown, where people gather and play by the water."
+source = "https://commons.wikimedia.org/wiki/File:Lumley_Beach_Freetown.JPG"
+author = "Hussein Kefel"
+license = "CC BY-SA 3.0"

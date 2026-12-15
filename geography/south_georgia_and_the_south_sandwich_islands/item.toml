@@ -6,9 +6,13 @@ un = "none"
 sources = [
 	"https://en.wikipedia.org/wiki/South_Georgia_and_the_South_Sandwich_Islands",
 	"https://www.gov.gs/",
+	"https://www.wikidata.org/wiki/Q35086",
+	"https://en.wikipedia.org/wiki/Salisbury_Plain,_South_Georgia",
+	"https://en.wikipedia.org/wiki/Falkland_Islands_pound",
 ]
 script = ["Latin"]
 driving = "left"
+demonym = "South Georgian"
 wikipedia = "South Georgia and the South Sandwich Islands"
 
 [name]
@@ -22,7 +26,7 @@ role = "official"
 claimant = "Argentina"
 scope = "whole"
 state = "disputed"
-since = "1927"
+since = "1938"
 
 [language]
 official = ["English"]
@@ -38,6 +42,11 @@ source = "https://www.wikidata.org/wiki/Q35086"
 [[currency]]
 name = "pound sterling"
 code = "GBP"
+symbol = "£"
+
+[[currency]]
+name = "Falkland Islands pound"
+code = "FKP"
 symbol = "£"
 
 [population]
@@ -80,7 +89,7 @@ slot = 3
 kind = "nature"
 file = "picture-3.jpg"
 caption = "King penguins"
-description = "A colony of king penguins on Salisbury Plain, a broad beach on South Georgia. Hundreds of thousands of pairs nest here, among the largest colonies of the species."
+description = "A colony of king penguins on Salisbury Plain, a broad beach on South Georgia. As many as 60,000 king penguins breed here, among the largest colonies of the species."
 source = "https://commons.wikimedia.org/wiki/File:King_Penguins_at_Salisbury_Plain_(5719368307).jpg"
 author = "Liam Quinn from Canada"
 license = "CC BY-SA 2.0"

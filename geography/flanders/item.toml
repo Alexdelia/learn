@@ -9,6 +9,9 @@ sources = [
 	"https://en.wikipedia.org/wiki/Flanders",
 	"https://statbel.fgov.be/nl/themas/bevolking/structuur-van-de-bevolking",
 	"https://en.wikipedia.org/wiki/Flemish_Government",
+	"https://en.wikipedia.org/wiki/Flemish_Region",
+	"https://en.wikipedia.org/wiki/Flemish_Sign_Language",
+	"https://www.vlaanderen.be/cjm/nl/cultuur/vlaamse-gebarentaal/vgt-een-erkende-taal",
 ]
 
 [name]
@@ -22,6 +25,7 @@ note = "seat of the Flemish Parliament and Government, in the Brussels-Capital R
 
 [language]
 official = ["Dutch"]
+minority = ["Flemish Sign Language", "French"]
 source = "https://en.wikipedia.org/wiki/Flanders"
 
 [government]
@@ -49,8 +53,32 @@ source = "https://statbel.fgov.be/nl/themas/bevolking/structuur-van-de-bevolking
 
 [area]
 value = 13626.0
-year = 2024
-source = "https://en.wikipedia.org/wiki/Flanders"
+year = 2020
+source = "https://en.wikipedia.org/wiki/Flemish_Region"
+
+[[religion]]
+group = "christian"
+share = 70.0
+year = 2016
+source = "https://en.wikipedia.org/wiki/Flemish_Region"
+
+[[religion]]
+group = "muslim"
+share = 2.0
+year = 2016
+source = "https://en.wikipedia.org/wiki/Flemish_Region"
+
+[[religion]]
+group = "other"
+share = 2.0
+year = 2016
+source = "https://en.wikipedia.org/wiki/Flemish_Region"
+
+[[religion]]
+group = "unaffiliated"
+share = 26.0
+year = 2016
+source = "https://en.wikipedia.org/wiki/Flemish_Region"
 
 [[picture]]
 slot = 1
@@ -78,16 +106,6 @@ caption = "IJzertoren / Yser Tower"
 description = "The 84 m IJzertoren at Diksmuide, a memorial to Flemish soldiers killed in the First World War, with artillery barrels at its base. Rebuilt in 1965 after the first tower was dynamited in 1946, it is the symbol of the Flemish Movement, whose annual pilgrimage ends here."
 source = "https://commons.wikimedia.org/wiki/File:Diksmuide,_De_IJzertoren.jpg"
 author = "Davidh820"
-license = "CC BY-SA 3.0"
-
-[[picture]]
-slot = 4
-kind = "landmark"
-file = "picture-4.jpg"
-caption = "Vlaams Parlement / Flemish Parliament"
-description = "The debating chamber of the Flemish Parliament in Brussels, where the 124 members elected in Flanders and Brussels meet. It legislates on education, culture, health and the economy for the Flemish Community and Region."
-source = "https://commons.wikimedia.org/wiki/File:Brussels_-_Vlaams_Parlement.jpg"
-author = "Spotter2"
 license = "CC BY-SA 3.0"
 
 [[picture]]

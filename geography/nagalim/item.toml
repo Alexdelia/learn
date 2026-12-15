@@ -5,13 +5,14 @@ sources = [
 	"https://en.wikipedia.org/wiki/Naga_nationalism",
 	"https://en.wikipedia.org/wiki/Naga_conflict",
 	"https://en.wikipedia.org/wiki/Naga_languages",
+	"https://en.wikipedia.org/wiki/Morung",
 ]
 wikipedia = "Naga nationalism"
-script = ["Latin"]
 demonym = "Naga"
 
 [name]
 official = "Nagalim"
+variant = ["Greater Nagaland"]
 
 [[conflict]]
 start = "1958-09-11"
@@ -29,16 +30,6 @@ author = "Ch1902"
 license = "Public domain"
 
 [[picture]]
-slot = 2
-kind = "map"
-framing = "region"
-file = "picture-2.png"
-caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Nagaland_in_India_(disputed_hatched).svg"
-author = "TUBS"
-license = "CC BY-SA 3.0"
-
-[[picture]]
 slot = 3
 kind = "event"
 file = "picture-3.jpg"
@@ -52,8 +43,8 @@ license = "CC BY-SA 4.0"
 slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
-caption = "Morung"
-description = "A morung, the traditional Naga men's house, rebuilt at the Kisama heritage village with carved posts and a steep thatched roof."
+caption = "Morung / men's house"
+description = "A morung at the Kisama heritage village, the traditional Naga men's house where young unmarried men were introduced to their tribe's history and social system. The pictured International Morung is a modern brick-and-timber building with carved posts and a steep pitched roof."
 source = "https://commons.wikimedia.org/wiki/File:Naga_Morung,_Kisama_heritage_village.jpg"
 author = "JyotiPN"
 license = "CC BY-SA 4.0"

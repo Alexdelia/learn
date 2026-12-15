@@ -7,6 +7,9 @@ sources = [
 	"https://en.wikipedia.org/wiki/Papua_conflict",
 	"https://en.wikipedia.org/wiki/Western_New_Guinea",
 	"https://en.wikipedia.org/wiki/United_Liberation_Movement_for_West_Papua",
+	"https://en.wikipedia.org/wiki/Act_of_Free_Choice",
+	"https://api.worldbank.org/v2/country/IDN/indicator/SP.POP.TOTL?format=json&date=2022",
+	"https://api.worldbank.org/v2/country/IDN/indicator/AG.SRF.TOTL.K2?format=json&date=2022",
 ]
 script = ["Latin"]
 demonym = "Papuan"
@@ -21,13 +24,25 @@ local = ["Republik Papua Barat"]
 [[capital]]
 city = "Jayapura"
 role = "official"
-note = "claimed capital; the provisional government sits in Port Vila"
+note = "claimed capital; capital-in-exile Port Vila"
+
+[language]
+official = ["Indonesian"]
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
 
 [[claim]]
 claimant = "Free Papua Movement"
 scope = "whole"
 state = "disputed"
 since = "1963"
+
+[[referendum]]
+date = "14 July to 2 August 1969"
+question = "Remain with Indonesia, or sever ties with Indonesia?"
+recognized = true
+turnout = 100.0
+yes = 100.0
+source = "https://en.wikipedia.org/wiki/Act_of_Free_Choice"
 
 [[conflict]]
 start = "1962-10-01"
@@ -49,6 +64,36 @@ source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
 
 [area]
 value = 412214.6
+year = 2022
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
+
+[[religion]]
+group = "christian"
+share = 80.0
+year = 2022
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
+
+[[religion]]
+group = "muslim"
+share = 19.7
+year = 2022
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
+
+[[religion]]
+group = "hindu"
+share = 0.1
+year = 2022
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
+
+[[religion]]
+group = "buddhist"
+share = 0.1
+year = 2022
+source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
+
+[[religion]]
+group = "other"
+share = 0.1
 year = 2022
 source = "https://en.wikipedia.org/wiki/Western_New_Guinea"
 
@@ -95,8 +140,8 @@ license = "CC BY 2.0"
 slot = 5
 kind = "event"
 file = "picture-5.jpg"
-caption = "Bendera Bintang Kejora / Morning Star flag"
-description = "The Morning Star flag of West Papua flown at an independence demonstration abroad, next to the flag of New Caledonia's Kanaky movement. Raising the flag is banned in Indonesia and is the central symbol of the Papuan independence cause."
-source = "https://commons.wikimedia.org/wiki/File:The_Mornining_Star_flag_of_West_Papua_alongside_the_flag_of_New_Caledonia_-_Kanaky_(5228362037).jpg"
-author = "Takver from Australia"
-license = "CC BY-SA 2.0"
+caption = "Free West Papua"
+description = "A Free West Papua protest in Melbourne in August 2012 calling for the release of Filep Karma, sentenced to 15 years for raising the Morning Star flag at a rally in 2004. The banner uses the Morning Star design, the central symbol of the Papuan independence cause."
+source = "https://commons.wikimedia.org/wiki/File:Free_West_Papua_Protest_Melbourne_August_2012.jpg"
+author = "Nichollas Harrison"
+license = "CC BY-SA 3.0"

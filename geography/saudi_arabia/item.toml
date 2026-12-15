@@ -5,6 +5,9 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Saudi_Arabia",
 	"https://www.constituteproject.org/constitution/Saudi_Arabia_2005",
+	"https://www.iana.org/reports/2010/alsaudiah-report-07apr2010.html",
+	"https://en.wikipedia.org/wiki/Diriyah",
+	"https://en.wikipedia.org/wiki/At-Turaif_District",
 ]
 script = ["Arabic"]
 demonym = "Saudi"
@@ -20,7 +23,7 @@ local = ["المملكة العربية السعودية"]
 [code]
 alpha_2 = "SA"
 alpha_3 = "SAU"
-tld = [".sa"]
+tld = [".sa", ".السعودية"]
 ioc = "KSA"
 phone = "+966"
 vehicle = "KSA"
@@ -138,11 +141,11 @@ license = "CC BY-SA 4.0"
 slot = 6
 kind = "landmark"
 file = "picture-6.jpg"
-caption = "Dir'iyah / Diriyah"
-description = "Mud-brick capital of the first Saudi state, in the Wadi Hanifa on the edge of Riyadh. Its At-Turaif quarter, a UNESCO World Heritage Site, has been restored with its palaces and mosques."
-source = "https://commons.wikimedia.org/wiki/File:Dira_Square.JPG"
-author = "BroadArrow at English Wikipedia"
-license = "CC BY-SA 3.0"
+caption = "Qasr Salwa / Salwa Palace"
+description = "Salwa Palace, the mud-brick residence of the Saudi amirs and imams of the first Saudi state in Diriyah's At-Turaif district. The largest palace on the site, now a museum, it stands in the UNESCO-listed district that was the early Saudi capital."
+source = "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B5%D8%B1_%D8%B3%D9%84%D9%88%D9%89.jpg"
+author = "Heritage Commission"
+license = "CC BY-SA 4.0"
 
 [[capital]]
 city = "Riyadh"

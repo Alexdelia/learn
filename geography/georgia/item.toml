@@ -15,7 +15,20 @@ wikipedia = "Georgia (country)"
 
 [name]
 official = "Georgia"
+former = ["Republic of Georgia"]
 local = ["საქართველო"]
+
+[[claim]]
+claimant = "Abkhazia"
+scope = "part"
+state = "disputed"
+since = "1992"
+
+[[claim]]
+claimant = "South Ossetia"
+scope = "part"
+state = "disputed"
+since = "1992"
 
 [independence]
 date = "9 April 1991"
@@ -44,7 +57,7 @@ source = "https://en.wikipedia.org/wiki/Demographics_of_Georgia_(country)"
 
 [[language.spoken]]
 name = "Armenian"
-share = 3.6
+share = 3.5
 year = 2024
 source = "https://en.wikipedia.org/wiki/Demographics_of_Georgia_(country)"
 
@@ -122,7 +135,7 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
-framing = "globe"
+framing = "inset"
 file = "picture-2.png"
 caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Georgia_(orthographic_projection_with_inset).svg"

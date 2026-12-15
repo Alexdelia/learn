@@ -6,6 +6,9 @@ un = "none"
 sources = [
 	"https://en.wikipedia.org/wiki/French_Guiana",
 	"https://www.insee.fr/fr/statistiques/1405599?geo=DEP-973",
+	"https://en.wikipedia.org/wiki/France%E2%80%93Suriname_border",
+	"https://www.diplomatie.gouv.fr/fr/information-par-pays/suriname/politique-et-economie",
+	"https://en.wikipedia.org/wiki/Carnival_in_French_Guiana",
 ]
 script = ["Latin"]
 demonym = "French Guianese"
@@ -19,6 +22,12 @@ local = ["Guyane"]
 [[capital]]
 city = "Cayenne"
 role = "official"
+
+[[claim]]
+claimant = "Suriname"
+scope = "part"
+state = "disputed"
+since = "1891"
 
 [language]
 official = ["French"]
@@ -129,7 +138,7 @@ slot = 5
 kind = "event"
 file = "picture-5.jpg"
 caption = "Touloulous"
-description = "Masked women in elaborate costumes, called touloulous, at the carnival of French Guiana. During the February carnival they fill the streets and dance halls of Cayenne and Kourou in disguise."
+description = "Masked women in elaborate costumes, called touloulous, at the carnival of French Guiana. During the carnival season, from Epiphany in early January to Ash Wednesday, they fill the streets and dance halls of Cayenne and Kourou in disguise."
 source = "https://commons.wikimedia.org/wiki/File:Touloulous.jpg"
 author = "Didwin973"
 license = "CC BY-SA 3.0"

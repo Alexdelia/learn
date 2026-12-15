@@ -9,6 +9,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/International_recognition_of_Palestine",
 	"https://en.wikipedia.org/wiki/Languages_of_Palestine",
 	"https://en.wikipedia.org/wiki/Yasser_Arafat",
+	"https://en.wikipedia.org/wiki/Palestinian_Legislative_Council",
 ]
 script = ["Arabic"]
 demonym = "Palestinian"
@@ -162,7 +163,7 @@ license = "CC BY 4.0"
 slot = 5
 kind = "landmark"
 file = "picture-5.jpg"
-caption = "Al-Majlis al-Tashri'i / Palestinian Legislative Council"
+caption = "Al-Majlis al-Tashri'i al-Falastini / Palestinian Legislative Council"
 description = "Building of the Palestinian Legislative Council in Ramallah, the seat of the Palestinian Authority, next to the Muqata'a compound. The council has not met regularly since 2007."
 source = "https://commons.wikimedia.org/wiki/File:Ramallah_PLC.jpg"
 author = "Abutoom"
