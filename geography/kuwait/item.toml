@@ -5,6 +5,9 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Kuwait",
 	"https://www.constituteproject.org/constitution/Kuwait_1992",
+	"https://en.wikipedia.org/wiki/Demographics_of_Kuwait",
+	"https://web.archive.org/web/20210110072824/https://www.cia.gov/the-world-factbook/countries/kuwait/",
+	"https://en.wikipedia.org/wiki/Grand_Mosque_of_Kuwait",
 ]
 script = ["Arabic"]
 demonym = "Kuwaiti"
@@ -26,6 +29,7 @@ role = "official"
 
 [language]
 official = ["Arabic"]
+second = ["English"]
 source = "https://www.constituteproject.org/constitution/Kuwait_1992"
 
 [code]
@@ -130,7 +134,7 @@ slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "Al-Masjid al-Kabir / Grand Mosque of Kuwait"
-description = "The largest mosque in the country, opened in 1986, with a wide sand-coloured facade and a tall minaret. Its prayer hall holds tens of thousands of worshippers."
+description = "The largest mosque in the country, opened in 1986, with a wide sand-coloured facade and a tall minaret. Its main prayer hall holds about 10,000 men, with a separate hall for 950 women, and the complex including courtyards holds about 60,000 worshippers."
 source = "https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Exterior_South_Facade_5.jpg"
 author = "Zairon"
 license = "CC BY 4.0"

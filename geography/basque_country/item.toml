@@ -6,6 +6,8 @@ sources = [
 	"https://en.wikipedia.org/wiki/Basque_Government",
 	"https://en.wikipedia.org/wiki/Basque_conflict",
 	"https://en.wikipedia.org/wiki/Basque_language",
+	"https://en.wikipedia.org/wiki/Euskadi",
+	"https://en.wikipedia.org/wiki/Pincho",
 	"https://www.euskadi.eus/contenidos/informacion/eas_ikerketak/en_def/adjuntos/Seventh_Sociolinguistic_Survey_2021.pdf",
 	"https://api.worldbank.org/v2/country/ESP/indicator/SP.POP.TOTL?format=json&date=2017",
 	"https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=json&date=2017",
@@ -18,8 +20,8 @@ wikipedia = "Basque Country (greater region)"
 
 [name]
 official = "Basque Country"
-variant = ["Euskadi", "Euskal Herria"]
-local = ["Euskal Herria", "Euskadi"]
+variant = ["Euskal Herria"]
+local = ["Euskal Herria"]
 
 [[capital]]
 city = "Vitoria-Gasteiz"
@@ -59,7 +61,7 @@ source = "https://en.wikipedia.org/wiki/Basque_conflict"
 
 [government]
 name = "Basque Government"
-since = "1979-10-25"
+since = "1980"
 control = ["education", "health", "police", "taxation"]
 source = "https://en.wikipedia.org/wiki/Basque_Government"
 
@@ -69,7 +71,7 @@ source = "https://en.wikipedia.org/wiki/Basque_Country_(greater_region)"
 
 [[language.spoken]]
 name = "Basque"
-share = 15.4
+share = 21.1
 year = 2021
 source = "https://www.euskadi.eus/contenidos/informacion/eas_ikerketak/en_def/adjuntos/Seventh_Sociolinguistic_Survey_2021.pdf"
 
@@ -116,7 +118,7 @@ license = "CC BY-SA 4.0"
 slot = 5
 kind = "use"
 file = "picture-5.jpg"
-caption = "Pintxo / pincho"
+caption = "Pintxo"
 description = "Small snacks served on bread and spiked with a toothpick, laid out on bar counters across the Basque Country. People move from bar to bar eating a few with a drink, a custom called txikiteo."
 source = "https://commons.wikimedia.org/wiki/File:Pinchos_bermeo_2.JPG"
 author = "Telle"

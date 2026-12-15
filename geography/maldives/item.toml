@@ -5,6 +5,7 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Maldives",
 	"https://en.wikipedia.org/wiki/Demographics_of_the_Maldives",
+	"https://en.wikipedia.org/wiki/Dhoni_(fishing_vessel)",
 	"https://www.constituteproject.org/constitution/Maldives_2008",
 ]
 wikipedia = "Maldives"
@@ -80,7 +81,7 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [[religion]]
 group = "other"
-share = 0.4
+share = 0.3
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
@@ -138,7 +139,7 @@ slot = 5
 kind = "use"
 file = "picture-5.jpg"
 caption = "Dhoni / Maldivian boat"
-description = "The traditional Maldivian sailing boat, with a curved bow and a tall lateen sail. Fishermen and islanders still use dhonis, and boat races are held during festivals."
+description = "The traditional Maldivian sailing boat, with a curved bow and a tall lateen sail. Fishermen and islanders still use dhonis."
 source = "https://commons.wikimedia.org/wiki/File:Traditional_Maldivian_Dhoni.jpg"
 author = "BadrNaseem"
 license = "CC BY-SA 2.0"

@@ -7,6 +7,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Mauritania",
 	"https://en.wikipedia.org/wiki/Languages_of_Mauritania",
 	"https://anadrim.rgph5.mr/index.php/catalog/26/variable/F6/V417?name=Q11",
+	"https://en.wikipedia.org/wiki/Banc_d%27Arguin_National_Park",
 ]
 script = ["Arabic"]
 demonym = "Mauritanian"
@@ -26,6 +27,30 @@ role = "official"
 official = ["Arabic"]
 minority = ["Pulaar", "Soninke", "Wolof"]
 source = "https://en.wikipedia.org/wiki/Languages_of_Mauritania"
+
+[[language.spoken]]
+name = "Arabic"
+share = 74.5
+year = 2023
+source = "https://anadrim.rgph5.mr/index.php/catalog/26/variable/F6/V417?name=Q11"
+
+[[language.spoken]]
+name = "Pulaar"
+share = 16.8
+year = 2023
+source = "https://anadrim.rgph5.mr/index.php/catalog/26/variable/F6/V417?name=Q11"
+
+[[language.spoken]]
+name = "Soninke"
+share = 3.3
+year = 2023
+source = "https://anadrim.rgph5.mr/index.php/catalog/26/variable/F6/V417?name=Q11"
+
+[[language.spoken]]
+name = "Wolof"
+share = 1.4
+year = 2023
+source = "https://anadrim.rgph5.mr/index.php/catalog/26/variable/F6/V417?name=Q11"
 
 [independence]
 date = "1960-11-28"
@@ -124,4 +149,14 @@ caption = "Chinguetti"
 description = "A medieval caravan town with a dry-stone mosque and one of the Saharan libraries of Arabic manuscripts; pilgrims once left from here for Mecca."
 source = "https://commons.wikimedia.org/wiki/File:Chinguetti_mosquee.jpg"
 author = "Julien Gremillot"
+license = "CC BY-SA 3.0"
+
+[[picture]]
+slot = 5
+kind = "nature"
+file = "picture-5.jpg"
+caption = "Parc national du Banc d'Arguin / Banc d'Arguin National Park"
+description = "A coastal national park and World Heritage site on Mauritania's Atlantic coast, with vast intertidal mudflats and sand banks where fishing boats rest at low tide. It is a major breeding and wintering site for migratory birds, and local fishers work its rich waters."
+source = "https://commons.wikimedia.org/wiki/File:PNBA_43.JPG"
+author = "Kokopelado"
 license = "CC BY-SA 3.0"

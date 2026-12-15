@@ -10,8 +10,10 @@ sources = [
 	"https://en.wikipedia.org/wiki/Religion_in_Thailand",
 	"https://www.crisisgroup.org/sites/default/files/b172-southern-thailand--peace-dialogue.pdf",
 	"https://catalog.dopa.go.th/dataset/221a73a3-2223-4fdc-a79e-6738ff40bb57/resource/3100169d-d5f8-4719-8bc4-b319fe27814a/download/stat_67.zip",
-	"https://songkhla.gdcatalog.go.th/dataset/abb13956-7c00-4d27-9917-d4af1c9471d0/resource/82139fa5-2884-4b69-84f1-70d0da201ae1/download/population.csv",
-	"https://songkhla.nso.go.th/images/statistics%20report/songkhla-province-statistical-report-2024.pdf",
+	"https://en.wikipedia.org/wiki/Talo_Mano_Mosque",
+	"https://web.archive.org/web/20160415071025id_/http://popcensus.nso.go.th/report/Pattani_T.pdf",
+	"https://web.archive.org/web/20160303194707id_/http://popcensus.nso.go.th/report/Yala_T.pdf",
+	"https://web.archive.org/web/20160303221229id_/http://popcensus.nso.go.th/report/Narathiwat_T.pdf",
 	"https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/1/T%201.23%202025.pdf",
 	"https://api.worldbank.org/v2/country/THA/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
 	"https://www.crwflags.com/FOTW/FLAGS/th%7Dpulo.html",
@@ -30,6 +32,20 @@ city = "Pattani"
 role = "official"
 note = "historical capital of the Patani Sultanate"
 
+[language]
+
+[[language.spoken]]
+name = "Patani Malay"
+share = 79.7
+year = 2010
+source = "https://web.archive.org/web/20160415071025id_/http://popcensus.nso.go.th/report/Pattani_T.pdf"
+
+[[language.spoken]]
+name = "Thai"
+share = 18.5
+year = 2010
+source = "https://web.archive.org/web/20160415071025id_/http://popcensus.nso.go.th/report/Pattani_T.pdf"
+
 [[claim]]
 claimant = "Patani"
 scope = "whole"
@@ -37,19 +53,19 @@ state = "disputed"
 since = "1948"
 
 [population]
-value = 2456521
+value = 2117900
 year = 2024
 source = "https://catalog.dopa.go.th/dataset/221a73a3-2223-4fdc-a79e-6738ff40bb57/resource/3100169d-d5f8-4719-8bc4-b319fe27814a/download/stat_67.zip"
 
 [area]
-value = 14030.9
+value = 10936.9
 year = 2024
 source = "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/1/T%201.23%202025.pdf"
 
 [[host_share]]
 host = "Thailand"
-population = 3.7
-area = 2.7
+population = 3.0
+area = 2.1
 year = 2024
 source = "https://catalog.dopa.go.th/dataset/221a73a3-2223-4fdc-a79e-6738ff40bb57/resource/3100169d-d5f8-4719-8bc4-b319fe27814a/download/stat_67.zip"
 
@@ -92,16 +108,6 @@ author = "ThaiDAWuT"
 license = "CC0"
 
 [[picture]]
-slot = 2
-kind = "map"
-file = "picture-2.png"
-caption = ""
-framing = "region"
-source = "https://commons.wikimedia.org/wiki/File:Souththailandmap.svg"
-author = "Original map made by Electionworld, SVG map made by ILikelargeFries, Blank map made by Paul_012 and NordNordWest"
-license = "CC BY 4.0"
-
-[[picture]]
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
@@ -126,7 +132,7 @@ slot = 5
 kind = "landmark"
 file = "picture-5.jpg"
 caption = "Matsayit Talo Mano / Talo Mano Mosque"
-description = "A 300-year-old wooden mosque in Narathiwat, one of the oldest in southern Thailand. Its tiered roof and carved timber show the region's Malay-Muslim heritage."
+description = "A wooden mosque built in 1634 in Narathiwat, one of the oldest in southern Thailand, known as the 300 Years Mosque. Its tiered roof and carved timber show the region's Malay-Muslim heritage."
 source = "https://commons.wikimedia.org/wiki/File:%E0%B8%A1%E0%B8%B1%E0%B8%AA%E0%B8%A2%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B0%E0%B9%82%E0%B8%A5%E0%B8%B0%E0%B8%A1%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B8%B2%E0%B8%B0_(%E0%B8%A1%E0%B8%B1%E0%B8%AA%E0%B8%A2%E0%B8%B4%E0%B8%94_300_%E0%B8%9B%E0%B8%B5).jpg"
 author = "Prince of Songkla University (via PSU MOOC)"
 license = "CC BY 3.0"

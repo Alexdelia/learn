@@ -6,6 +6,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Cyprus",
 	"https://en.wikipedia.org/wiki/Languages_of_Cyprus",
 	"https://www.constituteproject.org/constitution/Cyprus_2013",
+	"https://en.wikipedia.org/wiki/Petra_tou_Romiou",
 ]
 script = ["Greek", "Latin"]
 demonym = "Cypriot"
@@ -25,8 +26,14 @@ value = 192
 year = 2026
 source = "https://en.wikipedia.org/wiki/Foreign_relations_of_Cyprus"
 
+[[claim]]
+claimant = "Northern Cyprus"
+scope = "part"
+state = "disputed"
+since = "1983"
+
 [independence]
-date = "1 October 1960"
+date = "16 August 1960"
 from = "United Kingdom"
 
 [[capital]]
@@ -35,12 +42,49 @@ role = "official"
 
 [language]
 official = ["Greek", "Turkish"]
+second = ["English"]
 minority = ["Armenian", "Cypriot Arabic"]
 source = "https://www.constituteproject.org/constitution/Cyprus_2013"
 
 [[language.spoken]]
 name = "Greek"
 share = 80.9
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
+
+[[language.spoken]]
+name = "English"
+share = 4.1
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
+
+[[language.spoken]]
+name = "Romanian"
+share = 2.9
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
+
+[[language.spoken]]
+name = "Russian"
+share = 2.5
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
+
+[[language.spoken]]
+name = "Bulgarian"
+share = 2.2
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
+
+[[language.spoken]]
+name = "Arabic"
+share = 1.2
+year = 2011
+source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
+
+[[language.spoken]]
+name = "Filipino"
+share = 1.1
 year = 2011
 source = "https://en.wikipedia.org/wiki/Languages_of_Cyprus"
 
@@ -141,21 +185,11 @@ license = "CC BY-SA 3.0"
 slot = 3
 kind = "nature"
 file = "picture-3.jpg"
-caption = "Petra tou Romiou"
+caption = "Petra tou Romiou / Aphrodite's Rock"
 description = "A stack of white rocks on a pebble beach on the south coast, said to be the birthplace of Aphrodite. It is also called Aphrodite's Rock and is a popular swimming stop."
 source = "https://commons.wikimedia.org/wiki/File:Roca_de_Afrodita,_Chipre,_2021-12-10,_DD_65.jpg"
 author = "Diego Delso"
 license = "CC BY-SA 4.0"
-
-[[picture]]
-slot = 4
-kind = "use"
-file = "picture-4.jpg"
-caption = "Halloumi"
-description = "A firm sheep's and goat's milk cheese that squeaks when bitten and can be grilled without melting. It is the island's best-known food and a protected product of Cyprus."
-source = "https://commons.wikimedia.org/wiki/File:Halloumislice_zoom.jpg"
-author = "Halloumislicefresh.jpg: J.P.Lon derivative work: Zlerman (talk)"
-license = "Public domain"
 
 [[picture]]
 slot = 5

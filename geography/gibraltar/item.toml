@@ -7,6 +7,10 @@ sources = [
 	"https://en.wikipedia.org/wiki/Gibraltar",
 	"https://en.wikipedia.org/wiki/Languages_of_Gibraltar",
 	"https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf",
+	"https://en.wikipedia.org/wiki/Status_of_Gibraltar",
+	"https://www.gbc.gi/news/gibraltars-official-population-is-37936-according-to-2022-census-almost-18-growth-over-10-years",
+	"https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Gibraltar",
+	"https://en.wikipedia.org/wiki/Gibraltar_pound",
 ]
 script = ["Latin"]
 demonym = "Gibraltarian"
@@ -25,17 +29,40 @@ official = ["English"]
 second = ["Spanish"]
 source = "https://en.wikipedia.org/wiki/Languages_of_Gibraltar"
 
+[[language.spoken]]
+name = "English"
+share = 87.6
+year = 2022
+source = "https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf"
+
+[[language.spoken]]
+name = "Spanish"
+share = 5.0
+year = 2022
+source = "https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf"
+
+[[claim]]
+claimant = "Spain"
+scope = "whole"
+state = "disputed"
+since = "1713"
+
 [code]
 alpha_2 = "GI"
 alpha_3 = "GIB"
 tld = [".gi"]
 phone = "+350"
-vehicle = "G"
+vehicle = "GBZ"
 source = "https://www.wikidata.org/wiki/Q1410"
 
 [[currency]]
 name = "Gibraltar pound"
 code = "GIP"
+symbol = "£"
+
+[[currency]]
+name = "pound sterling"
+code = "GBP"
 symbol = "£"
 
 [population]
@@ -127,9 +154,9 @@ kind = "nature"
 file = "picture-4.jpg"
 caption = "Barbary macaque"
 description = "The only wild monkeys in Europe, living on the Upper Rock. Legend says Gibraltar stays British while they remain."
-source = "https://commons.wikimedia.org/wiki/File:Gibraltar_Barbary_Macaque.jpg"
-author = "RedCoat"
-license = "CC BY-SA 2.5"
+source = "https://commons.wikimedia.org/wiki/File:Rock_of_Gibraltar_Barbary_Macaque.jpg"
+author = "The original uploader was AlexCurl at English Wikipedia."
+license = "CC BY 3.0"
 
 [[picture]]
 slot = 5

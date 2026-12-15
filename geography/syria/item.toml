@@ -8,6 +8,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Languages_of_Syria",
 	"https://sana.sy/en/politics/2290787/",
 	"https://en.wikipedia.org/wiki/Golan_Heights",
+	"https://en.wikipedia.org/wiki/Al-Hamidiyah_Souq",
 ]
 script = ["Arabic"]
 demonym = "Syrian"
@@ -103,7 +104,7 @@ slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "Suq al-Hamidiyah / Al-Hamidiyah Souq"
-description = "Covered market street in Damascus running from the old city to the Umayyad Mosque, laid out in the 19th century. Its iron-vaulted roof, food stalls and craft shops make it the busiest bazaar of the city."
+description = "Covered market street inside the old walled city of Damascus, begun around 1780 and extended under Abdul Hamid II, with construction completed in 1884, ending at the Umayyad Mosque plaza. Its iron-vaulted roof, food stalls and craft shops make it the busiest bazaar of the city."
 source = "https://commons.wikimedia.org/wiki/File:Al-Hamidiyah_Souq_02.jpg"
 author = "Bernard Gagnon"
 license = "CC BY-SA 3.0"

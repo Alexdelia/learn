@@ -8,6 +8,9 @@ sources = [
 	"https://en.wikipedia.org/wiki/Languages_of_North_Macedonia",
 	"https://en.wikipedia.org/wiki/Demographics_of_North_Macedonia",
 	"https://www.stat.gov.mk/PrikaziSoopstenie_en.aspx?rbrtxt=146",
+	"https://en.wikipedia.org/wiki/Stone_Bridge_(Skopje)",
+	"https://en.wikipedia.org/wiki/Church_of_St._John_at_Kaneo",
+	"https://en.wikipedia.org/wiki/Municipalities_of_North_Macedonia",
 ]
 script = ["Cyrillic", "Latin"]
 demonym = "Macedonian"
@@ -82,7 +85,7 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 
 [language]
 official = ["Macedonian"]
-minority = ["Albanian"]
+minority = ["Albanian", "Turkish", "Romani"]
 source = "https://en.wikipedia.org/wiki/Languages_of_North_Macedonia"
 
 [[language.spoken]]
@@ -125,7 +128,7 @@ slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
 caption = "Crkva Sveti Jovan Kaneo / Church of St. John at Kaneo"
-description = "A small Orthodox church on a cliff above Lake Ohrid, built in the 13th century. Its terrace looks over the lake towards the Albanian shore and is the most photographed spot in North Macedonia."
+description = "A small Orthodox church on a cliff above Lake Ohrid, built in the 13th century. Its terrace looks over the lake towards the Albanian shore, and the church is one of the most famous buildings in North Macedonia."
 source = "https://commons.wikimedia.org/wiki/File:Church_of_St._John_at_Kaneo_6.jpg"
 author = "kallerna"
 license = "CC BY-SA 4.0"
@@ -144,8 +147,8 @@ license = "CC BY-SA 4.0"
 slot = 5
 kind = "landmark"
 file = "picture-5.jpg"
-caption = "Kameni most / Stone Bridge"
-description = "A stone bridge of six arches across the Vardar in the centre of Skopje, built under the Ottomans in the 15th century. It links the old bazaar with the modern square and is the city's symbol."
+caption = "Kamen most / Stone Bridge"
+description = "A stone bridge of twelve arcs across the Vardar in the centre of Skopje, built under the Ottomans in the 15th century. It links the old bazaar with the modern square and is the city's symbol."
 source = "https://commons.wikimedia.org/wiki/File:08_Skopje.jpg"
 author = "Делфина"
 license = "CC BY-SA 3.0"

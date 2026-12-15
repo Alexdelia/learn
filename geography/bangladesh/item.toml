@@ -5,6 +5,7 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Bangladesh",
 	"https://en.wikipedia.org/wiki/Languages_of_Bangladesh",
+	"https://en.wikipedia.org/wiki/Sixty_Dome_Mosque",
 	"https://bdlaws.minlaw.gov.bd/act-details-367.html",
 	"https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2026/4/ab294617-988e-4afd-ad84-edc58abde8bb.pdf",
 ]
@@ -29,8 +30,8 @@ source = "https://bdlaws.minlaw.gov.bd/act-details-367.html"
 
 [[language.spoken]]
 name = "Bengali"
-share = 99.2
-year = 2023
+share = 99.0
+year = 2022
 source = "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2026/4/ab294617-988e-4afd-ad84-edc58abde8bb.pdf"
 
 [independence]
@@ -133,7 +134,7 @@ slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "Shaṭ Gombuj Masjid / Sixty Dome Mosque"
-description = "A 15th-century mosque in Bagerhat with sixty domes over a wide prayer hall, built during the Bengal Sultanate. It is the largest historic mosque in Bangladesh and part of a UNESCO World Heritage Site."
+description = "A 15th-century mosque in Bagerhat with 81 domes supported by sixty columns over a wide prayer hall, built during the Bengal Sultanate. It is the largest mosque in Bangladesh from the Bengal Sultanate period and part of the UNESCO Mosque City of Bagerhat World Heritage Site."
 source = "https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque_at_Bagerhat_(2).jpg"
 author = "Anup Sadi"
 license = "CC BY-SA 4.0"

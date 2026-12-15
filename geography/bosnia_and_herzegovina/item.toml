@@ -5,6 +5,8 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina",
+	"https://en.wikipedia.org/wiki/1992_Bosnian_independence_referendum",
+	"https://www.wikidata.org/wiki/Q225",
 	"https://en.wikipedia.org/wiki/Demographics_of_Bosnia_and_Herzegovina",
 	"https://bhas.gov.ba/data/Publikacije/Bilteni/2024/DEM_00_2023_TB_1_BS.pdf",
 ]
@@ -15,8 +17,8 @@ driving = "right"
 
 [name]
 official = "Bosnia and Herzegovina"
-variant = ["Bosnia"]
-local = ["Bosna i Hercegovina"]
+variant = ["Bosnia", "Bosnia-Herzegovina"]
+local = ["Bosna i Hercegovina", "Босна и Херцеговина"]
 
 [[capital]]
 city = "Sarajevo"
@@ -77,7 +79,7 @@ file = "outline.svg"
 source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_map_units.geojson"
 
 [independence]
-date = "1992-03-01"
+date = "1992-03-03"
 from = "Yugoslavia"
 
 [[religion]]
@@ -138,10 +140,10 @@ slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "Baščaršija"
-description = "The old bazaar of Sarajevo, with Ottoman-era mosques, caravanserais and craft shops. It is the historic heart of the city."
-source = "https://commons.wikimedia.org/wiki/File:Sarajevo_Bascarsija_from_Trebevic.JPG"
-author = "Julian Nyča"
-license = "CC BY-SA 3.0"
+description = "The Sebilj is an Ottoman-style wooden fountain in the centre of Baščaršija square, Sarajevo's old bazaar and historic heart. People gather around its taps and the surrounding cafes."
+source = "https://commons.wikimedia.org/wiki/File:Sarajevo_-_Sebilj_(49090400881).jpg"
+author = "Fred Romero from Paris, France"
+license = "CC BY 2.0"
 
 [[picture]]
 slot = 5
@@ -149,6 +151,6 @@ kind = "nature"
 file = "picture-5.jpg"
 caption = "Vodopad Kravica / Kravica Falls"
 description = "A broad curtain of waterfalls on the Trebižat river in Herzegovina, up to 25 m high. People swim in the pools below in summer."
-source = "https://commons.wikimedia.org/wiki/File:Waterfalls_Kravica_5,_Bosnia_and_Herzegovina.jpg"
-author = "Matěj Baťha"
-license = "CC BY-SA 2.5"
+source = "https://commons.wikimedia.org/wiki/File:Kravica_Waterfalls,Bosnia_%26_Herzegovina.jpg"
+author = "john mcsporran from Trossachs, Scotland"
+license = "CC BY 2.0"

@@ -122,7 +122,7 @@ since = "2008"
 
 [language]
 official = ["Albanian", "Serbian"]
-minority = ["Turkish", "Bosnian"]
+minority = ["Turkish", "Bosnian", "Romani"]
 source = "https://kryeministri.rks-gov.net/wp-content/uploads/2022/05/LAW_NO._02_L-37_ON_THE_USE_LANGUAGES1344.pdf"
 
 [[language.spoken]]

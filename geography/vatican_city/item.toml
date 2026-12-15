@@ -6,8 +6,11 @@ sources = [
 	"https://en.wikipedia.org/wiki/Vatican_City",
 	"https://en.wikipedia.org/wiki/Holy_See",
 	"https://unterm.un.org/unterm2/en/country",
+	"https://en.wikipedia.org/wiki/Languages_of_Vatican_City",
+	"https://www.wikidata.org/wiki/Q237",
 ]
 script = ["Latin"]
+demonym = "Vatican"
 driving = "right"
 wikipedia = "Vatican City"
 
@@ -52,6 +55,7 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 
 [language]
 official = ["Italian"]
+minority = ["Latin"]
 source = "https://en.wikipedia.org/wiki/Vatican_City"
 
 [independence]
@@ -70,12 +74,12 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
-file = "picture-2.png"
+file = "picture-2.gif"
 caption = ""
-framing = "region"
-source = "https://commons.wikimedia.org/wiki/File:Location_of_the_Vatican_City_in_Europe.svg"
-author = "Elevatorrailfan"
-license = "CC BY-SA 4.0"
+framing = "inset"
+source = "https://commons.wikimedia.org/wiki/File:PAT_-_Vatican_City.gif"
+author = "Ian Macky, PAT Atlas"
+license = "Public domain"
 
 [[picture]]
 slot = 3

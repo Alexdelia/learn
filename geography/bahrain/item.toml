@@ -5,6 +5,9 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Bahrain",
 	"https://www.constituteproject.org/constitution/Bahrain_2017",
+	"https://en.wikipedia.org/wiki/Bahrain_World_Trade_Center",
+	"https://en.wikipedia.org/wiki/Demographics_of_Bahrain",
+	"https://history.state.gov/countries/bahrain",
 ]
 script = ["Arabic"]
 demonym = "Bahraini"
@@ -14,6 +17,7 @@ wikipedia = "Bahrain"
 [name]
 official = "Bahrain"
 long = "Kingdom of Bahrain"
+former = ["State of Bahrain"]
 local = ["البحرين"]
 
 [independence]
@@ -26,6 +30,7 @@ role = "official"
 
 [language]
 official = ["Arabic"]
+second = ["English"]
 source = "https://www.constituteproject.org/constitution/Bahrain_2017"
 
 [code]
@@ -119,7 +124,7 @@ license = "CC BY-SA 3.0"
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
-caption = "Bahrain World Trade Center"
+caption = "Markaz al-Bahrayn al-Tijari al-Alami / Bahrain World Trade Center"
 description = "Twin sail-shaped towers joined by three sky bridges that carry wind turbines. The towers rise on the Manama seafront and are the country's best-known modern landmark."
 source = "https://commons.wikimedia.org/wiki/File:Bahrain_World_trade_Center_.jpg"
 author = "B.alotaby"

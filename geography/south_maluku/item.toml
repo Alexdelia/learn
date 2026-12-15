@@ -4,7 +4,7 @@ host = ["Indonesia"]
 sources = [
 	"https://en.wikipedia.org/wiki/Republic_of_South_Maluku",
 	"https://en.wikipedia.org/wiki/Invasion_of_Ambon",
-	"https://en.wikipedia.org/wiki/Maluku_(province)",
+	"https://en.wikipedia.org/wiki/Fort_Belgica",
 ]
 script = ["Latin"]
 demonym = "South Moluccan"
@@ -27,29 +27,16 @@ scope = "part"
 state = "frozen"
 since = "1950"
 
+[independence]
+date = "1950-04-25"
+from = "United States of Indonesia"
+
 [[conflict]]
 start = "1950-09-28"
 end = "1963-12-02"
 side = ["Indonesia", "Republic of South Maluku"]
 outcome = "RMS defeated on Ambon in 1950; guerrilla on Seram ended in 1963; government in exile in the Netherlands since 1966"
 source = "https://en.wikipedia.org/wiki/Republic_of_South_Maluku"
-
-[[host_share]]
-host = "Indonesia"
-population = 0.7
-area = 2.4
-year = 2025
-source = "https://en.wikipedia.org/wiki/Maluku_(province)"
-
-[population]
-value = 1970563
-year = 2025
-source = "https://en.wikipedia.org/wiki/Maluku_(province)"
-
-[area]
-value = 46158.3
-year = 2025
-source = "https://en.wikipedia.org/wiki/Maluku_(province)"
 
 [[picture]]
 slot = 1
@@ -75,7 +62,7 @@ slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
 caption = "Ambon"
-description = "The letter sign above the bay of Ambon, the capital of Maluku and of the short-lived Republic of South Maluku. The city is known for its music, and the sign marks its UNESCO title as a city of music."
+description = "The letter sign above the bay of Ambon, the capital of Maluku and of the short-lived Republic of South Maluku. The city is known for its music."
 source = "https://commons.wikimedia.org/wiki/File:Ambon_City_of_Music.jpg"
 author = "Trifosa18"
 license = "CC BY-SA 4.0"
@@ -92,10 +79,10 @@ license = "CC BY-SA 4.0"
 
 [[picture]]
 slot = 5
-kind = "use"
+kind = "landmark"
 file = "picture-5.jpg"
-caption = "Pala / nutmeg"
-description = "A nutmeg fruit split open to show the red mace around the seed. The Banda Islands of Maluku were the only source of nutmeg in the world, and the spice trade drove the colonial history of the region."
-source = "https://commons.wikimedia.org/wiki/File:Nutmeg_fruit_with_mace.jpg"
-author = "Schlawensko"
-license = "CC BY-SA 4.0"
+caption = "Benteng Belgica / Fort Belgica"
+description = "The Dutch Fort Belgica on Banda Neira in the Banda Islands, Maluku. It guarded the nutmeg trade in the period when Banda was the only place in the world producing nutmeg."
+source = "https://commons.wikimedia.org/wiki/File:Fort_Belgica_01.JPG"
+author = "Anton Leddin"
+license = "CC BY-SA 3.0"

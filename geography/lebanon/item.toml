@@ -4,7 +4,7 @@ un = "member"
 sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Lebanon",
-	"https://www.constituteproject.org/constitution/Lebanon_1995",
+	"https://www.constituteproject.org/constitution/Lebanon_2004?lang=en",
 	"https://en.wikipedia.org/wiki/Languages_of_Lebanon",
 ]
 script = ["Arabic", "Latin"]
@@ -90,11 +90,11 @@ license = "CC BY-SA 3.0"
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
-caption = "Jbeil / Byblos"
-description = "One of the oldest continuously inhabited towns in the world, on the coast north of Beirut. Its Phoenician temples, Roman theatre and medieval castle stand beside the harbour."
-source = "https://commons.wikimedia.org/wiki/File:Byblos_Libanon_2003.JPG"
-author = "Orient at de.wikipedia"
-license = "CC BY-SA 2.0 de"
+caption = "Qalaat Jbeil / Byblos Castle"
+description = "Crusader castle built in the 12th century in Byblos, on Lebanon's coast. It stands beside the Phoenician archaeological site, among the ruins of one of the world's oldest continuously inhabited towns."
+source = "https://commons.wikimedia.org/wiki/File:Byblos_Castle_2009.jpg"
+author = "Peripitus"
+license = "CC BY-SA 3.0"
 
 [[picture]]
 slot = 4
@@ -118,13 +118,13 @@ license = "CC BY 4.0"
 
 [[picture]]
 slot = 6
-kind = "nature"
+kind = "landmark"
 file = "picture-6.jpg"
-caption = "Wadi Qadisha / Qadisha Valley"
-description = "Deep gorge cut into the Mount Lebanon range, lined with cave monasteries and hermitages used by Christian communities for centuries. UNESCO lists it as a cultural landscape."
-source = "https://commons.wikimedia.org/wiki/File:Qadisha_Valley,_Aerial_View_From_Qannoubine_Monastery.jpg"
-author = "Evan Williams"
-license = "CC BY-SA 4.0"
+caption = "Mar Lishaa / Monastery of Mar Elisha"
+description = "Cliffside monastery in Lebanon's Qadisha Valley, mentioned first in the 14th century. Its communal church includes four chapels cut into the rock face, in a valley long used by Christian monastic communities."
+source = "https://commons.wikimedia.org/wiki/File:The_Monastery_of_Mar_Elisha_2,_Kadisha_Valley,_Lebanon.jpg"
+author = "Vyacheslav Argenberg"
+license = "CC BY 4.0"
 
 [[capital]]
 city = "Beirut"

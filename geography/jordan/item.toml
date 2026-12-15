@@ -4,6 +4,7 @@ un = "member"
 sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Jordan",
+	"https://en.wikipedia.org/wiki/Demographics_of_Jordan",
 	"https://www.constituteproject.org/constitution/Jordan_2016",
 ]
 script = ["Arabic"]
@@ -14,6 +15,7 @@ wikipedia = "Jordan"
 [name]
 official = "Jordan"
 long = "Hashemite Kingdom of Jordan"
+former = ["Transjordan", "Emirate of Transjordan"]
 local = ["الأردن"]
 
 [independence]
@@ -26,6 +28,7 @@ role = "official"
 
 [language]
 official = ["Arabic"]
+second = ["English"]
 source = "https://www.constituteproject.org/constitution/Jordan_2016"
 
 [code]

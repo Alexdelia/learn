@@ -8,6 +8,8 @@ sources = [
 	"https://en.wikipedia.org/wiki/Languages_of_Senegal",
 	"https://www.constituteproject.org/constitution/Senegal_2016.pdf?lang=en",
 	"https://www.vie-publique.sn/docs/f5ae8d48-de94-4dea-882b-990bdfa1958d/etat-structure-urbanisation-caracteristiques-socioculturelles-population-rgph-5-2023-ansd.pdf",
+	"https://en.wikipedia.org/wiki/History_of_Senegal",
+	"https://en.wikipedia.org/wiki/House_of_Slaves",
 ]
 script = ["Latin"]
 demonym = "Senegalese"
@@ -27,24 +29,6 @@ role = "official"
 official = ["French"]
 minority = ["Wolof", "Pulaar", "Serer", "Diola", "Mandinka", "Soninke"]
 source = "https://www.constituteproject.org/constitution/Senegal_2016.pdf?lang=en"
-
-[[language.spoken]]
-name = "Wolof"
-share = 53.5
-year = 2023
-source = "https://www.vie-publique.sn/docs/f5ae8d48-de94-4dea-882b-990bdfa1958d/etat-structure-urbanisation-caracteristiques-socioculturelles-population-rgph-5-2023-ansd.pdf"
-
-[[language.spoken]]
-name = "Pulaar"
-share = 26.3
-year = 2023
-source = "https://www.vie-publique.sn/docs/f5ae8d48-de94-4dea-882b-990bdfa1958d/etat-structure-urbanisation-caracteristiques-socioculturelles-population-rgph-5-2023-ansd.pdf"
-
-[[language.spoken]]
-name = "Serer"
-share = 9.6
-year = 2023
-source = "https://www.vie-publique.sn/docs/f5ae8d48-de94-4dea-882b-990bdfa1958d/etat-structure-urbanisation-caracteristiques-socioculturelles-population-rgph-5-2023-ansd.pdf"
 
 [independence]
 date = "1960-04-04"
@@ -116,8 +100,8 @@ license = "CC BY-SA 3.0"
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
-caption = "Île de Gorée / Gorée Island"
-description = "A small car-free island off Dakar with colourful colonial houses and the House of Slaves, a memorial to the Atlantic slave trade and a UNESCO site."
+caption = "Maison des esclaves / House of Slaves"
+description = "The pink-walled courtyard and stairwell of the Maison des esclaves, a former slave-trading house on Gorée Island off Dakar. Now a museum and memorial to the Atlantic slave trade, it is visited by tourists and pilgrims remembering enslaved Africans."
 source = "https://commons.wikimedia.org/wiki/File:Gor%C3%A9e_-_Maison_des_esclaves_(2).JPG"
 author = "HaguardDuNord"
 license = "CC BY-SA 3.0"

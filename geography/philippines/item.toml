@@ -6,7 +6,6 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Philippines",
 	"https://en.wikipedia.org/wiki/Languages_of_the_Philippines",
-	"https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing",
 	"https://www.officialgazette.gov.ph/constitutions/1987-constitution/",
 ]
 script = ["Latin"]
@@ -28,36 +27,6 @@ note = "seat of government is Metro Manila"
 official = ["Filipino", "English"]
 minority = ["Aklanon", "Bikol", "Cebuano", "Chavacano", "Hiligaynon", "Ibanag", "Ilocano", "Ivatan", "Kapampangan", "Kinaray-a", "Maguindanao", "Maranao", "Pangasinan", "Sambal", "Surigaonon", "Tagalog", "Tausug", "Waray", "Yakan"]
 source = "https://www.officialgazette.gov.ph/constitutions/1987-constitution/"
-
-[[language.spoken]]
-name = "Tagalog"
-share = 39.9
-year = 2020
-source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
-
-[[language.spoken]]
-name = "Bisaya/Binisaya"
-share = 16.0
-year = 2020
-source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
-
-[[language.spoken]]
-name = "Hiligaynon"
-share = 7.3
-year = 2020
-source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
-
-[[language.spoken]]
-name = "Ilocano"
-share = 7.1
-year = 2020
-source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
-
-[[language.spoken]]
-name = "Cebuano"
-share = 6.5
-year = 2020
-source = "https://psa.gov.ph/content/tagalog-most-widely-spoken-language-home-2020-census-population-and-housing"
 
 [independence]
 date = "1946-07-04"

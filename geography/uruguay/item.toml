@@ -8,6 +8,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Languages_of_Uruguay",
 	"https://www.impo.com.uy/bases/leyes/18437-2008/40",
 	"https://www.impo.com.uy/bases/leyes/17378-2001/1",
+	"https://en.wikipedia.org/wiki/Uruguayan_Sign_Language",
 ]
 script = ["Latin"]
 demonym = "Uruguayan"
@@ -23,9 +24,8 @@ city = "Montevideo"
 role = "official"
 
 [language]
-official = ["Spanish"]
-minority = ["Portuguese", "Uruguayan Sign Language"]
-source = "https://www.impo.com.uy/bases/leyes/18437-2008/40"
+official = ["Spanish", "Uruguayan Sign Language"]
+source = "https://www.impo.com.uy/bases/leyes/17378-2001/1"
 
 [code]
 alpha_2 = "UY"

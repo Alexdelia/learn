@@ -6,9 +6,10 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/2017_Kurdistan_Region_independence_referendum",
 	"https://en.wikipedia.org/wiki/Kurdish%E2%80%93Turkish_conflict_(1978%E2%80%93present)",
+	"https://en.wikipedia.org/wiki/Kurdish_alphabets",
 ]
-script = ["Latin", "Arabic", "Cyrillic"]
-demonym = "Kurdish"
+script = ["Latin", "Arabic"]
+demonym = "Kurd"
 wikipedia = "Kurdistan"
 
 [name]
@@ -26,7 +27,8 @@ source = "https://en.wikipedia.org/wiki/2017_Kurdistan_Region_independence_refer
 
 [[conflict]]
 start = "1978-11-27"
-outcome = "ongoing"
+end = "2025-05-12"
+outcome = "2025 PKK-Turkey peace process; PKK declared a ceasefire on 1 March 2025 and announced its disbandment on 12 May 2025"
 side = ["PKK", "Türkiye"]
 source = "https://en.wikipedia.org/wiki/Kurdish%E2%80%93Turkish_conflict_(1978%E2%80%93present)"
 

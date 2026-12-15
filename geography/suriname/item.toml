@@ -5,6 +5,12 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Suriname",
+	"https://en.wikipedia.org/wiki/Saint_Peter_and_Paul_Cathedral,_Paramaribo",
+	"https://suriname-languages.sil.org/",
+	"https://en.wikipedia.org/wiki/Borders_of_Suriname",
+	"https://en.wikipedia.org/wiki/Tigri_Area",
+	"https://en.wikipedia.org/wiki/France%E2%80%93Suriname_border",
+	"https://en.wikipedia.org/wiki/Central_Suriname_Nature_Reserve",
 ]
 script = ["Latin"]
 demonym = "Surinamese"
@@ -14,14 +20,28 @@ wikipedia = "Suriname"
 [name]
 official = "Suriname"
 long = "Republic of Suriname"
+variant = ["Surinam"]
 former = ["Dutch Guiana"]
 
 [[capital]]
 city = "Paramaribo"
 role = "official"
 
+[[claim]]
+claimant = "Guyana"
+scope = "part"
+state = "disputed"
+since = "1961"
+
+[[claim]]
+claimant = "France"
+scope = "part"
+state = "disputed"
+since = "1891"
+
 [language]
 official = ["Dutch"]
+second = ["Sranan Tongo"]
 source = "https://en.wikipedia.org/wiki/Suriname"
 
 [code]
@@ -115,7 +135,7 @@ slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
 caption = "Sint-Petrus-en-Pauluskathedraal / Saint Peter and Paul Cathedral"
-description = "A Roman Catholic cathedral in Paramaribo, built of wood in the 19th century and one of the largest wooden buildings in the Western Hemisphere. Its painted wooden interior is open to visitors."
+description = "A Roman Catholic cathedral in Paramaribo, built of wood in the 19th century and one of the largest wooden buildings in the Western Hemisphere. Its interior is built of unpainted Surinamese cedar."
 source = "https://commons.wikimedia.org/wiki/File:Cathedral_Paramaribo.jpg"
 author = "Natanael filemon"
 license = "CC BY-SA 3.0"
@@ -134,11 +154,11 @@ license = "CC BY-SA 4.0"
 slot = 5
 kind = "nature"
 file = "picture-5.jpg"
-caption = "Centraal Suriname Natuurreservaat / Central Suriname Nature Reserve"
-description = "A vast rainforest reserve in the interior of Suriname, a UNESCO World Heritage Site. Its rivers, rapids and granite domes shelter jaguars, toucans and howler monkeys."
-source = "https://commons.wikimedia.org/wiki/File:Morning_fog_(2719242329).jpg"
-author = "Jan Willem Broekema from Leiden, The Netherlands"
-license = "CC BY-SA 2.0"
+caption = "Voltzberg"
+description = "The Voltzberg granite dome in the Central Suriname Nature Reserve, rising above the rainforest. It is the best-known granite dome in the UNESCO World Heritage reserve."
+source = "https://commons.wikimedia.org/wiki/File:Voltzberg_Mountain_top.jpg"
+author = "Jan Willem Broekema from Leiden, The Netherlands, Hans Erren (cropped version)"
+license = "CC BY-SA 4.0"
 
 [independence]
 date = "1975-11-25"

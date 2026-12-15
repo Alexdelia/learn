@@ -7,6 +7,11 @@ sources = [
 	"https://www.constituteproject.org/constitution/Spain_2011",
 	"https://en.wikipedia.org/wiki/Languages_of_Spain",
 	"https://en.wikipedia.org/wiki/List_of_IOC_country_codes",
+	"https://en.wikipedia.org/wiki/Plazas_de_soberan%C3%ADa",
+	"https://en.wikipedia.org/wiki/Olivenza",
+	"https://en.wikipedia.org/wiki/Asturian_language",
+	"https://en.wikipedia.org/wiki/Aragonese_language",
+	"https://en.wikipedia.org/wiki/Leonese_language",
 ]
 script = ["Latin"]
 demonym = "Spaniard"
@@ -21,6 +26,18 @@ local = ["España", "Reino de España"]
 [[capital]]
 city = "Madrid"
 role = "official"
+
+[[claim]]
+claimant = "Morocco"
+scope = "part"
+state = "disputed"
+since = "1956"
+
+[[claim]]
+claimant = "Portugal"
+scope = "part"
+state = "frozen"
+since = "1815"
 
 [code]
 alpha_2 = "ES"
@@ -86,7 +103,7 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 
 [language]
 official = ["Spanish"]
-minority = ["Catalan", "Galician", "Basque", "Aranese"]
+minority = ["Catalan", "Galician", "Basque", "Aranese", "Asturian", "Aragonese", "Leonese"]
 source = "https://www.constituteproject.org/constitution/Spain_2011"
 
 [[language.spoken]]

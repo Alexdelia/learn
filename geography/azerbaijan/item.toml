@@ -5,6 +5,8 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://en.wikipedia.org/wiki/Azerbaijan",
 	"https://stat.gov.az/menu/6/statistical_yearbooks/source/Siyahiyaalinma-2019,%20Cild%20B.zip",
+	"https://en.wikipedia.org/wiki/Maiden_Tower_(Baku)",
+	"https://en.wikipedia.org/wiki/Azerbaijani_manat",
 ]
 script = ["Latin"]
 demonym = "Azerbaijani"
@@ -52,7 +54,7 @@ source = "https://www.wikidata.org/wiki/Q227"
 [[currency]]
 name = "Azerbaijani manat"
 code = "AZN"
-symbol = "A.M."
+symbol = "₼"
 
 [population]
 value = 10246996
@@ -108,7 +110,7 @@ license = "Public domain"
 [[picture]]
 slot = 2
 kind = "map"
-framing = "globe"
+framing = "inset"
 file = "picture-2.png"
 caption = ""
 source = "https://commons.wikimedia.org/wiki/File:Azerbaijan_orthographic_projection.svg"
@@ -130,7 +132,7 @@ slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "Qız Qalası / Maiden Tower"
-description = "A cylindrical stone tower in the walled old city of Baku, at least a thousand years old. Visitors climb its spiral staircase for views over the bay and the medieval streets below."
+description = "A cylindrical stone tower in the walled old city of Baku, dating in its present form to the 12th century. Visitors climb its spiral staircase for views over the bay and the medieval streets below."
 source = "https://commons.wikimedia.org/wiki/File:Maiden_tower_IMG_8521.jpg"
 author = "AlixSaz"
 license = "CC BY-SA 4.0"

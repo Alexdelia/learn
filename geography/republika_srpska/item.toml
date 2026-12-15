@@ -5,6 +5,8 @@ sources = [
 	"https://en.wikipedia.org/wiki/Republika_Srpska",
 	"http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf",
 	"https://en.wikipedia.org/wiki/Government_of_Republika_Srpska",
+	"https://en.wikipedia.org/wiki/Politics_of_Republika_Srpska",
+	"https://en.wikipedia.org/wiki/Bosnian_War",
 ]
 script = ["Cyrillic", "Latin"]
 wikipedia = "Republika Srpska"
@@ -12,6 +14,7 @@ driving = "right"
 
 [name]
 official = "Republika Srpska"
+long = "Republic of Srpska"
 local = ["Република Српска"]
 
 [[capital]]
@@ -58,11 +61,18 @@ control = [
 ]
 source = "https://en.wikipedia.org/wiki/Government_of_Republika_Srpska"
 
+[[conflict]]
+start = "1992"
+end = "1995"
+side = ["Army of Republika Srpska", "Army of the Republic of Bosnia and Herzegovina"]
+outcome = "entity recognised within Bosnia and Herzegovina by the Dayton Agreement"
+source = "https://en.wikipedia.org/wiki/Bosnian_War"
+
 [[host_share]]
 host = "Bosnia and Herzegovina"
-population = 35.2
-area = 48.1
-year = 2025
+population = 34.8
+area = 48.0
+year = 2013
 source = "https://en.wikipedia.org/wiki/Republika_Srpska"
 
 [population]
@@ -93,8 +103,14 @@ year = 2013
 source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
 
 [[religion]]
+group = "unaffiliated"
+share = 0.6
+year = 2013
+source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
+
+[[religion]]
 group = "other"
-share = 2.2
+share = 1.6
 year = 2013
 source = "http://www2.rzs.rs.ba/static/uploads/bilteni/popis/rezultati_popisa/Results_of_the_Census_2013.pdf"
 
@@ -131,18 +147,18 @@ license = "CC BY-SA 4.0"
 slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
-caption = "Trebinje"
-description = "A town on the Trebišnjica river in southern Herzegovina, with stone houses, plane trees and a hilltop monastery. Its old town and the nearby Arslanagić bridge are a common day trip."
-source = "https://commons.wikimedia.org/wiki/File:Trebinje_Altstadt.jpg"
-author = "Alekscg"
-license = "CC BY-SA 4.0"
+caption = "Arslanagića most / Arslanagić bridge"
+description = "An Ottoman stone bridge over the Trebišnjica at Trebinje, built in 1574 for Grand Vizier Sokollu Mehmed Pasha and rebuilt in 1972. It was an important trading link over the river between Novi (Herceg Novi) and Ragusa (Dubrovnik)."
+source = "https://commons.wikimedia.org/wiki/File:Puente_Arslanagi%C4%87,_Trebinje,_Bosnia_y_Herzegovina,_2014-04-14,_DD_28.jpg"
+author = "Diego Delso"
+license = "CC BY-SA 3.0"
 
 [[picture]]
 slot = 5
 kind = "nature"
 file = "picture-5.jpg"
-caption = "Sutjeska"
-description = "A national park in the Dinaric Alps with the Perućica primeval forest and the Sutjeska gorge. It was the site of a major World War II battle."
-source = "https://commons.wikimedia.org/wiki/File:NP001_nacionalni_park_sutjeska_perucica.jpg"
-author = "Budzak2"
-license = "CC BY-SA 4.0"
+caption = "Vodopad Skakavac / Skakavac waterfall"
+description = "A thin waterfall dropping down a forested cliff in the Perućica primeval forest. Perućica lies in Sutjeska National Park in Republika Srpska."
+source = "https://commons.wikimedia.org/wiki/File:Skakavac_Waterfall_(7901931304).jpg"
+author = "Erwan Martin from Plouzané, France"
+license = "CC BY 2.0"

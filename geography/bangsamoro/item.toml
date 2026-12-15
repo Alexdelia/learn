@@ -3,11 +3,13 @@ kind = "movement"
 host = ["Philippines"]
 sources = [
 	"https://en.wikipedia.org/wiki/Bangsamoro",
+	"https://en.wikipedia.org/wiki/2019_Bangsamoro_autonomy_plebiscite",
 	"https://en.wikipedia.org/wiki/Moro_conflict",
 	"https://en.wikipedia.org/wiki/Bangsamoro_Islamic_Freedom_Fighters",
-	"https://psa.gov.ph/system/files/phcd/2024%20POPCEN%20Press%20Release_BARMM_ONS-signed.pdf",
+	"https://psa.gov.ph/classification/psgc/provinces/1900000000",
 	"https://psa.gov.ph/system/files/phcd/PD_Press%20Release_%2004-08-26.pdf",
 	"https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing",
+	"https://psa.gov.ph/system/files/phcd/3_Statistical%20Table%20for%20Religious%20Affiliation%20%28for%20Posting%29_RML_12082022_PMMJ_CRD_1.xlsx",
 	"https://sc.judiciary.gov.ph/sc-upholds-validity-of-bangsamoro-organic-law-declares-sulu-not-part-of-bangsamoro-region",
 	"https://api.worldbank.org/v2/country/PHL/indicator/SP.POP.TOTL?format=json&date=2024",
 	"https://api.worldbank.org/v2/country/PHL/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
@@ -30,7 +32,7 @@ note = "de facto seat; de jure seat moved to Parang in 2023"
 [population]
 value = 4545486
 year = 2024
-source = "https://psa.gov.ph/system/files/phcd/2024%20POPCEN%20Press%20Release_BARMM_ONS-signed.pdf"
+source = "https://psa.gov.ph/classification/psgc/provinces/1900000000"
 
 [area]
 value = 14478.1
@@ -44,6 +46,14 @@ area = 4.8
 year = 2024
 source = "https://api.worldbank.org/v2/country/PHL/indicator/SP.POP.TOTL?format=json&date=2024"
 
+[[referendum]]
+date = "2019-01-21"
+question = "Are you willing to adopt the Republic Act No. 11054 also known as \"Organic Law for the Bangsamoro Autonomous Region in Muslim Mindanao\"?"
+recognized = true
+turnout = 87.8
+yes = 88.6
+source = "https://en.wikipedia.org/wiki/2019_Bangsamoro_autonomy_plebiscite"
+
 [[currency]]
 name = "Philippine peso"
 code = "PHP"
@@ -51,19 +61,19 @@ symbol = "₱"
 
 [[religion]]
 group = "muslim"
-share = 90.9
+share = 89.8
 year = 2020
 source = "https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing"
 
 [[religion]]
 group = "christian"
-share = 5.3
+share = 9.4
 year = 2020
 source = "https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing"
 
 [[religion]]
 group = "other"
-share = 3.8
+share = 0.8
 year = 2020
 source = "https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing"
 
@@ -77,7 +87,7 @@ source = "https://en.wikipedia.org/wiki/Moro_conflict"
 [government]
 name = "Bangsamoro Government"
 since = "2019-03-29"
-control = ["Basilan", "Lanao del Sur", "Maguindanao del Norte", "Maguindanao del Sur", "Tawi-Tawi", "Cotabato City", "Special Geographic Area"]
+control = ["Basilan (except Isabela City)", "Lanao del Sur", "Maguindanao del Norte", "Maguindanao del Sur", "Tawi-Tawi", "Cotabato City", "Special Geographic Area"]
 source = "https://en.wikipedia.org/wiki/Bangsamoro"
 
 [[picture]]
@@ -107,16 +117,6 @@ caption = "Marawi Grand Mosque"
 description = "The grand mosque of Marawi, the largest city of Lanao del Sur, with white walls and gold domes. It was restored after the 2017 siege and is the main mosque of the Maranao heartland."
 source = "https://commons.wikimedia.org/wiki/File:Marawi_Grand_Mosque_(Disalongan_Street,_Marawi,_Lanao_Del_Sur;_10-14-2023).jpg"
 author = "Patrickroque01"
-license = "CC BY-SA 4.0"
-
-[[picture]]
-slot = 4
-kind = "nature"
-file = "picture-4.jpg"
-caption = "Lake Lanao"
-description = "The largest lake of Mindanao and the cultural heartland of the Maranao people, whose villages and traditions line its shores. It also feeds the Agus hydroelectric plants."
-source = "https://commons.wikimedia.org/wiki/File:Lake_Lanao_Marawi_City.jpg"
-author = "PeterParker22"
 license = "CC BY-SA 4.0"
 
 [[picture]]

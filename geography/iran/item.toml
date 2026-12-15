@@ -26,6 +26,36 @@ role = "official"
 official = ["Persian"]
 source = "https://en.wikipedia.org/wiki/Iran"
 
+[[language.spoken]]
+name = "Persian"
+share = 63.3
+year = 2016
+source = "https://en.wikipedia.org/wiki/Languages_of_Iran"
+
+[[language.spoken]]
+name = "Azerbaijani"
+share = 13.0
+year = 2016
+source = "https://en.wikipedia.org/wiki/Languages_of_Iran"
+
+[[language.spoken]]
+name = "Kurdish"
+share = 7.0
+year = 2016
+source = "https://en.wikipedia.org/wiki/Languages_of_Iran"
+
+[[language.spoken]]
+name = "Gilaki"
+share = 3.6
+year = 2016
+source = "https://en.wikipedia.org/wiki/Languages_of_Iran"
+
+[[language.spoken]]
+name = "Mazandarani"
+share = 3.0
+year = 2016
+source = "https://en.wikipedia.org/wiki/Languages_of_Iran"
+
 [code]
 alpha_2 = "IR"
 alpha_3 = "IRN"

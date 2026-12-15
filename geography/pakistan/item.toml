@@ -8,6 +8,7 @@ sources = [
 	"https://www.na.gov.pk/uploads/documents/67b5658558e94_594.pdf",
 	"https://www.sindhlaws.gov.pk/setup/publications_SindhCode/PUB-15-000291.pdf",
 	"https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf",
+	"https://en.wikipedia.org/wiki/Kashmir_conflict",
 ]
 wikipedia = "Pakistan"
 driving = "left"
@@ -23,6 +24,12 @@ local = ["پاکستان"]
 city = "Islamabad"
 role = "official"
 
+[[claim]]
+claimant = "India"
+scope = "part"
+state = "disputed"
+since = "1947"
+
 [language]
 official = ["Urdu", "English"]
 minority = ["Sindhi"]
@@ -36,7 +43,7 @@ source = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_1
 
 [[language.spoken]]
 name = "Pashto"
-share = 18.2
+share = 18.1
 year = 2023
 source = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_11_national.pdf"
 
@@ -106,7 +113,7 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [[religion]]
 group = "muslim"
-share = 96.6
+share = 96.5
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 

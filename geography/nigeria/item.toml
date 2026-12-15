@@ -7,8 +7,8 @@ sources = [
 	"https://en.wikipedia.org/wiki/Nigeria",
 	"https://en.wikipedia.org/wiki/Languages_of_Nigeria",
 	"https://www.constituteproject.org/constitution/Nigeria_1999?lang=en",
-	"https://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/nig_r7_sor_28032018_eng.pdf",
-	"https://www.afrobarometer.org/wp-content/uploads/2022/11/NIG_R7.Codebook_11sept20_final.pdf",
+	"https://www.wikidata.org/wiki/Q1033",
+	"https://en.wikipedia.org/wiki/Owu_Waterfalls",
 	"https://en.wikipedia.org/wiki/Zuma_Rock",
 ]
 script = ["Latin"]
@@ -19,6 +19,7 @@ wikipedia = "Nigeria"
 [name]
 official = "Nigeria"
 long = "Federal Republic of Nigeria"
+local = ["Nijeriya", "Naigeria", "Nàìjíríà"]
 
 [[capital]]
 city = "Abuja"
@@ -28,24 +29,6 @@ role = "official"
 official = ["English"]
 minority = ["Hausa", "Igbo", "Yoruba"]
 source = "https://www.constituteproject.org/constitution/Nigeria_1999?lang=en"
-
-[[language.spoken]]
-name = "Hausa"
-share = 23
-year = 2017
-source = "https://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/nig_r7_sor_28032018_eng.pdf"
-
-[[language.spoken]]
-name = "Yoruba"
-share = 21
-year = 2017
-source = "https://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/nig_r7_sor_28032018_eng.pdf"
-
-[[language.spoken]]
-name = "Igbo"
-share = 16
-year = 2017
-source = "https://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/nig_r7_sor_28032018_eng.pdf"
 
 [independence]
 date = "1960-10-01"
@@ -154,4 +137,14 @@ caption = "Osun-Osogbo Sacred Grove"
 description = "Carved concrete and iron sculpture rising among the trees of the grove, part of the sacred art made for the goddess Osun since the 1950s; the grove is a UNESCO World Heritage Site."
 source = "https://commons.wikimedia.org/wiki/File:Sculpture_at_Osun_Osogbo_Grove,_Osun_State,_Nigeria.jpg"
 author = "Oluwatosinladeloye"
+license = "CC BY-SA 4.0"
+
+[[picture]]
+slot = 6
+kind = "nature"
+file = "picture-6.jpg"
+caption = "Owu Waterfalls"
+description = "A single-drop waterfall cascading about 100 m down a forested escarpment at Owa Kajola in Kwara State, described as the tallest waterfall in West Africa."
+source = "https://commons.wikimedia.org/wiki/File:Owu_Waterfalls_waterdrop.jpg"
+author = "Josedimaria237"
 license = "CC BY-SA 4.0"

@@ -6,6 +6,10 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Malta",
 	"https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf",
+	"https://en.wikipedia.org/wiki/Languages_of_Malta",
+	"https://www.maltatoday.com.mt/news/national/63266/parliament_gives_maltese_sign_language_official_recognition",
+	"https://nso.gov.mt/wp-content/uploads/volume3-Census-of-Population-2021.pdf",
+	"https://en.wikipedia.org/wiki/%C4%A6a%C4%A1ar_Qim",
 ]
 script = ["Latin"]
 demonym = "Maltese"
@@ -21,15 +25,21 @@ city = "Valletta"
 role = "official"
 
 [language]
-official = ["Maltese", "English"]
+official = ["Maltese", "English", "Maltese Sign Language"]
 second = ["English"]
-source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
+source = "https://www.maltatoday.com.mt/news/national/63266/parliament_gives_maltese_sign_language_official_recognition"
 
 [[language.spoken]]
 name = "Maltese"
-share = 97.0
-year = 2012
-source = "https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf"
+share = 70.9
+year = 2021
+source = "https://nso.gov.mt/wp-content/uploads/volume3-Census-of-Population-2021.pdf"
+
+[[language.spoken]]
+name = "English"
+share = 10.1
+year = 2021
+source = "https://nso.gov.mt/wp-content/uploads/volume3-Census-of-Population-2021.pdf"
 
 [code]
 alpha_2 = "MT"
@@ -143,7 +153,7 @@ slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
 caption = "Ħaġar Qim"
-description = "A megalithic temple complex of about 3600–3200 BC, older than the pyramids. Its largest stone weighs about 20 tonnes."
+description = "A megalithic temple complex of about 3600–3200 BC, older than the pyramids. Its largest stone weighs about 57 tons."
 source = "https://commons.wikimedia.org/wiki/File:Facade_Hagar_Qim.jpg"
 author = "Hamelin de Guettelet"
 license = "CC BY-SA 3.0"

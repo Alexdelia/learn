@@ -5,6 +5,8 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Greece",
+	"https://en.wikipedia.org/wiki/Mount_Olympus",
+	"https://en.wikipedia.org/wiki/Chapel_of_the_Prophet_Elias,_Mount_Olympus",
 	"https://ec.europa.eu/assets/eac/languages/policy/strategic-framework/documents/ebs_386_en.pdf",
 ]
 script = ["Greek"]
@@ -153,7 +155,7 @@ slot = 6
 kind = "nature"
 file = "picture-6.jpg"
 caption = "Olympos / Mount Olympus"
-description = "Greece's highest mountain at 2,917 m, the mythical home of the gods. Its national park is known for vultures and alpine plants."
-source = "https://commons.wikimedia.org/wiki/File:Olympus_National_Park_30.jpg"
-author = "kallerna"
+description = "Greece's highest mountain at 2,917 m, the mythical home of the gods. Hikers gather by the stone chapel of Prophet Elias on a summit near Mytikas and Stefani, its highest peaks."
+source = "https://commons.wikimedia.org/wiki/File:Prophet_Elias_peak_and_chapel_(Mount_Olympus).jpg"
+author = "Pavlos1988"
 license = "CC BY-SA 4.0"

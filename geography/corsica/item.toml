@@ -11,6 +11,9 @@ sources = [
 	"https://en.wikipedia.org/wiki/Corsican_conflict",
 	"https://www.conseil-constitutionnel.fr/en/constitution-of-4-october-1958",
 	"https://www.isula.corsica/Cumpetenze-di-a-Cullettivita-di-Corsica_a41.html",
+	"https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=json&date=2025",
+	"https://api.worldbank.org/v2/country/FRA/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+	"https://draaf.corse.agriculture.gouv.fr/IMG/pdf/memento-2024_publi.pdf",
 ]
 
 [name]
@@ -40,7 +43,7 @@ source = "https://en.wikipedia.org/wiki/Corsica"
 
 [[referendum]]
 date = "2003-07-06"
-question = "Do you approve of the proposed changes to the institutional organisation of Corsica?"
+question = "Do you approve of the proposed suggestions to change the institutional organisation of Corsica represented in law 2003-486 of June 10, 2003?"
 recognized = true
 turnout = 60.5
 yes = 49.0
@@ -65,7 +68,7 @@ source = "https://www.insee.fr/fr/statistiques/8721456"
 [area]
 value = 8722.0
 year = 2024
-source = "https://en.wikipedia.org/wiki/Corsica"
+source = "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/memento-2024_publi.pdf"
 
 [[picture]]
 slot = 1
@@ -80,9 +83,9 @@ slot = 2
 kind = "map"
 framing = "region"
 file = "picture-2.png"
-source = "https://commons.wikimedia.org/wiki/File:Corsica_in_Europe.svg"
-author = "OttavianoUrsu"
-license = "CC BY-SA 4.0"
+source = "https://commons.wikimedia.org/wiki/File:Corsica_in_its_region.svg"
+author = "Greece_in_its_region.svg: TUBS derivative work: Aplaice"
+license = "CC BY-SA 3.0"
 
 [[picture]]
 slot = 3
@@ -98,7 +101,7 @@ license = "CC BY-SA 3.0"
 slot = 4
 kind = "nature"
 file = "picture-4.jpg"
-caption = "Calanche di Piana / Calanques de Piana"
+caption = "Calanche di Piana / Calanques of Piana"
 description = "Red granite rock towers above the Gulf of Porto in south-west Corsica, shaped by wind and water into spires and hollows. The D81 road winds through them, and the site is part of a UNESCO World Heritage area."
 source = "https://commons.wikimedia.org/wiki/File:01_Calanche_Piana.jpg"
 author = "Myrabella"

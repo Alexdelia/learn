@@ -9,6 +9,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/Eastern_Region,_Nigeria",
 	"https://en.wikipedia.org/wiki/Nigeria",
 	"https://api.worldbank.org/v2/country/NGA/indicator/SP.POP.TOTL?format=json&date=1965",
+	"https://api.worldbank.org/v2/country/NGA/indicator/AG.SRF.TOTL.K2?format=json&date=1965",
 ]
 script = ["Latin"]
 demonym = "Biafran"
@@ -34,6 +35,15 @@ city = "Owerri"
 role = "seat of government"
 note = "1969-1970"
 
+[[capital]]
+city = "Awka"
+role = "seat of government"
+note = "1970"
+
+[language]
+official = ["English"]
+source = "https://en.wikipedia.org/wiki/Biafra"
+
 [[host_share]]
 host = "Nigeria"
 population = 24.0
@@ -57,6 +67,12 @@ start = "2021-01-16"
 side = ["Nigeria", "Indigenous People of Biafra"]
 outcome = "ongoing"
 source = "https://en.wikipedia.org/wiki/Insurgency_in_Southeastern_Nigeria"
+
+[government]
+name = "Republic of Biafra"
+since = "1967-05-30"
+control = ["former Eastern Region"]
+source = "https://en.wikipedia.org/wiki/Biafra"
 
 [[picture]]
 slot = 1

@@ -6,15 +6,14 @@ un = "none"
 sources = [
 	"https://en.wikipedia.org/wiki/Saint_Helena,_Ascension_and_Tristan_da_Cunha",
 	"https://en.wikipedia.org/wiki/Flags_of_Saint_Helena,_Ascension_and_Tristan_da_Cunha",
-	"https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf",
 ]
 script = ["Latin"]
-demonym = "Saint Helenian"
 driving = "left"
 wikipedia = "Saint Helena, Ascension and Tristan da Cunha"
 
 [name]
 official = "Saint Helena, Ascension and Tristan da Cunha"
+former = ["Saint Helena and Dependencies"]
 
 [[capital]]
 city = "Jamestown"
@@ -26,13 +25,13 @@ source = "https://en.wikipedia.org/wiki/Saint_Helena,_Ascension_and_Tristan_da_C
 
 [area]
 value = 394.0
-year = 2026
-source = "https://en.wikipedia.org/wiki/Saint_Helena,_Ascension_and_Tristan_da_Cunha"
+year = 2024
+source = "https://theodora.com/wfbcurrent/saint_helena_ascension_and_tristan_da_cunha/saint_helena_ascension_and_tristan_da_cunha_geography.html"
 
 [code]
 alpha_2 = "SH"
 alpha_3 = "SHN"
-tld = [".sh"]
+tld = [".sh", ".ac"]
 phone = "+290"
 source = "https://www.wikidata.org/wiki/Q192184"
 
@@ -51,32 +50,9 @@ value = 5633
 year = 2016
 source = "https://www.wikidata.org/wiki/Q192184"
 
-[[religion]]
-group = "christian"
-share = 78.5
-year = 2021
-source = "https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf"
-
-[[religion]]
-group = "muslim"
-share = 0.4
-year = 2021
-source = "https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf"
-
-[[religion]]
-group = "other"
-share = 0.7
-year = 2021
-source = "https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf"
-
-[[religion]]
-group = "unaffiliated"
-share = 9.0
-year = 2021
-source = "https://www.sainthelena.gov.sh/documents/Census-2021-Main-Report.pdf"
-
 [world_rank]
 population = 233
+area = 214
 
 [[picture]]
 slot = 2
@@ -92,8 +68,8 @@ license = "CC BY-SA 3.0"
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
-caption = "Jamestown"
-description = "Capital and only town of Saint Helena, a narrow valley of Georgian houses between volcanic cliffs, reached from the harbour by Jacob's Ladder."
+caption = "Jacob's Ladder"
+description = "The steep stairway from Jamestown up to Half Tree Hollow on Saint Helena, with the town in the valley below."
 source = "https://commons.wikimedia.org/wiki/File:Jamestown_Jacobs_Ladder.jpg"
 author = "Deusdixital"
 license = "Public domain"

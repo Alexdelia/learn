@@ -9,7 +9,9 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
 	"https://en.wikipedia.org/wiki/Monaco",
-	"https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/",
+	"https://en.wikipedia.org/wiki/Monte_Carlo_Casino",
+	"https://en.wikipedia.org/wiki/Port_Hercules",
+	"https://assets.pewresearch.org/wp-content/uploads/sites/11/2012/12/globalReligion-tables.pdf",
 ]
 
 [name]
@@ -54,31 +56,31 @@ source = "https://api.worldbank.org/v2/country/MCO/indicator/AG.SRF.TOTL.K2?form
 group = "christian"
 share = 86.0
 year = 2010
-source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+source = "https://assets.pewresearch.org/wp-content/uploads/sites/11/2012/12/globalReligion-tables.pdf"
 
 [[religion]]
 group = "jewish"
 share = 1.7
 year = 2010
-source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+source = "https://assets.pewresearch.org/wp-content/uploads/sites/11/2012/12/globalReligion-tables.pdf"
 
 [[religion]]
 group = "muslim"
 share = 0.4
 year = 2010
-source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+source = "https://assets.pewresearch.org/wp-content/uploads/sites/11/2012/12/globalReligion-tables.pdf"
 
 [[religion]]
 group = "other"
 share = 0.2
 year = 2010
-source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+source = "https://assets.pewresearch.org/wp-content/uploads/sites/11/2012/12/globalReligion-tables.pdf"
 
 [[religion]]
 group = "unaffiliated"
 share = 11.7
 year = 2010
-source = "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/"
+source = "https://assets.pewresearch.org/wp-content/uploads/sites/11/2012/12/globalReligion-tables.pdf"
 
 [world_rank]
 population = 219
@@ -111,7 +113,7 @@ slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
 caption = "Casino de Monte-Carlo / Monte Carlo Casino"
-description = "Belle Époque casino on the Monte Carlo rock, opened in 1863 and designed by Charles Garnier. Its gaming rooms and opera house help fund the principality."
+description = "Belle Époque casino in Monte Carlo, its present form transformed and expanded in 1878-79 to designs by Jules Dutrou and Charles Garnier (the Spelugues building was completed in 1863 to designs of Gobineau de la Bretonnerie). Its gaming rooms and opera house help fund the principality."
 source = "https://commons.wikimedia.org/wiki/File:Le_casino_de_Monte-Carlo.JPG"
 author = "Fruitpunchline"
 license = "CC BY-SA 4.0"
@@ -130,7 +132,7 @@ license = "CC BY 2.0"
 slot = 5
 kind = "landmark"
 file = "picture-5.jpg"
-caption = "Port Hercule"
+caption = "Port Hercule / Port Hercules"
 description = "The main harbour of Monaco, below the old town, filled with yachts and overlooked by the Prince's Palace on Le Rocher. The Monaco Grand Prix track runs around it."
 source = "https://commons.wikimedia.org/wiki/File:Port_Hercule_Monaco_with_yachts_and_Le_Rocher_2026.JPG"
 author = "Mike is Michi"

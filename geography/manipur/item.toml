@@ -5,6 +5,10 @@ sources = [
 	"https://en.wikipedia.org/wiki/Insurgency_in_Manipur",
 	"https://en.wikipedia.org/wiki/Manipur",
 	"https://en.wikipedia.org/wiki/Meitei_script",
+	"https://en.wikipedia.org/wiki/Loktak_Lake",
+	"https://en.wikipedia.org/wiki/Sagol_Kangjei",
+	"https://www.aljazeera.com/news/2019/10/29/indian-manipur-separatists-announce-exiled-government-in-uk",
+	"https://en.wikipedia.org/wiki/Manipur_government_in_exile",
 ]
 wikipedia = "Insurgency in Manipur"
 script = ["Meitei Mayek"]
@@ -26,14 +30,10 @@ outcome = "ongoing"
 side = ["India", "Myanmar", "Manipuri insurgent groups"]
 source = "https://en.wikipedia.org/wiki/Insurgency_in_Manipur"
 
-[[picture]]
-slot = 1
-kind = "flag"
-file = "picture-1.png"
-caption = ""
-source = "https://commons.wikimedia.org/wiki/File:Flag_of_Manipur.svg"
-author = "User:Hosmich"
-license = "CC0"
+[government]
+name = "Manipur State Council (government in exile)"
+since = "2019-10-29"
+source = "https://www.aljazeera.com/news/2019/10/29/indian-manipur-separatists-announce-exiled-government-in-uk"
 
 [[picture]]
 slot = 2
@@ -49,11 +49,11 @@ license = "CC BY-SA 3.0"
 slot = 3
 kind = "nature"
 file = "picture-3.jpg"
-caption = "Loktak Lake"
+caption = "Loktak Pat / Loktak Lake"
 description = "Loktak Lake, the largest freshwater lake in northeast India, dotted with floating phumdi islands; its Keibul Lamjao park protects the sangai deer."
-source = "https://commons.wikimedia.org/wiki/File:Loktak_Lake_Manipur_01.jpg"
-author = "ch_15march"
-license = "CC BY 2.0"
+source = "https://commons.wikimedia.org/wiki/File:The_Loktak_Lake.jpg"
+author = "Sudiptorana"
+license = "CC BY-SA 4.0"
 
 [[picture]]
 slot = 4
@@ -70,7 +70,7 @@ slot = 5
 kind = "use"
 file = "picture-5.jpg"
 caption = "Sagol Kangjei / polo"
-description = "Sagol Kangjei, the Manipuri form of polo played on Manipuri ponies; British tea planters carried the game from Manipur to the rest of the world."
+description = "Sagol Kangjei, the Manipuri form of polo played on Manipuri ponies; British officers Captain Robert Stewart and Lieutenant Joseph Sherer, who watched the game in 1859, carried it from Manipur to the rest of the world."
 source = "https://commons.wikimedia.org/wiki/File:SAGOL_KANGJEI_-_POLO_IN_MANIPUR.jpg"
 author = "E.J. Mitchell, Esq."
 license = "Public domain"

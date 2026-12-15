@@ -5,6 +5,7 @@ sources = [
 	"https://www.un.org/en/about-us/member-states",
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Malaysia",
+	"https://en.wikipedia.org/wiki/Languages_of_Malaysia",
 ]
 script = ["Latin", "Arabic"]
 demonym = "Malaysian"
@@ -26,6 +27,8 @@ note = "administrative capital"
 
 [language]
 official = ["Malay"]
+second = ["English"]
+minority = ["English"]
 source = "https://en.wikipedia.org/wiki/Malaysia"
 
 [independence]
@@ -123,7 +126,7 @@ license = "CC BY 3.0"
 slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
-caption = "Menara Petronas / Petronas Towers"
+caption = "Menara Berkembar Petronas / Petronas Towers"
 description = "The twin towers of Kuala Lumpur, joined by a skybridge and topped by spires, once the tallest buildings in the world. They house the national oil company and are the symbol of the capital."
 source = "https://commons.wikimedia.org/wiki/File:Petronas_Panorama_II.jpg"
 author = "Someformofhuman"

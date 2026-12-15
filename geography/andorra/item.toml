@@ -49,6 +49,10 @@ share = 10.0
 year = 2022
 source = "https://www.ari.ad/noticies/lestudi-coneixements-usos-linguistics-indica-catala"
 
+[independence]
+date = "1814"
+from = "French Empire"
+
 [code]
 alpha_2 = "AD"
 alpha_3 = "AND"
@@ -88,8 +92,26 @@ year = 2025
 source = "https://www.thearda.com/world-religion/national-profiles?u=6c"
 
 [[religion]]
+group = "muslim"
+share = 1.3
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=6c"
+
+[[religion]]
+group = "hindu"
+share = 0.5
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=6c"
+
+[[religion]]
+group = "jewish"
+share = 0.3
+year = 2025
+source = "https://www.thearda.com/world-religion/national-profiles?u=6c"
+
+[[religion]]
 group = "other"
-share = 2.3
+share = 0.2
 year = 2025
 source = "https://www.thearda.com/world-religion/national-profiles?u=6c"
 

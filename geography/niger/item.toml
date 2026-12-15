@@ -7,6 +7,8 @@ sources = [
 	"https://en.wikipedia.org/wiki/Niger",
 	"https://en.wikipedia.org/wiki/Languages_of_Niger",
 	"https://presidence.ne/uploads/20260713_090819_charte-de-la-refondation-2025.pdf",
+	"https://en.wikipedia.org/wiki/Dabous_Giraffes",
+	"https://www.ingall-niger.org/culturalite/les-bijoux/la-croix-d-agadez",
 ]
 script = ["Latin"]
 demonym = "Nigerien"
@@ -115,11 +117,21 @@ author = "Vincent van Zeijst"
 license = "CC BY-SA 4.0"
 
 [[picture]]
+slot = 4
+kind = "landmark"
+file = "picture-4.jpg"
+caption = "Girafes de Dabous / Dabous giraffes"
+description = "Neolithic petroglyphs of two giraffes carved into a sandstone outcrop on the western side of the Aïr Mountains in north-central Niger, about 110 km north of Agadez. At 6 metres tall, they are the largest known animal petroglyphs in the world."
+source = "https://commons.wikimedia.org/wiki/File:Giraffen_von_Dabous.jpg"
+author = "MRF-Freund"
+license = "CC BY-SA 4.0"
+
+[[picture]]
 slot = 5
-kind = "nature"
+kind = "namesake"
 file = "picture-5.jpg"
-caption = "Girafes de Kouré / Kouré giraffes"
-description = "The last wild West African giraffes, a herd of a few hundred that lives near the Niger River and is tracked by local guides."
-source = "https://commons.wikimedia.org/wiki/File:Girafeskoure3.jpg"
-author = "Clémence Delmas"
-license = "CC BY 3.0"
+caption = "Croix d'Agadez / Agadez cross"
+description = "A cast Tuareg pendant of Niger's Aïr and Azawagh, known as teneghelt and in Europe as the Agadez cross. It is among the oldest Tuareg jewels."
+source = "https://commons.wikimedia.org/wiki/File:Croix_d%27Agadez.jpg"
+author = "Amadouibrahim2"
+license = "CC BY-SA 4.0"

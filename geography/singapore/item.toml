@@ -6,7 +6,7 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Singapore",
 	"https://en.wikipedia.org/wiki/Languages_of_Singapore",
-	"https://sso.agc.gov.sg/Constitution/Art153A",
+	"https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-",
 ]
 script = ["Latin", "Chinese characters", "Tamil"]
 demonym = "Singaporean"
@@ -25,7 +25,7 @@ note = "city-state"
 
 [language]
 official = ["English", "Malay", "Mandarin", "Tamil"]
-source = "https://sso.agc.gov.sg/Constitution/Art153A"
+source = "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-"
 
 [[language.spoken]]
 name = "English"
@@ -177,7 +177,7 @@ slot = 6
 kind = "use"
 file = "picture-6.jpg"
 caption = "Hawker centre"
-description = "An open-air food court where stalls sell cheap local dishes such as chicken rice, laksa and char kway teow. Singapore's hawker culture is on the UNESCO intangible heritage list."
-source = "https://commons.wikimedia.org/wiki/File:Singapore_Hawker_Alexandra_Food_Centre.jpg"
-author = "Exec8"
-license = "CC BY-SA 4.0"
+description = "The entrance to Maxwell Food Centre, a hawker centre in Singapore. Its stalls sell cheap local dishes such as chicken rice, laksa and char kway teow, and Singapore's hawker culture is on the UNESCO intangible heritage list."
+source = "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Maxwell_Food_Centre_2025-09-12.jpg"
+author = "S5A-0043"
+license = "CC BY 4.0"

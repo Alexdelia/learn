@@ -16,6 +16,7 @@ wikipedia = "Montenegro"
 
 [name]
 official = "Montenegro"
+long = "Republic of Montenegro"
 local = ["Crna Gora", "Црна Гора"]
 
 [[capital]]

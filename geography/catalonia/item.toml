@@ -8,6 +8,10 @@ sources = [
 	"https://en.wikipedia.org/wiki/2017_Catalan_independence_referendum",
 	"https://en.wikipedia.org/wiki/Generalitat_de_Catalunya",
 	"https://en.wikipedia.org/wiki/Statute_of_Autonomy_of_Catalonia_of_2006",
+	"https://en.wikipedia.org/wiki/Aranese_dialect",
+	"https://en.wikipedia.org/wiki/Terra_Lliure",
+	"https://en.wikipedia.org/wiki/Camp_Nou",
+	"https://web.archive.org/web/20210519141322/http://justicia.gencat.cat/web/.content/afers-religiosos/05_estudis/barometre/Informe-de-resultats.pdf",
 	"https://idescat.cat/pub/?id=eulp&n=10364",
 ]
 script = ["Latin"]
@@ -40,6 +44,13 @@ area = 6.3
 year = 2026
 source = "https://en.wikipedia.org/wiki/Catalonia"
 
+[[conflict]]
+start = "1979"
+end = "1995"
+side = ["Spain", "Terra Lliure"]
+outcome = "Terra Lliure announced a ceasefire in 1991 and dissolved in 1995, and Catalan independence was not achieved"
+source = "https://en.wikipedia.org/wiki/Terra_Lliure"
+
 [[referendum]]
 date = "2014-11-09"
 question = "Do you want Catalonia to become a state? In that case, do you want this state to become independent?"
@@ -62,9 +73,32 @@ since = "1977-09-29"
 control = ["education", "health", "culture", "police"]
 source = "https://en.wikipedia.org/wiki/Generalitat_de_Catalunya"
 
+[[religion]]
+group = "christian"
+share = 62.3
+year = 2020
+source = "https://web.archive.org/web/20210519141322/http://justicia.gencat.cat/web/.content/afers-religiosos/05_estudis/barometre/Informe-de-resultats.pdf"
+
+[[religion]]
+group = "muslim"
+share = 4.3
+year = 2020
+source = "https://web.archive.org/web/20210519141322/http://justicia.gencat.cat/web/.content/afers-religiosos/05_estudis/barometre/Informe-de-resultats.pdf"
+
+[[religion]]
+group = "other"
+share = 3.4
+year = 2020
+source = "https://web.archive.org/web/20210519141322/http://justicia.gencat.cat/web/.content/afers-religiosos/05_estudis/barometre/Informe-de-resultats.pdf"
+
+[[religion]]
+group = "unaffiliated"
+share = 27.4
+year = 2020
+source = "https://web.archive.org/web/20210519141322/http://justicia.gencat.cat/web/.content/afers-religiosos/05_estudis/barometre/Informe-de-resultats.pdf"
+
 [language]
-official = ["Catalan", "Spanish"]
-minority = ["Aranese"]
+official = ["Catalan", "Spanish", "Aranese"]
 source = "https://en.wikipedia.org/wiki/Statute_of_Autonomy_of_Catalonia_of_2006"
 
 [[language.spoken]]
@@ -113,7 +147,7 @@ slot = 4
 kind = "use"
 file = "picture-4.jpg"
 caption = "Camp Nou"
-description = "The stadium of FC Barcelona, the largest football ground in Europe by capacity, with the club motto 'Més que un club' on the stands. Fans watch Barça play here and tour the stadium and its museum."
+description = "The stadium of FC Barcelona, reopened in November 2025 at reduced capacity while renovation continues toward a planned 105,000 seats, with the club motto 'Més que un club' on the stands. Fans watch Barça play here and tour the stadium and its museum."
 source = "https://commons.wikimedia.org/wiki/File:Camp_Nou_aerial.jpg"
 author = "Oh-Barcelona.com from Barcelona, Spain"
 license = "CC BY 2.0"
@@ -130,10 +164,10 @@ license = "CC BY-SA 3.0"
 
 [[picture]]
 slot = 6
-kind = "nature"
+kind = "landmark"
 file = "picture-6.jpg"
 caption = "Montserrat"
-description = "A mountain of rounded rock pinnacles above the Llobregat valley, with a Benedictine monastery and basilica on its slope. Pilgrims come to see the Black Madonna of Montserrat."
+description = "The Benedictine abbey of Santa Maria de Montserrat against the mountain's rounded rock pinnacles. Pilgrims come to see the Black Madonna of Montserrat in its basilica."
 source = "https://commons.wikimedia.org/wiki/File:Abbey_of_Montserrat_02.jpg"
 author = "Bernard Gagnon"
 license = "CC BY-SA 3.0"

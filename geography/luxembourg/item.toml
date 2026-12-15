@@ -10,12 +10,17 @@ sources = [
 	"https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_CRP130_4c_WG_Country_Names_rev2.pdf",
 	"https://en.wikipedia.org/wiki/Luxembourg",
 	"https://legilux.public.lu/eli/etat/leg/loi/1984/02/24/n1/jo",
+	"https://monarchie.lu/en/residences/grand-ducal-palace",
+	"https://en.wikipedia.org/wiki/Judd_mat_Gaardebounen",
+	"https://www.jta.org/jewniverse/2017/jew-with-beans-is-this-european-countrys-national-dish",
+	"https://ungegn.un.org/dashboard/countries/details?id=442",
+	"https://www.wikidata.org/wiki/Q32",
 ]
 
 [name]
 official = "Luxembourg"
 long = "Grand Duchy of Luxembourg"
-local = ["Lëtzebuerg", "Luxembourg"]
+local = ["Lëtzebuerg", "Luxembourg", "Luxemburg"]
 
 [[capital]]
 city = "Luxembourg"
@@ -144,7 +149,7 @@ slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
 caption = "Palais grand-ducal / Grand Ducal Palace"
-description = "Town palace of the Grand Duke in the centre of Luxembourg City, built in the 16th century and given its present façade in the 18th. It is guarded by soldiers and used for state receptions."
+description = "Former town hall in the centre of Luxembourg City, rebuilt in the early 1570s, enlarged in the 18th century, and converted into the Grand Duke's official residence from 1891, with works completed in 1895. It is guarded by soldiers and used for state receptions."
 source = "https://commons.wikimedia.org/wiki/File:Palacio_Gran_Ducal_de_Luxemburgo.jpg"
 author = "EEJCC"
 license = "CC BY-SA 4.0"
@@ -174,7 +179,7 @@ slot = 6
 kind = "use"
 file = "picture-6.jpg"
 caption = "Judd mat Gaardebounen"
-description = "Luxembourgish national dish of smoked pork collar with broad beans and boiled potatoes, often served with beer. Its name means Judas with broad beans in Luxembourgish."
+description = "Luxembourgish national dish of smoked pork collar with broad beans and boiled potatoes, often served with beer. Its name is popularly glossed as 'Jew with beans', but the origin of 'judd' is unclear and may come from Spanish judía, meaning bean."
 source = "https://commons.wikimedia.org/wiki/File:JuddMatGaardebounen_Beer.JPG"
 author = "Jpatokal"
 license = "CC BY-SA 3.0"

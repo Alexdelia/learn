@@ -4,6 +4,7 @@ host = ["Italy"]
 sources = [
 	"https://en.wikipedia.org/wiki/South_Tyrol",
 	"https://astat.provincia.bz.it/it/pubblicazioni/risultati-censimento-linguistico-2024",
+	"https://autonomie.provinz.bz.it/it/competenze-e-finanziamento-dell-autonomia",
 	"https://demo.istat.it/app/?i=POS&l=en",
 	"https://www.istat.it/it/archivio/156224",
 ]
@@ -14,7 +15,7 @@ driving = "right"
 
 [name]
 official = "South Tyrol"
-long = "Autonomous Province of Bozen – South Tyrol"
+long = "Autonomous Province of Bolzano/Bozen – South Tyrol"
 local = ["Südtirol", "Alto Adige"]
 
 [[capital]]
@@ -22,11 +23,12 @@ city = "Bolzano"
 role = "official"
 
 [language]
-official = ["German", "Italian", "Ladin"]
+official = ["German", "Italian"]
+minority = ["Ladin"]
 source = "https://en.wikipedia.org/wiki/South_Tyrol"
 
 [government]
-name = "Autonomous Province of Bozen – South Tyrol"
+name = "Autonomous Province of Bolzano/Bozen – South Tyrol"
 since = "1972"
 control = [
 	"agriculture",
@@ -38,7 +40,7 @@ control = [
 	"tourism",
 	"transport",
 ]
-source = "https://en.wikipedia.org/wiki/South_Tyrol"
+source = "https://autonomie.provinz.bz.it/it/competenze-e-finanziamento-dell-autonomia"
 
 [[host_share]]
 host = "Italy"
@@ -80,18 +82,18 @@ license = "CC BY-SA 3.0"
 slot = 4
 kind = "landmark"
 file = "picture-4.jpg"
-caption = "Bolzano / Bozen"
-description = "The provincial capital where the Talvera river meets the Adige, surrounded by vineyards and mountains. Its Waltherplatz and Ötzi museum are the main sights."
-source = "https://commons.wikimedia.org/wiki/File:Bozen-Bolzano_from_the_Oswaldpromenade.jpg"
-author = "Bartleby08"
-license = "CC BY 4.0"
+caption = "Bozner Dom / Bolzano Cathedral"
+description = "The cathedral of Bozen, South Tyrol's capital, recognisable by its steep patterned roof and tall stone tower."
+source = "https://commons.wikimedia.org/wiki/File:Bolzano_Cathedral_(5029334649).jpg"
+author = "Yellow.Cat from Roma, Italy"
+license = "CC BY 2.0"
 
 [[picture]]
 slot = 5
 kind = "person"
 file = "picture-5.jpg"
 caption = "Ötzi / Iceman"
-description = "The 5,300-year-old mummy found in the ice of the Ötztal Alps in 1991, displayed in Bolzano's South Tyrol Museum of Archaeology. He is Europe's best-known prehistoric man."
+description = "The pictured reconstruction shows Ötzi, the 5,300-year-old mummy found in the Ötztal Alps in 1991, at the Prehistory Museum of Quinson in France. The real mummy is displayed at the South Tyrol Museum of Archaeology in Bolzano."
 source = "https://commons.wikimedia.org/wiki/File:Otzi-Quinson.jpg"
 author = "120"
 license = "CC BY-SA 3.0"

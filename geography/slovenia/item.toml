@@ -47,12 +47,6 @@ year = 2024
 source = "https://api.worldbank.org/v2/country/SVN/indicator/AG.SRF.TOTL.K2?format=json&date=2024"
 
 [[religion]]
-group = "buddhist"
-share = 0.1
-year = 2020
-source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
-
-[[religion]]
 group = "christian"
 share = 65.4
 year = 2020
@@ -87,6 +81,7 @@ source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/
 [language]
 official = ["Slovene"]
 minority = ["Italian", "Hungarian"]
+second = ["English"]
 source = "https://www.constituteproject.org/constitution/Slovenia_2013"
 
 [[language.spoken]]

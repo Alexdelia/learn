@@ -6,7 +6,7 @@ sources = [
 	"https://unterm.un.org/unterm2/en/country",
 	"https://en.wikipedia.org/wiki/Togo",
 	"https://en.wikipedia.org/wiki/Languages_of_Togo",
-	"http://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/to_r7_sor_fr.pdf",
+	"https://en.wikipedia.org/wiki/Lake_Togo",
 ]
 script = ["Latin"]
 demonym = "Togolese"
@@ -26,18 +26,6 @@ role = "official"
 official = ["French"]
 minority = ["Ewe", "Kabiyé"]
 source = "https://en.wikipedia.org/wiki/Languages_of_Togo"
-
-[[language.spoken]]
-name = "Ewe"
-share = 29
-year = 2017
-source = "http://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/to_r7_sor_fr.pdf"
-
-[[language.spoken]]
-name = "Kabiyé"
-share = 14
-year = 2017
-source = "http://afrobarometer.org/wp-content/uploads/migrated/files/publications/Summary%20of%20results/to_r7_sor_fr.pdf"
 
 [independence]
 date = "1960-04-27"
@@ -136,3 +124,13 @@ description = "A monument on the Place de l'Indépendance in Lomé, marking Togo
 source = "https://commons.wikimedia.org/wiki/File:Lom%C3%A9-Monument_de_l%27Ind%C3%A9pendance.jpg"
 author = "twohundred 2010"
 license = "CC BY-SA 2.0"
+
+[[picture]]
+slot = 5
+kind = "landmark"
+file = "picture-5.jpg"
+caption = "Pont Adido / Adido Bridge"
+description = "The Pont Adido bridge at Aného, where Lac Togo meets the sea. Lake Togo is the largest part of a coastal lagoon in Togo, separated from the Atlantic Ocean by a narrow strip of land."
+source = "https://commons.wikimedia.org/wiki/File:Pont_Adido_sur_le_Lac_Togo_a_l%27embouchure_(Aneho,_TOGO_2018).jpg"
+author = "BenSim77"
+license = "CC BY-SA 4.0"

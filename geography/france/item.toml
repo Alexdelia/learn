@@ -11,6 +11,7 @@ sources = [
 	"https://en.wikipedia.org/wiki/France",
 	"https://www.conseil-constitutionnel.fr/en/constitution-of-4-october-1958",
 	"https://en.wikipedia.org/wiki/Languages_of_France",
+	"https://en.wikipedia.org/wiki/Eiffel_Tower",
 ]
 
 [name]
@@ -52,6 +53,24 @@ source = "https://en.wikipedia.org/wiki/Languages_of_France"
 [[language.spoken]]
 name = "Italian"
 share = 1.0
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_France"
+
+[[language.spoken]]
+name = "German"
+share = 0.7
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_France"
+
+[[language.spoken]]
+name = "Turkish"
+share = 0.5
+year = 2007
+source = "https://en.wikipedia.org/wiki/Languages_of_France"
+
+[[language.spoken]]
+name = "English"
+share = 0.4
 year = 2007
 source = "https://en.wikipedia.org/wiki/Languages_of_France"
 
@@ -151,10 +170,10 @@ slot = 3
 kind = "landmark"
 file = "picture-3.jpg"
 caption = "Tour Eiffel / Eiffel Tower"
-description = "Iron lattice tower on the Champ de Mars, built by Gustave Eiffel for the 1889 World's Fair. At 330 m it was the tallest structure in the world and is the symbol of Paris."
+description = "Iron lattice tower on the Champ de Mars, built by Gustave Eiffel for the 1889 World's Fair. Now 330 m to the tip, it was the tallest structure in the world from 1889 to 1930 and is the symbol of Paris."
 source = "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
 author = "Benh LIEU SONG"
-license = "Public domain"
+license = "CC BY-SA 3.0"
 
 [[picture]]
 slot = 4

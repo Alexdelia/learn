@@ -6,6 +6,9 @@ sources = [
 	"https://en.wikipedia.org/wiki/Botswana",
 	"https://en.wikipedia.org/wiki/Languages_of_Botswana",
 	"https://www.statsbots.org.bw/sites/default/files/Botswana%20Population%20&%20Housing%20Census%202022%20Analytical%20Report%20Volume%201.pdf",
+	"https://www.axl.cefan.ulaval.ca/afrique/botswana-lois_div.htm",
+	"https://www.nyulawglobal.org/globalex/botswana1.html",
+	"https://pewresearch.org/future-of-world-religions/country/botswana.md",
 ]
 script = ["Latin"]
 demonym = "Motswana"
@@ -23,8 +26,8 @@ city = "Gaborone"
 role = "official"
 
 [language]
-official = ["English"]
-source = "https://en.wikipedia.org/wiki/Languages_of_Botswana"
+official = ["English", "Setswana"]
+source = "https://www.axl.cefan.ulaval.ca/afrique/botswana-lois_div.htm"
 
 [[language.spoken]]
 name = "Setswana"
@@ -92,7 +95,7 @@ source = "https://www.pewresearch.org/religion/feature/religious-composition-by-
 
 [[religion]]
 group = "hindu"
-share = 0.2
+share = 0.1
 year = 2020
 source = "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"
 
@@ -153,10 +156,10 @@ license = "CC BY-SA 4.0"
 slot = 4
 kind = "nature"
 caption = "Chobe National Park"
-description = "A herd of elephants files along the Chobe River in Chobe National Park, which holds one of the largest elephant populations on Earth. In the dry season the herds gather on the riverfront to drink and to cross between the islands and the floodplain."
+description = "Elephants wade across the Chobe River in Chobe National Park, Botswana's first national park. The river is a major watering spot in the dry season for large elephant herds."
 file = "picture-4.jpg"
-source = "https://commons.wikimedia.org/wiki/File:Elephant_Conga_Line.JPG"
-author = "NikSimpson"
+source = "https://commons.wikimedia.org/wiki/File:Chobe_N.P._09.jpg"
+author = "LBM1948"
 license = "CC BY-SA 4.0"
 
 [[picture]]
