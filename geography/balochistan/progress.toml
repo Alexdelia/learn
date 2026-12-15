@@ -32,3 +32,13 @@ lapses = 0
 mature = false
 reviews = 0
 lapses = 0
+
+[host_area]
+mature = false
+reviews = 0
+lapses = 0
+
+[host_population]
+mature = false
+reviews = 0
+lapses = 0

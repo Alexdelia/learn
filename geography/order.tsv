@@ -888,6 +888,7 @@ aruba	currency	907264
 north_korea	outline_name	908288
 cameroon	language	909312
 yemen	language	910336
+suriname	status	910848
 oman	capital	911360
 croatia	population	912384
 dominican_republic	outline_name	913408
@@ -1178,7 +1179,6 @@ federated_states_of_micronesia	capital_name_1	1204224
 mali	flag_name	1205248
 myanmar	capital_name_1	1206272
 faroe_islands	name_map	1207296
-patani	map_name	1208320
 malawi	flag_name	1209344
 burkina_faso	outline_name	1210368
 lithuania	currency	1211392
@@ -1660,6 +1660,7 @@ panama	capital	1697792
 malawi	religion	1698816
 slovenia	language	1699840
 ivory_coast	capital	1700864
+georgia	status	1701376
 hungary	currency	1701888
 russia	religion	1702912
 israel	capital_name_1	1703936
@@ -1739,6 +1740,7 @@ tajikistan	capital_name_1	1778688
 kazakhstan	outline_name	1779712
 federated_states_of_micronesia	currency	1780736
 south_korea	currency	1781760
+spain	status	1782272
 japan	population	1782784
 zambia	outline_name	1783808
 bolivia	population	1784832
@@ -1831,6 +1833,7 @@ chechnya	flag_name	1872896
 iraq	population	1873920
 india	language	1874944
 curacao	capital_name_1	1875968
+united_arab_emirates	status	1876480
 paraguay	religion	1876992
 uganda	capital_name_1	1878016
 antarctica	status	1879040
@@ -1998,6 +2001,7 @@ singapore	religion	2043904
 kosovo	capital	2044928
 georgia	language	2045952
 uganda	religion	2046976
+togo	picture_name_5	2047488
 portugal	picture_name_5	2048000
 sri_lanka	capital_name_2	2049024
 ecuador	currency	2050048
@@ -2016,7 +2020,6 @@ haiti	picture_name_5	2062336
 niue	flag_name	2063360
 iraq	capital_name_1	2064384
 mayotte	currency	2065408
-saint_helena_ascension_and_tristan_da_cunha	religion	2066432
 turkey	alpha_2_name	2067456
 myanmar	picture_name_6	2068480
 argentina	script	2069504
@@ -2037,6 +2040,7 @@ aruba	alpha_2	2083840
 new_zealand	outline_name	2084864
 angola	capital	2085888
 netherlands	capital_name_1	2086912
+pakistan	status	2087424
 india	capital_name_1	2087936
 colombia	language	2088960
 balochistan	flag_name	2089984
@@ -2151,6 +2155,7 @@ aruba	script	2200576
 belize	capital_name_1	2201600
 lebanon	alpha_2_name	2202624
 poland	script	2203648
+cyprus	status	2204160
 samoa	currency	2204672
 guinea_bissau	religion	2205696
 philippines	capital_name_1	2206720
@@ -2233,7 +2238,6 @@ flanders	population	2284544
 south_georgia_and_the_south_sandwich_islands	picture_name_3	2285568
 the_bahamas	language	2286592
 new_zealand	language	2287616
-manipur	flag_name	2288640
 panama	alpha_2_name	2289664
 brunei	capital	2290688
 tonga	capital	2291712
@@ -2304,6 +2308,7 @@ russia	alpha_2	2357248
 georgia	alpha_2	2358272
 united_arab_emirates	script	2359296
 guinea_bissau	currency	2360320
+sierra_leone	picture_name_3	2360832
 myanmar	alpha_2_name	2361344
 nauru	currency	2362368
 british_indian_ocean_territory	alpha_2	2363392
@@ -2580,7 +2585,6 @@ poland	alpha_2	2638848
 palau	capital	2639872
 switzerland	script	2640896
 guatemala	picture_name_6	2641920
-nagalim	map_name	2642944
 mongolia	picture_name_3	2643968
 brazil	script	2644992
 bahrain	ioc_name	2646016
@@ -2636,7 +2640,6 @@ french_guiana	script	2695680
 slovenia	script	2696192
 israel	picture_name_4	2697216
 china	picture_name_5	2698240
-patani	name_map	2699264
 south_africa	alpha_2_name	2700288
 caribbean_netherlands	alpha_2_name	2701312
 algeria	picture_name_3	2702336
@@ -2711,6 +2714,7 @@ italy	religion	2771968
 sri_lanka	alpha_2_name	2772992
 kyrgyzstan	alpha_2	2774016
 cyprus	currency	2775040
+mauritania	picture_name_5	2775552
 british_virgin_islands	picture_name_3	2776064
 british_virgin_islands	ioc_name	2777088
 singapore	alpha_2	2778112
@@ -2805,7 +2809,6 @@ cape_verde	currency	2867200
 nepal	picture_name_3	2868224
 azawad	host_area	2869248
 san_marino	picture_name_5	2870272
-the_gambia	picture_name_5	2871296
 israel	alpha_2_name	2872320
 philippines	population	2873344
 angola	picture_name_3	2874368
@@ -2869,8 +2872,8 @@ gibraltar	capital_name_1	2932736
 tuvalu	language	2933760
 nicaragua	alpha_2_name	2934784
 dominican_republic	picture_name_4	2935808
-qatar	picture_name_5	2936832
 isle_of_man	flag_name	2937856
+saudi_arabia	tld_name	2938368
 andorra	picture_name_4	2938880
 japan	language	2939904
 slovakia	picture_name_3	2940928
@@ -3078,7 +3081,6 @@ el_salvador	script	3146752
 anguilla	script	3147776
 estonia	population	3148800
 hong_kong	status	3149824
-cyprus	picture_name_4	3150848
 tajikistan	script	3151872
 lesotho	alpha_2_name	3152896
 egypt	picture_name_6	3153920
@@ -3176,7 +3178,6 @@ south_korea	script	3247104
 nepal	ioc_name	3248128
 canada	script	3249152
 cyprus	picture_name_3	3250176
-venezuela	picture_name_5	3251200
 portugal	picture_name_3	3252224
 spain	picture_name_5	3253248
 malaysia	alpha_2	3254272
@@ -3308,6 +3309,7 @@ taiwan	alpha_2	3381248
 greenland	currency	3382272
 scotland	religion	3383296
 rwanda	picture_name_3	3384320
+niger	picture_name_4	3384832
 romania	alpha_2_name	3385344
 luxembourg	picture_name_4	3386368
 barbados	ioc_name	3387392
@@ -3325,6 +3327,7 @@ flanders	currency	3398656
 jordan	alpha_2	3399680
 russia	picture_name_5	3400704
 marshall_islands	picture_name_3	3401728
+nigeria	picture_name_6	3402240
 bougainville	capital_name_1	3402752
 namibia	script	3403776
 new_zealand	alpha_2	3404800
@@ -3403,6 +3406,7 @@ liberia	picture_name_3	3478528
 the_bahamas	picture_name_4	3479552
 brunei	alpha_2	3480576
 albania	script	3481600
+balochistan	host_population	3482112
 kosovo	script	3482624
 australia	picture_name_4	3483648
 tuvalu	alpha_2_name	3484672
@@ -3411,7 +3415,6 @@ jersey	flag_name	3486720
 togo	alpha_2	3487744
 montenegro	alpha_2_name	3488768
 sint_maarten	outline_name	3489792
-liechtenstein	picture_name_4	3490816
 monaco	script	3491840
 uruguay	picture_name_5	3492864
 sint_maarten	language	3493888
@@ -3508,7 +3511,6 @@ christmas_island	currency	3586048
 kashmir	host	3587072
 wales	currency	3588096
 kurdistan	picture_name_3	3589120
-eswatini	picture_name_5	3590144
 singapore	picture_name_4	3591168
 kenya	picture_name_5	3592192
 austria	picture_name_4	3593216
@@ -3602,6 +3604,7 @@ wallis_and_futuna	population	3681280
 luxembourg	alpha_2	3682304
 estonia	script	3683328
 tamil_eelam	capital_name_1	3684352
+balochistan	host_area	3684864
 christmas_island	religion	3685376
 norfolk_island	outline_name	3686400
 ambazonia	capital	3687424
@@ -3642,6 +3645,7 @@ thailand	picture_name_4	3722240
 france	picture_name_4	3723264
 saint_pierre_and_miquelon	currency	3724288
 saint_helena_ascension_and_tristan_da_cunha	alpha_2_name	3725312
+saint_helena_ascension_and_tristan_da_cunha	tld_name	3725824
 belgium	picture_name_4	3726336
 cabinda	host_area	3727360
 cook_islands	currency	3728384
@@ -3659,6 +3663,7 @@ north_korea	script	3739648
 malaysia	picture_name_5	3740672
 abkhazia	capital_name_1	3741696
 dominican_republic	picture_name_3	3742720
+namibia	picture_name_4	3743232
 paraguay	script	3743744
 sint_maarten	capital	3744768
 cabinda	host_population	3745792
@@ -3745,7 +3750,6 @@ greenland	language	3827712
 patani	religion	3828736
 palestine	alpha_2_name	3829760
 kazakhstan	picture_name_3	3830784
-south_maluku	host_area	3831808
 bangladesh	picture_name_4	3832832
 new_caledonia	outline_name	3833856
 ghana	alpha_2	3834880
@@ -3764,7 +3768,6 @@ cocos_keeling_islands	map_name	3847168
 singapore	script	3848192
 kazakhstan	alpha_2	3849216
 afghanistan	picture_name_5	3850240
-kashmir	picture_name_5	3851264
 biafra	host	3852288
 vietnam	alpha_2_name	3853312
 jersey	language	3854336
@@ -3819,6 +3822,7 @@ bougainville	capital	3903488
 uruguay	alpha_2_name	3904512
 cook_islands	script	3905536
 saint_lucia	alpha_2	3906560
+biafra	language	3907072
 spain	script	3907584
 curacao	picture_name_4	3908608
 montenegro	picture_name_3	3909632
@@ -3847,7 +3851,6 @@ christmas_island	capital_name_1	3932160
 saint_martin	population	3933184
 czech_republic	picture_name_4	3934208
 bangsamoro	population	3935232
-nagalim	name_map	3936256
 israel	tld_name	3937280
 kashmir	picture_name_4	3938304
 new_caledonia	language	3939328
@@ -3881,7 +3884,6 @@ faroe_islands	capital_name_1	3966976
 christmas_island	status	3968000
 azerbaijan	picture_name_5	3969024
 albania	alpha_2_name	3970048
-south_maluku	host_population	3971072
 china	script	3972096
 thailand	picture_name_6	3973120
 guernsey	alpha_2_name	3974144
@@ -3920,6 +3922,7 @@ grenada	alpha_2_name	4006912
 san_marino	picture_name_3	4007936
 tamil_eelam	host	4008960
 peru	picture_name_4	4009984
+flanders	religion	4010496
 galicia	name_map	4011008
 equatorial_guinea	alpha_2	4012032
 catalonia	host_population	4013056
@@ -3986,6 +3989,7 @@ bulgaria	tld_name	4073472
 slovenia	picture_name_4	4074496
 united_kingdom	picture_name_5	4075520
 wales	script	4076544
+catalonia	religion	4077056
 svalbard_and_jan_mayen	status	4077568
 corsica	host	4078592
 flanders	picture_name_3	4079616
@@ -4000,7 +4004,6 @@ ethiopia	alpha_2_name	4087808
 serbia	picture_name_6	4088832
 vietnam	picture_name_3	4089856
 faroe_islands	language	4090880
-brunei	picture_name_5	4091904
 faroe_islands	status	4092928
 saint_martin	script	4093952
 mayotte	script	4094976
@@ -4060,15 +4063,17 @@ qatar	picture_name_4	4149248
 cocos_keeling_islands	currency	4150272
 svalbard_and_jan_mayen	population	4151296
 aland	currency	4152320
+west_papua	religion	4152832
 norfolk_island	capital_name_1	4153344
 norfolk_island	religion	4154368
 guernsey	alpha_2	4155392
+south_yemen	language	4155904
 ambazonia	host_population	4156416
 senegal	script	4157440
-south_maluku	population	4158464
 japan	script	4159488
 eswatini	alpha_2_name	4160512
 gabon	alpha_2_name	4161536
+south_yemen	capital_name_1	4162048
 sint_maarten	alpha_2_name	4162560
 lesotho	picture_name_4	4163584
 thailand	script	4164608
@@ -4111,6 +4116,7 @@ bouvet_island	currency	4201472
 american_samoa	script	4202496
 veneto	host_population	4203520
 latvia	alpha_2_name	4204544
+galicia	religion	4205056
 saint_barthelemy	alpha_2_name	4205568
 catalonia	picture_name_4	4206592
 afghanistan	script	4207616
@@ -4156,6 +4162,7 @@ biafra	capital_name_2	4247552
 wales	picture_name_3	4248576
 sint_maarten	alpha_2	4249600
 trinidad_and_tobago	alpha_2	4250624
+south_yemen	capital	4251136
 indonesia	picture_name_3	4251648
 paraguay	picture_name_5	4252672
 french_southern_and_antarctic_lands	capital	4253696
@@ -4174,7 +4181,6 @@ guam	currency	4265984
 south_maluku	host	4267008
 united_states	picture_name_5	4268032
 taiwan	picture_name_4	4269056
-flanders	picture_name_4	4270080
 french_southern_and_antarctic_lands	currency	4271104
 guam	alpha_2_name	4272128
 south_sudan	picture_name_3	4273152
@@ -4188,11 +4194,13 @@ martinique	alpha_2	4280320
 slovenia	picture_name_3	4281344
 assam	host_area	4282368
 new_caledonia	status	4283392
+patani	language	4283904
 western_togoland	host_area	4284416
 aland	status	4285440
 india	picture_name_6	4286464
 catalonia	picture_name_5	4287488
 mexico	picture_name_5	4288512
+sierra_leone	picture_name_6	4289024
 south_ossetia	currency	4289536
 basque_country	language	4290560
 ethiopia	alpha_2	4291584
@@ -4265,7 +4273,6 @@ south_yemen	script	4358144
 scotland	picture_name_5	4359168
 united_states_minor_outlying_islands	script	4360192
 ambazonia	script	4361216
-veneto	picture_name_5	4362240
 tamil_eelam	capital	4363264
 bhutan	script	4364288
 american_samoa	alpha_2_name	4365312
@@ -4339,6 +4346,7 @@ northern_cyprus	religion	4430848
 guam	script	4431872
 svalbard_and_jan_mayen	alpha_2_name	4432896
 south_tyrol	capital	4433920
+west_papua	language	4434432
 aland	script	4434944
 hong_kong	alpha_2_name	4435968
 abkhazia	religion	4436992
@@ -4346,7 +4354,6 @@ saint_martin	picture_name_3	4438016
 casamance	script	4439040
 french_polynesia	picture_name_4	4440064
 republika_srpska	religion	4441088
-the_gambia	picture_name_6	4442112
 abkhazia	script	4443136
 falkland_islands	script	4444160
 abkhazia	picture_name_4	4445184
@@ -4449,12 +4456,10 @@ bangsamoro	picture_name_5	4539392
 nagalim	picture_name_4	4539904
 sindhudesh	picture_name_4	4540416
 manipur	picture_name_5	4541440
-nagalim	script	4542464
 republika_srpska	picture_name_5	4543488
 corsica	script	4544512
 svalbard_and_jan_mayen	script	4545536
 veneto	picture_name_3	4546560
 basque_country	picture_name_4	4547584
-bangsamoro	picture_name_4	4548608
 west_papua	picture_name_3	4549632
 south_maluku	picture_name_4	4550656

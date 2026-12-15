@@ -37,3 +37,18 @@ lapses = 0
 mature = false
 reviews = 0
 lapses = 0
+
+[capital]
+mature = false
+reviews = 0
+lapses = 0
+
+[capital_name_1]
+mature = false
+reviews = 0
+lapses = 0
+
+[language]
+mature = false
+reviews = 0
+lapses = 0
