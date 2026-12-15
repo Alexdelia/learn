@@ -25,8 +25,9 @@ lapses = 0
 
 [name]
 first_seen = 2026-12-10
-mature = false
-reviews = 2
+first_mature = 2026-12-15
+mature = true
+reviews = 3
 lapses = 0
 
 [number]
