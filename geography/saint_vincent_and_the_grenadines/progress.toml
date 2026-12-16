@@ -26,8 +26,8 @@ lapses = 0
 [flag_name]
 first_seen = 2026-12-12
 mature = false
-reviews = 5
-lapses = 0
+reviews = 7
+lapses = 1
 
 [ioc_name]
 mature = false

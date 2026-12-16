@@ -36,8 +36,8 @@ lapses = 0
 [map_name]
 first_seen = 2026-12-14
 mature = false
-reviews = 2
-lapses = 0
+reviews = 5
+lapses = 1
 
 [name_map]
 mature = false
