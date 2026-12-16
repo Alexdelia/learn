@@ -1,5 +1,7 @@
 - geography
 - animals
+  - all pinguin type
+  - all crab type
 - food
   - fruit
 - geometric shape
