@@ -13,14 +13,15 @@ lapses = 0
 
 [symbol]
 first_seen = 2026-12-13
-mature = false
-reviews = 2
+first_mature = 2026-12-18
+mature = true
+reviews = 3
 lapses = 0
 
 [table]
 first_seen = 2026-12-10
 mature = false
-reviews = 11
+reviews = 12
 lapses = 1
 
 [name]
