@@ -24,8 +24,8 @@ lapses = 0
 [table]
 first_seen = 2026-12-16
 mature = false
-reviews = 7
-lapses = 0
+reviews = 9
+lapses = 1
 
 [name]
 mature = false

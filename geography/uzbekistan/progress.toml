@@ -40,8 +40,9 @@ reviews = 0
 lapses = 0
 
 [name_map]
+first_seen = 2026-12-18
 mature = false
-reviews = 0
+reviews = 3
 lapses = 0
 
 [outline_name]

@@ -17,8 +17,9 @@ reviews = 2
 lapses = 0
 
 [population]
+first_seen = 2026-12-18
 mature = false
-reviews = 0
+reviews = 1
 lapses = 0
 
 [alpha_2]

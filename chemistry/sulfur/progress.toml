@@ -7,8 +7,9 @@ lapses = 0
 
 [picture_1]
 first_seen = 2026-12-08
-mature = false
-reviews = 4
+first_mature = 2026-12-18
+mature = true
+reviews = 5
 lapses = 0
 
 [picture_2]
