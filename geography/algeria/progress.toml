@@ -45,8 +45,9 @@ lapses = 0
 
 [name_map]
 first_seen = 2026-12-13
-mature = false
-reviews = 3
+first_mature = 2026-12-19
+mature = true
+reviews = 4
 lapses = 0
 
 [outline_name]
