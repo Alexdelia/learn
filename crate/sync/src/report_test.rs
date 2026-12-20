@@ -5,8 +5,8 @@ use test_support::FakeSubject;
 
 use crate::error::Error;
 use crate::report::{
-	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, SkippedSetting, render_report,
-	render_synced,
+	Adopted, DesktopSkip, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, SkippedSetting,
+	render_report, render_synced,
 };
 use crate::run::Synced;
 
@@ -26,6 +26,7 @@ fn renders_each_group() {
 		setting_pulled: Vec::new(),
 		setting_pushed: Vec::new(),
 		setting_skipped: Vec::new(),
+		desktop_skip: None,
 		setting_written: false,
 		adopted: vec![Adopted {
 			id: "zinc".to_owned(),
@@ -279,4 +280,28 @@ fn skipped_setting_line() {
 		render_report(&report),
 		"setting skipped collection/onigiri onigiri_x: null inside a list or object\n"
 	);
+}
+
+#[test]
+fn desktop_skip_line_names_file_and_reason() {
+	for (skip, line) in [
+		(
+			DesktopSkip::NoProfile,
+			"anki/desktop/onigiri.toml skipped: set desktop_profile in anki/learn.toml\n",
+		),
+		(
+			DesktopSkip::AnkiRunning,
+			"anki/desktop/onigiri.toml skipped: close Anki desktop first\n",
+		),
+		(
+			DesktopSkip::OnigiriSync,
+			"anki/desktop/onigiri.toml skipped: Onigiri AnkiWeb sync is on\n",
+		),
+	] {
+		let report = Report {
+			desktop_skip: Some(skip),
+			..Report::default()
+		};
+		assert_eq!(render_report(&report), line);
+	}
 }

@@ -475,3 +475,16 @@ fn write_repo_accepts_dash_and_digit_keys() {
 
 	assert_eq!(text(&store, "anki/deck/a/lapse.toml"), "step-2_a = 1\n");
 }
+
+#[test]
+fn load_reads_desktop_section_file() {
+	let (_directory, store) = store();
+	store
+		.write("anki/desktop/onigiri.toml", b"theme = \"vity\"\n")
+		.unwrap();
+
+	assert_eq!(
+		load_repo(&store).unwrap(),
+		Some(setting("desktop/onigiri", [("theme", json!("vity"))]))
+	);
+}

@@ -811,3 +811,37 @@ fn non_bare_key_skipped() {
 		}]
 	);
 }
+
+#[test]
+fn desktop_section_stays_out_of_the_shared_merge() {
+	let (_directory, store) = store();
+	store
+		.write("anki/desktop/onigiri.toml", b"theme = \"vity\"\n")
+		.unwrap();
+	store.write(SCHEDULING_FILE, b"fsrs = true\n").unwrap();
+	let collection = collection_with(setting([(SCHEDULING, "fsrs", json!(true))]));
+
+	let report = run_step(&collection, &store).unwrap();
+	let loaded = load_setting(&store).unwrap();
+
+	assert_eq!(report.setting_pushed, no_pair());
+	assert!(!text(&store, BASE_FILE).contains("desktop"));
+	assert_eq!(
+		loaded.desktop(),
+		&setting([("desktop/onigiri", "theme", json!("vity"))])
+	);
+}
+
+#[test]
+fn desktop_only_repo_is_a_first_run_for_shared_sections() {
+	let (_directory, store) = store();
+	store
+		.write("anki/desktop/onigiri.toml", b"theme = \"vity\"\n")
+		.unwrap();
+	let collection = collection_with(setting([(SCHEDULING, "fsrs", json!(true))]));
+
+	let report = run_step(&collection, &store).unwrap();
+
+	assert!(report.setting_written);
+	assert_eq!(text(&store, SCHEDULING_FILE), "fsrs = true\n");
+}

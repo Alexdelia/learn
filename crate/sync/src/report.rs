@@ -1,6 +1,7 @@
 use anki::{Flag, MovedBack};
 use subject::SubjectName;
 
+use crate::desktop_step::DESKTOP_PATH;
 use crate::fsrs_path::fsrs_file;
 use crate::run::Synced;
 
@@ -41,6 +42,13 @@ pub struct Flagged {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum DesktopSkip {
+	AnkiRunning,
+	NoProfile,
+	OnigiriSync,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum FsrsOutcome {
 	Conflict,
 	Optimized,
@@ -54,6 +62,7 @@ pub struct Report {
 	pub created: Vec<String>,
 	pub deleted_in_anki: Vec<String>,
 	pub deleted_in_repo: Vec<String>,
+	pub desktop_skip: Option<DesktopSkip>,
 	pub emptied: Vec<(String, u8)>,
 	pub flagged: Vec<Flagged>,
 	pub fsrs: Vec<(SubjectName, FsrsOutcome)>,
@@ -207,6 +216,16 @@ fn setting_line_list(report: &Report) -> impl Iterator<Item = String> {
 		.chain(pulled)
 		.chain(conflict)
 		.chain(skipped)
+		.chain(report.desktop_skip.map(desktop_skip_line))
+}
+
+fn desktop_skip_line(skip: DesktopSkip) -> String {
+	let reason = match skip {
+		DesktopSkip::AnkiRunning => "close Anki desktop first",
+		DesktopSkip::NoProfile => "set desktop_profile in anki/learn.toml",
+		DesktopSkip::OnigiriSync => "Onigiri AnkiWeb sync is on",
+	};
+	format!("anki/{DESKTOP_PATH}.toml skipped: {reason}\n")
 }
 
 fn emptied_line(id: &str, slot: u8) -> String {

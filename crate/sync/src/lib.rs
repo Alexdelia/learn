@@ -6,6 +6,12 @@ mod decision_test;
 mod deck_list;
 #[cfg(test)]
 mod deck_list_test;
+mod desktop_profile;
+#[cfg(test)]
+mod desktop_profile_test;
+mod desktop_step;
+#[cfg(test)]
+mod desktop_step_test;
 mod edited_note_id_guard;
 #[cfg(test)]
 mod edited_note_id_guard_test;
@@ -33,6 +39,9 @@ mod held;
 #[cfg(test)]
 mod held_test;
 mod item_outcome;
+mod learn_file;
+#[cfg(test)]
+mod learn_file_test;
 mod leech_step;
 #[cfg(test)]
 mod leech_step_test;
@@ -85,6 +94,7 @@ mod report_test;
 mod run;
 #[cfg(test)]
 mod run_test;
+mod setting_record;
 mod setting_step;
 #[cfg(test)]
 mod setting_step_test;
@@ -114,7 +124,7 @@ mod unknown_note_step_test;
 pub use error::Error;
 pub use optimize_step::optimize;
 pub use report::{
-	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, SkippedSetting, render_report,
-	render_synced,
+	Adopted, DesktopSkip, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, SkippedSetting,
+	render_report, render_synced,
 };
 pub use run::{Synced, World, run};

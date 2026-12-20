@@ -13,7 +13,7 @@ use crate::toml_value::to_toml_value;
 use crate::writable::check_bare;
 
 pub(crate) const ROOT: &str = "anki";
-const SECTION_DIR_LIST: [&str; 2] = ["collection", "deck"];
+const SECTION_DIR_LIST: [&str; 3] = ["collection", "deck", "desktop"];
 const EXTENSION: &str = ".toml";
 
 pub fn load_repo(store: &Store) -> Result<Option<SettingMap>, Error> {

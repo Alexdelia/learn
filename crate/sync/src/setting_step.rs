@@ -6,20 +6,39 @@ use store::Store;
 use subject::SubjectName;
 
 use crate::deck_list::deck_list;
+use crate::desktop_step::DESKTOP_DIR;
 use crate::error::Error;
 use crate::parent_limit::ensure_parent_limits;
-use crate::report::{Report, SettingKey, SkippedSetting};
+use crate::report::{Report, SkippedSetting};
+use crate::setting_record::record_merged;
 use crate::skipped_key::{keep_skipped_base, take_skipped, without_skipped};
 
 pub(crate) struct SettingLoad {
 	base: Base,
+	desktop: SettingMap,
 	repo: Option<SettingMap>,
 }
 
+impl SettingLoad {
+	pub(crate) const fn desktop(&self) -> &SettingMap {
+		&self.desktop
+	}
+}
+
 pub(crate) fn load_setting(store: &Store) -> Result<SettingLoad, Error> {
-	let repo = load_repo(store)?;
+	let mut repo = load_repo(store)?;
+	let desktop = repo.as_mut().map_or_default(take_desktop);
 	let base = load_base(store)?;
-	Ok(SettingLoad { base, repo })
+	Ok(SettingLoad {
+		base,
+		desktop,
+		repo: repo.filter(|map| !map.is_empty()),
+	})
+}
+
+fn take_desktop(repo: &mut SettingMap) -> SettingMap {
+	repo.extract_if(.., |path, _section| path.starts_with(DESKTOP_DIR))
+		.collect()
 }
 
 pub(crate) fn sync_setting(
@@ -58,7 +77,7 @@ pub(crate) fn sync_setting(
 	)?;
 	report.moved_back = moved_back;
 	if loaded.repo.is_some() {
-		record(report, &merged);
+		record_merged(report, &merged);
 	} else {
 		report.setting_written = !merged.to_repo.is_empty();
 	}
@@ -116,28 +135,4 @@ fn remove_base_key(base: &mut SettingMap, path: &str, key: &str) {
 	if section_is_empty {
 		let _removed = base.remove(path);
 	}
-}
-
-fn record(report: &mut Report, merged: &Merged) {
-	report.setting_pushed = key_list(&merged.to_anki);
-	report.setting_pulled = key_list(&merged.to_repo);
-	report.setting_conflict = merged
-		.conflict
-		.iter()
-		.map(|entry| SettingKey {
-			key: entry.key.clone(),
-			path: entry.path.clone(),
-		})
-		.collect();
-}
-
-fn key_list(map: &SettingMap) -> Vec<SettingKey> {
-	map.iter()
-		.flat_map(|(path, section)| {
-			section.keys().map(|key| SettingKey {
-				key: key.clone(),
-				path: path.clone(),
-			})
-		})
-		.collect()
 }
