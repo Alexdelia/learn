@@ -12,6 +12,12 @@ from anki_bridge.setting.deck_setting import (
 	write_deck,
 )
 from anki_bridge.setting.fsrs_fit import optimize_deck
+from anki_bridge.setting.onigiri_setting import (
+	SECTION,
+	prepare_onigiri,
+	read_onigiri,
+	write_onigiri,
+)
 from anki_bridge.setting.setting_path import folder_of_deck, split_setting
 
 if TYPE_CHECKING:
@@ -39,6 +45,9 @@ def _read_settings(
 		f"collection/{section}": key_value
 		for section, key_value in read_collection(collection).items()
 	}
+	onigiri = read_onigiri(collection)
+	if onigiri:
+		result[f"collection/{SECTION}"] = onigiri
 	for deck_name in deck_list:
 		folder = folder_of_deck(deck_name)
 		for section, key_value in read_deck(collection, deck_name).items():
@@ -49,6 +58,7 @@ def _read_settings(
 def set_settings(collection: Collection, params: dict[str, object]) -> None:
 	deck_list = cast("list[str]", params["deckList"])
 	collection_map, deck_map = split_setting(cast("SectionMap", params["settings"]))
+	onigiri_change = prepare_onigiri(collection_map.pop(SECTION, {}))
 	for deck_name in deck_map:
 		if deck_name not in deck_list:
 			message = f"deck not in deckList: {deck_name}"
@@ -61,6 +71,7 @@ def set_settings(collection: Collection, params: dict[str, object]) -> None:
 	for deck_change in deck_change_list:
 		write_deck(collection, deck_change)
 	write_collection(collection, collection_change)
+	write_onigiri(collection, onigiri_change)
 
 
 def optimize_fsrs(

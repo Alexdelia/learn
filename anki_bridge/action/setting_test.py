@@ -776,3 +776,27 @@ def test_optimize_preset_search_takes_underscore_literally(
 
 	assert fitted["outcome"] == "changed"
 	assert other == {"outcome": "declined", "weight": []}
+
+
+def test_get_settings_holds_onigiri_keys(collection: Collection) -> None:
+	collection.set_config("onigiri_theme_accent", "#a020f0")
+	settings = settings_of(collection, deck_params())
+	assert settings["collection/onigiri"] == {"onigiri_theme_accent": "#a020f0"}
+
+
+def test_set_settings_writes_onigiri_key(collection: Collection) -> None:
+	set_settings(collection, setting_params({"collection/onigiri": {"onigiri_x": 2}}))
+	assert settings_of(collection, deck_params())["collection/onigiri"] == {
+		"onigiri_x": 2
+	}
+
+
+def test_bad_onigiri_key_changes_nothing(collection: Collection) -> None:
+	before = settings_of(collection, deck_params())
+	settings = {
+		"collection/onigiri": {"fsrs": 1},
+		"collection/review": {"render_latex": True},
+	}
+	with pytest.raises(ValueError, match="not an Onigiri key: collection/onigiri/fsrs"):
+		set_settings(collection, setting_params(settings))
+	assert settings_of(collection, deck_params()) == before
