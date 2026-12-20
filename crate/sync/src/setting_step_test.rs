@@ -365,6 +365,21 @@ fn anki_key_that_is_not_a_toml_key_is_skipped() {
 }
 
 #[test]
+fn unwritable_repo_file_is_error() {
+	let (directory, store) = store();
+	fs::create_dir_all(directory.path().join(SCHEDULING_FILE)).unwrap();
+	let collection = collection_with(setting([(SCHEDULING, "fsrs", json!(true))]));
+
+	let result = run_step(&collection, &store);
+
+	assert!(matches!(
+		result,
+		Err(Error::Setting(setting::Error::Store(_)))
+	));
+	assert_eq!(store.read_text(BASE_FILE).unwrap(), None);
+}
+
+#[test]
 fn unwritable_base_is_error() {
 	let (directory, store) = store();
 	let collection = collection_with(setting([(SCHEDULING, "fsrs", json!(true))]));
