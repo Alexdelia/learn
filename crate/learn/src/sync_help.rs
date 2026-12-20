@@ -44,6 +44,12 @@ Settings:
     learn::<subject>: learn::chemistry, learn::geography).
     anki/synced.toml is the state at the last sync: commit it as written,
     never edit it.
+  - anki/collection/onigiri.toml holds the collection keys of the Onigiri
+    add-on (theme colors, layout, screen state); its study records (pomodoro
+    sessions, tasks, notes, prep plans, display name) stay out.
+  - A key a TOML file cannot hold (a null inside a list or table, a name
+    that is not a bare key) is left as is on both sides for that run and
+    reported as \"setting skipped <section> <key>: <reason>\".
   - First run: sync writes anki/ from Anki's values, changes no setting in
     Anki and reports \"settings written to anki/ from Anki\". With FSRS
     already on in Anki, it may also fit the weights (see FSRS optimize).

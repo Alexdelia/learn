@@ -1246,3 +1246,10 @@ fn sync_help_names_optimize_and_leech() {
 		assert!(SYNC_LONG_ABOUT.contains(text), "{text}");
 	}
 }
+
+#[test]
+fn sync_help_names_onigiri_collection_file_and_skip() {
+	for needle in ["anki/collection/onigiri.toml", "setting skipped"] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
+	}
+}

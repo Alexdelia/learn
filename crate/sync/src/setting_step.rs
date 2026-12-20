@@ -8,7 +8,8 @@ use subject::SubjectName;
 use crate::deck_list::deck_list;
 use crate::error::Error;
 use crate::parent_limit::ensure_parent_limits;
-use crate::report::{Report, SettingKey};
+use crate::report::{Report, SettingKey, SkippedSetting};
+use crate::skipped_key::{keep_skipped_base, take_skipped, without_skipped};
 
 pub(crate) struct SettingLoad {
 	base: Base,
@@ -33,10 +34,8 @@ pub(crate) fn sync_setting(
 		moved_back,
 		setting: anki,
 	} = collection.settings(&deck_list)?;
-	let merged = loaded.repo.as_ref().map_or_else(
-		|| first_run(&anki),
-		|repo| merge(repo, &loaded.base.setting, &anki),
-	);
+	let (merged, skipped) = merge_writable(loaded, anki);
+	report.setting_skipped = skipped;
 	if let Err(error) = ensure_parent_limits(&merged.base, name_list) {
 		write_repo(store, &merged.to_repo, &merged.conflict)?;
 		save_base(
@@ -64,6 +63,23 @@ pub(crate) fn sync_setting(
 		report.setting_written = !merged.to_repo.is_empty();
 	}
 	Ok(())
+}
+
+fn merge_writable(loaded: &SettingLoad, mut anki: SettingMap) -> (Merged, Vec<SkippedSetting>) {
+	let skipped = take_skipped(&mut anki);
+	let previous = &loaded.base.setting;
+	let mut merged = loaded.repo.as_ref().map_or_else(
+		|| first_run(&anki),
+		|repo| {
+			merge(
+				&without_skipped(repo, &skipped),
+				&without_skipped(previous, &skipped),
+				&anki,
+			)
+		},
+	);
+	keep_skipped_base(&mut merged.base, previous, &skipped);
+	(merged, skipped)
 }
 
 fn base_before_push(

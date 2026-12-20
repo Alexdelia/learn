@@ -15,6 +15,13 @@ pub struct SettingKey {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SkippedSetting {
+	pub key: String,
+	pub path: String,
+	pub reason: &'static str,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Adopted {
 	pub hint: &'static str,
 	pub id: String,
@@ -60,6 +67,7 @@ pub struct Report {
 	pub setting_conflict: Vec<SettingKey>,
 	pub setting_pulled: Vec<SettingKey>,
 	pub setting_pushed: Vec<SettingKey>,
+	pub setting_skipped: Vec<SkippedSetting>,
 	pub setting_written: bool,
 }
 
@@ -185,11 +193,20 @@ fn setting_line_list(report: &Report) -> impl Iterator<Item = String> {
 			entry.path, entry.key
 		)
 	});
+	let skipped = report.setting_skipped.iter().map(|entry| {
+		format!(
+			"setting skipped {path} {key}: {reason}\n",
+			path = entry.path,
+			key = entry.key,
+			reason = entry.reason
+		)
+	});
 	moved_back
 		.chain(written)
 		.chain(pushed)
 		.chain(pulled)
 		.chain(conflict)
+		.chain(skipped)
 }
 
 fn emptied_line(id: &str, slot: u8) -> String {

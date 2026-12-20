@@ -1,10 +1,12 @@
 use anki::{Flag, MovedBack};
+use setting::NULL_INSIDE;
 use subject::Subject as _;
 use test_support::FakeSubject;
 
 use crate::error::Error;
 use crate::report::{
-	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
+	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, SkippedSetting, render_report,
+	render_synced,
 };
 use crate::run::Synced;
 
@@ -23,6 +25,7 @@ fn renders_each_group() {
 		setting_conflict: Vec::new(),
 		setting_pulled: Vec::new(),
 		setting_pushed: Vec::new(),
+		setting_skipped: Vec::new(),
 		setting_written: false,
 		adopted: vec![Adopted {
 			id: "zinc".to_owned(),
@@ -259,4 +262,21 @@ fn flagged_card_means_something_to_do() {
 	};
 
 	assert_eq!(render_report(&report), "iceland outline_name flagged red\n");
+}
+
+#[test]
+fn skipped_setting_line() {
+	let report = Report {
+		setting_skipped: vec![SkippedSetting {
+			key: "onigiri_x".to_owned(),
+			path: "collection/onigiri".to_owned(),
+			reason: NULL_INSIDE,
+		}],
+		..Report::default()
+	};
+
+	assert_eq!(
+		render_report(&report),
+		"setting skipped collection/onigiri onigiri_x: null inside a list or object\n"
+	);
 }

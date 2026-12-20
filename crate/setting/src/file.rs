@@ -10,6 +10,7 @@ use crate::error::Error;
 use crate::marker::{has_marker, placeholder, repo_line, wrap_conflict};
 use crate::section::{Conflict, Section, SettingMap};
 use crate::toml_value::to_toml_value;
+use crate::writable::check_bare;
 
 pub(crate) const ROOT: &str = "anki";
 const SECTION_DIR_LIST: [&str; 2] = ["collection", "deck"];
@@ -79,18 +80,6 @@ fn render_file(
 		.try_fold(document.to_string(), |text_so_far, (entry, line)| {
 			wrap_conflict(&text_so_far, entry, line)
 		})
-}
-
-fn check_bare(key: &str) -> Result<(), Error> {
-	let bare = !key.is_empty()
-		&& key
-			.chars()
-			.all(|letter| letter.is_ascii_alphanumeric() || letter == '_' || letter == '-');
-	if bare {
-		Ok(())
-	} else {
-		Err(Error::BadKey(key.to_owned()))
-	}
 }
 
 fn file_path(path: &str) -> String {

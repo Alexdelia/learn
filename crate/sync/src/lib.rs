@@ -88,6 +88,9 @@ mod run_test;
 mod setting_step;
 #[cfg(test)]
 mod setting_step_test;
+mod skipped_key;
+#[cfg(test)]
+mod skipped_key_test;
 mod state;
 mod state_flag;
 #[cfg(test)]
@@ -111,6 +114,7 @@ mod unknown_note_step_test;
 pub use error::Error;
 pub use optimize_step::optimize;
 pub use report::{
-	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, render_report, render_synced,
+	Adopted, Flagged, FsrsOutcome, NotAdded, Report, SettingKey, SkippedSetting, render_report,
+	render_synced,
 };
 pub use run::{Synced, World, run};

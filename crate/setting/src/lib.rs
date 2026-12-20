@@ -22,6 +22,9 @@ mod test_support;
 mod toml_value;
 #[cfg(test)]
 mod toml_value_test;
+mod writable;
+#[cfg(test)]
+mod writable_test;
 
 pub use base::{Base, load_base, save_base};
 pub use error::Error;
@@ -29,3 +32,4 @@ pub use file::{load_repo, write_repo};
 pub use merge::{Merged, first_run, merge};
 pub use same_meaning::same_meaning;
 pub use section::{Conflict, Section, SettingMap};
+pub use writable::{NOT_BARE, NULL_INSIDE, unwritable};

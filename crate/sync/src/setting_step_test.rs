@@ -4,13 +4,13 @@ use anki::{Collection as _, MovedBack};
 use chemistry::Chemistry;
 use jiff::civil::date;
 use serde_json::{Value, json};
-use setting::{Base, SettingMap, load_base, save_base};
+use setting::{Base, NOT_BARE, NULL_INSIDE, SettingMap, load_base, save_base};
 use store::Store;
 use subject::{Subject as _, SubjectName};
 use test_support::{FakeCollection, FakeSubject};
 
 use crate::error::Error;
-use crate::report::{Report, SettingKey, render_report};
+use crate::report::{Report, SettingKey, SkippedSetting, render_report};
 use crate::setting_step::{load_setting, sync_setting};
 
 const SCHEDULING: &str = "collection/scheduling";
@@ -21,6 +21,8 @@ const PARENT_LIMIT: &str = "deck/learn/daily_limit";
 const ALPHA_LIMIT: &str = "deck/alpha/daily_limit";
 const BETA_LIMIT: &str = "deck/beta/daily_limit";
 const ALPHA_BETA_DECKS: [&str; 3] = ["learn", "learn::alpha", "learn::beta"];
+const ONIGIRI: &str = "collection/onigiri";
+const ONIGIRI_FILE: &str = "anki/collection/onigiri.toml";
 
 fn store() -> (tempfile::TempDir, Store) {
 	let directory = tempfile::tempdir().unwrap();
@@ -352,17 +354,14 @@ fn unreadable_base_is_error() {
 }
 
 #[test]
-fn anki_key_that_is_not_a_toml_key_is_error() {
+fn anki_key_that_is_not_a_toml_key_is_skipped() {
 	let (_directory, store) = store();
 	let collection = collection_with(setting([(SCHEDULING, "bad key", json!(true))]));
 
-	let result = run_step(&collection, &store);
+	let report = run_step(&collection, &store).unwrap();
 
-	assert_eq!(
-		result.err(),
-		Some(Error::Setting(setting::Error::BadKey("bad key".to_owned())))
-	);
-	assert_eq!(store.read_text(BASE_FILE).unwrap(), None);
+	assert_eq!(report.setting_skipped.len(), 1);
+	assert_eq!(load_base(&store).unwrap().setting, SettingMap::new());
 }
 
 #[test]
@@ -726,5 +725,74 @@ fn parent_limit_failure_keeps_conflict_marker() {
 			.unwrap()
 			.setting,
 		anki
+	);
+}
+
+fn onigiri_skip(key: &str) -> Vec<SkippedSetting> {
+	vec![SkippedSetting {
+		key: key.to_owned(),
+		path: ONIGIRI.to_owned(),
+		reason: NULL_INSIDE,
+	}]
+}
+
+fn nested_null_anki() -> SettingMap {
+	setting([
+		(ONIGIRI, "onigiri_x", json!({"y": null})),
+		(ONIGIRI, "onigiri_z", json!(2_i32)),
+	])
+}
+
+#[test]
+fn nested_null_key_skipped_rest_synced() {
+	let (_directory, store) = store();
+	let collection = collection_with(setting([(ONIGIRI, "onigiri_x", json!(1_i32))]));
+	drop(run_step(&collection, &store).unwrap());
+	collection.seed_settings(nested_null_anki());
+
+	let report = run_step(&collection, &store).unwrap();
+
+	assert_eq!(text(&store, ONIGIRI_FILE), "onigiri_x = 1\nonigiri_z = 2\n");
+	assert_eq!(
+		load_base(&store).unwrap().setting,
+		setting([
+			(ONIGIRI, "onigiri_x", json!(1_i32)),
+			(ONIGIRI, "onigiri_z", json!(2_i32)),
+		])
+	);
+	assert_eq!(report.setting_skipped, onigiri_skip("onigiri_x"));
+	assert_eq!(report.setting_pulled, pair(ONIGIRI, "onigiri_z"));
+	assert_eq!(report.setting_pushed, no_pair());
+}
+
+#[test]
+fn first_run_skips_nested_null_key() {
+	let (_directory, store) = store();
+	let collection = collection_with(nested_null_anki());
+
+	let report = run_step(&collection, &store).unwrap();
+
+	assert_eq!(text(&store, ONIGIRI_FILE), "onigiri_z = 2\n");
+	assert_eq!(report.setting_skipped, onigiri_skip("onigiri_x"));
+}
+
+#[test]
+fn non_bare_key_skipped() {
+	let (_directory, store) = store();
+	let collection = collection_with(setting([
+		(ONIGIRI, "onigiri x", json!(1_i32)),
+		(ONIGIRI, "onigiri_z", json!(2_i32)),
+	]));
+
+	let report = run_step(&collection, &store).unwrap();
+
+	assert_eq!(text(&store, ONIGIRI_FILE), "onigiri_z = 2\n");
+	assert_eq!(
+		report.setting_skipped,
+		vec![SkippedSetting {
+			key: "onigiri x".to_owned(),
+			path: ONIGIRI.to_owned(),
+			reason: NOT_BARE,
+		}]
 	);
 }
