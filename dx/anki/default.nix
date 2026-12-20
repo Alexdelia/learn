@@ -16,5 +16,9 @@ in
     anki-addon = import ./check/addon.nix { inherit pkgs addonList; };
     anki-vity-theme = import ./check/theme.nix { inherit pkgs; };
     anki-launcher = import ./check/launcher.nix { inherit pkgs addonList theme; };
+    anki-deep-dive-drift = import ./check/deep-dive-drift.nix {
+      inherit pkgs;
+      source = source.deepDiveStats;
+    };
   };
 }

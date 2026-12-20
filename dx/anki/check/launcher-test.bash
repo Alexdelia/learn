@@ -1,6 +1,8 @@
 launcher=${LAUNCHER:?}
 manifest=${MANIFEST:?}
 onigiri_theme=${ONIGIRI_THEME:?}
+deep_dive_preset=${DEEP_DIVE_PRESET:?}
+deep_dive_color=${DEEP_DIVE_COLOR:?}
 scratch=${TMPDIR:?}
 
 set -o errexit -o nounset -o pipefail
@@ -97,15 +99,61 @@ check_second_run() {
 	[[ ! -e "${root}/addon/junk" ]] || fail "addon/junk survived a restart"
 }
 
+expect_config() {
+	jq --exit-status --slurpfile preset "${deep_dive_preset}" --slurpfile color "${deep_dive_color}" \
+		"$1" "${deep_dive_config}/main.json" >/dev/null || fail "main.json fails $1"
+}
+
+seed_deep_dive_config() {
+	mkdir -p "${deep_dive_config}"
+	cat >"${deep_dive_config}/main.json" <<-'EOF'
+		{"Dash_Show_Time": false, "Color_Time": "#000001", "Theme_Preset": "dark",
+		"Theme_Is_Custom": true, "Theme_Custom_Colors": {"accent": "#000002"},
+		"Theme_Custom_Presets": {"custom_other": {}}}
+	EOF
+	touch --date=2020-01-01 "${deep_dive_config}/main.json"
+	printf '{' >"${deep_dive_config}/broken.json"
+	printf '{' >"${scratch}/broken-copy"
+}
+
+check_deep_dive_override() {
+	expect_config '.Theme_Preset == "custom_vity" and .Pinned_Theme_Preset == "custom_vity"'
+	expect_config ".Theme_Custom_Presets.custom_vity == \$preset[0]"
+	expect_config '.Theme_Custom_Presets.custom_other == {}'
+	expect_config '.Theme_Is_Custom == false and .Theme_Custom_Colors == {}'
+	expect_config 'has("Theme_Custom_Base_Mode") and .Theme_Custom_Base_Mode == null'
+	expect_config '.Pinned_Theme_Is_Custom == false and .Pinned_Theme_Custom_Colors == {}'
+	expect_config 'has("Pinned_Theme_Custom_Base_Mode") and .Pinned_Theme_Custom_Base_Mode == null'
+	expect_config ". as \$file | \$color[0] | to_entries | all(.value == \$file[.key])"
+	expect_config '.Dash_Show_Time == false'
+}
+
+check_deep_dive_merge() {
+	seed_deep_dive_config
+	rm "${ANKI_NIX_STUB_OUT}"
+	run_launcher 2>"${scratch}/stderr"
+	check_deep_dive_override
+	local mtime expected_mtime
+	mtime=$(stat --format=%Y "${deep_dive_config}/main.json")
+	expected_mtime=$(date --date=2020-01-01 +%s)
+	[[ ${mtime} == "${expected_mtime}" ]] || fail "main.json mtime changed"
+	cmp --silent "${deep_dive_config}/broken.json" "${scratch}/broken-copy" || fail "broken.json was touched"
+	rg --quiet --fixed-strings broken.json "${scratch}/stderr" || fail "stderr does not name broken.json"
+	[[ -f ${ANKI_NIX_STUB_OUT} ]] || fail "anki did not start after a broken config"
+}
+
 export HOME="${scratch}/home"
 export XDG_DATA_HOME="${scratch}/data dir"
 export ANKI_NIX_STUB_OUT="${scratch}/stub-out"
 root="${XDG_DATA_HOME}/anki-nix"
+deep_dive_config="${root}/user_files/deep-dive-stats/config"
 mkdir -p "${HOME}"
 
 run_launcher
 check_first_run
+[[ ! -e ${deep_dive_config} ]] || fail "launcher created a deep-dive-stats config dir"
 check_second_run
+check_deep_dive_merge
 
 unset XDG_DATA_HOME
 run_launcher

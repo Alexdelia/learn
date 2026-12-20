@@ -20,6 +20,10 @@ pkgs.writeShellApplication {
     ANKI_NIX_ONIGIRI_THEME = "${theme}/onigiri-vity.json";
     ANKI_NIX_DEEP_DIVE_PRESET = "${theme}/deep-dive-preset.json";
     ANKI_NIX_DEEP_DIVE_COLOR = "${theme}/deep-dive-color.json";
+    ANKI_NIX_DEEP_DIVE_KEY = pkgs.writeText "deep-dive-key.json" (
+      builtins.toJSON (import ./deep-dive-key.nix)
+    );
+    ANKI_NIX_DEEP_DIVE_FILTER = ./deep-dive-vity.jq;
     ANKI_NIX_ONIGIRI_NAME = name.onigiri;
     ANKI_NIX_DEEP_DIVE_NAME = name.deepDiveStats;
   };

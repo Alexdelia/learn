@@ -29,6 +29,8 @@ pkgs.runCommand "anki-launcher"
     LAUNCHER = pkgs.lib.getExe launcher;
     MANIFEST = pkgs.writeText "anki-addon-manifest.json" (builtins.toJSON addonList);
     ONIGIRI_THEME = "${theme}/onigiri-vity.json";
+    DEEP_DIVE_PRESET = "${theme}/deep-dive-preset.json";
+    DEEP_DIVE_COLOR = "${theme}/deep-dive-color.json";
   }
   ''
     bash ${./launcher-test.bash}

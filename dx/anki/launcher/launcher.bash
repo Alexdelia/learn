@@ -4,6 +4,11 @@ anki=${ANKI_NIX_ANKI:?}
 manifest=${ANKI_NIX_MANIFEST:?}
 onigiri_theme=${ANKI_NIX_ONIGIRI_THEME:?}
 onigiri_name=${ANKI_NIX_ONIGIRI_NAME:?}
+deep_dive_name=${ANKI_NIX_DEEP_DIVE_NAME:?}
+deep_dive_preset=${ANKI_NIX_DEEP_DIVE_PRESET:?}
+deep_dive_color=${ANKI_NIX_DEEP_DIVE_COLOR:?}
+deep_dive_key=${ANKI_NIX_DEEP_DIVE_KEY:?}
+deep_dive_filter=${ANKI_NIX_DEEP_DIVE_FILTER:?}
 
 link_store_entry() {
 	local store_path=$1 folder=$2 entry
@@ -68,6 +73,27 @@ install_onigiri_theme() {
 	install -m 0644 "${onigiri_theme}" "${theme_dir}/vity.json"
 }
 
+merge_deep_dive_file() {
+	local file=$1 temp
+	temp=$(mktemp "${file}.XXXXXX")
+	if jq --slurpfile preset "${deep_dive_preset}" --slurpfile color "${deep_dive_color}" \
+		--slurpfile key "${deep_dive_key}" --from-file "${deep_dive_filter}" "${file}" >"${temp}"; then
+		chmod --reference="${file}" "${temp}"
+		touch --reference="${file}" "${temp}"
+		mv "${temp}" "${file}"
+	else
+		rm -f "${temp}"
+		echo "anki: ${file} is no valid JSON, vity not merged, file left as is" >&2
+	fi
+}
+
+merge_deep_dive_config() {
+	local file
+	for file in "${user_file_dir}/${deep_dive_name}/config"/*.json; do
+		merge_deep_dive_file "${file}"
+	done
+}
+
 launch() {
 	addon_dir=$1
 	user_file_dir=$2
@@ -76,6 +102,7 @@ launch() {
 	shift 4
 	build_addon_dir
 	install_onigiri_theme
+	merge_deep_dive_config
 	echo "$$" >"${pid_file}"
 	ANKI_ADDONS="${addon_dir}" exec "${anki}" "$@"
 }
