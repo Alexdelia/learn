@@ -15,6 +15,22 @@
         "type": "github"
       }
     },
+    "deep-dive-stats": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795901484,
+        "narHash": "sha256-oyHTJFG5Xl/1E3KvIDlzCJnbE0VI+jH9uACfs31SPbE=",
+        "owner": "mathieulabs",
+        "repo": "Deep-Dive-Stats",
+        "rev": "09b9f6ba528de06dd22da00c474b02475ba99b91",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mathieulabs",
+        "repo": "Deep-Dive-Stats",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -68,13 +84,32 @@
         "type": "github"
       }
     },
+    "onigiri": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797626206,
+        "narHash": "sha256-MeWC90Th1vPGRiN8KsRIJ4kUzcuw39xXnlbBA5vG2yU=",
+        "owner": "thepeacemonk",
+        "repo": "Onigiri",
+        "rev": "97db8f6d7144055aa613a29383f2fbe8867f6729",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thepeacemonk",
+        "repo": "Onigiri",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "crane": "crane",
+        "deep-dive-stats": "deep-dive-stats",
         "git-hooks": "git-hooks",
         "nixpkgs": "nixpkgs",
+        "onigiri": "onigiri",
         "rust-overlay": "rust-overlay",
-        "treefmt-nix": "treefmt-nix"
+        "treefmt-nix": "treefmt-nix",
+        "vity-base24": "vity-base24"
       }
     },
     "rust-overlay": {
@@ -114,6 +149,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "vity-base24": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1723235078,
+        "narHash": "sha256-bJObCk38waGQ9GztgH1ApauscxTfdjxEUxMyElLGEUI=",
+        "owner": "Alexdelia",
+        "repo": "vity-base24",
+        "rev": "92c8a1d8ecb7350e98d86f7f6a23eb14cf2a3a39",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Alexdelia",
+        "repo": "vity-base24",
         "type": "github"
       }
     }

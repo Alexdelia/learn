@@ -18,6 +18,21 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    onigiri = {
+      url = "github:thepeacemonk/Onigiri";
+      flake = false;
+    };
+
+    deep-dive-stats = {
+      url = "github:mathieulabs/Deep-Dive-Stats";
+      flake = false;
+    };
+
+    vity-base24 = {
+      url = "github:Alexdelia/vity-base24";
+      flake = false;
+    };
   };
 
   outputs =
@@ -27,6 +42,9 @@
       treefmt-nix,
       crane,
       rust-overlay,
+      onigiri,
+      deep-dive-stats,
+      vity-base24,
       ...
     }:
     let
@@ -80,6 +98,14 @@
       pythonCheck = import ./dx/python/check.nix {
         inherit pkgs python;
         src = ./.;
+      };
+      ankiDesktop = import ./dx/anki {
+        inherit pkgs;
+        source = {
+          inherit onigiri;
+          deepDiveStats = deep-dive-stats;
+          vity = vity-base24;
+        };
       };
       formatCheck = format.config.build.check;
       treefmt = format.config.build.wrapper;
@@ -144,6 +170,7 @@
         treefmt = formatCheck ./.;
         inherit (pythonCheck) ruff ty;
         python-coverage = pythonCheck.coverage;
-      };
+      }
+      // ankiDesktop.check;
     };
 }
