@@ -1,0 +1,7 @@
+from .types import DataColorsDict
+
+COLOR_DEFAULTS: DataColorsDict = {
+    'Color_Again': '#ff3b30',
+    'Heatmap_Color': '#3b82f6',
+    'Color_Fixture_Only': '#abcdef',
+}
