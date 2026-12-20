@@ -100,7 +100,7 @@
         src = ./.;
       };
       ankiDesktop = import ./dx/anki {
-        inherit pkgs;
+        inherit pkgs python;
         source = {
           inherit onigiri;
           deepDiveStats = deep-dive-stats;
@@ -120,12 +120,18 @@
             ascii-only.excludes = [
               "^chemistry/.*\\.(toml|tsv)$"
               "^geography/.*\\.(toml|tsv|svg)$"
+              "^anki/collection/onigiri\\.toml$"
+              "^anki/desktop/onigiri\\.toml$"
+              "^anki/synced\\.toml$"
             ];
             file-size.excludes = [
               "^Cargo\\.lock$"
               "^LICENSE$"
               "^geography/source/.*\\.json$"
               "^geography/order\\.tsv$"
+              "^anki/collection/onigiri\\.toml$"
+              "^anki/desktop/onigiri\\.toml$"
+              "^anki/synced\\.toml$"
             ];
           }
         ];

@@ -1,4 +1,8 @@
-{ pkgs, source }:
+{
+  pkgs,
+  python,
+  source,
+}:
 let
   addonList = import ./addon/list.nix { inherit pkgs source; };
   theme = import ./vity/theme.nix {
@@ -19,6 +23,10 @@ in
     anki-deep-dive-drift = import ./check/deep-dive-drift.nix {
       inherit pkgs;
       source = source.deepDiveStats;
+    };
+    anki-onigiri-drift = import ./check/onigiri-drift.nix {
+      inherit pkgs python;
+      source = source.onigiri;
     };
   };
 }
