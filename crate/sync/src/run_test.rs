@@ -15,7 +15,9 @@ use serde_json::{Value, json};
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
 use subject::Subject as _;
-use test_support::{FakeClock, FakeCollection, FakeRunner, FakeSubject, write_card_fixture};
+use test_support::{
+	FakeClock, FakeCollection, FakeDesktopFile, FakeRunner, FakeSubject, write_card_fixture,
+};
 
 use crate::error::Error;
 use crate::report::{
@@ -108,6 +110,7 @@ fn synced_on(repo: &Repo, collection: &FakeCollection) -> Result<Synced, Error> 
 	run(&World {
 		clock: &clock,
 		collection,
+		desktop: &FakeDesktopFile::new(),
 		repo_root: &repo.workspace,
 		runner: &runner,
 		setting_store: &repo.setting_store,
@@ -935,6 +938,7 @@ fn world_debug_is_opaque() {
 	let world = World {
 		clock: &clock,
 		collection: &collection,
+		desktop: &FakeDesktopFile::new(),
 		repo_root: &repo.workspace,
 		runner: &runner,
 		setting_store: &repo.setting_store,
@@ -1886,6 +1890,7 @@ fn dirty_tree_stops_before_anki() {
 	let result = run(&World {
 		clock: &clock,
 		collection: &collection,
+		desktop: &FakeDesktopFile::new(),
 		repo_root: &repo.workspace,
 		runner: &runner,
 		setting_store: &repo.setting_store,
@@ -2646,6 +2651,7 @@ fn run_chemistry_then_failing_beta(
 	run(&World {
 		clock: &clock,
 		collection,
+		desktop: &FakeDesktopFile::new(),
 		repo_root: &repo.workspace,
 		runner: &runner,
 		setting_store: &repo.setting_store,
@@ -2699,6 +2705,7 @@ fn run_alpha_beta(
 	run(&World {
 		clock: &clock,
 		collection,
+		desktop: &FakeDesktopFile::new(),
 		repo_root,
 		runner: &runner,
 		setting_store: &Store::new(setting_directory.to_path_buf()),

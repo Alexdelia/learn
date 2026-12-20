@@ -6,7 +6,7 @@ use jiff::civil::date;
 use jiff::tz::TimeZone;
 use process::Output;
 use store::Store;
-use test_support::{FakeClock, FakeCollection, FakeRunner, FakeSubject};
+use test_support::{FakeClock, FakeCollection, FakeDesktopFile, FakeRunner, FakeSubject};
 
 use crate::report::Report;
 use crate::run::{World, run};
@@ -35,6 +35,7 @@ fn run_alpha(
 	let synced = run(&World {
 		clock: &clock,
 		collection,
+		desktop: &FakeDesktopFile::new(),
 		repo_root,
 		runner: &runner,
 		setting_store: &Store::new(setting_directory.to_path_buf()),

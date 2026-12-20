@@ -11,7 +11,7 @@ use serde_json::json;
 use setting::{Base, SettingMap, load_base, save_base};
 use store::Store;
 use subject::{Subject, SubjectName};
-use test_support::{FakeClock, FakeCollection, FakeRunner, FakeSubject};
+use test_support::{FakeClock, FakeCollection, FakeDesktopFile, FakeRunner, FakeSubject};
 
 use crate::error::Error;
 use crate::optimize_step::{optimize, optimize_when_due};
@@ -350,6 +350,7 @@ fn optimize_subject_list(
 	optimize(&World {
 		clock: &clock,
 		collection,
+		desktop: &FakeDesktopFile::new(),
 		repo_root: Path::new("/repo"),
 		runner,
 		setting_store: store,

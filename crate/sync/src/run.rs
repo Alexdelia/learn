@@ -4,13 +4,14 @@ use alloc::collections::BTreeMap;
 use core::fmt;
 use std::path::Path;
 
-use anki::{Collection, NoteInfo};
+use anki::{Collection, DesktopFile, NoteInfo};
 use clock::Clock;
 use process::Runner;
 use store::Store;
 use subject::{Subject, SubjectName};
 
 use crate::anki_web_sync::{final_sync, first_sync};
+use crate::desktop_step::sync_desktop;
 use crate::edited_note_id_guard::ensure_no_edited_note_id;
 use crate::error::Error;
 use crate::every_note_guard::ensure_some_note_left;
@@ -29,6 +30,7 @@ use crate::subject_sync::sync_subject;
 pub struct World<'world> {
 	pub clock: &'world dyn Clock,
 	pub collection: &'world dyn Collection,
+	pub desktop: &'world dyn DesktopFile,
 	pub repo_root: &'world Path,
 	pub runner: &'world dyn Runner,
 	pub setting_store: &'world Store,
@@ -150,6 +152,12 @@ fn settle_setting(
 		setting,
 		report,
 		name_list,
+	)?;
+	sync_desktop(
+		world.desktop,
+		world.setting_store,
+		setting.desktop(),
+		report,
 	)?;
 	optimize_when_due(
 		world.collection,
