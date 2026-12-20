@@ -15,7 +15,13 @@ link_store_entry() {
 	for entry in "${store_path}"/*; do
 		case "${entry##*/}" in
 		user_files | meta.json) ;;
-		*) ln -s "${entry}" "${folder}/" ;;
+		*)
+			if [[ -d ${entry} ]]; then
+				ln -s "${entry}" "${folder}/"
+			else
+				install -m 0644 "${entry}" "${folder}/"
+			fi
+			;;
 		esac
 	done
 }

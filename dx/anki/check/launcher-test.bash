@@ -4,6 +4,7 @@ onigiri_theme=${ONIGIRI_THEME:?}
 deep_dive_preset=${DEEP_DIVE_PRESET:?}
 deep_dive_color=${DEEP_DIVE_COLOR:?}
 scratch=${TMPDIR:?}
+zip_epoch=$(date --date=1980-01-01 +%s)
 
 set -o errexit -o nounset -o pipefail
 export LC_ALL=C
@@ -30,15 +31,34 @@ check_folder_list() {
 		fail "addon holds ${name_text}"
 }
 
-check_store_link() {
-	local folder entry target
+check_store_folder() {
+	local entry=$1 store_entry=$2 target
+	target=$(readlink "${entry}") || fail "${entry} is no link"
+	[[ ${target} == "${store_entry}" ]] || fail "${entry} links to ${target}"
+}
+
+check_store_file() {
+	local entry=$1 store_entry=$2 mtime
+	[[ -f ${entry} && ! -L ${entry} ]] || fail "${entry} is no regular file"
+	cmp --silent "${entry}" "${store_entry}" || fail "${entry} differs from the store"
+	mtime=$(stat --format=%Y "${entry}")
+	((mtime >= zip_epoch)) || fail "${entry} keeps a mtime before 1980"
+}
+
+check_store_entry() {
+	local folder store_path entry store_entry
 	for folder in "${root}/addon"/*; do
-		for entry in "${folder}"/*; do
-			case "${entry##*/}" in
+		store_path=$(store_path_of "${folder##*/}")
+		for store_entry in "${store_path}"/*; do
+			entry="${folder}/${store_entry##*/}"
+			case "${store_entry##*/}" in
 			user_files | meta.json) ;;
 			*)
-				target=$(readlink "${entry}") || fail "${entry} is no link"
-				[[ ${target} == /nix/store/* ]] || fail "${entry} links to ${target}"
+				if [[ -d ${store_entry} ]]; then
+					check_store_folder "${entry}" "${store_entry}"
+				else
+					check_store_file "${entry}" "${store_entry}"
+				fi
 				;;
 			esac
 		done
@@ -75,7 +95,7 @@ check_stub() {
 
 check_first_run() {
 	check_folder_list
-	check_store_link
+	check_store_entry
 	check_user_file
 	check_meta
 	local store_path
