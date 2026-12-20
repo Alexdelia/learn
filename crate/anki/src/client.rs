@@ -26,6 +26,10 @@ pub struct Client<'channel> {
 }
 
 impl<'channel> Client<'channel> {
+	pub(crate) const fn channel(&self) -> &'channel dyn Channel {
+		self.channel
+	}
+
 	#[must_use]
 	pub fn new(channel: &'channel dyn Channel) -> Self {
 		Self { channel }

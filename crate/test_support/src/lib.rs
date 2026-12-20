@@ -11,6 +11,9 @@ mod clock;
 #[cfg(test)]
 mod clock_test;
 mod collection;
+mod desktop_file;
+#[cfg(test)]
+mod desktop_file_test;
 mod prompt;
 #[cfg(test)]
 mod prompt_test;
@@ -31,6 +34,7 @@ pub use self::account::FakeAccount;
 pub use self::card_fixture::write_card_fixture;
 pub use self::clock::FakeClock;
 pub use self::collection::FakeCollection;
+pub use self::desktop_file::FakeDesktopFile;
 pub use self::prompt::FakePrompt;
 pub use self::runner::FakeRunner;
 pub use self::subject::FakeSubject;

@@ -8,6 +8,10 @@ mod client;
 #[cfg(test)]
 mod client_test;
 mod collection;
+mod desktop_client;
+#[cfg(test)]
+mod desktop_client_test;
+mod desktop_file;
 mod envelope;
 mod error;
 #[cfg(test)]
@@ -32,6 +36,7 @@ pub use card::{CardInfo, Review};
 pub use channel::Channel;
 pub use client::Client;
 pub use collection::Collection;
+pub use desktop_file::{DesktopFile, DesktopRead, DesktopState, DesktopWrite};
 pub use error::Error;
 pub use flag::Flag;
 pub use fsrs_fit::FsrsFit;
