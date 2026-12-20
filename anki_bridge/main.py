@@ -4,6 +4,7 @@ from anki.collection import Collection
 
 from anki_bridge.collection_file import COLLECTION_FILE
 from anki_bridge.data_dir import data_dir
+from anki_bridge.desktop.place import desktop_place
 from anki_bridge.handler_map import handler_map
 from anki_bridge.serve import serve
 
@@ -21,6 +22,7 @@ def run(
 	directory.mkdir(parents=True, exist_ok=True)
 	collection = Collection(str(directory / COLLECTION_FILE))
 	try:
-		serve(reader, writer, handler_map(directory, sleep), collection)
+		mapping = handler_map(directory, sleep, desktop_place(environ, directory))
+		serve(reader, writer, mapping, collection)
 	finally:
 		collection.close()

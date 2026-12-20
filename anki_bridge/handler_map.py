@@ -9,6 +9,7 @@ from anki_bridge.action.card import (
 	set_specific_value_of_card,
 )
 from anki_bridge.action.deck import create_deck
+from anki_bridge.action.desktop import get_desktop_setting, set_desktop_setting
 from anki_bridge.action.login import login
 from anki_bridge.action.media import retrieve_media_file, store_media_file
 from anki_bridge.action.model import (
@@ -38,11 +39,13 @@ if TYPE_CHECKING:
 
 	from anki.collection import Collection
 
+	from anki_bridge.desktop.place import DesktopPlace
+
 type Handler = Callable[[Collection, dict[str, object]], object]
 
 
 def handler_map(
-	directory: Path, sleep: Callable[[float], None]
+	directory: Path, sleep: Callable[[float], None], place: DesktopPlace
 ) -> Mapping[str, Handler]:
 	return {
 		"addNote": add_note,
@@ -74,4 +77,6 @@ def handler_map(
 		"setSettings": set_settings,
 		"optimizeFsrs": optimize_fsrs,
 		"sync": partial(sync, directory, sleep),
+		"getDesktopSetting": partial(get_desktop_setting, place),
+		"setDesktopSetting": partial(set_desktop_setting, place),
 	}

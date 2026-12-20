@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 	import pytest
 	from anki.collection import Collection
 
+	from anki_bridge.desktop.place import DesktopPlace
 	from anki_bridge.handler_map import Handler
 
 
@@ -22,7 +23,7 @@ def write_noise(_collection: Collection, _params: dict[str, object]) -> object:
 
 
 def noisy_handler_map(
-	_directory: Path, _sleep: Callable[[float], None]
+	_directory: Path, _sleep: Callable[[float], None], _place: DesktopPlace
 ) -> Mapping[str, Handler]:
 	return {"noisy": write_noise}
 

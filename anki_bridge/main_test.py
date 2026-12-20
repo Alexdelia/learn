@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 	from collections.abc import Callable, Mapping
 	from pathlib import Path
 
+	from anki_bridge.desktop.place import DesktopPlace
 	from anki_bridge.handler_map import Handler
 
 KEEP_REQUEST = '{"action": "keep"}\n'
@@ -30,7 +31,10 @@ class CollectionKeeper:
 		self.kept_list: list[Collection] = []
 
 	def handler_map(
-		self, _directory: Path, _sleep: Callable[[float], None]
+		self,
+		_directory: Path,
+		_sleep: Callable[[float], None],
+		_place: DesktopPlace,
 	) -> Mapping[str, Handler]:
 		return {"keep": self.keep}
 
