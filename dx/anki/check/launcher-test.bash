@@ -1,0 +1,116 @@
+launcher=${LAUNCHER:?}
+manifest=${MANIFEST:?}
+onigiri_theme=${ONIGIRI_THEME:?}
+scratch=${TMPDIR:?}
+
+set -o errexit -o nounset -o pipefail
+export LC_ALL=C
+shopt -s dotglob nullglob
+
+fail() {
+	echo "anki-launcher: $1" >&2
+	exit 1
+}
+
+store_path_of() {
+	jq --raw-output --arg name "$1" '.[] | select(.name == $name) | .path' "${manifest}"
+}
+
+run_launcher() {
+	"${launcher}" --foo "a b"
+}
+
+check_folder_list() {
+	local folder_list=("${root}/addon"/*)
+	local name_text
+	name_text=$(printf '%s ' "${folder_list[@]##*/}")
+	[[ ${name_text} == "advanced-browser deep-dive-stats fsrs4anki-helper onigiri " ]] ||
+		fail "addon holds ${name_text}"
+}
+
+check_store_link() {
+	local folder entry target
+	for folder in "${root}/addon"/*; do
+		for entry in "${folder}"/*; do
+			case "${entry##*/}" in
+			user_files | meta.json) ;;
+			*)
+				target=$(readlink "${entry}") || fail "${entry} is no link"
+				[[ ${target} == /nix/store/* ]] || fail "${entry} links to ${target}"
+				;;
+			esac
+		done
+	done
+}
+
+check_user_file() {
+	local folder name target
+	for folder in "${root}/addon"/*; do
+		name=${folder##*/}
+		target=$(readlink "${folder}/user_files")
+		[[ ${target} == "${root}/user_files/${name}" ]] || fail "${name} user_files links to ${target}"
+		[[ -d "${root}/user_files/${name}" ]] || fail "user_files/${name} missing"
+	done
+}
+
+check_meta() {
+	local declared="${root}/addon/advanced-browser/meta.json" store_path target
+	[[ -f ${declared} && ! -L ${declared} ]] || fail "advanced-browser meta.json is no regular file"
+	store_path=$(store_path_of advanced-browser)
+	cmp --silent "${declared}" "${store_path}/meta.json" ||
+		fail "advanced-browser meta.json differs from the store"
+	target=$(readlink "${root}/addon/onigiri/meta.json")
+	[[ ${target} == "${root}/meta/onigiri.json" ]] || fail "onigiri meta.json links to ${target}"
+}
+
+check_stub() {
+	local line_list
+	mapfile -t line_list <"${ANKI_NIX_STUB_OUT}"
+	[[ ${line_list[0]} == "${root}/addon" ]] || fail "ANKI_ADDONS was ${line_list[0]}"
+	[[ ${line_list[2]} == --foo && ${line_list[3]} == "a b" ]] || fail "arguments were ${line_list[*]:2}"
+	[[ $(<"${root}/anki.pid") == "${line_list[1]}" ]] || fail "pid file holds no stub pid"
+}
+
+check_first_run() {
+	check_folder_list
+	check_store_link
+	check_user_file
+	check_meta
+	local store_path
+	store_path=$(store_path_of onigiri)
+	cmp --silent "${root}/meta/onigiri.json" "${store_path}/meta.json" ||
+		fail "meta/onigiri.json not seeded from the store"
+	cmp --silent "${root}/user_files/onigiri/user_themes/vity.json" "${onigiri_theme}" ||
+		fail "onigiri vity theme not installed"
+	check_stub
+}
+
+check_second_run() {
+	echo kept >"${root}/user_files/onigiri/kept.txt"
+	echo '{"edited": 1}' >"${root}/meta/onigiri.json"
+	echo junk >"${root}/addon/advanced-browser/meta.json"
+	mkdir "${root}/addon/junk"
+	run_launcher
+	[[ $(<"${root}/user_files/onigiri/kept.txt") == kept ]] || fail "user_files lost on restart"
+	[[ $(<"${root}/meta/onigiri.json") == '{"edited": 1}' ]] || fail "meta/onigiri.json reset on restart"
+	check_meta
+	[[ ! -e "${root}/addon/junk" ]] || fail "addon/junk survived a restart"
+}
+
+export HOME="${scratch}/home"
+export XDG_DATA_HOME="${scratch}/data dir"
+export ANKI_NIX_STUB_OUT="${scratch}/stub-out"
+root="${XDG_DATA_HOME}/anki-nix"
+mkdir -p "${HOME}"
+
+run_launcher
+check_first_run
+check_second_run
+
+unset XDG_DATA_HOME
+run_launcher
+[[ -d "${HOME}/.local/share/anki-nix/addon/onigiri" ]] || fail "no layout under HOME without XDG_DATA_HOME"
+
+if rg --quiet /home/ "${launcher}"; then
+	fail "launcher holds /home/"
+fi

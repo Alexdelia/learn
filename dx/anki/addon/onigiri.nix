@@ -1,6 +1,6 @@
 { pkgs, input }:
 pkgs.anki-utils.buildAnkiAddon {
-  pname = "onigiri";
+  pname = (import ./name.nix).onigiri;
   version = import ./version.nix input;
   src = input;
 }

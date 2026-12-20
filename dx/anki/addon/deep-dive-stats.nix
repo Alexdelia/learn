@@ -1,6 +1,6 @@
 { pkgs, input }:
 pkgs.anki-utils.buildAnkiAddon {
-  pname = "deep-dive-stats";
+  pname = (import ./name.nix).deepDiveStats;
   version = import ./version.nix input;
   src = input;
   preInstall = ''

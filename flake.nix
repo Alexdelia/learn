@@ -138,7 +138,7 @@
           pkgs.cargo-outdated
           pkgs.openssl
           pkgs.pkg-config
-          (import ./dx/anki/desktop.nix { inherit pkgs; })
+          ankiDesktop.launcher
           python
           pkgs.ruff
           pkgs.ty
