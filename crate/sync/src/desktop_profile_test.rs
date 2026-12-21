@@ -44,6 +44,6 @@ fn non_string_is_parse_error_naming_key() {
 fn invalid_toml_is_parse_error_on_learn_file() {
 	let (_directory, store) = store_with(Some("desktop_profile = \n"));
 	assert!(
-		matches!(desktop_profile(&store), Err(Error::Parse { file, .. }) if file == LEARN_FILE)
+		matches!(desktop_profile(&store), Err(Error::Parse { file, message }) if file == LEARN_FILE && !message.is_empty())
 	);
 }

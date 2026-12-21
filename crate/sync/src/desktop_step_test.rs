@@ -67,7 +67,7 @@ fn key(name: &str) -> Vec<SettingKey> {
 }
 
 fn run_desktop(desktop: &dyn DesktopFile, store: &Store) -> Result<Report, Error> {
-	let loaded = load_setting(store).unwrap();
+	let loaded = load_setting(store)?;
 	let mut report = Report::default();
 	sync_desktop(desktop, store, loaded.desktop(), &mut report)?;
 	Ok(report)
@@ -228,6 +228,16 @@ fn bad_profile_read_and_write_errors_pass_through() {
 			Err(Error::Anki(anki::Error::Bridge(_)))
 		));
 	}
+}
+
+#[test]
+fn invalid_repo_desktop_file_is_error() {
+	let (_directory, store) = store_with_profile();
+	store.write(DESKTOP_FILE, b"theme = \n").unwrap();
+
+	let result = run_desktop(&FakeDesktopFile::new(), &store);
+
+	assert!(matches!(result, Err(Error::Setting(_))));
 }
 
 #[test]
