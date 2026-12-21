@@ -25,8 +25,9 @@ lapses = 0
 
 [flag_name]
 first_seen = 2026-12-13
-mature = false
-reviews = 3
+first_mature = 2026-12-21
+mature = true
+reviews = 4
 lapses = 0
 
 [language]
@@ -42,7 +43,7 @@ lapses = 0
 [name_map]
 first_seen = 2026-12-18
 mature = false
-reviews = 4
+reviews = 5
 lapses = 0
 
 [outline_name]

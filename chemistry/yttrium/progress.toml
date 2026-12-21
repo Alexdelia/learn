@@ -7,14 +7,14 @@ lapses = 0
 [picture_1]
 first_seen = 2026-12-10
 mature = false
-reviews = 9
-lapses = 1
+reviews = 11
+lapses = 2
 
 [picture_2]
 first_seen = 2026-12-11
 mature = false
-reviews = 10
-lapses = 1
+reviews = 12
+lapses = 2
 
 [symbol]
 mature = false

@@ -29,8 +29,9 @@ reviews = 0
 lapses = 0
 
 [flag_name]
+first_seen = 2026-12-20
 mature = false
-reviews = 0
+reviews = 5
 lapses = 0
 
 [language]

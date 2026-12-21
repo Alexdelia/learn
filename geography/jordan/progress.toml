@@ -43,12 +43,13 @@ lapses = 0
 [name_map]
 first_seen = 2026-12-15
 mature = false
-reviews = 3
-lapses = 0
+reviews = 5
+lapses = 1
 
 [outline_name]
+first_seen = 2026-12-20
 mature = false
-reviews = 0
+reviews = 1
 lapses = 0
 
 [picture_name_3]

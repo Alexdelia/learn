@@ -24,8 +24,9 @@ reviews = 0
 lapses = 0
 
 [flag_name]
+first_seen = 2026-12-20
 mature = false
-reviews = 0
+reviews = 1
 lapses = 0
 
 [ioc_name]
@@ -52,8 +53,9 @@ reviews = 3
 lapses = 0
 
 [outline_name]
+first_seen = 2026-12-21
 mature = false
-reviews = 0
+reviews = 5
 lapses = 0
 
 [picture_name_3]

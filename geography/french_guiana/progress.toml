@@ -9,8 +9,9 @@ reviews = 0
 lapses = 0
 
 [capital]
+first_seen = 2026-12-20
 mature = false
-reviews = 0
+reviews = 4
 lapses = 0
 
 [capital_name_1]

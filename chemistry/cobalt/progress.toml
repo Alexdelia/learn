@@ -22,9 +22,10 @@ reviews = 0
 lapses = 0
 
 [table]
+first_seen = 2026-12-20
 mature = false
-reviews = 0
-lapses = 0
+reviews = 6
+lapses = 1
 
 [name]
 mature = false

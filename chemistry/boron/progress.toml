@@ -26,12 +26,13 @@ lapses = 0
 [table]
 first_seen = 2026-12-15
 mature = false
-reviews = 4
+reviews = 5
 lapses = 1
 
 [name]
+first_seen = 2026-12-21
 mature = false
-reviews = 0
+reviews = 2
 lapses = 0
 
 [number]
