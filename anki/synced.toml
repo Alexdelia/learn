@@ -15,6 +15,47 @@ adding_defaults_to_current_deck = true
 paste_images_as_png = false
 paste_strips_formatting = false
 
+["collection/onigiri"]
+_onigiri_profile_level_color_default_migrated = true
+modern_menu_background_mode = "color"
+modern_menu_bg_color_dark = "#111111"
+modern_menu_bg_color_light = "#111111"
+modern_menu_bg_color_theme_mode = "separate"
+modern_menu_profile_bg_color_dark = "#202020"
+modern_menu_profile_bg_color_light = "#202020"
+modern_menu_profile_bg_dynamic_mode = true
+modern_menu_profile_bg_mode = "color"
+modern_menu_profile_fill_color_dark = "#a020f0"
+modern_menu_profile_fill_color_light = "#a020f0"
+modern_menu_profile_fill_dynamic_mode = true
+modern_menu_profile_level_color_dark = "#a020f0"
+modern_menu_profile_level_color_light = "#a020f0"
+modern_menu_profile_name_color_dark = "#e0e0e0"
+modern_menu_profile_name_color_light = "#e0e0e0"
+modern_menu_profile_name_dynamic_mode = true
+modern_menu_profile_picture_color_dark = "#a020f0"
+modern_menu_profile_picture_color_light = "#a020f0"
+modern_menu_profile_picture_dynamic_mode = true
+modern_menu_profile_picture_icon_color_dark = "#ffffff"
+modern_menu_profile_picture_icon_color_light = "#ffffff"
+modern_menu_profile_picture_mode = "image"
+modern_menu_sidebar_bg_color_dark = "#202020"
+modern_menu_sidebar_bg_color_light = "#202020"
+modern_menu_sidebar_bg_color_theme_mode = "separate"
+modern_menu_sidebar_bg_mode = "custom"
+modern_menu_sidebar_bg_type = "color"
+onigiri_canvas_inset_color_dark = "#202020"
+onigiri_canvas_inset_color_light = "#202020"
+onigiri_profile_level_bar_custom_color = "#95D5E0"
+onigiri_profile_page_bg_dark_color1 = "#111111"
+onigiri_profile_page_bg_dark_color2 = "#202020"
+onigiri_profile_page_bg_light_color1 = "#111111"
+onigiri_profile_page_bg_light_color2 = "#202020"
+onigiri_profile_page_bg_mode = "color"
+onigiri_toolbar_bg_color_dark = "#111111"
+onigiri_toolbar_bg_color_light = "#111111"
+onigiri_toolbar_bg_mode = "main"
+
 ["collection/review"]
 hide_audio_play_buttons = false
 interrupt_audio_when_answering = true
