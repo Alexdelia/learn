@@ -2,7 +2,9 @@ use std::path::Path;
 
 use jiff::civil::date;
 use jiff::tz::TimeZone;
-use test_support::{FakeAccount, FakeClock, FakeCollection, FakePrompt, FakeRunner, FakeTransport};
+use test_support::{
+	FakeAccount, FakeClock, FakeCollection, FakeDesktopFile, FakePrompt, FakeRunner, FakeTransport,
+};
 
 use crate::world::World;
 
@@ -10,6 +12,7 @@ pub(crate) struct Idle {
 	account: FakeAccount,
 	clock: FakeClock,
 	collection: FakeCollection,
+	desktop: FakeDesktopFile,
 	prompt: FakePrompt,
 	runner: FakeRunner,
 	user_transport: FakeTransport,
@@ -26,6 +29,7 @@ impl Idle {
 					.unwrap(),
 			),
 			collection: FakeCollection::new(),
+			desktop: FakeDesktopFile::new(),
 			prompt: FakePrompt::new(&[], &[]),
 			runner: FakeRunner::new(),
 			user_transport: FakeTransport::new(),
@@ -45,6 +49,7 @@ impl Idle {
 			account: &self.account,
 			clock: &self.clock,
 			collection: &self.collection,
+			desktop: &self.desktop,
 			prompt: &self.prompt,
 			root: root.to_path_buf(),
 			runner: &self.runner,

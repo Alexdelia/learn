@@ -5,7 +5,9 @@ use std::path::Path;
 
 use jiff::civil::date;
 use jiff::tz::TimeZone;
-use test_support::{FakeAccount, FakeClock, FakeCollection, FakePrompt, FakeRunner, FakeTransport};
+use test_support::{
+	FakeAccount, FakeClock, FakeCollection, FakeDesktopFile, FakePrompt, FakeRunner, FakeTransport,
+};
 
 use crate::command::run;
 use crate::world::World;
@@ -48,6 +50,7 @@ fn review_into(root: &Path, argument: &[&str], out: &mut dyn Write) -> Result<()
 	let account = FakeAccount::new();
 	let clock = clock();
 	let collection = FakeCollection::new();
+	let desktop = FakeDesktopFile::new();
 	let prompt = FakePrompt::new(&[], &[]);
 	let runner = FakeRunner::new();
 	let transport = FakeTransport::new();
@@ -55,6 +58,7 @@ fn review_into(root: &Path, argument: &[&str], out: &mut dyn Write) -> Result<()
 		account: &account,
 		clock: &clock,
 		collection: &collection,
+		desktop: &desktop,
 		prompt: &prompt,
 		root: root.to_path_buf(),
 		runner: &runner,

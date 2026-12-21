@@ -13,7 +13,7 @@ use jiff::tz::TimeZone;
 use process::Output;
 use serde_json::json;
 use test_support::{
-	FakeAccount, FakeClock, FakeCollection, FakePrompt, FakeRunner, FakeTransport,
+	FakeAccount, FakeClock, FakeCollection, FakeDesktopFile, FakePrompt, FakeRunner, FakeTransport,
 	write_card_fixture,
 };
 
@@ -59,6 +59,7 @@ const INDEX: &str = "id\tkind\tname\tsymbol\tnumber\twikipedia\n\
 
 struct Login {
 	account: FakeAccount,
+	desktop: FakeDesktopFile,
 	prompt: FakePrompt,
 }
 
@@ -66,6 +67,7 @@ impl Login {
 	fn idle() -> Self {
 		Self {
 			account: FakeAccount::new(),
+			desktop: FakeDesktopFile::new(),
 			prompt: FakePrompt::new(&[], &[]),
 		}
 	}
@@ -102,6 +104,7 @@ fn world<'world>(
 ) -> World<'world> {
 	World {
 		account: &login.account,
+		desktop: &login.desktop,
 		prompt: &login.prompt,
 		transport,
 		clock,
@@ -444,6 +447,12 @@ fn sync_repo() -> tempfile::TempDir {
 	)
 	.unwrap();
 	fs::write(chemistry.join("iron/picture-1.jpg"), "iron").unwrap();
+	fs::create_dir_all(directory.path().join("anki")).unwrap();
+	fs::write(
+		directory.path().join("anki/learn.toml"),
+		"desktop_profile = \"p\"\n",
+	)
+	.unwrap();
 	directory
 }
 
@@ -1024,6 +1033,7 @@ fn login_asks_and_logs_in() {
 	let login = Login {
 		account: FakeAccount::new(),
 		prompt: FakePrompt::new(&["user"], &["pass"]),
+		..Login::idle()
 	};
 	let mut out = Vec::new();
 
@@ -1046,6 +1056,7 @@ fn login_failure_is_error() {
 	let login = Login {
 		account: FakeAccount::failing(refused),
 		prompt: FakePrompt::new(&["user"], &["bad"]),
+		..Login::idle()
 	};
 	let mut out = Vec::new();
 
@@ -1070,6 +1081,7 @@ fn login_password_prompt_failure_is_error() {
 	let login = Login {
 		account: FakeAccount::new(),
 		prompt: FakePrompt::new(&["user"], &[]),
+		..Login::idle()
 	};
 
 	let message = run_login(&login, &mut Vec::new()).unwrap_err().to_string();
@@ -1083,6 +1095,7 @@ fn login_write_failure_is_error() {
 	let login = Login {
 		account: FakeAccount::new(),
 		prompt: FakePrompt::new(&["user"], &["pass"]),
+		..Login::idle()
 	};
 
 	let message = run_login(&login, &mut ClosedWriter)
@@ -1244,6 +1257,17 @@ fn sync_help_names_optimize_and_leech() {
 		"optimize_every_days days later",
 	] {
 		assert!(SYNC_LONG_ABOUT.contains(text), "{text}");
+	}
+}
+
+#[test]
+fn sync_help_names_onigiri_settings_file_profile_and_closed_anki() {
+	for needle in [
+		"anki/desktop/onigiri.toml",
+		"desktop_profile",
+		"close Anki desktop",
+	] {
+		assert!(SYNC_LONG_ABOUT.contains(needle), "missing {needle}");
 	}
 }
 

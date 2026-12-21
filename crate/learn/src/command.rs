@@ -144,6 +144,7 @@ fn sync_step_command(
 	let synced = step(&sync::World {
 		clock: world.clock,
 		collection: world.collection,
+		desktop: world.desktop,
 		repo_root: &world.root,
 		runner: world.runner,
 		setting_store: &setting_store,

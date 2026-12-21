@@ -37,6 +37,9 @@ const RANK: &str = "id\tkind\tviews\trank\tfirst\tlast\n\
 
 const REVIEW_TIME: i64 = 1_795_908_600_000;
 
+const LEARN_FILE: &str = "anki/learn.toml";
+const DESKTOP_PROFILE: &[u8] = b"desktop_profile = \"p\"\n";
+
 struct Repo {
 	_directory: tempfile::TempDir,
 	_setting_directory: tempfile::TempDir,
@@ -72,6 +75,7 @@ fn repo() -> Repo {
 	let store = Store::new(root.clone());
 	let setting_directory = tempfile::tempdir().unwrap();
 	let setting_store = Store::new(setting_directory.path().to_path_buf());
+	setting_store.write(LEARN_FILE, DESKTOP_PROFILE).unwrap();
 	Repo {
 		_directory: directory,
 		_setting_directory: setting_directory,
@@ -2564,7 +2568,10 @@ fn run_optimizes_fsrs_when_due() {
 fn run_reads_optimize_interval_from_learn_toml() {
 	let repo = repo();
 	repo.setting_store
-		.write("anki/learn.toml", b"optimize_every_days = 7\n")
+		.write(
+			LEARN_FILE,
+			b"desktop_profile = \"p\"\noptimize_every_days = 7\n",
+		)
 		.unwrap();
 	save_base(
 		&repo.setting_store,
@@ -2582,6 +2589,36 @@ fn run_reads_optimize_interval_from_learn_toml() {
 	assert_eq!(
 		report.fsrs,
 		[(Chemistry.name(), FsrsOutcome::TooFewReviews)]
+	);
+}
+
+#[test]
+fn run_writes_the_onigiri_settings_file_to_the_repo() {
+	let repo = repo();
+	let collection = FakeCollection::new();
+	let desktop =
+		FakeDesktopFile::new().with_file(BTreeMap::from([("theme".to_owned(), json!("vity"))]));
+	let runner = clean_runner();
+	let clock = clock();
+
+	let synced = run(&World {
+		clock: &clock,
+		collection: &collection,
+		desktop: &desktop,
+		repo_root: &repo.workspace,
+		runner: &runner,
+		setting_store: &repo.setting_store,
+		subject_list: &[&Chemistry],
+	})
+	.unwrap();
+
+	assert_eq!(synced.outcome, Ok(()));
+	assert_eq!(synced.report.desktop_skip, None);
+	assert_eq!(
+		repo.setting_store
+			.read_text("anki/desktop/onigiri.toml")
+			.unwrap(),
+		Some("theme = \"vity\"\n".to_owned())
 	);
 }
 
@@ -2684,7 +2721,11 @@ fn alpha_beta_repo(item_list: &[(&str, &str)]) -> (tempfile::TempDir, tempfile::
 		fs::create_dir_all(directory.path().join(dir).join(id)).unwrap();
 		fs::write(directory.path().join(dir).join(id).join("item.toml"), "").unwrap();
 	}
-	(directory, tempfile::tempdir().unwrap())
+	let setting_directory = tempfile::tempdir().unwrap();
+	Store::new(setting_directory.path().to_path_buf())
+		.write(LEARN_FILE, DESKTOP_PROFILE)
+		.unwrap();
+	(directory, setting_directory)
 }
 
 fn run_alpha_beta(

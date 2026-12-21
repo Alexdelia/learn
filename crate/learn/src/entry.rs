@@ -27,6 +27,7 @@ pub(crate) fn main() -> Result<(), Error> {
 		account: &client,
 		clock: &SystemClock,
 		collection: &client,
+		desktop: &client,
 		prompt: &Keyboard::default(),
 		root,
 		runner: &SystemRunner,

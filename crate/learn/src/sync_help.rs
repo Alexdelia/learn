@@ -47,6 +47,13 @@ Settings:
   - anki/collection/onigiri.toml holds the collection keys of the Onigiri
     add-on (theme colors, layout, screen state); its study records (pomodoro
     sessions, tasks, notes, prep plans, display name) stay out.
+  - anki/desktop/onigiri.toml holds the Onigiri settings file of the Anki
+    profile named by desktop_profile = \"<name>\" in anki/learn.toml (same
+    profile name on every host); without it the file is skipped and
+    reported. Host-local keys (window and sidebar state, Onigiri's own
+    AnkiWeb sync) stay out. Deleting a key resets it to Onigiri's default.
+    Always close Anki desktop before `learn sync`: while it runs, the file
+    is skipped and reported.
   - A key a TOML file cannot hold (a null inside a list or table, a name
     that is not a bare key) is left as is on both sides for that run and
     reported as \"setting skipped <section> <key>: <reason>\".
