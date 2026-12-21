@@ -67,7 +67,7 @@ fn key(name: &str) -> Vec<SettingKey> {
 }
 
 fn run_desktop(desktop: &dyn DesktopFile, store: &Store) -> Result<Report, Error> {
-	let loaded = load_setting(store)?;
+	let loaded = load_setting(store).unwrap();
 	let mut report = Report::default();
 	sync_desktop(desktop, store, loaded.desktop(), &mut report)?;
 	Ok(report)

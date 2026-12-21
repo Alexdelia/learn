@@ -2623,6 +2623,21 @@ fn run_writes_the_onigiri_settings_file_to_the_repo() {
 }
 
 #[test]
+fn bad_desktop_profile_fails_run() {
+	let repo = repo();
+	repo.setting_store
+		.write(LEARN_FILE, b"desktop_profile = 1\n")
+		.unwrap();
+	let collection = FakeCollection::new();
+
+	let result = run_on(&repo, &collection);
+
+	assert!(
+		matches!(result, Err(Error::Parse { file, message }) if file == LEARN_FILE && message.contains("desktop_profile"))
+	);
+}
+
+#[test]
 fn bad_learn_toml_stops_before_sync() {
 	let repo = repo();
 	repo.setting_store
