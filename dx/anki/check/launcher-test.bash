@@ -3,6 +3,7 @@ manifest=${MANIFEST:?}
 onigiri_theme=${ONIGIRI_THEME:?}
 deep_dive_preset=${DEEP_DIVE_PRESET:?}
 deep_dive_color=${DEEP_DIVE_COLOR:?}
+shell_hook=${SHELL_HOOK:?}
 scratch=${TMPDIR:?}
 zip_epoch=$(date --date=1980-01-01 +%s)
 
@@ -162,6 +163,15 @@ check_deep_dive_merge() {
 	[[ -f ${ANKI_NIX_STUB_OUT} ]] || fail "anki did not start after a broken config"
 }
 
+check_shell_hook() {
+	eval "${shell_hook}"
+	local user_file=${ANKI_NIX_ONIGIRI_USER_FILES:?} pid_file=${ANKI_NIX_PID_FILE:?}
+	[[ ${user_file} == "${XDG_DATA_HOME}/anki-nix/user_files/onigiri" ]] ||
+		fail "ANKI_NIX_ONIGIRI_USER_FILES was ${user_file}"
+	[[ ${pid_file} == "${XDG_DATA_HOME}/anki-nix/anki.pid" ]] ||
+		fail "ANKI_NIX_PID_FILE was ${pid_file}"
+}
+
 export HOME="${scratch}/home"
 export XDG_DATA_HOME="${scratch}/data dir"
 export ANKI_NIX_STUB_OUT="${scratch}/stub-out"
@@ -169,6 +179,7 @@ root="${XDG_DATA_HOME}/anki-nix"
 deep_dive_config="${root}/user_files/deep-dive-stats/config"
 mkdir -p "${HOME}"
 
+check_shell_hook
 run_launcher
 check_first_run
 [[ ! -e ${deep_dive_config} ]] || fail "launcher created a deep-dive-stats config dir"

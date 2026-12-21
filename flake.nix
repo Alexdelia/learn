@@ -151,7 +151,10 @@
           (import ./dx/python/coverage { inherit pkgs python; })
         ]
         ++ import ./dx/rust/wrapper { inherit pkgs; };
-        shellHook = ''export COVERAGE_RCFILE="$DX_DIR/python/coverage.toml"'';
+        shellHook = ''
+          export COVERAGE_RCFILE="$DX_DIR/python/coverage.toml"
+          ${ankiDesktop.shellHook}
+        '';
       };
     in
     {

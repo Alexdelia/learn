@@ -2,6 +2,7 @@
   pkgs,
   addonList,
   theme,
+  shellHook,
 }:
 let
   stub = pkgs.writeShellApplication {
@@ -31,6 +32,7 @@ pkgs.runCommand "anki-launcher"
     ONIGIRI_THEME = "${theme}/onigiri-vity.json";
     DEEP_DIVE_PRESET = "${theme}/deep-dive-preset.json";
     DEEP_DIVE_COLOR = "${theme}/deep-dive-color.json";
+    SHELL_HOOK = shellHook;
   }
   ''
     bash ${./launcher-test.bash}
